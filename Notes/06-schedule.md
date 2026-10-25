@@ -2,7 +2,7 @@
 
 PIC Gantt (Figure 2). Weeks 1–4 of each month, **September 2026 – May 2027**.
 
-Today’s date in this workspace is **13 September 2026**, so Architecture & Implementation is the current phase.
+Architecture & Implementation is the current phase. K1 closed on 2026-10-25 (tag `k1-1.0`); K2 is next ([`11-k2-plan.md`](11-k2-plan.md)).
 
 ## Phases
 

@@ -144,8 +144,8 @@ See [`05-evaluation.md`](05-evaluation.md).
 
 ## Implementation order implied by the Gantt
 
-1. `K1` knowledge graph construction ← **current phase** — see `08-k1-pipeline.md` and `09-k1-evaluation.md`
-2. `K2` live state buffer and perception pipeline
+1. `K1` knowledge graph construction — **closed** (tag `k1-1.0`). See `08-k1-pipeline.md`, `09-k1-evaluation.md`, `10-recipe-variation.md`. Runtime graph: `k1/data/k1/graph.final.json`, read with `k1/src/k1_pipeline/query.py`.
+2. `K2` live state buffer and perception pipeline ← **current phase** — start from `11-k2-plan.md`
 3. Fusion module and intervention policy
 4. End-to-end integration, validation, pilot
 5. Ethics, recruitment, data collection
