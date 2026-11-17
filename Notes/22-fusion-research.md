@@ -221,6 +221,16 @@ chopping, tomatoes), and K1 treats heat-before-crack as justified variation. So 
 errors" overstated what K1 can judge: for order and omission, Fusion cannot be tested against K1
 on CaptainCook4D's real errors without a scope decision (question 1, question 4).
 
+**FU4 result (2026-11-17, `k2/results/fusion/fu4_detector.md`).** On 67 synthetic deviations cut
+into the 13 K1-clean dev videos (T90-style deletions and swaps), no detector over K2's labels meets
+recall ≥ 0.5 within 60 s at ≤ 1 false alert per 10 min with precision ≥ 0.7: raw per-call
+violations find 60 % at 2.2 false alerts / 10 min, 3-of-4 finds 42 % at 0.84, precision ≤ 34 %.
+With oracle labels the same rules find 99 % at 0.06. The REQUIRES-DAG tracker that is best for
+*where am I* (FU3b) never alerts on K2's labels: when most calls are silent, "the parent happened
+unseen" is cheaper than "a violation". Tracking and detection need different settings (or a
+detector that asks a question when it is unsure: the PrISM-Observer idea of confirming before
+alerting [T100]). Perfect perception would make the path work; K2 v3 does not.
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
@@ -234,3 +244,4 @@ on CaptainCook4D's real errors without a scope decision (question 1, question 4)
 - 2026-11-17: FU1 done (accumulation viable; contradictions do not separate errors).
 - 2026-11-17: FU2 (per-channel matching, 41 % precision), FU3 (online priors ≈ argmax), FU3b (32 s fixed lag + DAG + LLM matcher: 43 %, adopted); T156–T157 added.
 - 2026-11-17: FU5a: 1 / 26 dev order errors and 0 / 11 missing steps are K1 deviations; question 4 added.
+- 2026-11-17: FU4: order / omission detection not viable with K2 v3's labels (oracle 99 %); FU6 next.

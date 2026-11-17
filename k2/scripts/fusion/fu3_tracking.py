@@ -101,7 +101,7 @@ def build(mode, stay):
     return S, T
 
 
-def track(seq, mode, E, stay, offline=False, lag=0):
+def track(seq, mode, E, stay, offline=False, lag=0, return_post=False):
     S, T = build(mode, stay)
     cur = [c for _, c in S]
     B = np.array([[E[c][LABELS.index(r[ARM] if r[ARM] in LABELS else "other")] for c in cur] for r in seq])
@@ -130,61 +130,68 @@ def track(seq, mode, E, stay, offline=False, lag=0):
             be /= be.sum()
             post[t] = al[t] * be
             post[t] /= post[t].sum()
+    if return_post:  # FU4 reads the full state posterior
+        return S, post
     labs = STEPS + ["bg"]
     marg = np.stack([post[:, [i for i, c in enumerate(cur) if c == l]].sum(1) for l in labs], 1)
     return [labs[j] for j in marg.argmax(1)]
 
 
-LAGS = (4, 8, 15)  # calls: ~15, 30, 60 s at one call per 4 s
-est = {k: {} for k in ("argmax", "free HMM", "chain", "DAG") + tuple(f"DAG lag {l * 4} s" for l in LAGS)
-       + ("DAG offline",)}
-for v in DEV:
-    train = [r for r in rows if r["v"] != v]
-    seq = [r for r in rows if r["v"] == v]
-    E, stay = fit(train)
-    est["argmax"][v] = [r[ARM] if r[ARM] in STEPS else "bg" for r in seq]
-    est["free HMM"][v] = track(seq, "free", E, stay)
-    est["chain"][v] = track(seq, "chain", E, stay)
-    est["DAG"][v] = track(seq, "dag", E, stay)
-    for l in LAGS:
-        est[f"DAG lag {l * 4} s"][v] = track(seq, "dag", E, stay, lag=l)
-    est["DAG offline"][v] = track(seq, "dag", E, stay, offline=True)
-
-
-def metrics(name):
-    ok = n = fp = nb = sw = 0
-    hit = tot = 0
-    mins = 0.0
+def main():
+    LAGS = (4, 8, 15)  # calls: ~15, 30, 60 s at one call per 4 s
+    est = {k: {} for k in ("argmax", "free HMM", "chain", "DAG") + tuple(f"DAG lag {l * 4} s" for l in LAGS)
+           + ("DAG offline",)}
     for v in DEV:
+        train = [r for r in rows if r["v"] != v]
         seq = [r for r in rows if r["v"] == v]
-        e = est[name][v]
-        mins += (seq[-1]["t"] - seq[0]["t"]) / 60
-        sw += sum(a != b for a, b in zip(e, e[1:]) if "bg" not in (a, b))
-        steps = collections.defaultdict(list)
-        for r, x in zip(seq, e):
-            if r["kind"] == "error":
-                continue
-            if r["truth"] in STEPS:
-                n += 1
-                ok += x == r["truth"]
-                steps[r["gi"]].append(x)
-            else:
-                nb += 1
-                fp += x != "bg"
-        for gi, xs in steps.items():
-            tot += 1
-            hit += collections.Counter(xs).most_common(1)[0][0] == seq[[r["gi"] for r in seq].index(gi)]["truth"]
-    return ok / n, fp / nb, hit, tot, sw / mins * 10
+        E, stay = fit(train)
+        est["argmax"][v] = [r[ARM] if r[ARM] in STEPS else "bg" for r in seq]
+        est["free HMM"][v] = track(seq, "free", E, stay)
+        est["chain"][v] = track(seq, "chain", E, stay)
+        est["DAG"][v] = track(seq, "dag", E, stay)
+        for l in LAGS:
+            est[f"DAG lag {l * 4} s"][v] = track(seq, "dag", E, stay, lag=l)
+        est["DAG offline"][v] = track(seq, "dag", E, stay, offline=True)
 
 
-L = [f"# FU3 — step tracking over matched K2 labels ({RUN}, FU2 arm {ARM})", "",
-     "Online estimate of the current K1 step at every VLM call; emissions and durations "
-     "leave-one-video-out from dev gold; calls on error-annotated steps excluded from the scores.", "",
-     "| Tracker | K1-step calls right | non-K1 calls given a K1 step | K1 steps right (plurality) | step-to-step switches / 10 min |",
-     "|---|---|---|---|---|"]
-for k in est:
-    acc, fpr, h, t, sw = metrics(k)
-    L.append(f"| {k} | {acc:.0%} | {fpr:.0%} | {h} / {t} ({h / t:.0%}) | {sw:.1f} |")
-out = Path("results/fusion")
-(out / f"fu3_tracking_{ARM}{'' if RUN == 'dev38_clean' else '_' + RUN}.md").write_text("\n".join(L) + "\n")
-print("\n".join(L))
+    def metrics(name):
+        ok = n = fp = nb = sw = 0
+        hit = tot = 0
+        mins = 0.0
+        for v in DEV:
+            seq = [r for r in rows if r["v"] == v]
+            e = est[name][v]
+            mins += (seq[-1]["t"] - seq[0]["t"]) / 60
+            sw += sum(a != b for a, b in zip(e, e[1:]) if "bg" not in (a, b))
+            steps = collections.defaultdict(list)
+            for r, x in zip(seq, e):
+                if r["kind"] == "error":
+                    continue
+                if r["truth"] in STEPS:
+                    n += 1
+                    ok += x == r["truth"]
+                    steps[r["gi"]].append(x)
+                else:
+                    nb += 1
+                    fp += x != "bg"
+            for gi, xs in steps.items():
+                tot += 1
+                hit += collections.Counter(xs).most_common(1)[0][0] == seq[[r["gi"] for r in seq].index(gi)]["truth"]
+        return ok / n, fp / nb, hit, tot, sw / mins * 10
+
+
+    L = [f"# FU3 — step tracking over matched K2 labels ({RUN}, FU2 arm {ARM})", "",
+         "Online estimate of the current K1 step at every VLM call; emissions and durations "
+         "leave-one-video-out from dev gold; calls on error-annotated steps excluded from the scores.", "",
+         "| Tracker | K1-step calls right | non-K1 calls given a K1 step | K1 steps right (plurality) | step-to-step switches / 10 min |",
+         "|---|---|---|---|---|"]
+    for k in est:
+        acc, fpr, h, t, sw = metrics(k)
+        L.append(f"| {k} | {acc:.0%} | {fpr:.0%} | {h} / {t} ({h / t:.0%}) | {sw:.1f} |")
+    out = Path("results/fusion")
+    (out / f"fu3_tracking_{ARM}{'' if RUN == 'dev38_clean' else '_' + RUN}.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

@@ -1739,6 +1739,57 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU4 — Fusion: order / omission detector on synthetic K1 deviations (2026-11-17, done: not viable with K2 v3)
+
+Fourth Fusion experiment (`Notes/22` §4; synthetic edits as T90). Streams: the per-call labels of
+FU2 (arm B, the Mac; arm D, the 5090) and an **oracle** (gold class as the label: perfect K2, the
+ceiling) for the 13 dev videos whose K1 sequence is K1-clean (FU5a: all but 22_41). Edits, one per
+stream, on the call stream: **delete** every call of a K1 step that has a REQUIRES child later in the
+video (crack, heat_fat, eggs_into_pan, cook; later times shifted back), event = the child's first
+call; **swap**: move the first block of a child before its parent (mix_eggs before crack; cook
+before eggs_into_pan), event = the moved block's first call. Detectors: **raw** (a call labelled
+with a step whose REQUIRES parent was never labelled before; 60 s cooldown); **raw 3-of-4**; **DAG
+online** (FU3's tracker: alert when the posterior mass of "current step with a parent not done"
+≥ 0.5); **DAG lag 32 s** (FU3b, the alert is given 32 s after the call). Tracker parameters as FU3,
+emissions leave-one-video-out. `scripts/fusion/fu4_detector.py`.
+Measures: false alerts per 10 min on the unedited 13 streams; event recall with an alert in
+[event − 10 s, event + 30 s] and [event − 10 s, event + 60 s]; median time to alert; alert precision
+on edited streams (alerts in the window / all alerts).
+Rule (set before): the order / omission path is viable for Fusion if some non-oracle detector has
+recall ≥ 0.5 within 60 s at ≤ 1 false alert per 10 min on the unedited streams and precision ≥ 0.7
+on the edited ones; if only the oracle passes, the limit is K2's evidence and FU6 says how much
+better K2 must be.
+
+Fix before the results were read: the raw flag first fired only on a step's first label, so 3-of-4
+could never fire; it now flags every call labelled with a step whose parent was never labelled (as FU1).
+
+**Result (2026-11-17): rule not met; only the oracle passes. The limit is K2's evidence.**
+`results/fusion/fu4_detector.md` (67 edited streams: 46 deletions, 21 swaps; 178 min unedited):
+
+| Labels | Detector | false alerts / 10 min | recall ≤ 30 s | recall ≤ 60 s (95 % CI) | median delay | precision |
+|---|---|---|---|---|---|---|
+| B | raw | 2.20 | 54 % | 60 % (40–79) | 4 s | 22 % |
+| B | raw 3-of-4 | 0.84 | 34 % | 42 % (25–60) | 14 s | 33 % |
+| B | DAG online / lag 32 s | 0.00 | 0 % | 1 % | 40 s | 1 / 1 |
+| D | raw | 1.01 | 28 % | 31 % (20–44) | 8 s | 16 % |
+| D | raw 3-of-4 | 0.23 | 18 % | 19 % (12–26) | 16 s | 34 % |
+| D | DAG online / lag 32 s | 0.00 | 0 % | 0 % | – | – |
+| oracle | raw | 0.06 | 99 % | 99 % (95–100) | 0 s | 83 % |
+| oracle | DAG online | 0.06 | 66 % | 67 % (57–78) | 4 s | 87 % |
+| oracle | DAG lag 32 s | 0.06 | 1 % | 61 % (51–72) | 32 s | 77 % |
+
+- With K2's labels, no detector reaches recall ≥ 0.5 at ≤ 1 false alert / 10 min with precision ≥ 0.7.
+  The best trade-off (B, 3-of-4) is under the budget but finds 42 % at 33 % precision.
+- **The DAG tracker never alerts on K2's labels:** with 64 % silent calls (FU1) the cheapest
+  explanation of "a child step without its parent" is a parent K2 did not see (cost δ is larger
+  than one missed call). Right for tracking (FU3b), wrong for detection: the same belief cannot
+  both forgive gaps and flag them. With oracle labels it does (67 %, precision 87 %).
+- Precision is also lowered by repeated alerts: a deleted parent never appears, so the raw rules
+  fire again after each 60 s cooldown (one alert per violation would raise precision, not recall).
+- Synthetic streams are re-timed at one call per 4 s (real gaps are longer); deletions remove a
+  whole step, the easiest omission to see.
+- Next: FU6 degrades the oracle labels towards K2's noise to find how good K2 must be, and sweeps δ.
+
 ## FU5a — Fusion: which dev errors are deviations by K1? (2026-11-17, done: a data check)
 
 Before FU5 (H3 offline on "the 68 K1-covered dev errors"): CaptainCook4D tags order errors against

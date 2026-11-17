@@ -10,6 +10,12 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU4 (synthetic order / omission deviations), 2026-11-17
+
+- `scripts/fusion/fu4_detector.py` → `results/fusion/fu4_detector.md`: with K2 v3's labels no detector meets
+  the rule (best 42 % recall at 0.84 false alerts / 10 min, precision 33 %); oracle labels 99 %. The DAG tracker
+  explains violations as unseen parents. `scripts/fusion/fu3_tracking.py` made importable (output unchanged).
+
 ### Measured — FU5a (dev errors that are K1 deviations), 2026-11-17
 
 - `scripts/fusion/fu5a_k1_deviations.py` → `results/fusion/fu5a_k1_deviations.md`: 1 / 26 order errors and

@@ -108,3 +108,6 @@ Outside benchmarks (`18`) are used to check that our ranking of models matches p
   precision per call (per channel) and are silent on most K1 time; a 32 s fixed-lag REQUIRES tracker
   over a local LLM matcher gets the step right on 43 % of K1-step calls. What would help K2's side most:
   notes that name the step's verb and food more often (the missing verb, E37).
+- 2026-11-17 (evening): FU4: with K2 v3's labels, synthetic order / omission deviations are found 42 % of the time
+  at the false-alert budget (precision 33 %); with perfect labels 99 %. K2's evidence, not Fusion's logic, is the
+  limit for recipe-order alerts; FU6 will say how much better K2 must be.
