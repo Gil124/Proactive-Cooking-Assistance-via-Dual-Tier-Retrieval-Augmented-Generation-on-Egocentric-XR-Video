@@ -1,0 +1,201 @@
+# 22 — Fusion (K1 + K2): research and design, in theory
+
+Started 2026-11-17, when the K2 experiments closed at K2 v3 (`19-k2-design.md`, commit f56c053).
+Author mandate (`k2/AUTHOR_REVIEW.md` §8, memory): research how combining K1 and K2 can, in theory,
+improve results before any deployed test, and document sources and decisions. The architecture
+being refined is `04-architecture.md` §4.8 (Fusion) and §4.9 (policy). Sources are
+**[T88]–[T155]** in `07-bibliography.md`, collected by two literature passes on 2026-11-17.
+Six papers were found by both passes and keep their first number (T120 = T106, T123 = T100,
+T143 = T88, T144 = T90, T145 = T102, T147 = T101).
+
+## 1. What Fusion receives
+
+**From K2 (v3, measured on CaptainCook4D dev):**
+- A time-stamped log with FOOD, ACTION and ITEMS tracks, segments of up to 3 claims, and SES transitions.
+- ACTION is one of 13 verbs plus an object.
+- About 12 % of action lines are wrong, and the food line is correct 77 % of the time (83 % with the split observer, E34c).
+- The memory names a gold step's verb, its food, or both for about 70 %, 60 % and 45 % of steps.
+- Change detection is +26 points over chance at ±5 s.
+- Item identity is 90 % on answered questions.
+- **The observer's token confidence carries no signal (AUROC 0.45, E32b)**, so per-note confidence cannot gate alerts.
+
+**From K1 (`k1/data/k1/graph.final.json`, k1-1.0):**
+- 25 nodes (Process, Transfer, Plate) with pre- and post-conditions, ingredients, tools and safety bounds.
+- 221 edges, including REQUIRES (physical order, each with a reason).
+- 8 preference points with 21 alternatives.
+- The graph was built from seven web egg recipes, **not** from CaptainCook4D's recipes.
+
+**Coverage check (computed 2026-11-17, dev split):**
+- Only **43 % of dev steps (101 / 233; 37 % of step time) map to a K1 action.** The rest are `other`: chopping, adding tomatoes, herbs and milk (`k2/config/label_map.yaml`).
+- **68 of the 164 dev error annotations fall on K1-covered steps:**
+
+  | Error type | Count on K1-covered steps |
+  |---|---|
+  | Order | 26 |
+  | Technique | 12 |
+  | Missing step | 11 |
+  | Preparation | 9 |
+  | Measurement | 6 |
+  | Temperature | 2 |
+  | Timing | 2 |
+
+- Errors are annotated in 9 of 14 dev videos. The 5 clean videos are 16_3, 16_17, 16_10, 22_13 and 22_21.
+- Missing-step errors have no timestamp (t = −1), so they can only be scored per video.
+
+This means Fusion on CaptainCook4D must be evaluated either on the K1-covered part or with
+CaptainCook4D's own task graphs standing in for K1 [T1]. Steps K1 does not know must come out
+as "unmatched", never forced onto a K1 node.
+
+## 2. What the literature says
+
+**A procedural prior helps most when the observation is weak.** Measured gains:
+
+| Setting | Gain from the prior | Source |
+|---|---|---|
+| Text-based zero-shot keystep labels | 9.8 → 16.3 (+66 % relative) | T92 |
+| Video features | +0.1 | T92 |
+| Assembly step recognition, weak detector | order similarity 0.24 → 0.60 | T105 |
+| Assembly step recognition, real detector | +0.02 F1 | T105 |
+| Online step grounding, HT-Step / CrossTask | +5.4 / +5.5 R@1 | T99 |
+| Online step grounding, egocentric Goal-Step (loosely ordered) | −1.9 | T99 |
+| Same filter with oracle dependencies | 82.2 vs 43.3 | T99 |
+| Grammar parsing | Edit +1.4 to +7.9, frame accuracy ±1 | T97 |
+
+So the prior fixes order and fragmentation, not frame labels. K2 is text-based and noisy: about 12 % wrong verbs, and both verb and food named for only 45 % of steps. That puts it in the regime where a prior should help tracking.
+
+**Graph-based mistake detection loses most of its margin under real recognition noise.**
+- Task-graph precondition checks beat the best baseline by +19.8 F1 with ground-truth steps, but only by +7.3 and +1.3 with predicted steps [T90, T91]. Missed actions are flagged as missing preconditions.
+- PREGO-style forecasting reaches only 10.7–30.7 % precision **even with oracle steps** [T88]. TI-PREGO loses 7–23 F1 going from oracle to real steps [T89].
+- On CaptainCook4D every published method sits at EDA 69–72 and AUC about 0.60, against 0.51 random [T102–T104]. Zero-shot VLMs reach 9–22 F1 on order errors and about 4–12 on missing steps [T1].
+- Captions fed to an LLM give mistake detection at chance [T108]. HoloAssist's mistake precision is 10–13 % [T106].
+
+**The closest precedent is PrISM-Observer [T100, T124].**
+- It runs a Viterbi pass over a step graph with step durations, on top of recognisers that are only about 50 % accurate.
+- It intervenes only when the step belief's entropy is low. It reminds at E[D] − 15 s, and says "you forgot" at E[D] + 15 s if the step is still unseen.
+- In cooking, timing error fell from 119.5 s to 61.5 s, and 22 of 25 forgotten-step notices were correct.
+
+This is the same shape as K1 + K2: a noisy step sensor, a procedural prior, and reminders.
+
+**People punish false alarms more than misses.**
+- Imperfect advice helps only above about 70 % reliability [T129].
+- False-alarm-prone automation hurts more than miss-prone automation [T128].
+- About 90 % of people match their compliance to the alarm's true-alarm rate [T130].
+- Only between under 1 % and 36 % of hospital alarms are actionable, and delaying alarms reduces the load [T132].
+- PAUC scores silence (0.5) above a wrong reply [T118].
+- Deferring to task breakpoints lowers frustration [T125]. Horvitz's expected-utility rule sets the thresholds from the cost of a false action against a missed one [T126].
+
+**Confidence when the model's own is useless.**
+- Abstaining on the model's own softmax answers under 8 % of VQA questions at 1 % risk [T141].
+- Certifying single VLM claims to under 5 % hallucination abstains on over 80 % of claims [T142].
+- The working alternatives are evidence accumulated over time (SPRT, CUSUM [T135, T136]) and thresholds calibrated on held-out data to a stated false-alert budget (conformal risk control, Learn-then-Test [T137, T138]).
+
+**Matching free text to steps.**
+- Embedding models rely on nouns and blur verbs [T111].
+- Several weak matching paths fused beat a single one [T110].
+- Entity linking works as a shortlist followed by an LLM pick or "none" [T112].
+- Sentence-embedding matches are usable but noisy pseudo-labels [T109].
+- Small VLMs read a plain step list better than a DAG [T104]. So the graph logic stays in code, not in the prompt.
+
+**Grounded warning text.**
+- KG retrieval raises factual precision by about 17–20 points (FActScore 55 → 72–75 % for GPT-4o) [T149].
+- Checking output triples against the context with NLI pinpoints unsupported claims [T150, T151].
+
+## 3. Design that follows (refines `04` §4.8–4.9; provisional until the FU experiments)
+
+```text
+K2 log ──► (1) per-channel matching ──► (2) step tracker ──► (3) evidence per expectation ──► (4) policy ──► (5) wording
+           verb: symbolic 13→K1         forward filter over    CUSUM of LLRs, per K1          D_t 0/1/2,      4B LLM, K1 path +
+           food: top-3 + LLM tie-break   completed-step sets    post-condition / REQUIRES /    budget-         cited K2 notes,
+           thing: id → Tool, cached      of REQUIRES, branches  duration / safety bound        calibrated      triple check,
+           + "unmatched / other"         open at variation pts                                 thresholds      template fallback
+```
+
+1. **Match by channel, not with one embedding.**
+   - ACTION: K2's 13 verbs map symbolically to K1 action classes, through a confusion table estimated on dev [T111].
+   - FOOD: an embedding shortlist of K1 ingredient and state nodes. A local small LLM breaks ties only when the margin is low [T112].
+   - THING: registry ids link to K1 Tool nodes once, and the link is cached.
+   - Every entry may also match "unmatched / other", which covers the 57 % of CaptainCook4D steps K1 does not know.
+2. **Track the step with a belief, not an index.**
+   - State: the set of completed steps (a downset of the REQUIRES DAG) plus the active step, with branches kept open at preference points [T95, T102].
+   - Transitions: allowed only when the REQUIRES edges are satisfied. Each step has a duration prior [T100], from CaptainCook4D dev step lengths unless K1 gains durations (open question 3). Skips get a low omission prior, the GTG2Vid node drop [T96].
+   - Unmatched notes are absorbed by a background state, the Drop-DTW drop cost [T94].
+   - Hysteresis: a step is committed only when its evidence persists or the next step is confidently seen [T98].
+   - With 25 nodes, exact inference runs on every K2 entry, about every 4 s.
+3. **Conflict = accumulated evidence, per expectation.**
+   - For each active K1 expectation (post-condition, order, duration, safety bound), each aligned note supports it, contradicts it, or says nothing.
+   - q0 = P(contradict | no deviation) and q1 = P(contradict | deviation) are measured on dev.
+   - c_t is the CUSUM of the log-likelihood ratios [T136]. Single notes never alert.
+   - There are two kinds of conflict:
+     - **Positive** (K2 sees what K1 forbids now, e.g. step B with prerequisite A unlikely done, or time-in-state past a bound): may escalate.
+     - **Absence** (an expected post-condition unseen): fires only after K1's duration bound plus a margin, and only as a suggestion. K2 names both verb and food for just 45 % of steps.
+4. **Policy for precision.**
+   - The default is silence. Target alert precision is at least 0.7 [T129], and audio alerts (D_t = 2) need two independent cue types to agree.
+   - τ1, τ2, h and the cooldown are chosen on dev for a stated budget: at most 1 false suggestion per 10 min and no false audio alert. Conformal risk control or Learn-then-Test is applied leave-one-video-out [T137, T138].
+   - Suggestions wait for a K2 pause, at most about 15 s [T100, T125]. Alerts never wait.
+   - The policy is described with the JITAI components [T127].
+5. **Wording.**
+   - The 4B LLM only puts the decision into words, from the K1 path (node → REQUIRES / bound) and the K2 notes that raised c_t [T148, T149].
+   - A triple check against those inputs gates the output [T150]. If it fails, a fixed template is used.
+
+**Back-of-envelope false alarms** (second pass; independent errors assumed; simulation
+`k2/scripts/fusion/fa_sim.py`):
+- One call per 4 s is 150 notes per 10 min. If every wrong action note contradicted K1, that is up to 0.12 × 150 = **18 spurious conflicts per 10 min**.
+- Accumulation brings this down:
+
+  | Rule | Spurious conflicts per 10 min | Cost |
+  |---|---|---|
+  | 3 in a row | ≈ 0.26 | at least 8 s delay |
+  | 3 of 4 | 0.9 | — |
+  | CUSUM (h = 3.5) | 0.64 | about 25 s delay at q1 = 0.6 |
+
+- **If wrong notes persist** (P(wrong | previous wrong) = 0.5), 3-in-a-row still gives about 4.5 per 10 min. Accumulation is only as good as the errors are independent over time, so FU1 measures that first.
+- The 5 clean dev videos last about 113 min. Zero false alerts there bounds the rate at only about 0.27 per 10 min (95 %, rule of three).
+
+**Expected benefits in theory:**
+- Steps K2 names only partly are recovered by the prior. That is the regime of T92 and T105, where the gains were largest.
+- Alerts are explainable, since each cites a K1 edge and the K2 notes behind it.
+- Branch-aware tracking means a cook's valid alternative is not flagged.
+- Silence is the default, which meets the human-factors bar.
+
+**Risks:**
+- False omission alerts when K2 simply missed a step [T91, T101].
+- The prior dragging a real deviation back onto the script [T99].
+- K1 does not cover 57 % of CaptainCook4D steps.
+- Accuracy-style metrics are easy to inflate on rare errors [T28, T104].
+
+## 4. Offline experiments (FU1–FU8; CaptainCook4D dev, existing K2 logs, local models only)
+
+All use the K2 v3 memory logs (`dev38_clean`; `dev34c` for the split observer). Gold steps and
+errors come from `k2/data/datasets/captaincook4d/`. Dev only; test once at the end. Each experiment
+gets a pre-registered rule in `k2/EXPERIMENTS.md` before it runs.
+
+| # | Question | Arms | Measures |
+|---|---|---|---|
+| FU1 | K2 as a sensor: how often do aligned notes contradict K1 without a deviation, and do wrong notes persist? | — | q0 / q1 per conflict type; run lengths and lag-1 autocorrelation of wrong action and food lines (from the local judge's verdicts, E31) |
+| FU2 | Matching K2 entries to K1 steps | one MiniLM cosine on the whole note / per-channel (symbolic verb + embedded food) / + local LLM tie-break | top-1 step agreement with gold on K1-covered steps, "other" recall, calibration (ECE) |
+| FU3 | Does the K1 prior improve step tracking? | channel argmax / + linear chain / + REQUIRES DAG with branches / offline Drop-DTW (upper bound) | step accuracy, Edit, step F1@0.5, onset delay; replicates T92 / T99 on K2 noise |
+| FU4 | Detector replay | raw / k-of-n / CUSUM / belief + CUSUM; synthetic deletions and swaps cut into clean logs (T90 style) | false alerts per 10 min on clean videos and error-free stretches; event recall at ±10 / ±30 s (range-based, NAB-style [T153, T154]); time-to-alert; precision vs 0.7 |
+| FU5 | H3 offline: is dual tier better than single tier? | K1 only (schedule from K1 order and durations) / K2 only (change detection, no recipe) / K1 + K2 / K1 + oracle K2 (gold steps as notes, as in PREGO [T88]) | FU4 measures on the 68 K1-covered dev errors; missing steps per video; bootstrap CIs over videos. (c) − (a, b) = the H3 effect; (d) − (c) = the cost of perception |
+| FU6 | How good must K2 be? | oracle notes degraded stepwise (verb error 0 → 12 → 25 %, food dropout) | FU4 measures vs noise; locates K2 v3 on the curve (cf. T89) |
+| FU7 | Waiting for a pause | suggestions from FU4 | share with a K2-steady window within 15 s; added δt |
+| FU8 | Warning text | local Gemma 4 E4B (no API) on FU4's alerts | triple-check factual precision vs K1 + K2 [T150, T151]; author labels (correct step / incorrect step / safety-critical, `05` §H3) → `k2/AUTHOR_REVIEW.md` |
+
+**Order:**
+1. FU1 (it decides whether accumulation can work at all).
+2. FU2.
+3. FU3.
+4. FU4 and FU5.
+5. FU6.
+6. FU7 and FU8.
+
+FU1–FU6 use text logs and CPU only. FU2 and FU8 need a local LLM on the GPU, one job at a time.
+
+## 5. Open questions for the author
+
+1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
+2. **The false-alert budget:** is at most 1 false suggestion per 10 min and no false audio alert acceptable as the target?
+3. **K1 duration bounds:** absence alerts need them, but only 2 of K1's 25 nodes have a numeric duration (30 s, 60 s); 12 more have a text deadline ("when butter starts to bubble"). Should durations be added in a K1 version bump, or estimated from CaptainCook4D dev step lengths?
+
+## Change log
+
+- 2026-11-17: created from two literature passes (T88–T155), the K1 coverage check and the dev error counts; FU1–FU8 planned.

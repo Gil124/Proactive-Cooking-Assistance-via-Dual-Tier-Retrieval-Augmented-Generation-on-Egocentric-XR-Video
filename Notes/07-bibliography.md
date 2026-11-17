@@ -214,6 +214,80 @@ T85. Hand motion for verbs: HandFormer (Shamil et al., ECCV 2024, arXiv:2403.098
 T86. Motion overlays: Time Blindness (arXiv:2505.24867; +1.75 %), MotionSight (ICLR 2026, arXiv:2506.01674) — *low priority.* 2026-11-14.
 T87. Self-consistency against hallucination: SelfCheckGPT (Manakul, Liusie, Gales, EMNLP 2023, arXiv:2303.08896) — *claims a model repeats across samples are more often true; used for E32a (a claim kept only if ≥ 2 notes of a segment agree).* 2026-11-16.
 
+### Fusion research (2026-11-17, `Notes/22`): procedure priors, alignment, mistakes, intervention
+
+Found and checked on the source pages (arXiv / CVF / publisher) by two literature passes on
+2026-11-17. [abs] = abstract or index pages only; [classic] = standard reference, not re-fetched;
+[unverified] details are marked. Six papers were found by both passes: the second number points
+to the first.
+
+T88. PREGO (Flaborea et al., CVPR 2024, arXiv:2404.01933) — *online mistake = recognized step ≠ LLM-forecast next step; one-class. With oracle steps precision only 10.7–30.7 (F1 46.3 Assembly101-O); predicted steps cost 4.5–14.8 F1.* 2026-11-17.
+T89. TI-PREGO (Plini et al., arXiv:2411.02570, CVIU 2026 per authors) — *ICL + chain of thought: balanced F1 74.7 / 57.8 oracle vs 36.2 / 32.6 one-step memory; real recognizer −7.3 / −23.2 (text and tables disagree on some values).* 2026-11-17.
+T90. Differentiable task graph learning (Seminara, Farinella, Furnari, NeurIPS 2024, arXiv:2406.01486) — *DAG by max likelihood; graph F1 87.8 on CaptainCook4D; mistake = missing precondition; online F1 75.9 → 53.5 with predicted steps; 20 % step noise costs 10–15 F1.* 2026-11-17.
+T91. Task graph MLE, journal extension (Seminara et al., arXiv:2502.17753) — *gain over best baseline +19.8 / +6.4 F1 with GT steps, only +7.3 / +1.3 with predicted; missed actions raise false "missing precondition".* 2026-11-17.
+T92. Video-mined task graphs (Ashutosh et al., NeurIPS 2023, arXiv:2307.08763) — *graph fills low-confidence clips: zero-shot text labels COIN 9.8 → 16.3 (+66 % rel.), video features CrossTask 28.5 → 28.6: the prior helps a weak observer.* 2026-11-17.
+T93. Paprika, procedure-aware pretraining (Zhou et al., CVPR 2023, arXiv:2303.18230) — *step KG as training prior, up to +11.23 % (abstract); needs training.* 2026-11-17.
+T94. Drop-DTW (Dvornik et al., NeurIPS 2021, arXiv:2108.11996) — *alignment that drops outliers on either side; CrossTask step localization 71.3 / 34.2 acc / IoU (percentile drop cost).* 2026-11-17.
+T95. Graph2Vid (Dvornik et al., ECCV 2022, arXiv:2210.04996) — *flow graph of partially ordered steps aligned to video [results not extracted].* 2026-11-17.
+T96. GTG2Vid, generalized task graph (Lee & Elhamifar, ICCV 2025 per author PDF [venue unverified]) — *background node, dynamic frame / node drop costs mark errors and omissions; error F1@.5 CaptainCook4D 16.2 vs EgoPED 10.5.* 2026-11-17.
+T97. Activity grammars KARI + BEP (Gong et al., NeurIPS 2023, arXiv:2312.04266) — *grammar parsing raises Edit / F1 by 1.4–7.9, frame accuracy ±1: order and fragmentation, not labels.* 2026-11-17.
+T98. OnlineTAS (Zhong, Ding, Yao, NeurIPS 2024, arXiv:2411.01122) — *online segmentation fragments (Breakfast Edit 19.3); confidence hysteresis → 55.7.* 2026-11-17.
+T99. BaGLM, training-free online step grounding (Zanella et al., arXiv:2510.16989) — *Bayesian filter with LLM prerequisites: +5.4 / +5.5 R@1 HT-Step / CrossTask, −1.9 on egocentric Goal-Step; oracle dependencies 82.2 vs 43.3.* 2026-11-17.
+T100. PrISM-Observer (Arakawa, Yakura, Goel, UIST 2024, arXiv:2407.16785) — *Viterbi over a step graph with durations on ~50 %-accurate recognisers; intervene when entropy is low, remind at E[D] − 15 s, "forgotten" at E[D] + 15 s; cooking timing error 119.5 → 61.5 s; 22 / 25 forgotten-step notices correct.* 2026-11-17.
+T101. EgoPER / EgoPED (Lee et al., CVPR 2024) — *28 h egocentric cooking errors; one-class EDA 57.0 / AUC 62.0; omissions by script edit distance.* 2026-11-17.
+T102. AMNAR (Huang et al., CVPR 2025, arXiv:2503.22405) — *several valid next actions; CaptainCook4D EDA 72.3 / AUC 60.2 (random 49.7 / 51.2).* 2026-11-17.
+T103. AEM, action effect modelling (Guo, Pu, Kong, arXiv:2512.03474 [ICLR 2026 unverified]) — *judge actions by post-action object states; CaptainCook4D AUC 62.5 / EDA 71.9; offline.* 2026-11-17.
+T104. ZeProM (Ozsoy et al., arXiv:2606.21579) — *one Qwen3.5 VLM with the step list, zero-shot: EgoPER EDA 84.1; CaptainCook4D EDA 69–70 (all methods 69–72); a plain list beat a DAG as input [abstract-level numbers].* 2026-11-17.
+T105. IndustReal (Schoonbeek et al., WACV 2024, arXiv:2310.17323) — *allowing only procedure-expected steps: POS 0.731 → 0.797; with a weak detector 0.240 → 0.597; delay ~22 s.* 2026-11-17.
+T106. HoloAssist (Wang et al., ICCV 2023, arXiv:2309.17024) — *~6 % of actions are mistakes; mistake F 40.2 vs 27.7 random, precision 10–13 %; intervention type ~48 %.* 2026-11-17.
+T107. Ego4D Goal-Step (Song et al., NeurIPS 2023 D&B) — *online step detection mAP 7.9–10.8: egocentric step labels are not clean.* 2026-11-17.
+T108. WTaG (Bao et al., Findings EMNLP 2023, arXiv:2311.00738) — *LLM on captions: steps above chance, mistakes at chance; < 30 % of BLIP-2 captions truthful.* 2026-11-17.
+T109. Distant supervision with MPNet (Lin et al., CVPR 2022, arXiv:2201.10990) — *sentence-embedding match of noisy text to step texts as pseudo-labels; COIN 54.1 vs 48.3.* 2026-11-17.
+T110. MPTVA (Chen et al., ECCV 2024, arXiv:2409.16145) — *three weak alignment paths fused: HT-Step R@1 37.4 → 43.3 [numbers via summary].* 2026-11-17.
+T111. Verbs in Action (Momeni et al., ICCV 2023, arXiv:2304.06708) — *video-language embeddings rely on nouns, blur verbs.* 2026-11-17.
+T112. ChatEL (Ding, Zeng, Weninger, LREC-COLING 2024, arXiv:2402.14858) — *shortlist → LLM picks: zero-shot entity-linking F1 0.795.* 2026-11-17.
+T113. VideoTaskformer (Narasimhan et al., ICCV 2023, arXiv:2303.13519) — *mistake-step and order-mistake detection tasks, ~+4 % [via summary].* 2026-11-17.
+T114. Transparent procedural mistake detection (Storks et al., arXiv:2412.11927) — *VLM asks itself yes/no questions from the procedure text.* 2026-11-17.
+T115. EgoOops (Haneji et al., arXiv:2410.05343) — *procedural text essential for mistake detection [qualitative].* 2026-11-17.
+T116. MMDuet (Wang et al., arXiv:2411.17991) — *when to speak = accumulate per-frame scores to a threshold; lower threshold doubles turns with duplicates.* 2026-11-17.
+T117. LION-FS (Li et al., CVPR 2025, arXiv:2503.03663) — *learned respond / silent heads still ~2 s off (TimeDiff 2.15 s).* 2026-11-17.
+T118. ProactiveVideoQA / PAUC (Wang et al., arXiv:2507.09313) — *timing-aware score where silence (0.5) beats a wrong reply; MMDuet replies 99.4 % duplicates on EGO.* 2026-11-17.
+T119. OVO-Bench (Niu et al., CVPR 2025, arXiv:2501.05510) — *forward active responding task [abs].* 2026-11-17.
+T120. = T106 (HoloAssist).
+T121. ProactiveBench (Lu et al., arXiv:2410.12361) — *reward model of whether unsolicited help is welcome; F1 55–66 % [abs].* 2026-11-17.
+T122. Pro²Assist (Xu et al., IMWUT 2026, arXiv:2605.04227) — *step-aware proactive AR help, 2.29× timing accuracy; no false-intervention rate [abs].* 2026-11-17.
+T123. = T100 (PrISM-Observer).
+T124. PrISM-Tracker (Arakawa et al., IMWUT 6(4) 2022, doi:10.1145/3569504) — *transition-graph prior corrects frame-level recognition via Viterbi [abs].* 2026-11-17.
+T125. Intelligent notification management (Iqbal & Bailey, CHI 2008, doi:10.1145/1357054.1357070) — *deferring to breakpoints lowers frustration and reaction time [abs].* 2026-11-17.
+T126. Mixed-initiative principles (Horvitz, CHI 1999) — *act when expected utility of acting beats not acting; thresholds from costs [abs].* 2026-11-17.
+T127. JITAI design principles (Nahum-Shani et al., Ann. Behav. Med. 52(6) 2018) — *decision points, tailoring variables, decision rules [abs].* 2026-11-17.
+T128. False alarms vs misses (Dixon, Wickens, McCarley, Human Factors 49(4) 2007) — *false-alarm-prone automation hurts more than miss-prone [abs].* 2026-11-17.
+T129. Imperfect diagnostic automation (Wickens & Dixon, TIES 8(3) 2007) — *~0.70 reliability crossover: below it, worse than none [abs].* 2026-11-17.
+T130. Probability matching to alarms (Bliss, Gilson, Deaton, Ergonomics 38(11) 1995) — *~90 % of people respond at the alarm's true-alarm rate [abs].* 2026-11-17.
+T131. Collision-alarm mistrust (Bliss & Acton, Applied Ergonomics 34(6) 2003) — *reliability drives reactions; keep invasive alarms rare [abs].* 2026-11-17.
+T132. Monitor alarm review (Paine et al., J. Hosp. Med. 11(2) 2016) — *< 1 % to 36 % of alarms actionable; delays reduce alarm load.* 2026-11-17.
+T133. AR assembly (Tang et al., CHI 2003) — *in-situ AR cut assembly errors 82 % [abs].* 2026-11-17.
+T134. ProMemAssist (Pu et al., UIST 2025, arXiv:2507.21378) — *working-memory model times proactive help on glasses [abs].* 2026-11-17.
+T135. SPRT (Wald, Ann. Math. Stat. 16(2) 1945) [classic].
+T136. CUSUM (Page, Biometrika 41 1954) [classic].
+T137. Conformal risk control (Angelopoulos et al., ICLR 2024, arXiv:2208.02814) — *threshold with a finite-sample bound on expected loss (false alerts per session) [abs].* 2026-11-17.
+T138. Learn then Test (Angelopoulos et al., arXiv:2110.01052) — *several thresholds at once under risk control [abs].* 2026-11-17.
+T139. Adaptive conformal inference (Gibbs & Candès, NeurIPS 2021, arXiv:2106.00170) [classic].
+T140. KnowNo (Ren et al., CoRL 2023, arXiv:2307.01928) — *conformal sets over LLM actions: act on a singleton, else ask [abs].* 2026-11-17.
+T141. Reliable VQA, abstain (Whitehead et al., ECCV 2022, arXiv:2204.13631) — *own-softmax abstention answers < 8 % at 1 % risk; learned selector ~15–17 % [abs].* 2026-11-17.
+T142. Look again before you abstain (Xu et al., arXiv:2606.16667) — *< 5 % VLM hallucination needs > 80 % abstention per claim [abs].* 2026-11-17.
+T143. = T88 (PREGO). T144. = T90 (task graph learning). T145. = T102 (AMNAR).
+T146. MistExit (Majumder et al., arXiv:2603.14252) — *early mistake detection on CaptainCook4D, AP vs observation ratio [numbers only in a figure].* 2026-11-17.
+T147. = T101 (EgoPER).
+T148. Think-on-Graph (Sun et al., ICLR 2024, arXiv:2307.07697) — *answers traceable to KG paths [abs].* 2026-11-17.
+T149. OKGQA (Sui et al., arXiv:2410.08085) — *KG retrieval raises FActScore ~55 → 72–75 % for GPT-4o; robust to ~50 % KG perturbation.* 2026-11-17.
+T150. GraphEval (Sansford et al., KiL @ KDD 2024, arXiv:2407.10793) — *output → triples → NLI check against the context [abs].* 2026-11-17.
+T151. FActScore (Min et al., EMNLP 2023, arXiv:2305.14251) — *atomic-fact precision [abs].* 2026-11-17.
+T152. RAGTruth (Niu et al., ACL 2024, arXiv:2401.00396) — *retrieval does not remove hallucination [abs].* 2026-11-17.
+T153. Numenta Anomaly Benchmark (Lavin & Ahmad, arXiv:1510.03336) — *windowed, earliness-weighted scoring with false-positive cost [via secondary descriptions].* 2026-11-17.
+T154. Range-based precision / recall (Tatbul et al., NeurIPS 2018, arXiv:1803.03639) — *existence, overlap and positional rewards for event intervals [abs].* 2026-11-17.
+T155. ODAS (Shou et al., ECCV 2018, arXiv:1802.06822) — *point-level AP at time tolerances [metric details unverified].* 2026-11-17.
+
 ## Quick lookup by system role
 
 | If implementing… | Start with |
@@ -237,4 +311,8 @@ T87. Self-consistency against hallucination: SelfCheckGPT (Manakul, Liusie, Gale
 | Dual memory / hot-cold stores | [17] LiveVectorLake, [32] M² |
 | Intervention timing / JITAI | [19] IREC/JITAI |
 | Cognitive load / split attention | [20] cognitive ergonomics |
-| Fusion scoring | [35] MultiRAG MCC |
+| Fusion scoring | [35] MultiRAG MCC; evidence accumulation [T135] SPRT, [T136] CUSUM; thresholds [T137] CRC, [T138] LTT — see `22` |
+| Fusion alignment and step tracking | [T100] PrISM-Observer, [T99] BaGLM, [T94] Drop-DTW, [T96] GTG2Vid, [T92] video-mined task graphs, [T111] verb blur, [T112] ChatEL |
+| Fusion mistake detection | [T88] PREGO, [T89] TI-PREGO, [T90]/[T91] task graph learning, [T102] AMNAR, [T103] AEM, [T104] ZeProM, [T106] HoloAssist |
+| When to speak, false alarms | [T116] MMDuet, [T118] PAUC, [T125] Iqbal & Bailey, [T126] Horvitz, [T128]–[T132] alarm reliability |
+| Grounded warning text | [T148] Think-on-Graph, [T149] OKGQA, [T150] GraphEval, [T151] FActScore |

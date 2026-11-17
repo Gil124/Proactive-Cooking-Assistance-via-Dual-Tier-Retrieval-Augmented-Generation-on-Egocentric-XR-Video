@@ -56,3 +56,8 @@ in `07-bibliography.md` (T65–T80); experiments in `k2/EXPERIMENTS.md` (E29–E
 
 E29 (running) → E30 + E31 (use E29's reader) → E36 (claims memory) → E32 offline filters →
 E33 / E34 (GPU reruns) → E37 (verbs) → E35. After that, if nothing promising is left: Fusion research (K1 + K2).
+
+**Status 2026-11-17.** Done: E29–E34c, E36–E38 (`k2/EXPERIMENTS.md`). K2 v3 = `food_any` observer
++ claims memory + `anchor_names2`. E34 / E34b / E34c: the Thing line costs food truth and the menu
+does identity work; a split observer (two prompts per frame) is the deployment option. E35 parked
+(11 "different" questions, 4 wrong links left). Next: Fusion research, `Notes/22-fusion-research.md`.

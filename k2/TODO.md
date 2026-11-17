@@ -37,6 +37,9 @@ No API. One GPU job at a time. When nothing promising is left: commit, then Fusi
 - [ ] **E35** online re-ID: exemplar bank + hold lock (AMEGO-style): parked 2026-11-17, only 11 "different" questions to judge it and 4 wrong links left (E21c); revisit if Fusion needs carried-object identity
 - [x] Score dev21c, dev23f, dev26 with the local reader (screen only, E29): dev21c 43 %, dev23f (MiniCPM 1B) 29 % → out; dev26 39 % vs dev06b 40 % (tie); E26 note truth queued (`queue_weekend7.sh`)
 - [~] Then: commit; Fusion research (K1 + K2 in theory, before deployment) — started 2026-11-17, `Notes/22-fusion-research.md`
+  - [x] literature (T88–T155), K1 coverage check, design draft
+  - [ ] FU1 noise model (contradiction rates, wrong-note persistence) → FU2 matching → FU3 tracking prior → FU4/FU5 detector replay + H3 offline → FU6 noise sweep → FU7 pause → FU8 wording (local Gemma)
+  - [ ] Author: Fusion eval scope (K1-covered 43 % vs CaptainCook4D graphs), false-alert budget, K1 durations (`Notes/22` §5)
 
 ## A. Now
 

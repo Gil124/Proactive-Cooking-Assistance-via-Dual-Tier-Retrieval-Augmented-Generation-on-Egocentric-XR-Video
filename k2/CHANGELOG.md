@@ -10,6 +10,13 @@ decisions.
 
 ## [Unreleased]
 
+### Added — Fusion research started, 2026-11-17
+
+- `Notes/22-fusion-research.md`: two literature passes (T88–T155 in `Notes/07`), K1 coverage of
+  CaptainCook4D dev (43 % of steps, 68 / 164 errors), design (per-channel matching, step belief over
+  REQUIRES, CUSUM per expectation, budget-calibrated policy), FU1–FU8 offline plan.
+- `scripts/fusion/fa_sim.py`: false-alarm back-of-envelope (raw vs k-of-n vs CUSUM).
+
 ### Decided — E34c not adopted (option), E35 parked; K2 experiments closed for now, 2026-11-17
 
 - E34c understanding 50 vs 46 % (+4 < 5): K2 v3 stays on the Mac; the split observer is the deployment option

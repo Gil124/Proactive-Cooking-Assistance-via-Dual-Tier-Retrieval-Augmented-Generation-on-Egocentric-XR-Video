@@ -32,6 +32,7 @@ They exist so people and coding agents can work from the plan without reopening 
 | **K2 design v1: what K2 is now, decided vs open (living spec)** | [`19-k2-design.md`](19-k2-design.md) |
 | K2: anchoring things in 3D space (possibility, routes, next steps) | [`20-k2-spatial-anchoring.md`](20-k2-spatial-anchoring.md) |
 | K2: true notes first (precision / F1, false-positive filters), known item lists, online re-ID | [`21-k2-precision-and-identity.md`](21-k2-precision-and-identity.md) |
+| Fusion (K1 + K2): literature, design, offline plan FU1–FU8 | [`22-fusion-research.md`](22-fusion-research.md) |
 | Notation and terms | [`glossary.md`](glossary.md) |
 
 **Coding agents should start with `00-agent-briefing.md`, then `04-architecture.md`.** Do not invent a dialogue interface, a cloud-every-frame topology, or a multi-recipe scope. Those are out of spec.
