@@ -1,0 +1,14 @@
+{
+ "run": "devall01",
+ "video": "22_137",
+ "ranks": {
+  "gemini_flash_ceiling": "1",
+  "qwen3vl_8b_or": "2",
+  "qwen35_4b_mlx4": "3"
+ },
+ "notes": {
+  "gemini_flash_ceiling": "more general descriptions but it is really fast and seems right most. of the time",
+  "qwen3vl_8b_or": "really slow but really accurate description",
+  "qwen35_4b_mlx4": "faster than qwen3vl_8b_or, but makes way more mistakes."
+ }
+}

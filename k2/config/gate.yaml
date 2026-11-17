@@ -1,0 +1,28 @@
+# Proactive Gate — Notes/04-architecture.md §4.4. Defaults from the cited papers; the
+# operating point is chosen on dev (Notes/12, Q2). Signals are stored per frame, so a
+# threshold sweep needs no re-run.
+
+ssim:
+  width: 160          # frames downscaled to this width, grey, before SSIM
+  tau: 0.9            # YETI: SSIM >= 0.9 → static → suppressed
+
+depth:
+  encoder: facebook/dinov2-small   # ViT [CLS] similarity; StreamRAG does not name its ViT
+  window: 8           # StreamRAG w = 8; the score of frame i needs w/2 later frames
+  tau: 0.7            # forward when d_i > mu + tau * sigma (running, causal)
+
+# Settle gate (k2 addition, compared with the PIC gate on dev; Notes/12 Q2): forward the
+# first steady frame after head movement if the view differs from the last forwarded one.
+settle:
+  moving_below: 0.45       # consecutive SSIM below this = the head is moving
+  steady_above: 0.60       # consecutive SSIM at or above this = steady view
+  steady_frames: 2         # steady for this many frames (0.5 s at 4 fps) = settled
+  novelty_below: 0.50      # SSIM to the last forwarded frame below this = something new
+  steady_heartbeat_s: 3.0  # while steady, one frame every 3 s (slow changes)
+
+# mode: pic           SSIM change OR depth peak (PIC §4.4 as written; forwards ~95 % here)
+#       depth_settle  depth peak OR settle (+ heartbeat): dev operating point, k2 gate-eval
+# `max_gap_s` forces a frame through after a silence: slow changes (egg setting) have no onset.
+# Runs before 2026-10-25 21:00 used mode pic with max_gap_s 2.0 (recorded in their meta.json).
+mode: depth_settle
+max_gap_s: 3.0

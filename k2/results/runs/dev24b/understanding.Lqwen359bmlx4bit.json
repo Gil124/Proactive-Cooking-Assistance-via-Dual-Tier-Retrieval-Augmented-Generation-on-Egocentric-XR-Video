@@ -1,0 +1,124 @@
+{
+ "run_id": "dev24b",
+ "split": "dev",
+ "reader": "local:mlx-community/Qwen3.5-9B-MLX-4bit",
+ "log": "segments",
+ "questions": "e379e5d2168b",
+ "n_questions": 618,
+ "passes": 1,
+ "models": {
+  "gemini_flash_ceiling": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.21035598705501618,
+   "now": 0.3136645962732919,
+   "when_10s": 0.25225225225225223,
+   "when_30s": 0.45045045045045046,
+   "when_median_err_s": 14.480000000000018,
+   "when_onset": 0.25225225225225223,
+   "order": 0.7142857142857143,
+   "when_answered_rate": 0.6396396396396397,
+   "when_when_answered": 0.39436619718309857,
+   "order_answered_rate": 0.9642857142857143,
+   "order_when_answered": 0.7407407407407407,
+   "presence": 0.6357142857142857,
+   "presence_recall": 0.5,
+   "presence_false_yes": 0.22857142857142854,
+   "error": 0.6170212765957447,
+   "error_recall": 0.2765957446808511,
+   "error_false_yes": 0.04255319148936165,
+   "understanding": 0.5065876250242578,
+   "pass_understanding": [
+    0.5065876250242578
+   ],
+   "ci95": [
+    0.46444180936064616,
+    0.5538154413262817
+   ]
+  },
+  "qwen35_4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.28640776699029125,
+   "now": 0.3136645962732919,
+   "when_10s": 0.15315315315315314,
+   "when_30s": 0.25225225225225223,
+   "when_median_err_s": 19.149999999999977,
+   "when_onset": 0.15315315315315314,
+   "order": 0.6160714285714286,
+   "when_answered_rate": 0.42342342342342343,
+   "when_when_answered": 0.3617021276595745,
+   "order_answered_rate": 0.8571428571428571,
+   "order_when_answered": 0.71875,
+   "presence": 0.5785714285714285,
+   "presence_recall": 0.34285714285714286,
+   "presence_false_yes": 0.18571428571428572,
+   "error": 0.6063829787234043,
+   "error_recall": 0.3617021276595745,
+   "error_false_yes": 0.14893617021276595,
+   "understanding": 0.4535687170585413,
+   "pass_understanding": [
+    0.4535687170585413
+   ],
+   "ci95": [
+    0.4094846306253675,
+    0.4995095949630069
+   ]
+  },
+  "qwen3vl_8b_or": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.2087378640776699,
+   "now": 0.32298136645962733,
+   "when_10s": 0.15315315315315314,
+   "when_30s": 0.2882882882882883,
+   "when_median_err_s": 23.43499999999996,
+   "when_onset": 0.14414414414414414,
+   "order": 0.5892857142857143,
+   "when_answered_rate": 0.5225225225225225,
+   "when_when_answered": 0.29310344827586204,
+   "order_answered_rate": 0.8125,
+   "order_when_answered": 0.7252747252747253,
+   "presence": 0.6285714285714286,
+   "presence_recall": 0.4,
+   "presence_false_yes": 0.1428571428571429,
+   "error": 0.6170212765957447,
+   "error_recall": 0.2978723404255319,
+   "error_false_yes": 0.06382978723404253,
+   "understanding": 0.4622025878131336,
+   "pass_understanding": [
+    0.4622025878131336
+   ],
+   "ci95": [
+    0.4058652478959815,
+    0.5227114213355644
+   ]
+  },
+  "qwen35_2b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.35275080906148865,
+   "now": 0.2267080745341615,
+   "when_10s": 0.0990990990990991,
+   "when_30s": 0.24324324324324326,
+   "when_median_err_s": 23.229999999999997,
+   "when_onset": 0.0990990990990991,
+   "order": 0.4642857142857143,
+   "when_answered_rate": 0.43243243243243246,
+   "when_when_answered": 0.22916666666666666,
+   "order_answered_rate": 0.6875,
+   "order_when_answered": 0.6753246753246753,
+   "presence": 0.5785714285714286,
+   "presence_recall": 0.35714285714285715,
+   "presence_false_yes": 0.19999999999999996,
+   "error": 0.5957446808510638,
+   "error_recall": 0.2978723404255319,
+   "error_false_yes": 0.1063829787234043,
+   "understanding": 0.3928817994682935,
+   "pass_understanding": [
+    0.3928817994682935
+   ],
+   "ci95": [
+    0.31603855084380444,
+    0.46547048759623616
+   ]
+  }
+ },
+ "no_words": []
+}

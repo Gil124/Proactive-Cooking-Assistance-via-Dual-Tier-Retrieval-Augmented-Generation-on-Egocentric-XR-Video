@@ -1,0 +1,6 @@
+# Fixed reader and judge for the understanding evaluation (Notes/15, src/k2_bench/understanding.py).
+# Not a K2 candidate family, so no candidate is scored by a relative. Temperature 0.
+# Changing the model invalidates every cached answer (they are tagged with it).
+model: deepseek/deepseek-v4-pro
+reasoning: {effort: medium}   # without room to reason the reply comes back empty
+max_tokens: 24000

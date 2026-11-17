@@ -1,0 +1,14 @@
+{
+ "run": "dev06b",
+ "video": "16_17",
+ "ranks": {
+  "qwen35_4b_mlx4": "1",
+  "qwen35_2b_mlx4": "2",
+  "gemma4_e4b_mlx4": "3"
+ },
+ "notes": {
+  "qwen35_4b_mlx4": "good recognition of what's happening sometimes fails, and can be a bit slow to detect something is different, but otherwise it actually works really good",
+  "qwen35_2b_mlx4": "Fast but makes more errors",
+  "gemma4_e4b_mlx4": "slower and make an amount of error"
+ }
+}

@@ -22,6 +22,16 @@ They exist so people and coding agents can work from the plan without reopening 
 | K1 evaluation protocol (gold set, metrics, bias controls) | [`09-k1-evaluation.md`](09-k1-evaluation.md) |
 | What counts as a recipe variation (thesis-ready definition, inventory, goal state) | [`10-recipe-variation.md`](10-recipe-variation.md) |
 | K2 plan: model jobs, hardware, datasets, benchmark steps (current phase) | [`11-k2-plan.md`](11-k2-plan.md) |
+| K2 evaluation protocol (labeller, gate, runtime; splits, bias controls) | [`12-k2-evaluation.md`](12-k2-evaluation.md) |
+| K2 model candidates by pipeline slot, how each runs in real time, hardware filter | [`13-k2-model-candidates.md`](13-k2-model-candidates.md) |
+| K2 evaluation dataset: why CaptainCook4D (thesis text) | [`14-k2-dataset-choice.md`](14-k2-dataset-choice.md) |
+| K2 is evaluated on understanding, not steps (thesis text, with literature) | [`15-k2-understanding.md`](15-k2-understanding.md) |
+| K2 next: real-time precedents; experiments that fix architecture and hardware | [`16-k2-next-experiments.md`](16-k2-next-experiments.md) |
+| K2 design: what works, what does not, why (living) | [`17-k2-design-findings.md`](17-k2-design-findings.md) |
+| K2 against published benchmarks: do they agree? (living) | [`18-k2-external-benchmarks.md`](18-k2-external-benchmarks.md) |
+| **K2 design v1: what K2 is now, decided vs open (living spec)** | [`19-k2-design.md`](19-k2-design.md) |
+| K2: anchoring things in 3D space (possibility, routes, next steps) | [`20-k2-spatial-anchoring.md`](20-k2-spatial-anchoring.md) |
+| K2: true notes first (precision / F1, false-positive filters), known item lists, online re-ID | [`21-k2-precision-and-identity.md`](21-k2-precision-and-identity.md) |
 | Notation and terms | [`glossary.md`](glossary.md) |
 
 **Coding agents should start with `00-agent-briefing.md`, then `04-architecture.md`.** Do not invent a dialogue interface, a cloud-every-frame topology, or a multi-recipe scope. Those are out of spec.

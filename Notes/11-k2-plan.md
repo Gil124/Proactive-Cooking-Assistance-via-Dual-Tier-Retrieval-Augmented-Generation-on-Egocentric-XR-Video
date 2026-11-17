@@ -64,26 +64,28 @@ IST machine, the PIC's "local GPU server": Intel Core Ultra 9 285K, **RTX 5090 (
 
 | Dataset | Answers | Note |
 |---|---|---|
-| VOST | State labeller | Egocentric object-state change annotations |
-| EPIC-KITCHENS-100 (egg subset) | Gate, runtime | Action boundaries = event onsets |
-| CMU-MMAC (scrambled eggs) | Labeller, in domain | Probably no egg-state labels: annotate with the own-video protocol |
-| Optional: CaptainCook4D, EgoPER | Error detection | |
+| CaptainCook4D (Scrambled Eggs, Herb Omelet) | Step recognition, gate; labeller once annotated | **Downloaded** 2026-10-25 (33 videos, 360p). Apache-2.0 |
 
-Check each dataset's recipes and licence before relying on it.
+Revised 2026-10-25 ([`12-k2-evaluation.md`](12-k2-evaluation.md), Data and splits): VOST has
+masks only, CMU-MMAC is low-resolution with incomplete annotations; both dropped. CaptainCook4D
+is the **only public dataset for the whole thesis**; rationale in [`14-k2-dataset-choice.md`](14-k2-dataset-choice.md).
 
 ## Steps
 
-1. **Evaluation spec** (`Notes/12-k2-evaluation.md`, like `09` for K1): Q1 labeller accuracy
+1. **Evaluation spec** ([`12-k2-evaluation.md`](12-k2-evaluation.md), like `09` for K1; written 2026-10-25): Q1 labeller accuracy
    (macro-F1, transition-time error), Q2 gate (onset recall vs frames dropped), Q3 runtime
    (latency, throughput, VRAM, contention).
 2. **Access and downloads** to the 5090 (HDD for storage, NVMe for working sets).
 3. **One annotation format** for public and own videos (`entity_id, label, t_start, t_end,
    video_id`), one converter per dataset, a frozen `label_map.yaml` to the four labels plus
    `unknown`.
-4. **Dev/test splits** fixed before any tuning.
+4. **Dev/test splits** fixed before any tuning. *CaptainCook4D done 2026-10-25*
+   (`k2/config/splits.yaml`).
 5. **Replay benchmark** (`k2/bench`, `uv` + CLI like `k1/`): decode ~8 fps → gate → labeller →
    gold → metrics + per-frame latency; models as plugins with one interface
    `label(frame, candidate_labels) -> (label, confidence, ms)`; log GPU, precision, versions.
+   *Built 2026-10-25 (`k2/`, see `k2/README.md`)*, with overlay videos and a review app
+   (`k2 review`) for the author's manual ratings.
 6. **Baselines, cheapest first:** zero-shot CLIP/SigLIP → frozen features + linear probe →
    VLM per frame (4-bit and full precision) → gate threshold sweep.
 7. **Freeze, run test, report** public and own-video results in separate columns.

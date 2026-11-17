@@ -1,6 +1,7 @@
 # Changelog
 
-All notable changes to the K1 Knowledge Graph pipeline are documented here.
+All notable changes to the K1 Knowledge Graph pipeline are documented here. K2 has its own
+changelog: [`k2/CHANGELOG.md`](k2/CHANGELOG.md).
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---

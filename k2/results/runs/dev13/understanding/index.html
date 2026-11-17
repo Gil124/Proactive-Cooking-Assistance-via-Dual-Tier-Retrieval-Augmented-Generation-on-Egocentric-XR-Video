@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>K2 understanding</title>
+<style>
+:root { --bg:#fbfbf9; --fg:#1b1b19; --muted:#6b6a65; --line:#e3e2dc; --gold:#2a78d6;
+        --err:#d03b3b; --a:#e9eef6; --b:#f4f1ea; --ok:#d9f0dc; --part:#fbefc9; --bad:#f8d9d6; }
+* { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--fg) }
+main { max-width:1400px; margin:0 auto; padding:20px 16px 60px }
+h1 { font-size:20px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 8px }
+.sub { color:var(--muted); margin:0 0 16px } a { color:var(--gold) }
+table { border-collapse:collapse; width:100% } th,td { border-bottom:1px solid var(--line);
+  padding:6px 8px; text-align:left; vertical-align:top } th { font-weight:600; background:#f2f1ec }
+.num { text-align:right; font-variant-numeric:tabular-nums }
+.wrap { overflow-x:auto; border:1px solid var(--line); background:#fff }
+.top { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px }
+@media (max-width:900px){ .top { grid-template-columns:1fr } }
+video { width:100%; max-height:460px; object-fit:contain; background:#000; border-radius:4px }
+#now { background:#fff; border:1px solid var(--line); padding:8px 10px; max-height:420px;
+  overflow:auto } #now .m { margin:0 0 8px } #now .k { color:var(--muted); font-size:12px }
+#now .goldnow { color:var(--gold); font-weight:600; margin-bottom:8px }
+svg text { font-size:11px; fill:var(--fg) } .lane-label { fill:var(--muted) }
+.seg { cursor:pointer } .seg:hover { stroke:#000; stroke-width:1 }
+.q td { font-size:13px } .q .ans { max-width:220px } .ok { background:var(--ok) }
+.part { background:var(--part) } .bad { background:var(--bad) } .na { color:var(--muted) }
+.badge { display:inline-block; font-size:11px; padding:1px 6px; border-radius:8px;
+  background:#ecebe5; margin-right:4px } .gold { color:var(--gold) }
+.rank select, .rank textarea { font:inherit } .rank textarea { width:100%; min-height:40px }
+button { font:inherit; padding:6px 12px; border:1px solid var(--line); background:#fff;
+  border-radius:4px; cursor:pointer }
+</style></head><body><main>
+<h1>Does K2 understand what is happening? — run dev13</h1>
+<p class=sub>K2's memory (what each model wrote, in its own words) is read by a fixed text model
+(deepseek/deepseek-v4-pro) that never sees the video, the gold, or K1, and answers
+618 questions made from CaptainCook4D's annotations. Higher is better.
+Not step classification: see Notes/15.</p>
+<div class=wrap><table><tr><th>Model</th><th class=num>Understanding</th><th class=num>Now</th>
+<th class=num>When ±10 s</th><th class=num>Order</th><th class=num>Presence</th>
+<th class=num>Error events</th><th class=num>Error recall</th><th class=num>Says unknown</th></tr>
+<tr><td>qwen35_4b_mlx4</td><td class=num><b>36%</b></td><td class=num>30%</td><td class=num>8%</td><td class=num>43%</td><td class=num>56%</td><td class=num>45%</td><td class=num>3%</td><td class=num>27%</td></tr></table></div>
+<h2>How to read</h2><ul><li><b>now</b>: what is happening at a moment (judged 0 / ½ / 1)</li><li><b>when</b>: when a gold step started (correct if within 10 s)</li><li><b>order</b>: which of two steps came first (chance 50 %)</li><li><b>presence</b>: did a step happen at all (half are from other videos)</li><li><b>error</b>: is an annotated mistake visible in the record (half are decoys)</li>
+<li><b>Understanding</b>: mean of the five. Presence, order and errors are balanced, so 50 % is
+guessing.</li></ul>
+<h2>Videos</h2><p>Open a video to watch it with each model's memory and answers, and to rank
+the models yourself: <a href='16_10.html'>16_10</a> · <a href='16_17.html'>16_17</a> · <a href='16_3.html'>16_3</a> · <a href='16_40.html'>16_40</a> · <a href='16_44.html'>16_44</a> · <a href='22_13.html'>22_13</a> · <a href='22_137.html'>22_137</a> · <a href='22_2.html'>22_2</a> · <a href='22_21.html'>22_21</a> · <a href='22_26.html'>22_26</a> · <a href='22_30.html'>22_30</a> · <a href='22_31.html'>22_31</a> · <a href='22_37.html'>22_37</a> · <a href='22_41.html'>22_41</a></p>
+</main></body></html>

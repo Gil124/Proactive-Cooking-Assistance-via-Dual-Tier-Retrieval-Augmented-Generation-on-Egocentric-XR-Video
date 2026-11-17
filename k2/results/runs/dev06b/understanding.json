@@ -1,0 +1,96 @@
+{
+ "run_id": "dev06b",
+ "split": "dev",
+ "reader": "deepseek/deepseek-v4-pro",
+ "log": "segments",
+ "questions": "e379e5d2168b",
+ "n_questions": 618,
+ "passes": 1,
+ "models": {
+  "qwen35_2b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.2896440129449838,
+   "now": 0.2950310559006211,
+   "when_10s": 0.13513513513513514,
+   "when_30s": 0.25225225225225223,
+   "when_median_err_s": 19.39,
+   "when_onset": 0.13513513513513514,
+   "order": 0.44642857142857145,
+   "when_answered_rate": 0.40540540540540543,
+   "when_when_answered": 0.3333333333333333,
+   "order_answered_rate": 0.49107142857142855,
+   "order_when_answered": 0.9090909090909091,
+   "presence": 0.5357142857142857,
+   "presence_recall": 0.2857142857142857,
+   "presence_false_yes": 0.2142857142857143,
+   "error": 0.4787234042553192,
+   "error_recall": 0.10638297872340426,
+   "error_false_yes": 0.14893617021276595,
+   "understanding": 0.37820649048678656,
+   "pass_understanding": [
+    0.37820649048678656
+   ],
+   "ci95": [
+    0.2825756078627949,
+    0.4571377758420441
+   ]
+  },
+  "qwen35_4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.1941747572815534,
+   "now": 0.32919254658385094,
+   "when_10s": 0.13513513513513514,
+   "when_30s": 0.23423423423423423,
+   "when_median_err_s": 28.885000000000005,
+   "when_onset": 0.12612612612612611,
+   "order": 0.5803571428571429,
+   "when_answered_rate": 0.45045045045045046,
+   "when_when_answered": 0.3,
+   "order_answered_rate": 0.6696428571428571,
+   "order_when_answered": 0.8666666666666667,
+   "presence": 0.6142857142857143,
+   "presence_recall": 0.4142857142857143,
+   "presence_false_yes": 0.18571428571428572,
+   "error": 0.5319148936170213,
+   "error_recall": 0.0851063829787234,
+   "error_false_yes": 0.021276595744680882,
+   "understanding": 0.4381770864957729,
+   "pass_understanding": [
+    0.4381770864957729
+   ],
+   "ci95": [
+    0.36562330823496536,
+    0.5036454816324168
+   ]
+  },
+  "gemma4_e4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.517799352750809,
+   "now": 0.2111801242236025,
+   "when_10s": 0.036036036036036036,
+   "when_30s": 0.09009009009009009,
+   "when_median_err_s": 24.229999999999997,
+   "when_onset": 0.036036036036036036,
+   "order": 0.15178571428571427,
+   "when_answered_rate": 0.14414414414414414,
+   "when_when_answered": 0.25,
+   "order_answered_rate": 0.19642857142857142,
+   "order_when_answered": 0.7727272727272727,
+   "presence": 0.35714285714285715,
+   "presence_recall": 0.1,
+   "presence_false_yes": 0.3857142857142857,
+   "error": 0.30851063829787234,
+   "error_recall": 0.02127659574468085,
+   "error_false_yes": 0.4042553191489362,
+   "understanding": 0.21293107399721647,
+   "pass_understanding": [
+    0.21293107399721647
+   ],
+   "ci95": [
+    0.12375266256514154,
+    0.2981100727117194
+   ]
+  }
+ },
+ "no_words": []
+}

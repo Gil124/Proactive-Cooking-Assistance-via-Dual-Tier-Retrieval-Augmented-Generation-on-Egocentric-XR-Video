@@ -1,0 +1,44 @@
+# Dev / test splits — Notes/12-k2-evaluation.md (Bias controls, Data and splits).
+# Fixed 2026-10-25, before any model was run or tuned. Split by cook, never by frame.
+# Tune (prompts, probes, thresholds, smoothing) on dev only. Test is run once per model.
+# Do not move videos between splits after a test run.
+
+captaincook4d:
+  split_by: person_id
+  dev_persons: [3, 4, 6]      # 14 videos (42 %)
+  test_persons: [1, 7]        # 19 videos (58 %)
+  dev:
+    - "16_3"      # Scrambled Eggs, person 3
+    - "16_40"
+    - "22_2"      # Herb Omelet, person 3
+    - "22_31"
+    - "22_37"
+    - "22_137"
+    - "16_17"     # Scrambled Eggs, person 4
+    - "16_10"     # Scrambled Eggs, person 6
+    - "16_44"
+    - "22_13"     # Herb Omelet, person 6
+    - "22_21"
+    - "22_26"
+    - "22_30"
+    - "22_41"
+  test:
+    - "16_2"      # Scrambled Eggs, person 1
+    - "16_18"
+    - "16_20"
+    - "16_35"
+    - "16_39"
+    - "16_42"
+    - "22_4"      # Herb Omelet, person 1
+    - "22_10"
+    - "22_24"
+    - "22_32"
+    - "16_1"      # Scrambled Eggs, person 7
+    - "16_23"
+    - "16_26"
+    - "16_27"
+    - "16_28"
+    - "22_6"      # Herb Omelet, person 7
+    - "22_8"
+    - "22_38"
+    - "22_40"

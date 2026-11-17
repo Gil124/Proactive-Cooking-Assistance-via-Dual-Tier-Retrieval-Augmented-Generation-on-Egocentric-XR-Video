@@ -1,0 +1,338 @@
+{
+ "run": "dev24cmp",
+ "sub": "rules",
+ "moments": [
+  {
+   "id": "22_137@7.6",
+   "video": "22_137",
+   "t": 7.6,
+   "kind": "key",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "22_137@127.6",
+   "video": "22_137",
+   "t": 127.6,
+   "kind": "random",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "22_137@273.8",
+   "video": "22_137",
+   "t": 273.8,
+   "kind": "key",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "22_137@292.8",
+   "video": "22_137",
+   "t": 292.8,
+   "kind": "random",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "22_137@529.4",
+   "video": "22_137",
+   "t": 529.4,
+   "kind": "key",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "22_137@637.4",
+   "video": "22_137",
+   "t": 637.4,
+   "kind": "random",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "16_44@157.3",
+   "video": "16_44",
+   "t": 157.3,
+   "kind": "random",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "16_44@245.6",
+   "video": "16_44",
+   "t": 245.6,
+   "kind": "key",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "16_44@646.4",
+   "video": "16_44",
+   "t": 646.4,
+   "kind": "key",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "16_44@648.2",
+   "video": "16_44",
+   "t": 648.2,
+   "kind": "random",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "16_44@841.2",
+   "video": "16_44",
+   "t": 841.2,
+   "kind": "random",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "16_44@906.4",
+   "video": "16_44",
+   "t": 906.4,
+   "kind": "key",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "22_26@34.9",
+   "video": "22_26",
+   "t": 34.9,
+   "kind": "key",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "22_26@168.7",
+   "video": "22_26",
+   "t": 168.7,
+   "kind": "random",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "22_26@274.5",
+   "video": "22_26",
+   "t": 274.5,
+   "kind": "key",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "22_26@315.5",
+   "video": "22_26",
+   "t": 315.5,
+   "kind": "random",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  },
+  {
+   "id": "22_26@513.9",
+   "video": "22_26",
+   "t": 513.9,
+   "kind": "random",
+   "order": [
+    "rule_6s",
+    "rule_3s"
+   ]
+  },
+  {
+   "id": "22_26@519.8",
+   "video": "22_26",
+   "t": 519.8,
+   "kind": "key",
+   "order": [
+    "rule_3s",
+    "rule_6s"
+   ]
+  }
+ ],
+ "labels": {
+  "22_137@7.6": {
+   "rank": {
+    "rule_6s": "1",
+    "rule_3s": "2"
+   },
+   "wrong": {
+    "rule_3s": true
+   },
+   "note": "B had an additional action but it was wrong"
+  },
+  "22_137@127.6": {
+   "rank": {
+    "rule_6s": "1",
+    "rule_3s": "1"
+   },
+   "wrong": {},
+   "note": "same result"
+  },
+  "22_137@273.8": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "A was better it just missed the correct verb but so did B the person was near the knife and then near the laptop but was not holding any of them"
+  },
+  "22_137@292.8": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "A lot more detail in A which can be useful"
+  },
+  "22_137@529.4": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "it was a white object and then it changed correctly identifying it as the refrigerator"
+  },
+  "22_137@637.4": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "In termsms o actions they are similar, but A in terms of Food was much better"
+  },
+  "16_44@157.3": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "A was never wrong and it ended up understanding what the person was peeling"
+  },
+  "16_44@245.6": {
+   "rank": {
+    "rule_3s": "2",
+    "rule_6s": "1"
+   },
+   "wrong": {
+    "rule_3s": true
+   },
+   "note": "Here A said that the user was holding a knife and cutting board but only looked at it"
+  },
+  "16_44@646.4": {
+   "rank": {
+    "rule_6s": "2",
+    "rule_3s": "1"
+   },
+   "wrong": {},
+   "note": "just a small detail B was better by detecting when the got away from the food"
+  },
+  "16_44@648.2": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "A with an extra detail when it gets away from food noticing that"
+  },
+  "16_44@841.2": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "1"
+   },
+   "wrong": {},
+   "note": "both exactly the same"
+  },
+  "16_44@906.4": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "1"
+   },
+   "wrong": {},
+   "note": "both exactly the same"
+  },
+  "22_26@34.9": {
+   "rank": {
+    "rule_6s": "1",
+    "rule_3s": "2"
+   },
+   "wrong": {
+    "rule_3s": true
+   },
+   "note": "A describes the herb as chopped which is not true yet"
+  },
+  "22_26@168.7": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "B has more details and they are correct"
+  },
+  "22_26@274.5": {
+   "rank": {
+    "rule_6s": "2",
+    "rule_3s": "1"
+   },
+   "wrong": {},
+   "note": "both get wrong the small frying pan part because they see the person holding something black which was a measuring cup and see at the same time a frying pan so they jin those 2 information into aa false small frying pan, B notices the food sooner"
+  },
+  "22_26@315.5": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "1"
+   },
+   "wrong": {},
+   "note": "exactly the same thing"
+  },
+  "22_26@513.9": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "1"
+   },
+   "wrong": {},
+   "note": "exactly the same thing"
+  },
+  "22_26@519.8": {
+   "rank": {
+    "rule_3s": "1",
+    "rule_6s": "2"
+   },
+   "wrong": {},
+   "note": "A had added details noticing when the user started using the tablet"
+  }
+ }
+}

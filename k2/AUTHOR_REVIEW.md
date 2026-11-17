@@ -1,0 +1,223 @@
+# Author review of K2's models
+
+The author's own judgements of what the models write, kept next to the automatic metrics so
+both are part of how a model is described. Quotes are the author's words, typos corrected.
+Raw files: `results/runs/{run}/author/ranking_{run}_{video}.json` (shown on the review pages),
+`results/e20/author_labels.json`. Experiments: `EXPERIMENTS.md`; findings: `Notes/17`.
+
+How to review: `uv run python scripts/serve_review.py`, then open a run's pages at
+`http://127.0.0.1:8765/results/runs/{run}/understanding/` (or `/focus/` for three models). At
+most three models per page (author: "3 I would say is the max"). Since 2026-11-12 the main
+form is the **blind moment review** (`results/runs/{run}/{sub}/moments.html`, `scripts/moment_pages.py`):
+short clips at key and random moments across each video, models as A / B / C, because a model
+can be better at the start and another in the middle (author).
+
+---
+
+## 1. What K2 is for (framing that sets the metrics)
+
+| Date | Author | Consequence |
+|---|---|---|
+| 2026-11-11 | K2 is about understanding what is happening (what is in use, what is done, events, what happened when), not step recognition or egg doneness; those are Fusion's, via rules + K1 | Understanding questions (E08) replace step accuracy; doneness out of K2 |
+| 2026-11-12 | "In the first tests it seemed our approaches to detect important moments were really good and with only 5 seconds we could catch almost anything; what happened to that?" | Gate chance level; E06 (VLM at key moments) |
+| 2026-11-12 | "Why is the vision model doing it every 4 seconds instead of on these important detected moments?" | E06 arm C, E13 (event-priority schedule) |
+| 2026-11-12 | "The models are better than the data actually says, because there are things the users are doing that the model detects but are not a step in the recipe, but it is still something the user is doing in the kitchen (e.g. grabbing stuff from the fridge)" | E20 note truth; A16 |
+| 2026-11-12 | "If the model could anchor information it could easily remember stuff like: here is the bowl of mixed eggs we previously saw. But in itself the model does not seem that bad" | E21 anchored memory |
+| 2026-11-12 | "My slow is detecting that the action or food they are seeing is now different from the previous" | Change delay metric (E22, E23) |
+| 2026-11-12 | Light models are the most interesting: can they be better than heavier ones? | E23 light challengers |
+| 2026-11-12 | "The objective is not finding the best model for egg recipes; it is finding the best model for awareness in real time in a kitchen environment." Also asked whether the dataset is the limit, and for published kitchen benchmarks where these models were measured | Eggs are test content, not the target; dataset requirement R2 (eggs) weighs less than dense "what is happening" labels; literature search for kitchen / real-time benchmarks |
+
+## 2. Rankings by video
+
+### `dev06b` 16_17 (gate + cap, all three on the Mac)
+
+| Author rank | Model | Author's notes | Understanding (passes) | Now | Change delay (≤ 5 s) | s / call |
+|---|---|---|---|---|---|---|
+| 1 | Qwen3.5 4B | "Good recognition of what's happening, sometimes fails, and can be a bit slow to detect something is different, but otherwise it actually works really good" | 45 % (3) | 42 % | 3.0 s (77 %) | 1.65 |
+| 2 | Qwen3.5 2B | "Fast but makes more errors" | 49 % (1) | 50 % | 2.4 s (73 %) | 0.96 |
+| 3 | Gemma 4 E4B | "Slower and makes an amount of errors" | 21 % (1) | 25 % | 2.2 s (82 %) | 1.99 |
+
+### `devall01` 22_137 (same 4 s clock for all; focused page)
+
+| Author rank | Model | Author's notes | Understanding | Now | Change delay (≤ 5 s) | s / call |
+|---|---|---|---|---|---|---|
+| 1 | Gemini 3.8 Flash (API, ceiling) | "More general descriptions but it is really fast and seems right most of the time" | 52 % | 25 % | 3.9 s (67 %) | 3.45 (API) |
+| 2 | Qwen3-VL 8B (API) | "Really slow but really accurate description" | 25 % | 25 % | 9.1 s (50 %) | 1.02 (API) |
+| 3 | Qwen3.5 4B | "Faster than Qwen3-VL 8B, but makes way more mistakes" | 20 % | 0 % | 10.0 s (50 %) | 1.51 |
+
+22_137 was picked as the video where the 4B trails most, so it is its worst case. 16_44 and
+22_26 were then reviewed blind, clip by clip (below).
+
+### `devall01` blind moment review (22_137, 16_44, 22_26; 2026-11-12)
+
+18 clips of 15 s (`scripts/moment_pages.py`, seed 0): per third of each video one key moment
+(gold step start) and one random moment; models as A / B / C in a new order per clip, names
+hidden. Raw: `results/runs/devall01/author/moments_devall01_focus.json`; scored by
+`scripts/moment_scores.py`. Cells: mean rank (1 best, ties allowed) · clips won · clips with
+something false. Author: "covering the names was a great idea".
+
+| Group | Gemini 3.8 Flash | Qwen3.5 4B | Qwen3-VL 8B |
+|---|---|---|---|
+| All 18 | **1.39** · 13 won · 2 false | 1.94 · 5 won · 4 false | 1.89 · 6 won · 3 false |
+| Key moments (9) | 1.44 · 6 · 1 | 1.89 · 2 · 3 | 2.11 · 3 · 2 |
+| Random moments (9) | 1.33 · 7 · 1 | 2.00 · 3 · 1 | 1.67 · 3 · 1 |
+| Start third | 1.50 · 4 · 1 | **1.83 · 2 · 0** | 2.33 · 0 · 0 |
+| Middle third | 1.33 · 4 · 0 | 1.83 · 3 · 1 | **1.33 · 4 · 0** |
+| End third | 1.33 · 5 · 1 | 2.17 · 0 · 3 | 2.00 · 2 · 3 |
+| 22_137 | 1.00 · 6 · 0 | 2.33 · 0 · 2 | 2.33 · 0 · 2 |
+| 16_44 | 1.33 · 4 · 0 | 1.83 · 3 · 1 | 2.00 · 2 · 1 |
+| 22_26 | 1.83 · 3 · 2 | 1.67 · 2 · 1 | **1.33 · 4 · 0** |
+
+Head to head (clips where one is ranked above the other; sign test): Flash beats the 4B 11–4
+(3 ties, p = 0.12) and the 8B 11–4 (p = 0.12); 4B vs 8B 5–7 (6 ties, p = 0.77), a tie.
+
+Against the understanding score of the same videos and models (`devall01`, one pass):
+
+| Video | Author order | Score (Flash / 4B / 8B) | Score order | Agree? |
+|---|---|---|---|---|
+| 22_137 | Flash > 4B = 8B | 52 / 20 / 25 % | Flash > 8B > 4B | Yes (top, and 4B ≈ 8B) |
+| 16_44 | Flash > 4B > 8B | 50 / 32 / 48 % | Flash > 8B > 4B | Top yes; 4B vs 8B reversed |
+| 22_26 | 8B > 4B > Flash | 40 / 47 / 31 % | 4B > Flash > 8B | **No**: author's best is the score's worst |
+| All three | Flash ahead; 4B = 8B | 41 / 37 / 40 % over dev | all within noise | Yes on 4B = 8B; the author separates Flash, the score does not |
+
+What the notes say (A / B / C resolved to models in the raw file):
+- **Updating on change is what the author rewards most.** The 8B "was really accurate on the
+  first moment but then didn't change the description when the person was doing something
+  completely different" (22_137 0:07); Flash "was the only one that changed the states"
+  (22_137 2:48); 4B and 8B "better because they say the food correctly and updated" (16_44 11:35).
+  Matches the 8B's longer change delay (5.9 s vs 3.1–3.5 s) and its worst third being the start.
+- **Staying put when nothing happens is also right**: "nothing happened in this clip, and none
+  changed the description, which was the right answer" (22_26 5:19).
+- **Specific beats generic when true**: the container named by its colour (22_137 4:05); "only B
+  noticed it was actually eggs being stirred" (16_44 15:14); the 8B "the most accurate one, it just
+  failed to detect the orange thing is actually tomato, the others don't even go as far as
+  detecting there's something orange in the pan" (22_26 6:27).
+- **Food identity errors late in the video**: 4B and 8B "confuse the cherry tomatoes with eggs"
+  (22_137 9:19); the 4B's end-third errors (3 false, 0 won) are mostly food names.
+- **Non-recipe actions are valued but not enough alone**: the 8B "only one that referenced the
+  refrigerator but didn't talk about the most important part, which was grabbing the tomato"
+  (16_44 3:02).
+- **Open scope question (author unsure)**: at 22_26 4:34 one model described what the user did
+  but not the food on the counter, "because it was not in the pan/pot which was the focus here,
+  I don't know if that's good or bad". Feeds E17 (what K2 should keep track of).
+
+## 3. Note truth (E20): the author's labels vs the judge
+
+56 of Qwen3.5 4B's memory segments (`16_3`, `16_40`, `22_2`), K2's ACTION note against 3 frames.
+
+| | Author | Gemini Flash judge, same segments |
+|---|---|---|
+| Correct | **61 %** | 11 % |
+| Partly | 32 % | 73 % |
+| Wrong | **7 %** | 16 % |
+
+Agreement: 24 / 56 exact, 51 / 56 (91 %) on "true or partly true vs wrong". 26 of the 32
+disagreements are author *correct*, judge *partly*. Non-recipe activity: author 7 of 11 correct,
+1 wrong.
+
+## 4. Where the author's view and the measurements differ
+
+| Point | Author | Measurement | Reading |
+|---|---|---|---|
+| Is the 4B any good? | Yes: "actually works really good"; 93 % of notes true or partly true | 42 % understanding; strict judge 17 % fully correct | **Largest gap.** The questions grade recipe steps and the reader's matching; the judge grades completeness over a 17 s span. The author grades whether what is written is true. K2's job is closer to the author's standard; the metrics measure a narrower thing (A16) |
+| 4B vs 2B (16_17) | 4B better, 2B makes more errors | 2B 49 % vs 4B 45 %: equal within noise (one 2B pass) | The step questions do not penalise wrong or vague notes much: a wrong note costs only if a question lands on it. Note truth per model (E20 for the 2B) would test the author's "more errors" |
+| Speed: 2B fast | Fast | Change delay 2.4 s vs 3.0 s | **Agree** |
+| Speed: Gemma E4B slower | Slower | Change delay 2.2 s on 16_17 (fastest); over all dev 3.7 s on the 4 s clock (slowest of the three) but 3.2 s under the gate (same as the others) | **Differ** on this run; the author may weigh long late segments more than the median does, or judge by notes that stay wrong after a change |
+| Speed: Flash fast, 8B slow (22_137) | Flash really fast; 8B really slow; 4B faster than 8B | Flash 3.9 s; 8B 9.1 s; 4B 10.0 s on 22_137; over all dev 4B 3.1 s, Flash 3.5 s, 8B 5.9 s | Agree on Flash; on this video the 4B and 8B are equally late, over all videos the author's order holds |
+| 8B accuracy | "Really accurate description" | 25 % vs 4B 20 % on 22_137; 40 % vs 37 % over dev (clock) | Same direction, small in the score; side by side the 8B is more specific ("green measuring spoon" vs "a small object") |
+| Flash | "More general but right most of the time" | 52 %, but `now` only 25 % | The reader gets more out of Flash's memory than its single notes suggest |
+| Blind moments (18 clips) | Flash first (wins 11–4 against each; p = 0.12, not yet significant); 4B = 8B | Over dev 41 / 37 / 40 %, all within noise; per video the score and the author disagree on 22_26 | **Agree** on 4B = 8B; the author sees a Flash lead the score misses; per-video scores (≈ 30 questions) are too noisy to rank by |
+| Why the 8B looks slow (E24) | "Didn't change the description" | Its raw notes change every call; the memory rule (merge < 6 s, compare with the first note) holds back more of its changes because its wording is uniform. Lift over chance +12 (worst) → +24 (best) with merge < 3 s; understanding 40 → 44 % | **Explained**: the author saw a real effect, caused by K2's memory rule more than the model |
+| Where in the video | 4B best at the start, weakest at the end (food names); 8B weakest at the start (slow to update), best in the middle | Change delay 8B 5.9 s vs 4B 3.1 s | **Agree** on the 8B being slow to update |
+| Ranking order overall | 4B > 2B > Gemma; Flash > 8B > 4B | Same order except 4B vs 2B | **Agree at the ends** (Gemma last, Flash first) |
+
+Summary: the author and the metrics agree on *ordering* at the extremes and on *speed*, and
+disagree on *how good* the notes are. The automatic numbers under-rate the observer because they
+measure answers to recipe-step questions (and a strict span-level judge), not whether what K2 says
+is true. Planned fixes: E20 judge re-prompted to the author's standard (is what the note says
+true?), note truth reported per model, change delay reported with every run.
+
+## 5. Model profiles (author + metrics)
+
+| Model | Author | Metrics | Status |
+|---|---|---|---|
+| **Qwen3.5 4B MLX 4-bit** | Works really well; sometimes fails; a bit slow on changes; more mistakes and vaguer than the 8B; blind: ties the 8B (1.94 vs 1.89), good at the start, food-name errors late | 42 % (3 passes, gate); change delay 3.1 s; 1.6 s / call on the Mac; notes 93 % true or partly (author) | **Current K2 observer** |
+| Qwen3.5 2B MLX 4-bit | Fast, more errors | 38 % (gate, dev); delay 2.8 s; 1.0 s / call | Light fallback |
+| Gemma 4 E4B MLX 4-bit | Slower, a fair number of errors | 21 % (gate, dev), 27 % (clock); delay 3.2–3.7 s; 2.0 s / call | Dropped |
+| Qwen3-VL 8B (API; MLX in E22) | Slow on changes, really accurate; blind: ties the 4B, slow to update at the start, most specific | 40 % (clock); delay 5.9 s | Candidate: E22 (local, gate) |
+| Gemini 3.8 Flash (API) | General, fast, right most of the time; blind: best (1.39, won 13 / 18) | 41 % (clock); delay 3.5 s | Ceiling only (API, never the author's recordings) |
+
+## 6. Memory rule, old vs new (blind, 2026-11-13; `data/author/moments_dev24cmp_rules.json`)
+
+18 clips (3 videos × key / random × start / middle / end), A / B hidden; old rule = merge entries
+< 6 s, new = < 3 s, same 4B notes (`devall01`).
+
+| | New rule (3 s) | Old rule (6 s) |
+|---|---|---|
+| Mean rank (1 = best) | **1.17** | 1.56 |
+| Clips won (ties count for both) | **15 / 18** | 8 / 18 |
+| Clips with a false note | 3 | 0 |
+| Random moments | 9 / 9 won | 4 / 9 |
+| Key moments | 6 / 9 won, 3 false | 4 / 9 |
+
+Author's words: "a lot more detail … which can be useful", "A was never wrong and it ended up
+understanding what the person was peeling", "noticing when the user started using the tablet",
+"B notices the food sooner". The cost, all at key moments: "B had an additional action but it was
+wrong", "A describes the herb as chopped which is not true yet", "said that the user was holding a
+knife and cutting board but only looked at it". Six clips "exactly the same". Also seen: both rules
+fuse two things into one false object ("holding something black, which was a measuring cup, and
+… a frying pan … into a false small frying pan").
+**Vs metrics:** agrees with E24 (gate 42 → 45 %, clock 37 → 48 %, change delay better on every
+count). The new rule shows one-call notes the old one hid, so it shows one-call *errors* too:
+3 false clips. **Decision: 3 s adopted** (`config/k2_memory.yaml`).
+
+## 7. Anchoring audit (E21 arm B, 2026-11-13; `data/author/anchor_dev21n.json`)
+
+47 things on 22_137, 16_44, 22_26; for each later sighting: same physical thing or not.
+
+| | Result |
+|---|---|
+| Later sightings that are the same thing | **78 / 89 (88 %)**; 11 different, 0 "can't tell" |
+| Things always linked right | 39 / 47 |
+| Things with a wrong link | 8: containers (white; small blue), drawers (×3), a bottle, a plastic bag, a plate |
+| Duplicates (one object, two ids) | 4: pan-1 / pan-2, spoon-1 / spoon-2, laptop-1 / laptop-3, garlic bulb / food item |
+
+**Reading.** Every wrong link is a look-alike *storage* thing (drawer, container, bottle, bag,
+plate); food, pans, cutting boards, bowls, spoons, the laptop were never linked wrongly. Three of
+the four duplicates come back after 6–17 min unseen, past the 3 min retirement. **Vs literature:**
+small VLMs judging "same object?" directly reach 54–71 % (Notes/17 D12); with code owning identity
+and the VLM only naming and pointing, 88 %. **Next:** E21c (`dev21c`): retired things can be
+revived (not storage), storage things link only with a shared colour / material or within 10 s.
+
+## 8. Direction for the weekend (2026-11-14, author's words summarised)
+
+- **Scoring locally.** Do the understanding score locally; also show that the local scorer is
+  *right*, not only that it agrees with DeepSeek.
+- **Questions.** Add questions on object identity and "what is happening now", which the 618 barely test.
+- **Known item set.** In use, the user has a defined set of utensils and ingredients, so new
+  objects outside it cannot appear. K2 alone does not have that list: test **both** (with a list,
+  without), and with a list that keeps **growing** (precision may fall as it grows). Research how
+  to fix that.
+- **Precision over completeness.** "Partly right" is not a total problem. Descriptions need not
+  be perfect, but they must be **true**. The objective is F1: find out whether recall or
+  precision is the bigger problem, and research ways to filter out **false positives**. Idea:
+  anchoring can correct a partly wrong statement (the model knows it is definitely this thing,
+  so the description should be x, not y), while a thing seen again keeps its id but gets a new
+  state / task / food description.
+- **Deployment.** Not yet: run every experiment first, draw the conclusions, then answer how it
+  *could* be deployed in theory (not claim it runs).
+- **Re-identification.** Research a real-time re-ID for objects, by analogy with person re-ID
+  (PersonViT lighter than TransReID): normally one keeps an array of embeddings per object and
+  clusters in post-processing, but here it has to run online.
+- **Kept from the plan:** better notes (prompt fixes, second-look confirmation, a local judge
+  checked against the 56 labels) and identity questions from the audit.
+
+## Change log
+- 2026-11-14: weekend direction (§8): local scorer, known item set, precision / F1, online re-ID.
+- 2026-11-13: blind page old vs new memory rule (new wins 15 / 18, 3 false clips); anchoring audit (88 % same).
+
+- 2026-11-13: E24 explains the 8B's slowness; note truth per model (E20b) agrees with the blind ranking (Flash 57 % true, 9 % false).
+- 2026-11-12: blind moment review of `devall01` (18 clips) and its comparison with the scores.
+- 2026-11-12: objective restated (real-time kitchen awareness); dataset question.
+- 2026-11-12: created; rankings of `dev06b` 16_17 and `devall01` 22_137; E20 labels; comments
+  of 2026-11-11/12; author vs metrics comparison.

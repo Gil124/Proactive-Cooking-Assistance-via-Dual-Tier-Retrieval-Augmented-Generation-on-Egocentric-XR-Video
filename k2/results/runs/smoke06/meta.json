@@ -1,0 +1,78 @@
+{
+ "run_id": "smoke06",
+ "created": "2026-10-25T18:47:44.360363+00:00",
+ "dataset": "captaincook4d",
+ "split": "custom",
+ "splits_sha256": "bf4c011bc94a71ae",
+ "fps": 4.0,
+ "max_seconds": null,
+ "gated": true,
+ "gate": {
+  "ssim": {
+   "width": 160,
+   "tau": 0.9
+  },
+  "depth": {
+   "encoder": "facebook/dinov2-small",
+   "window": 8,
+   "tau": 0.7
+  },
+  "mode": "ssim_or_depth",
+  "max_gap_s": 2.0
+ },
+ "k2_observe": {
+  "vlm_prompt": "You are looking through the eyes of a person cooking. Answer in two lines.\nFood: in at most 12 words, describe the food in the pan or bowl and how it looks (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.\nAction: in at most 8 words, what is the person doing with their hands right now?",
+  "vlm_fields": [
+   "food",
+   "action"
+  ],
+  "vlm_max_tokens": 64
+ },
+ "env": {
+  "device": "mps",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.12",
+  "torch": "2.14.1",
+  "transformers": "5.20.2",
+  "reportable": false
+ },
+ "videos": [
+  "22_13"
+ ],
+ "models": {
+  "colour_floor": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": null
+   },
+   "max_rate_fps": null,
+   "ran_on": "mps"
+  },
+  "clip_l14": {
+   "load_s": 7.9,
+   "info": {
+    "checkpoint": {
+     "arch": "ViT-L-14",
+     "pretrained": "openai"
+    }
+   },
+   "max_rate_fps": null,
+   "ran_on": "mps"
+  },
+  "qwen3vl_8b_or": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "qwen/qwen3-vl-8b-instruct"
+    },
+    "providers": {
+     "Parasail": 198
+    },
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter"
+  }
+ },
+ "skipped": {}
+}

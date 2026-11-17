@@ -1,0 +1,15 @@
+{
+ "stats": {
+  "ref": 1820,
+  "ref_vetoed": 131,
+  "new": 424,
+  "merged_new": 222,
+  "none": 291,
+  "bad_ref": 0,
+  "unparsed": 2
+ },
+ "calls": 2759,
+ "echo": 0.03543307086614173,
+ "frozen": 0.024015748031496063,
+ "replay_agrees_live": 1.0
+}

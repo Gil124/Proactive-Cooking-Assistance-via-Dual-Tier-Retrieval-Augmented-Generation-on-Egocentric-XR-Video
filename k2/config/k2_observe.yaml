@@ -1,0 +1,419 @@
+# K2 — what the models are asked about the cook's world. K2 does not know K1: no recipe,
+# no expected state, no K1 label names. It records what is happening and when; Fusion maps
+# it to K1 (config/fusion_vocab.yaml). Decided 2026-10-25, Notes/04 §4.5 and §4.7.
+#
+# VLMs answer one prompt per called frame, two lines, in their own words.
+vlm_prompt: >-
+  You are looking through the eyes of a person cooking. Answer in two lines.
+
+  Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+  (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+  Action: in at most 8 words, what is the person doing with their hands right now?
+
+vlm_fields: [food, action]
+vlm_max_tokens: 64
+
+# Encoders (CLIP, SigLIP, …) have no words: K2 stores the image embedding per called frame.
+
+# Prompt variants (E08: what K2 stores). `k2 run --observe NAME`; the run records which one.
+# Field names become K2 memory tracks. No example state words: they would leak K1 labels.
+variants:
+  entities:
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Answer in two lines.
+
+      Items: up to 4 things being used or cooked right now (food, pan, bowl, utensil), each
+      written as "item: its state", separated by ";". Describe each state in your own words:
+      where it is, how it looks, what is being done to it.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+    vlm_fields: [items, action]
+    vlm_max_tokens: 96
+
+  # E14: the VLM sees its own previous note and says whether anything changed. K2 starts a
+  # segment on "yes" and dates it with its own clock; the VLM never writes times ([T33], [T36]).
+  # Runs sequentially per video (the previous note must exist), so no parallel API calls.
+  change:
+    with_previous: true
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Your previous note, from a few
+      seconds ago, was: [{previous}]
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Changed: yes only if, since the previous note, the person started a new activity,
+      switched to a different food or object, or the food visibly changed. No if they are
+      continuing the same activity with the same things, even if you describe it differently.
+    vlm_fields: [food, action, changed]
+    vlm_max_tokens: 72
+
+  # E21: anchored memory. The VLM sees a numbered menu of things K2 already knows and points at
+  # one (or proposes a new one); K2's code owns identities (src/k2_bench/anchor.py, Notes/17
+  # D12). Runs sequentially per video (the registry must exist), like `change`.
+  anchor:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E21 arm B: the menu shows names only (no last state), so the model cannot echo a stale
+  # state (smoke21c: the same Thing line 13 calls in a row while the Action changed).
+  anchor_names:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E21c: arm B + revive retired things (not storage) + storage things link only with a shared
+  # colour / material or within 10 s (author audit of dev21n).
+  anchor_names2:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E37a: the Action verb chosen from a short, distinct list [T81]; otherwise anchor_names2.
+  # ADOPTED observer (E37a, 2026-11-16): anchor_names2 + a short verb list. Recall lift
+  # +16 → +26, local understanding 43 → 47 %, judge "wrong" 25 → 17 % (non-recipe 35 → 22 %).
+  verb_list:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other.
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # ADOPTED observer (E38, 2026-11-16; replaces verb_list): food correct 57 -> 77 %, now 34 -> 50 %.
+  # E38 (2026-11-16): verb_list with a food line that is not limited to the pan or bowl (E32b found
+  # 92 of 111 food notes judged wrong were "none visible", e.g. while cutting a tomato).
+  food_any:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, name the food the hands are working with, or else the food in
+      the pan or bowl, and how it looks (colour, texture, how cut or cooked). Write none visible
+      only if no food can be seen at all.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other.
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E34 (2026-11-16): food_any without anchoring (no menu of known things, no Thing line), to see
+  # whether anchoring makes the Food / Action notes more true. Same wording otherwise.
+  food_noanchor:
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Look at the image now and answer in
+      exactly two lines, in this order:
+
+      Food: in at most 12 words, name the food the hands are working with, or else the food in
+      the pan or bowl, and how it looks (colour, texture, how cut or cooked). Write none visible
+      only if no food can be seen at all.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other.
+    vlm_fields: [food, action]
+    vlm_max_tokens: 60
+
+  # E34b (2026-11-17): food_any with the Thing line but no menu: the model only names the thing,
+  # code's matcher (same head noun, no colour / material conflict) owns identity. E34 found the
+  # menu costs food truth (83 vs 77 % without anchoring).
+  thing_nomenu:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Look at the image now and answer in
+      exactly three lines, in this order:
+
+      Food: in at most 12 words, name the food the hands are working with, or else the food in
+      the pan or bowl, and how it looks (colour, texture, how cut or cooked). Write none visible
+      only if no food can be seen at all.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other.
+
+      Thing: the main food or container the hands are working with: its name, a colon, then its
+      colour or material and where it is (at most 6 words). For example:
+
+      Thing: blue bowl: plastic, on the counter
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E37d (2026-11-16): food_any with a 2x2 grid of moments t-3, t-2, t-1, t (one image's tokens, T83).
+  grid4:
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      The image is a 2 by 2 grid of four moments from the last 3 seconds, in reading order:
+      top left is the earliest, bottom right is now. Use the earlier moments to tell what the
+      hands are doing; describe the food and the thing as they are now (bottom right). Answer in
+      exactly three lines, in this order:
+
+      Food: in at most 12 words, name the food the hands are working with, or else the food in
+      the pan or bowl, and how it looks (colour, texture, how cut or cooked). Write none visible
+      only if no food can be seen at all.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other.
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    grid: [-3, -2, -1, 0]
+    vlm_max_tokens: 80
+
+  # E37c: a light model (E37b head on EUPE 1 fps, leave one video out) proposes 3 verbs, the
+  # VLM picks or ignores them. Otherwise anchor_names2.
+  verb_hint:
+    verb_hints:
+      file: data/e37_verb_hints.json
+      words: {cut: cutting, add: adding, heat: cooking, mix: stirring, crack: cracking,
+              peel: peeling, take: taking, stop: stopping, none: something else}
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now? A motion
+      model suggests: {verbs}. Use one of these verbs if it fits what you see; if none fits,
+      use your own.
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E33: the user's known foods and tools in the prompt (author 2026-11-14); arm = list key in
+  # data/e33_item_lists.json (own recipe + common tools ≈ 21–27, grown to 60, all 114).
+  list_own:
+    item_list: {file: data/e33_item_lists.json, key: own}
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. The kitchen has these foods and
+      tools: {items}. Use these names when one fits; if something is not on this list, use your
+      own words.
+
+      Things seen earlier in this session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  list_k60:
+    item_list: {file: data/e33_item_lists.json, key: k60}
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. The kitchen has these foods and
+      tools: {items}. Use these names when one fits; if something is not on this list, use your
+      own words.
+
+      Things seen earlier in this session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  list_k120:
+    item_list: {file: data/e33_item_lists.json, key: k120}
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. The kitchen has these foods and
+      tools: {items}. Use these names when one fits; if something is not on this list, use your
+      own words.
+
+      Things seen earlier in this session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now?
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E26: the Action line names non-recipe kitchen actions (E20b: local models 43–51 % false on
+  # them, Gemini Flash 12 %). Only the Action sentence differs from the default.
+  kitchen:
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Answer in two lines.
+
+      Food: in at most 12 words, describe the food in the pan or bowl and how it looks
+      (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.
+
+      Action: in at most 8 words, what is the person doing with their hands right now? Name
+      the object in their hands. Count everything they do, also fetching or putting away things,
+      opening the fridge or a drawer, washing, or using a phone, tablet or laptop.
+    vlm_fields: [food, action]
+    vlm_max_tokens: 64

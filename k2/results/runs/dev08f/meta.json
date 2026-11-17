@@ -1,0 +1,87 @@
+{
+ "run_id": "dev08f",
+ "created": "2026-11-12T07:07:31.318051+00:00",
+ "dataset": "captaincook4d",
+ "split": "dev",
+ "splits_sha256": "bf4c011bc94a71ae",
+ "fps": 4.0,
+ "max_seconds": null,
+ "gated": true,
+ "gate": {
+  "ssim": {
+   "width": 160,
+   "tau": 0.9
+  },
+  "depth": {
+   "encoder": "facebook/dinov2-small",
+   "window": 8,
+   "tau": 0.7
+  },
+  "settle": {
+   "moving_below": 0.45,
+   "steady_above": 0.6,
+   "steady_frames": 2,
+   "novelty_below": 0.5,
+   "steady_heartbeat_s": 3.0
+  },
+  "mode": "depth_settle",
+  "max_gap_s": 3.0
+ },
+ "k2_observe": {
+  "vlm_prompt": "You are looking through the eyes of a person cooking. Answer in two lines.\nFood: in at most 12 words, describe the food in the pan or bowl and how it looks (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.\nAction: in at most 8 words, what is the person doing with their hands right now?",
+  "vlm_fields": [
+   "food",
+   "action"
+  ],
+  "vlm_max_tokens": 64,
+  "variants": {
+   "entities": {
+    "vlm_prompt": "You are looking through the eyes of a person cooking. Answer in two lines.\nItems: up to 4 things being used or cooked right now (food, pan, bowl, utensil), each written as \"item: its state\", separated by \";\". Describe each state in your own words: where it is, how it looks, what is being done to it.\nAction: in at most 8 words, what is the person doing with their hands right now?",
+    "vlm_fields": [
+     "items",
+     "action"
+    ],
+    "vlm_max_tokens": 96
+   }
+  }
+ },
+ "observe_variant": "entities",
+ "env": {
+  "device": "mps",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.12",
+  "torch": "2.14.1",
+  "transformers": "5.20.2",
+  "reportable": false
+ },
+ "videos": [
+  "16_3",
+  "16_40",
+  "22_2",
+  "22_31",
+  "22_37",
+  "22_137",
+  "16_17",
+  "16_10",
+  "16_44",
+  "22_13",
+  "22_21",
+  "22_26",
+  "22_30",
+  "22_41"
+ ],
+ "models": {
+  "qwen35_4b_mlx4": {
+   "load_s": 6.2,
+   "info": {
+    "checkpoint": {
+     "hf_id": "mlx-community/Qwen3.5-4B-MLX-4bit"
+    },
+    "precision": "4bit"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "Mac (MLX)"
+  }
+ },
+ "skipped": {}
+}

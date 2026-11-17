@@ -1,0 +1,347 @@
+{
+ "run_id": "devall01",
+ "created": "2026-10-25T19:00:35.232793+00:00",
+ "dataset": "captaincook4d",
+ "split": "dev",
+ "splits_sha256": "bf4c011bc94a71ae",
+ "fps": 4.0,
+ "max_seconds": null,
+ "gated": true,
+ "gate": {
+  "ssim": {
+   "width": 160,
+   "tau": 0.9
+  },
+  "depth": {
+   "encoder": "facebook/dinov2-small",
+   "window": 8,
+   "tau": 0.7
+  },
+  "mode": "ssim_or_depth",
+  "max_gap_s": 2.0
+ },
+ "k2_observe": {
+  "vlm_prompt": "You are looking through the eyes of a person cooking. Answer in two lines.\nFood: in at most 12 words, describe the food in the pan or bowl and how it looks (colour, texture, how cooked). If no food is in a pan or bowl, write: none visible.\nAction: in at most 8 words, what is the person doing with their hands right now?",
+  "vlm_fields": [
+   "food",
+   "action"
+  ],
+  "vlm_max_tokens": 64
+ },
+ "env": {
+  "device": "mps",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.12",
+  "torch": "2.14.1",
+  "transformers": "5.20.2",
+  "reportable": false
+ },
+ "videos": [
+  "16_3",
+  "16_40",
+  "22_2",
+  "22_31",
+  "22_37",
+  "22_137",
+  "16_17",
+  "16_10",
+  "16_44",
+  "22_13",
+  "22_21",
+  "22_26",
+  "22_30",
+  "22_41"
+ ],
+ "models": {
+  "colour_floor": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": null
+   },
+   "max_rate_fps": null,
+   "ran_on": "mps",
+   "run": "devmac02"
+  },
+  "clip_l14": {
+   "load_s": 8.1,
+   "info": {
+    "checkpoint": {
+     "arch": "ViT-L-14",
+     "pretrained": "openai"
+    }
+   },
+   "max_rate_fps": null,
+   "ran_on": "mps",
+   "run": "devmac02"
+  },
+  "siglip2_so400m": {
+   "load_s": 10.6,
+   "info": {
+    "checkpoint": {
+     "hf_id": "google/siglip2-so400m-patch14-384"
+    }
+   },
+   "max_rate_fps": null,
+   "ran_on": "mps",
+   "run": "devmac02"
+  },
+  "dinov2_l14": {
+   "load_s": 2.7,
+   "info": {
+    "checkpoint": {
+     "hf_id": "facebook/dinov2-large"
+    }
+   },
+   "max_rate_fps": null,
+   "ran_on": "mps",
+   "run": "devmac02"
+  },
+  "qwen3vl_8b_or": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "qwen/qwen3-vl-8b-instruct"
+    },
+    "providers": {
+     "Parasail": 2892
+    },
+    "failed_calls": 2,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "qwen35_9b_or": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "qwen/qwen3.5-9b",
+     "reasoning": {
+      "enabled": false
+     }
+    },
+    "providers": {
+     "PrimeIntellect": 3480,
+     "DeepInfra": 8,
+     "SiliconFlow": 5,
+     "Parasail": 6,
+     "Darkbloom": 2
+    },
+    "failed_calls": 0,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "gemma4_26b_or": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "google/gemma-4-26b-a4b-it"
+    },
+    "providers": {
+     "Makora": 464,
+     "Darkbloom": 1079,
+     "NextBit": 490,
+     "DekaLLM": 544,
+     "CoreWeave": 179,
+     "SiliconFlow": 108,
+     "Io Net": 281,
+     "Venice": 143,
+     "Parasail": 132,
+     "Google": 81
+    },
+    "failed_calls": 0,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "gemma4_31b_or": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "google/gemma-4-31b-it"
+    },
+    "providers": {
+     "CoreWeave": 1596,
+     "Friendli": 6,
+     "Novita": 2,
+     "Chutes": 1880,
+     "SambaNova": 2,
+     "Parasail": 5,
+     "DeepInfra": 7,
+     "Crusoe": 2,
+     "Io Net": 1
+    },
+    "failed_calls": 0,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "qwen36_27b_or": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "qwen/qwen3.6-27b",
+     "reasoning": {
+      "enabled": false
+     }
+    },
+    "providers": {
+     "Reka": 1113,
+     "DeepInfra": 2365,
+     "Chutes": 9,
+     "Alibaba": 2,
+     "Venice": 5,
+     "SiliconFlow": 2,
+     "Phala": 5
+    },
+    "failed_calls": 0,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "gemini_flash_ceiling": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "google/gemini-3.8-flash",
+     "reasoning": {
+      "effort": "low"
+     },
+     "max_tokens": 1024
+    },
+    "providers": {
+     "Google": 3427,
+     "Google AI Studio": 74
+    },
+    "failed_calls": 0,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "gemini_pro_ceiling": {
+   "load_s": 0.0,
+   "info": {
+    "checkpoint": {
+     "model": "google/gemini-3.1-pro-preview",
+     "reasoning": {
+      "effort": "low"
+     },
+     "max_tokens": 2048
+    },
+    "providers": {
+     "Google": 1736,
+     "Google AI Studio": 9
+    },
+    "failed_calls": 0,
+    "note": "hosted inference: quality only, latency not comparable"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "OpenRouter",
+   "run": "devapi02"
+  },
+  "gemma4_e4b_mlx4": {
+   "load_s": 13.4,
+   "info": {
+    "checkpoint": {
+     "hf_id": "lmstudio-community/gemma-4-E4B-it-MLX-4bit"
+    },
+    "precision": "4bit"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "Mac (MLX)",
+   "run": "devmlx02"
+  },
+  "gemma4_e2b_mlx4": {
+   "load_s": 5.5,
+   "info": {
+    "checkpoint": {
+     "hf_id": "mlx-community/gemma-4-e2b-it-4bit"
+    },
+    "precision": "4bit"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "Mac (MLX)",
+   "run": "devmlx02"
+  },
+  "qwen35_4b_mlx4": {
+   "load_s": 4.4,
+   "info": {
+    "checkpoint": {
+     "hf_id": "mlx-community/Qwen3.5-4B-MLX-4bit"
+    },
+    "precision": "4bit"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "Mac (MLX)",
+   "run": "devmlx02"
+  },
+  "qwen35_2b_mlx4": {
+   "load_s": 2.8,
+   "info": {
+    "checkpoint": {
+     "hf_id": "mlx-community/Qwen3.5-2B-4bit"
+    },
+    "precision": "4bit"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "Mac (MLX)",
+   "run": "devmlx02"
+  },
+  "molmo2_8b_mlx4": {
+   "load_s": 8.0,
+   "info": {
+    "checkpoint": {
+     "hf_id": "mlx-community/Molmo2-8B-4bit"
+    },
+    "precision": "4bit"
+   },
+   "max_rate_fps": 0.25,
+   "ran_on": "Mac (MLX)",
+   "run": "devmlx02"
+  }
+ },
+ "skipped": {},
+ "merged_from": [
+  "devmac02",
+  "devapi02",
+  "devmlx02"
+ ],
+ "env_by_run": {
+  "devmac02": {
+   "device": "mps",
+   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+   "python": "3.13.12",
+   "torch": "2.14.1",
+   "transformers": "5.20.2",
+   "reportable": false
+  },
+  "devapi02": {
+   "device": "mps",
+   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+   "python": "3.13.12",
+   "torch": "2.14.1",
+   "transformers": "5.20.2",
+   "reportable": false
+  },
+  "devmlx02": {
+   "device": "mps",
+   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+   "python": "3.13.12",
+   "torch": "2.14.1",
+   "transformers": "5.20.2",
+   "reportable": false
+  }
+ }
+}

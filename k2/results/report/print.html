@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K2 Results Report</title>
+<style>
+:root {
+  --bg:#faf9f6; --surface:#ffffff; --fg:#1c1c1a; --muted:#66655f; --line:#e2e0d8;
+  --accent:#2563a8; --good:#1e7a46; --good-bg:#e6f4ec; --bad:#b3261e; --bad-bg:#fbe9e7;
+  --mid:#8a5a00; --mid-bg:#fdf3dc; --pend:#5b5b8f; --pend-bg:#ecebf7; --code:#f1efe8;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --ok:#008300; --mid2:#eda100; --bad2:#e34948; --band:#efede6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#151513; --surface:#1e1e1b; --fg:#ebe9e2; --muted:#a3a198; --line:#34332e;
+    --accent:#7fb0ea; --good:#6fcf97; --good-bg:#16301f; --bad:#f2938a; --bad-bg:#3a1d1a;
+    --mid:#e8b85a; --mid-bg:#33290f; --pend:#b3b3e6; --pend-bg:#25253a; --code:#2a2925;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --ok:#008300; --mid2:#c98500; --bad2:#e66767; --band:#26251f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#151513; --surface:#1e1e1b; --fg:#ebe9e2; --muted:#a3a198; --line:#34332e;
+  --accent:#7fb0ea; --good:#6fcf97; --good-bg:#16301f; --bad:#f2938a; --bad-bg:#3a1d1a;
+  --mid:#e8b85a; --mid-bg:#33290f; --pend:#b3b3e6; --pend-bg:#25253a; --code:#2a2925;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --ok:#008300; --mid2:#c98500; --bad2:#e66767; --band:#26251f;
+}
+* { box-sizing:border-box }
+body { background:var(--bg); color:var(--fg); margin:0;
+  font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif }
+main { max-width:1080px; margin:0 auto; padding:24px 16px 80px }
+h1 { font-size:1.9rem; margin:0 0 4px; letter-spacing:-.01em }
+h2 { font-size:1.4rem; margin:48px 0 8px; padding-top:12px; border-top:1px solid var(--line) }
+h3 { font-size:1.1rem; margin:28px 0 6px }
+p { margin:8px 0 }
+a { color:var(--accent) }
+.sub { color:var(--muted) }
+nav { display:flex; flex-wrap:wrap; gap:6px 14px; margin:14px 0 4px; font-size:.95rem }
+.box { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0 }
+.box h3 { margin-top:2px }
+ul.tight { margin:6px 0; padding-left:20px } ul.tight li { margin:4px 0 }
+.wrap { overflow-x:auto; margin:10px 0 }
+table { border-collapse:collapse; width:100%; font-size:.92rem; background:var(--surface) }
+th, td { border-bottom:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top }
+th { font-weight:600; color:var(--muted); font-size:.85rem; white-space:nowrap }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.tag { display:inline-block; font-size:.78rem; font-weight:600; padding:1px 7px; border-radius:999px; white-space:nowrap }
+.yes { color:var(--good); background:var(--good-bg) }
+.no { color:var(--bad); background:var(--bad-bg) }
+.part { color:var(--mid); background:var(--mid-bg) }
+.pend { color:var(--pend); background:var(--pend-bg) }
+details { background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:10px 0; padding:0 14px }
+details > summary { cursor:pointer; padding:12px 0; font-weight:600; list-style-position:outside }
+details[open] > summary { border-bottom:1px solid var(--line); margin-bottom:8px }
+details .res { font-weight:400; color:var(--muted) }
+code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.88em }
+figure { margin:14px 0; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+figure img { display:block; width:100%; height:auto }
+figcaption { padding:10px 14px; font-size:.92rem }
+.notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:8px }
+@media (max-width:760px) { .notes { grid-template-columns:1fr } }
+.note { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:.9rem }
+.note b { display:block; font-size:.8rem; color:var(--muted); margin-bottom:2px }
+.note.best { border-color:var(--good) }
+.quote { border-left:3px solid var(--accent); padding:4px 12px; margin:10px 0; color:var(--fg); font-style:italic }
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0 }
+@media (max-width:760px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+.kpi { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px }
+.kpi .v { font-size:1.6rem; font-weight:700; font-variant-numeric:tabular-nums }
+.kpi .l { font-size:.85rem; color:var(--muted) }
+.legend { font-size:.88rem; color:var(--muted) }
+svg { width:100%; height:auto; display:block; font-family:inherit }
+svg .ax { font-size:12px; fill:var(--muted) } svg .lab { font-size:13px; fill:var(--fg) } svg .sm { font-size:11.5px }
+svg .val { font-size:12px; fill:var(--fg); font-variant-numeric:tabular-nums } svg .in { font-size:12px; fill:#fff; font-weight:600 }
+svg .grid { stroke:var(--line); stroke-width:1 } svg .zero { stroke:var(--muted); stroke-width:1.5 }
+svg .hov:hover rect[fill^="var"], svg .hov:hover circle[fill^="var"] { opacity:.8 }
+.fig { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px; margin:14px 0 }
+.fig h3 { margin:0 0 4px } .fig p { font-size:.92rem; color:var(--muted); margin:2px 0 10px }
+dl.gl { display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; margin:6px 0 }
+dl.gl dt { font-weight:600 } dl.gl dd { margin:0 }
+@media (max-width:640px) { dl.gl { grid-template-columns:1fr } dl.gl dd { margin-bottom:6px } }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px } @media (max-width:760px) { .two { grid-template-columns:1fr } }
+
+@page { size: A4; margin: 14mm 14mm 16mm }
+html, body { background: #fff !important }
+body { font-size: 10pt; line-height: 1.45 }
+main { max-width: none; padding: 0 }
+h1 { font-size: 22pt; margin-top: 0 }
+h2 { break-before: page; border-top: none; margin-top: 0; padding-top: 0; font-size: 15pt }
+h3 { font-size: 11.5pt; break-after: avoid }
+table { font-size: 8.4pt }
+th, td { padding: 4px 6px }
+tr, figure, .fig, .box, .kpi, .note { break-inside: avoid }
+.wrap { overflow: visible !important }
+img { max-width: 100%; height: auto }
+figure { margin: 8px 0 12px }
+figcaption { font-size: 8.6pt }
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important }
+.kpi .v { font-size: 15pt }
+a { color: inherit; text-decoration: none }
+details { display: block }
+details > summary { list-style: none }
+details > summary::-webkit-details-marker { display: none }
+svg { max-width: 100%; height: auto }
+#bottom { break-before: avoid }
+</style>
+</head>
+<body><main>
+
+<h1>K2 results report</h1>
+<p class="sub">Live perception tier (K2) of the proactive cooking assistant · all experiments so far on the
+CaptainCook4D egg recordings, dev split (14 videos, 4 cooks), Mac M4 16 GB and OpenRouter · state at 2026-11-13 morning (after the overnight runs and my two reviews).
+Sources: <code>k2/EXPERIMENTS.md</code>, <code>k2/AUTHOR_REVIEW.md</code>, <code>Notes/17</code>, <code>Notes/18</code>.</p>
+
+
+
+<div class="box" id="bottom">
+<h3>Bottom line</h3>
+<ul class="tight">
+<li><b>Best K2 today: Qwen3.5 4B, 4-bit, on the Mac</b>, about one call every 4 s, plain FOOD / ACTION notes, and the looser memory rule (E24; my blind page: new rule wins 15 / 18 clips).
+Memory-question score 45–48 % (3 passes), up from 42 %; my hand check: 93 % of its notes true or partly true, 61 % fully correct.</li>
+<li><b>Bigger is not better beyond ~4B.</b> 9B, 27B and 31B models score lower; Gemini Pro scores below Gemini Flash; my blind review ties the 4B with Qwen3-VL 8B.</li>
+<li><b>What limits K2 is the memory, not the model or when it is called.</b> Four ways of calling the VLM at better moments changed nothing;
+changing only how notes are merged into memory is the first change since E06 that improves it (E24: timing better on every count, +3 to +10 points).</li>
+<li><b>K2 can now follow things over time (E21, overnight).</b> Code keeps a short list of the things in use and the 4B points at them by number: the onion goes "purple, in hand" → "sliced, on the cutting board". Showing the list with names only (not states) stops the model copying its old answer. Score 46 % vs 42 %, every part better; my audit: 88 % of links are the same physical thing (errors only on drawers, containers, bottles, bags). Two rule changes (E21c) then removed 7 of the 11 wrong links and most duplicates: 95 % of the links kept are right.</li>
+<li><b>No lighter model replaces the 4B (E23).</b> Six light models screened; the best (MiniCPM-V 1B, Qwen3-VL 2B) are within noise but these videos flatter small models.</li>
+<li><b>The light model is good for <i>when</i>, not <i>what</i>.</b> Cheap encoders find activity changes 2–3× better than the VLM's wording, but cannot replace the VLM's notes.</li>
+<li><b>Weekend (2026-11-14 to 16, local models only): K2 v3.</b> Three changes adopted. The observer picks its verb from a short list (E37a), and a memory entry keeps up to 3 distinct claims instead of only its first note (E36). Steps whose verb or food the memory names, above chance: +16 → +28 points. Action notes the local judge calls wrong: 25 → 10 %. Understanding (local reader) 43 → 46 %; "same object?" questions 74 → 84 % (E30). Not adopted: recipe item lists (E33, food truth falls), a claims self-consistency filter (E32a). Judged claim by claim, 76 % of food claims and 86 % of action claims are correct (E36b); the model's own confidence does not flag false notes (E32b). The commonest false note was "Food: none visible", which the prompt itself invited by asking only about the pan or bowl; asking for the food the hands work with (E38, K2 v3) cuts it from 46 to 20 % of notes, lifts food truth 57 → 77 % and "what is happening now" answers 34 → 50 %. <i>Notes/21, EXPERIMENTS.md</i></li>
+<li><b>Scoring can run locally, as a screen.</b> A local Qwen3.5 9B reader orders runs like DeepSeek (ρ = 0.77; gaps of 8 points or more keep DeepSeek's order 91 % of the time) but is lenient; a local 3-frame judge agrees with my 56 labels on true vs wrong 88 % of the time but calls notes wrong about twice as often as I do. Relative use only (E29, E31).</li>
+<li><b>The automatic score under-rates K2.</b> It only credits recipe steps; 30 % of what happens in a kitchen is not a step (fridge, washing, utensils), and my review rates the notes far higher.</li>
+</ul>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v">42 → 48 %</div><div class="l">memory-question score, Qwen3.5 4B, after fixing the memory rule (3 passes)</div></div>
+<div class="kpi"><div class="v">93 %</div><div class="l">of 4B notes true or partly true (my 56 labels)</div></div>
+<div class="kpi"><div class="v">87 %</div><div class="l">of frames dropped by the gate, 93 % of step starts within 2 s</div></div>
+<div class="kpi"><div class="v">0.25 / s</div><div class="l">VLM calls needed; more calls add nothing</div></div>
+</div>
+
+<div class="box" id="concepts">
+<h3>Key concepts (for readers without the context)</h3>
+<dl class="gl">
+<dt>K2</dt><dd>The live perception tier: it watches the cook's head-camera video and keeps a <b>memory</b> of what is happening and when, in plain words ("Action: whisking eggs in a bowl"). It does not know the recipe; comparing with the recipe is Fusion's job.</dd>
+<dt>Gate</dt><dd>A cheap filter that decides which frames are worth sending to the expensive model (key moments: the view settling after a head movement, plus a frame every 3 s).</dd>
+<dt>Observer / VLM</dt><dd>The vision-language model (for example Qwen3.5 4B) that looks at a chosen frame and writes a short note: what food is in view, what the hands are doing.</dd>
+<dt>Light model</dt><dd>A small image encoder (CLIP, DINOv2, EUPE…) that turns each frame into numbers. It cannot write notes but can tell, cheaply, that the scene changed.</dd>
+<dt>Anchoring / items</dt><dd>Giving each thing in use (a pan, a bowl of eggs) an id that code keeps across the session, so the memory can say the bowl at 12:00 is the eggs whisked at 04:00. The model only points at a numbered list; code decides.</dd>
+<dt>Echo</dt><dd>A small model repeating the text it was shown (its previous answer) instead of describing the new frame.</dd>
+<dt>Memory rule</dt><dd>How K2 turns many notes into memory entries: consecutive notes that say nearly the same thing are merged into one entry with a time range.</dd>
+<dt>Understanding score</dt><dd>K2's main score. 618 fixed questions about each video (what is happening at 3:20? when did the person crack the egg? which came first? did X happen? is this mistake visible?) are answered by a separate text model, the <b>reader</b>, that sees <i>only</i> K2's memory, never the video. The score is the mean of five question types; 50 % is guessing on the yes/no and order types.</dd>
+<dt>Pass</dt><dd>One complete reading of the memory by the reader. The reader is not perfectly repeatable: the same memory scored twice differs by about 2 points overall. So decisions use <b>3 passes</b> averaged, and differences under ~5 points are treated as noise.</dd>
+<dt>CI</dt><dd>95 % confidence interval from resampling the 14 videos: the range the score could plausibly take with other videos.</dd>
+<dt>Note truth</dt><dd>Whether what a note says is true of the video at that moment, judged from 3 frames by me or by a vision judge (Gemini Flash), whatever the recipe says.</dd>
+<dt>Change delay / lift</dt><dd>How many seconds after a real change (a step starting) K2's memory gets a new entry. <b>Lift</b> = how much more often that happens within 5 s than at random moments; it stops a jumpy memory from looking fast.</dd>
+<dt>Blind review</dt><dd>My ranking of three models on 15-second clips with the model names hidden (A / B / C, shuffled per clip).</dd>
+<dt>Dev split</dt><dd>The 14 videos (4 cooks) used for all experiments; 19 test videos (other cooks) are kept untouched until the end.</dd>
+</dl>
+</div>
+
+<h2 id="figures">Figures</h2>
+<div class="fig"><h3>1 · What changed the score</h3>
+<p>Change in the understanding score against the reference run. Blue: changing <i>when</i> the VLM is called. Orange: changing <i>what the memory stores</i>. Everything inside the grey band is noise.</p>
+<!--FIG:delta--><svg viewBox="0 0 820 408" role="img" aria-label="Change in understanding score">
+<rect x="506.7" y="24" width="136.7" height="344" fill="var(--band)"/>
+<text x="575.0" y="18" text-anchor="middle" class="ax">noise band (±5 points)</text>
+<line x1="370.0" x2="370.0" y1="24" y2="368" class="grid"/><text x="370.0" y="384" text-anchor="middle" class="ax">-15</text>
+<line x1="438.3" x2="438.3" y1="24" y2="368" class="grid"/><text x="438.3" y="384" text-anchor="middle" class="ax">-10</text>
+<line x1="506.7" x2="506.7" y1="24" y2="368" class="grid"/><text x="506.7" y="384" text-anchor="middle" class="ax">-5</text>
+<line x1="575.0" x2="575.0" y1="24" y2="368" class="grid"/><text x="575.0" y="384" text-anchor="middle" class="ax">+0</text>
+<line x1="643.3" x2="643.3" y1="24" y2="368" class="grid"/><text x="643.3" y="384" text-anchor="middle" class="ax">+5</text>
+<line x1="711.7" x2="711.7" y1="24" y2="368" class="grid"/><text x="711.7" y="384" text-anchor="middle" class="ax">+10</text>
+<line x1="780.0" x2="780.0" y1="24" y2="368" class="grid"/><text x="780.0" y="384" text-anchor="middle" class="ax">+15</text>
+<line x1="575.0" x2="575.0" y1="24" y2="368" class="zero"/>
+<g class="hov"><title>Call the VLM at key moments, not a clock (E06): +5 points. Qwen3.5 4B: 37 % on the 4 s clock vs 42 % (3 passes) at gate moments</title><rect x="0" y="30" width="820" height="26" fill="transparent"/><text x="362" y="47.0" text-anchor="end" class="lab">Call the VLM at key moments, not a clock (E06)</text><rect x="575.0" y="36" width="68.3" height="14" rx="3" fill="var(--s1)"/><text x="649.3" y="47.0" text-anchor="start" class="val">+5</text></g>
+<g class="hov"><title>Call at every key moment, 2.2× calls (E06 C): -2 points. 42 % vs 44 % (same reader pass)</title><rect x="0" y="56" width="820" height="26" fill="transparent"/><text x="362" y="73.0" text-anchor="end" class="lab">Call at every key moment, 2.2× calls (E06 C)</text><rect x="547.7" y="62" width="27.3" height="14" rx="3" fill="var(--s1)"/><text x="541.7" y="73.0" text-anchor="end" class="val">-2</text></g>
+<g class="hov"><title>Call event frames first (E13): -6 points. 36 % vs 42 %, 3 passes</title><rect x="0" y="82" width="820" height="26" fill="transparent"/><text x="362" y="99.0" text-anchor="end" class="lab">Call event frames first (E13)</text><rect x="493.0" y="88" width="82.0" height="14" rx="3" fill="var(--s1)"/><text x="487.0" y="99.0" text-anchor="end" class="val">-6</text></g>
+<g class="hov"><title>Model flags 'changed?' (E14): -3 points. 39 % vs 42 %, 3 passes</title><rect x="0" y="108" width="820" height="26" fill="transparent"/><text x="362" y="125.0" text-anchor="end" class="lab">Model flags 'changed?' (E14)</text><rect x="534.0" y="114" width="41.0" height="14" rx="3" fill="var(--s1)"/><text x="528.0" y="125.0" text-anchor="end" class="val">-3</text></g>
+<g class="hov"><title>Changed flag, no call cap (E14c): -3 points. 39 % vs 42 %, 3 passes</title><rect x="0" y="134" width="820" height="26" fill="transparent"/><text x="362" y="151.0" text-anchor="end" class="lab">Changed flag, no call cap (E14c)</text><rect x="534.0" y="140" width="41.0" height="14" rx="3" fill="var(--s1)"/><text x="528.0" y="151.0" text-anchor="end" class="val">-3</text></g>
+<g class="hov"><title>Store a list of items in use (E08 run 3): -9 points. 35 % vs 44 %</title><rect x="0" y="160" width="820" height="26" fill="transparent"/><text x="362" y="177.0" text-anchor="end" class="lab">Store a list of items in use (E08 run 3)</text><rect x="452.0" y="166" width="123.0" height="14" rx="3" fill="var(--s2)"/><text x="446.0" y="177.0" text-anchor="end" class="val">-9</text></g>
+<g class="hov"><title>Light model decides memory cuts (E15b): -11 points. 33 % vs 44 %</title><rect x="0" y="186" width="820" height="26" fill="transparent"/><text x="362" y="203.0" text-anchor="end" class="lab">Light model decides memory cuts (E15b)</text><rect x="424.7" y="192" width="150.3" height="14" rx="3" fill="var(--s2)"/><text x="418.7" y="203.0" text-anchor="end" class="val">-11</text></g>
+<g class="hov"><title>Text and light-model cuts together (E15d): -3 points. 41 % vs 44 %</title><rect x="0" y="212" width="820" height="26" fill="transparent"/><text x="362" y="229.0" text-anchor="end" class="lab">Text and light-model cuts together (E15d)</text><rect x="534.0" y="218" width="41.0" height="14" rx="3" fill="var(--s2)"/><text x="528.0" y="229.0" text-anchor="end" class="val">-3</text></g>
+<g class="hov"><title>Look again, EmbeddingGemma retrieval (E18g): -4 points. 38 % vs 42 %, 3 passes</title><rect x="0" y="238" width="820" height="26" fill="transparent"/><text x="362" y="255.0" text-anchor="end" class="lab">Look again, EmbeddingGemma retrieval (E18g)</text><rect x="520.3" y="244" width="54.7" height="14" rx="3" fill="var(--s2)"/><text x="514.3" y="255.0" text-anchor="end" class="val">-4</text></g>
+<g class="hov"><title>Look again, SigLIP 2 retrieval (E18s): +3 points. 45 % vs 42 %, 3 passes</title><rect x="0" y="264" width="820" height="26" fill="transparent"/><text x="362" y="281.0" text-anchor="end" class="lab">Look again, SigLIP 2 retrieval (E18s)</text><rect x="575.0" y="270" width="41.0" height="14" rx="3" fill="var(--s2)"/><text x="622.0" y="281.0" text-anchor="start" class="val">+3</text></g>
+<g class="hov"><title>Merge only changes &lt; 3 s, not &lt; 6 s (E24): +3 points. 45 % vs 42 %, 3 passes; timing better: within 10 s 18 vs 13 %, onset 16 vs 12 %</title><rect x="0" y="290" width="820" height="26" fill="transparent"/><text x="362" y="307.0" text-anchor="end" class="lab">Merge only changes &lt; 3 s, not &lt; 6 s (E24)</text><rect x="575.0" y="296" width="41.0" height="14" rx="3" fill="var(--s2)"/><text x="622.0" y="307.0" text-anchor="start" class="val">+3</text></g>
+<g class="hov"><title>Anchored things, names-only list (E21): +4 points. 46 % vs 42 %, 2 passes; every part better: timing error 26 → 19 s, false yes 15 → 10 %</title><rect x="0" y="316" width="820" height="26" fill="transparent"/><text x="362" y="333.0" text-anchor="end" class="lab">Anchored things, names-only list (E21)</text><rect x="575.0" y="322" width="54.7" height="14" rx="3" fill="var(--s2)"/><text x="635.7" y="333.0" text-anchor="start" class="val">+4</text></g>
+<g class="hov"><title>Ask for non-recipe actions too (E26): +2 points. 44 % vs 42 %, 1 pass; false yes 15 → 6 %; note truth pending</title><rect x="0" y="342" width="820" height="26" fill="transparent"/><text x="362" y="359.0" text-anchor="end" class="lab">Ask for non-recipe actions too (E26)</text><rect x="575.0" y="348" width="27.3" height="14" rx="3" fill="var(--s2)"/><text x="608.3" y="359.0" text-anchor="start" class="val">+2</text></g>
+<text x="575.0" y="404" text-anchor="middle" class="ax">points vs the reference run</text></svg><!--/FIG:delta--></div>
+<div class="fig"><h3>2 · Bigger is not better</h3>
+<p>Understanding score against model size, all models on the same 4 s clock (one pass each). Gemini Flash (41 %) and Pro (36 %) are not shown: their size is not public.</p>
+<!--FIG:size--><svg viewBox="0 0 760 300" role="img" aria-label="Model size against understanding score">
+<line x1="56" x2="610" y1="256.0" y2="256.0" class="grid"/><text x="48" y="260.0" text-anchor="end" class="ax">20 %</text>
+<line x1="56" x2="610" y1="208.0" y2="208.0" class="grid"/><text x="48" y="212.0" text-anchor="end" class="ax">25 %</text>
+<line x1="56" x2="610" y1="160.0" y2="160.0" class="grid"/><text x="48" y="164.0" text-anchor="end" class="ax">30 %</text>
+<line x1="56" x2="610" y1="112.0" y2="112.0" class="grid"/><text x="48" y="116.0" text-anchor="end" class="ax">35 %</text>
+<line x1="56" x2="610" y1="64.0" y2="64.0" class="grid"/><text x="48" y="68.0" text-anchor="end" class="ax">40 %</text>
+<line x1="56" x2="610" y1="16.0" y2="16.0" class="grid"/><text x="48" y="20.0" text-anchor="end" class="ax">45 %</text>
+<text x="104.5" y="274" text-anchor="middle" class="ax">2B</text>
+<text x="221.5" y="274" text-anchor="middle" class="ax">4B</text>
+<text x="338.4" y="274" text-anchor="middle" class="ax">8B</text>
+<text x="455.4" y="274" text-anchor="middle" class="ax">16B</text>
+<text x="572.3" y="274" text-anchor="middle" class="ax">32B</text>
+<text x="333.0" y="294" text-anchor="middle" class="ax">parameters (log scale)</text>
+<path d="M104.5,208.0 L221.5,92.8 L358.3,131.2 L543.7,160.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
+<g class="hov"><title>Qwen3.5 2B: 25 %</title><circle cx="104.5" cy="208.0" r="12" fill="transparent"/><circle cx="104.5" cy="208.0" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="112.5" y="201.0" class="lab sm">2B</text></g>
+<g class="hov"><title>Qwen3.5 4B: 37 %</title><circle cx="221.5" cy="92.8" r="12" fill="transparent"/><circle cx="221.5" cy="92.8" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="229.5" y="85.8" class="lab sm">4B</text></g>
+<g class="hov"><title>Qwen3.5 9B: 33 %</title><circle cx="358.3" cy="131.2" r="12" fill="transparent"/><circle cx="358.3" cy="131.2" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="366.3" y="124.2" class="lab sm">9B</text></g>
+<g class="hov"><title>Qwen3.6 27B: 30 %</title><circle cx="543.7" cy="160.0" r="12" fill="transparent"/><circle cx="543.7" cy="160.0" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><text x="551.7" y="153.0" class="lab sm">27B</text></g>
+<text x="622" y="34.0" class="lab"><tspan fill="var(--s1)">●</tspan> Qwen3.5 / 3.6</text>
+<path d="M104.5,179.2 L221.5,188.8 L537.3,102.4 L567.0,179.2" fill="none" stroke="var(--s2)" stroke-width="2"/>
+<g class="hov"><title>Gemma 4 E2B: 28 %</title><circle cx="104.5" cy="179.2" r="12" fill="transparent"/><circle cx="104.5" cy="179.2" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/><text x="112.5" y="172.2" class="lab sm">E2B</text></g>
+<g class="hov"><title>Gemma 4 E4B: 27 %</title><circle cx="221.5" cy="188.8" r="12" fill="transparent"/><circle cx="221.5" cy="188.8" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/><text x="229.5" y="181.8" class="lab sm">E4B</text></g>
+<g class="hov"><title>Gemma 4 26B: 36 %</title><circle cx="537.3" cy="102.4" r="12" fill="transparent"/><circle cx="537.3" cy="102.4" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/><text x="545.3" y="95.4" class="lab sm">26B</text></g>
+<g class="hov"><title>Gemma 4 31B: 28 %</title><circle cx="567.0" cy="179.2" r="12" fill="transparent"/><circle cx="567.0" cy="179.2" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/><text x="575.0" y="172.2" class="lab sm">31B</text></g>
+<text x="622" y="52.0" class="lab"><tspan fill="var(--s2)">●</tspan> Gemma 4</text>
+<g class="hov"><title>Molmo 2 8B: 29 %</title><circle cx="338.4" cy="169.6" r="12" fill="transparent"/><circle cx="338.4" cy="169.6" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/><text x="346.4" y="162.6" class="lab sm">Molmo 2 8B</text></g>
+<g class="hov"><title>Qwen3-VL 8B: 40 %</title><circle cx="338.4" cy="64.0" r="12" fill="transparent"/><circle cx="338.4" cy="64.0" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/><text x="346.4" y="57.0" class="lab sm">Qwen3-VL 8B</text></g>
+<text x="622" y="70.0" class="lab"><tspan fill="var(--s3)">●</tspan> Other</text>
+</svg><!--/FIG:size--></div>
+<div class="fig"><h3>3 · Are the notes true? My labels, the judge, and the models</h3>
+<p>Top: the same 56 notes of the 4B, labelled by me and by the vision judge with two prompts. Bottom: about 263 notes per model, judged at my standard.</p>
+<!--FIG:truth--><svg viewBox="0 0 760 260" role="img" aria-label="Share of notes true, partly true, false">
+<text x="230" y="14" class="lab"><tspan fill="var(--ok)">■</tspan> true</text>
+<text x="340" y="14" class="lab"><tspan fill="var(--mid2)">■</tspan> partly</text>
+<text x="450" y="14" class="lab"><tspan fill="var(--bad2)">■</tspan> false</text>
+<text x="222" y="44.0" text-anchor="end" class="lab">My labels, 56 notes of the 4B</text>
+<g class="hov"><title>My labels, 56 notes of the 4B: 61 % true</title><rect x="230.0" y="30" width="309.1" height="20" rx="2" fill="var(--ok)"/><text x="385.5" y="44.0" text-anchor="middle" class="in">61</text></g>
+<g class="hov"><title>My labels, 56 notes of the 4B: 32 % partly</title><rect x="541.1" y="30" width="161.2" height="20" rx="2" fill="var(--mid2)"/><text x="622.7" y="44.0" text-anchor="middle" class="in">32</text></g>
+<g class="hov"><title>My labels, 56 notes of the 4B: 7 % false</title><rect x="704.3" y="30" width="33.7" height="20" rx="2" fill="var(--bad2)"/><text x="722.1" y="44.0" text-anchor="middle" class="in">7</text></g>
+<text x="222" y="72.0" text-anchor="end" class="lab">Judge, original prompt</text>
+<g class="hov"><title>Judge, original prompt: 11 % true</title><rect x="230.0" y="58" width="54.1" height="20" rx="2" fill="var(--ok)"/><text x="258.1" y="72.0" text-anchor="middle" class="in">11</text></g>
+<g class="hov"><title>Judge, original prompt: 73 % partly</title><rect x="286.1" y="58" width="370.3" height="20" rx="2" fill="var(--mid2)"/><text x="472.2" y="72.0" text-anchor="middle" class="in">73</text></g>
+<g class="hov"><title>Judge, original prompt: 16 % false</title><rect x="658.4" y="58" width="79.6" height="20" rx="2" fill="var(--bad2)"/><text x="699.2" y="72.0" text-anchor="middle" class="in">16</text></g>
+<text x="222" y="100.0" text-anchor="end" class="lab">Judge, at my standard</text>
+<g class="hov"><title>Judge, at my standard: 43 % true</title><rect x="230.0" y="86" width="217.3" height="20" rx="2" fill="var(--ok)"/><text x="339.6" y="100.0" text-anchor="middle" class="in">43</text></g>
+<g class="hov"><title>Judge, at my standard: 36 % partly</title><rect x="449.3" y="86" width="181.6" height="20" rx="2" fill="var(--mid2)"/><text x="541.1" y="100.0" text-anchor="middle" class="in">36</text></g>
+<g class="hov"><title>Judge, at my standard: 21 % false</title><rect x="632.9" y="86" width="105.1" height="20" rx="2" fill="var(--bad2)"/><text x="686.5" y="100.0" text-anchor="middle" class="in">21</text></g>
+<text x="222" y="156.0" text-anchor="end" class="lab">Gemini Flash</text>
+<g class="hov"><title>Gemini Flash: 57 % true</title><rect x="230.0" y="142" width="288.7" height="20" rx="2" fill="var(--ok)"/><text x="375.4" y="156.0" text-anchor="middle" class="in">57</text></g>
+<g class="hov"><title>Gemini Flash: 34 % partly</title><rect x="520.7" y="142" width="171.4" height="20" rx="2" fill="var(--mid2)"/><text x="607.4" y="156.0" text-anchor="middle" class="in">34</text></g>
+<g class="hov"><title>Gemini Flash: 9 % false</title><rect x="694.1" y="142" width="43.9" height="20" rx="2" fill="var(--bad2)"/><text x="717.0" y="156.0" text-anchor="middle" class="in">9</text></g>
+<text x="222" y="184.0" text-anchor="end" class="lab">Qwen3.5 4B</text>
+<g class="hov"><title>Qwen3.5 4B: 42 % true</title><rect x="230.0" y="170" width="212.2" height="20" rx="2" fill="var(--ok)"/><text x="337.1" y="184.0" text-anchor="middle" class="in">42</text></g>
+<g class="hov"><title>Qwen3.5 4B: 31 % partly</title><rect x="444.2" y="170" width="156.1" height="20" rx="2" fill="var(--mid2)"/><text x="523.2" y="184.0" text-anchor="middle" class="in">31</text></g>
+<g class="hov"><title>Qwen3.5 4B: 27 % false</title><rect x="602.3" y="170" width="135.7" height="20" rx="2" fill="var(--bad2)"/><text x="671.1" y="184.0" text-anchor="middle" class="in">27</text></g>
+<text x="222" y="212.0" text-anchor="end" class="lab">Qwen3.5 2B</text>
+<g class="hov"><title>Qwen3.5 2B: 38 % true</title><rect x="230.0" y="198" width="191.8" height="20" rx="2" fill="var(--ok)"/><text x="326.9" y="212.0" text-anchor="middle" class="in">38</text></g>
+<g class="hov"><title>Qwen3.5 2B: 32 % partly</title><rect x="423.8" y="198" width="161.2" height="20" rx="2" fill="var(--mid2)"/><text x="505.4" y="212.0" text-anchor="middle" class="in">32</text></g>
+<g class="hov"><title>Qwen3.5 2B: 30 % false</title><rect x="587.0" y="198" width="151.0" height="20" rx="2" fill="var(--bad2)"/><text x="663.5" y="212.0" text-anchor="middle" class="in">30</text></g>
+<text x="222" y="240.0" text-anchor="end" class="lab">Qwen3-VL 8B</text>
+<g class="hov"><title>Qwen3-VL 8B: 29 % true</title><rect x="230.0" y="226" width="145.9" height="20" rx="2" fill="var(--ok)"/><text x="303.9" y="240.0" text-anchor="middle" class="in">29</text></g>
+<g class="hov"><title>Qwen3-VL 8B: 45 % partly</title><rect x="377.9" y="226" width="227.5" height="20" rx="2" fill="var(--mid2)"/><text x="492.6" y="240.0" text-anchor="middle" class="in">45</text></g>
+<g class="hov"><title>Qwen3-VL 8B: 26 % false</title><rect x="607.4" y="226" width="130.6" height="20" rx="2" fill="var(--bad2)"/><text x="673.7" y="240.0" text-anchor="middle" class="in">26</text></g>
+</svg><!--/FIG:truth--></div>
+<div class="fig"><h3>4 · The memory rule slows some models down</h3>
+<p>Lift over chance in catching a change within 5 s (higher is better), with today's rule and with a looser one. The Qwen3-VL 8B goes from worst to best.</p>
+<!--FIG:lift--><svg viewBox="0 0 760 250" role="img" aria-label="Lift over chance by memory rule">
+<text x="50" y="14" class="lab"><tspan fill="var(--s1)">■</tspan> now: merge changes &lt; 6 s</text>
+<text x="270" y="14" class="lab"><tspan fill="var(--s2)">■</tspan> merge changes &lt; 3 s</text>
+<line x1="50" x2="740" y1="210.0" y2="210.0" class="grid"/><text x="42" y="214.0" text-anchor="end" class="ax">+0</text>
+<line x1="50" x2="740" y1="150.0" y2="150.0" class="grid"/><text x="42" y="154.0" text-anchor="end" class="ax">+10</text>
+<line x1="50" x2="740" y1="90.0" y2="90.0" class="grid"/><text x="42" y="94.0" text-anchor="end" class="ax">+20</text>
+<line x1="50" x2="740" y1="30.0" y2="30.0" class="grid"/><text x="42" y="34.0" text-anchor="end" class="ax">+30</text>
+<text x="136.2" y="228" text-anchor="middle" class="lab">Gemini Flash</text>
+<g class="hov"><title>Gemini Flash, now: merge changes &lt; 6 s: +16 points over chance</title><rect x="93.2" y="114.0" width="42.0" height="96.0" rx="3" fill="var(--s1)"/><text x="114.2" y="109.0" text-anchor="middle" class="val">+16</text></g>
+<g class="hov"><title>Gemini Flash, merge changes &lt; 3 s: +22 points over chance</title><rect x="137.2" y="78.0" width="42.0" height="132.0" rx="3" fill="var(--s2)"/><text x="158.2" y="73.0" text-anchor="middle" class="val">+22</text></g>
+<text x="308.8" y="228" text-anchor="middle" class="lab">Qwen3.5 4B</text>
+<g class="hov"><title>Qwen3.5 4B, now: merge changes &lt; 6 s: +16 points over chance</title><rect x="265.8" y="114.0" width="42.0" height="96.0" rx="3" fill="var(--s1)"/><text x="286.8" y="109.0" text-anchor="middle" class="val">+16</text></g>
+<g class="hov"><title>Qwen3.5 4B, merge changes &lt; 3 s: +17 points over chance</title><rect x="309.8" y="108.0" width="42.0" height="102.0" rx="3" fill="var(--s2)"/><text x="330.8" y="103.0" text-anchor="middle" class="val">+17</text></g>
+<text x="481.2" y="228" text-anchor="middle" class="lab">Qwen3-VL 8B</text>
+<g class="hov"><title>Qwen3-VL 8B, now: merge changes &lt; 6 s: +12 points over chance</title><rect x="438.2" y="138.0" width="42.0" height="72.0" rx="3" fill="var(--s1)"/><text x="459.2" y="133.0" text-anchor="middle" class="val">+12</text></g>
+<g class="hov"><title>Qwen3-VL 8B, merge changes &lt; 3 s: +24 points over chance</title><rect x="482.2" y="66.0" width="42.0" height="144.0" rx="3" fill="var(--s2)"/><text x="503.2" y="61.0" text-anchor="middle" class="val">+24</text></g>
+<text x="653.8" y="228" text-anchor="middle" class="lab">Qwen3.5 2B</text>
+<g class="hov"><title>Qwen3.5 2B, now: merge changes &lt; 6 s: +19 points over chance</title><rect x="610.8" y="96.0" width="42.0" height="114.0" rx="3" fill="var(--s1)"/><text x="631.8" y="91.0" text-anchor="middle" class="val">+19</text></g>
+<g class="hov"><title>Qwen3.5 2B, merge changes &lt; 3 s: +18 points over chance</title><rect x="654.8" y="102.0" width="42.0" height="108.0" rx="3" fill="var(--s2)"/><text x="675.8" y="97.0" text-anchor="middle" class="val">+18</text></g>
+</svg><!--/FIG:lift--></div>
+
+<!-- ============================================================ ANSWERED -->
+<h2 id="answered">1. Questions already answered</h2>
+<p class="sub">Each answer gives the evidence, whether the literature agrees, and whether it matches what the PIC expected.
+<span class="tag yes">matches</span> <span class="tag part">partly</span> <span class="tag no">does not match</span></p>
+
+<div class="wrap"><table>
+<tr><th>Question</th><th>Answer</th><th>Literature</th><th>PIC expectation</th></tr>
+<tr><td><b>Does the PIC's gate (SSIM + depth) pick out key moments on head-mounted video?</b></td>
+<td>No: it forwards 95 % of frames (the head always moves). Replaced by depth + "view settles" + 3 s heartbeat: 87 % of frames dropped, 93 % of step starts caught within 2 s, +14 to +21 points above chance at ±1–2 s. <i>E03, E03b</i></td>
+<td><span class="tag yes">agrees</span> YETI uses SSIM to decide when to <i>speak</i>, not when to look; the PIC sentence on SSIM was reversed (erratum)</td>
+<td><span class="tag no">no</span> PIC expected SSIM + depth to filter frames</td></tr>
+<tr><td><b>Should the VLM be called at key moments or on a fixed clock?</b></td>
+<td>At key moments: Qwen3.5 4B 37 → 42–44 %, 2B 25 → 38 %, with 21 % fewer calls. <i>E06</i> <b>Reopened by E24:</b> with the looser memory rule the clock scores 48 % vs 45 % gated, so the gain was mostly the memory rule; the gate still saves 21 % of calls.</td>
+<td><span class="tag yes">agrees</span> StreamMind, ColorTrigger, Em-Garde: cheap trigger, expensive model only at events</td>
+<td><span class="tag yes">yes</span> two speeds, large model out of the per-frame loop</td></tr>
+<tr><td><b>How many VLM calls does K2 need?</b></td>
+<td>About one every 4 s (0.25 / s). Calling at every gate event (2.2× the calls) gives the same score. <i>E06 arm C</i></td>
+<td><span class="tag yes">agrees</span> ColorTrigger keeps ~92 % of quality with ~8 % of expensive frames</td>
+<td><span class="tag part">partly</span> PIC kept the VLM out of the stream entirely (startup only); in practice it must describe at ~0.25 / s</td></tr>
+<tr><td><b>Is a bigger model better?</b></td>
+<td>Not beyond ~4B. Qwen3.5 4B 37 % vs 9B 33 % vs Qwen3.6 27B 30 %; Gemma 4 31B 28 %; Gemini Pro 36 % below Flash 41 %. My blind review: 4B ≈ Qwen3-VL 8B. <i>E04, E08, blind review</i></td>
+<td><span class="tag yes">agrees</span> VSAS-Bench: Qwen3-VL 4B beats 8B under real-time limits; EgoAdapt: inference recipe matters more than capacity</td>
+<td><span class="tag yes">yes</span> PIC chose a 4B-class model at 4-bit</td></tr>
+<tr><td><b>Should K2's memory merge less (keep short changes)?</b></td>
+<td>Yes. Merging only entries shorter than 3 s (not 6 s) raises the score 42 → 45 % (gate) and 37 → 48 % (clock), timing better on every count. My blind page: the new rule wins 15 of 18 clips (all 9 random ones); the cost is 3 clips with a short-lived false note it no longer hides. Adopted. <i>E24, my blind page</i></td>
+<td><span class="tag part">no data</span> no paper tunes this; streaming-memory work (EgoStream) notes the same speed / stability trade-off</td>
+<td><span class="tag part">partly</span> PIC planned segment merging, no threshold</td></tr>
+<tr><td><b>Can K2 remember things across time ("the bowl of eggs from before")?</b></td>
+<td>Yes, with code owning identity. The 4B names the thing it is working with and picks its number from a short list of things seen before; code checks the pick (name, colour, material) and keeps the ids. Showing the list with each thing's last state made the 4B copy it (stale 20 % of calls); <b>names only</b> brought that to 3 %. Understanding 46 % vs 42 % without items, every part better (timing error 26 → 19 s, false "yes" 15 → 10 %). Example: <code>onion-1</code> "purple, in hand" → "being sliced" → "sliced, on the cutting board"; <code>pan-2</code> followed for 8 min to "scrambled eggs and onions". My audit: 88 % of later sightings are the same physical thing; every error is a look-alike drawer, container, bottle or bag. <b>E21c</b>: letting things come back after any gap cut duplicates 97 → 18 on dev; linking storage things only with a shared colour or material (or within 10 s) blocks 7 of those 11 wrong links and all drawer errors, at the cost of splitting 4 of 78 right ones. Left: carried look-alike containers. <i>E21, E21c, my audit</i></td>
+<td><span class="tag yes">agrees</span> ReflectWorld-MM, FOLIO: the language model must not own identity; small VLMs fail free tracking</td>
+<td><span class="tag yes">yes</span> PIC's per-entity state records (SES); not planned: the model must not keep them itself</td></tr>
+<tr><td><b>Can a lighter VLM replace the 4B?</b></td>
+<td>Not yet. On my 3 review videos: Qwen3.5 4B 44 %, MiniCPM-V 4.7 1B 42 %, Qwen3-VL 2B 41 % (fastest, 0.65 s / call), Qwen3-VL 4B 40 %; SmolVLM2 2.2B (video-trained), LFM2.5-VL 1.6B and Ministral 3 3B ≤ 29 %. These videos flatter small models (Qwen3.5 2B: 44 % here, 38 % on all of dev). MiniCPM-V 1B gets a full dev check. <i>E23</i></td>
+<td><span class="tag part">partly</span> VSAS-Bench: Qwen3-VL 8B no better than 4B (agree), but its 2B is 9 points behind; ours is not</td>
+<td><span class="tag yes">yes</span> PIC chose a 4B-class model</td></tr>
+<tr><td><b>Is Gemma 4 E4B (the PIC's model) the right observer?</b></td>
+<td>No: among the weakest (27 % on the clock; 21 % and last under the gate), abstains on half the questions, gets worse when called at key moments; I ranked it last ("slower, makes an amount of errors"). Qwen3.5 4B replaces it. <i>E04, E06</i></td>
+<td><span class="tag part">no data</span> no published kitchen result for Gemma 4 E4B</td>
+<td><span class="tag no">no</span></td></tr>
+<tr><td><b>Can cheap embedding matching (CLIP / DINOv2) tell what is happening, or the egg's state?</b></td>
+<td>Egg state: no (SigLIP 2 calls 88 % of cooking frames "scorched"); moved to Fusion. What is happening: no, the VLM is needed. <i>When</i> something changes: yes, 2–3× better than the VLM's wording, but cutting the memory there alone drops the score 44 → 33 %. <i>E04, E15, E15b</i></td>
+<td><span class="tag yes">agrees</span> Kanazawa et al.: zero-shot egg coagulation "largely failed"; On-GEBD-style prediction error finds boundaries</td>
+<td><span class="tag no">no</span> PIC expected CLIP + DINOv2 to match egg states every frame (propose–match)</td></tr>
+<tr><td><b>Which light model marks <i>when</i> best?</b></td>
+<td>At 1 frame / s all are close (+0.14 to +0.18 above chance). <b>EUPE ViT-B</b> (86M) is within 0.01 of the best at 28 ms / frame vs 762 ms for C-RADIOv4; the video model V-JEPA 2.1 is no better (+0.15). On a phone-class CPU EUPE ViT-B takes 51 ms / frame, so the light stream could run on the device (E19). The light model needs a steady 1 fps stream, not just gate frames (+0.09 there). <i>E15, E15e</i></td>
+<td><span class="tag yes">agrees</span> On-GEBD, StreamForest</td>
+<td><span class="tag part">partly</span> PIC used DINOv2 in the gate; a separate steady low-rate stream was not planned</td></tr>
+<tr><td><b>Do API "ceiling" models set the ceiling?</b></td>
+<td>Not on the score: Gemini Flash 41 %, Gemini Pro 36 %, local 4B 37 % (same clock, overlapping CIs). In my blind review Flash is first (won 13 of 18 clips). <i>E08, blind review</i></td>
+<td><span class="tag part">mixed</span> HD-EPIC: Gemini Pro best of those tested, but only 37.6 %</td>
+<td><span class="tag yes">yes</span> PIC: proprietary model only as an offline reference</td></tr>
+<tr><td><b>Does calling the VLM at better moments improve the memory?</b></td>
+<td>No. Event-priority calls (E13), a "has it changed?" flag (E14) and no cap (E14c) all give cleaner boundaries and the same score (36–39 % vs 42 %). <i>E13, E14, E14c</i></td>
+<td><span class="tag yes">agrees</span> ProactEgoMem: detection, not description, is the bottleneck</td>
+<td><span class="tag part">n/a</span></td></tr>
+<tr><td><b>Does listing the items in use help?</b></td>
+<td>For 9B / 27B models yes (+1 / +6), for the 4B no (44 → 35 %): it spends its words on generic items. <i>E08 runs 2–3</i></td>
+<td><span class="tag yes">agrees</span> small models fail at free entity tracking (VET / TOC / SVC benchmarks)</td>
+<td><span class="tag part">partly</span> PIC planned entity-keyed records; they must be kept by code, not by the model (E21)</td></tr>
+<tr><td><b>Does looking again at kept frames when asked help (Astra-style)?</b></td>
+<td>No: 38 % (EmbeddingGemma retrieval) and 45 % (SigLIP 2, within noise) vs 42 %; more false "yes, it happened". Closed. <i>E18g, E18s</i></td>
+<td><span class="tag yes">agrees</span> Astra relies on a very large model reading raw video; EgoStream: memory policies are slower than real time</td>
+<td><span class="tag part">n/a</span></td></tr>
+<tr><td><b>Can K2 see the recipe mistakes in the dataset?</b></td>
+<td>Mostly no: error recall 2–17 %, at chance. It catches mistakes it writes down as plain facts ("slicing onion", "cherry tomato"); quantities and heat settings never reach the notes. Judging an error needs the recipe, i.e. Fusion. <i>E08</i></td>
+<td><span class="tag yes">agrees</span> egocentric assistants near random on CaptainCook4D errors; Ego-MC-Bench: Qwen3.5 2B 0 % zero-shot</td>
+<td><span class="tag yes">yes</span> K2 records, Fusion compares with K1</td></tr>
+<tr><td><b>Does the recipe-step score under-rate K2?</b></td>
+<td>Yes. 30 % of sampled time is non-recipe kitchen activity the score cannot credit. By my standard 93 % of the 4B's notes are true or partly true (61 % fully); the score says 42 %. <i>E20, my labels</i></td>
+<td><span class="tag yes">agrees</span> HD-EPIC exists because recipe-step labels miss most kitchen activity</td>
+<td><span class="tag part">n/a</span> the PIC planned egg-state and step metrics, not note truth</td></tr>
+<tr><td><b>Is the reader that scores K2 repeatable?</b></td>
+<td>No: the same memory scored twice moves 2 points overall and up to 12 per component. Rule since then: differences under ~5 points overall are not read as real; decisions use 3 passes. <i>dev06r</i></td>
+<td><span class="tag yes">agrees</span> LLM judges are known to vary with temperature 0 + reasoning</td>
+<td><span class="tag part">n/a</span></td></tr>
+<tr><td><b>Does our benchmark rank models like published ones?</b></td>
+<td>Yes, so far: every model pair tested both here and in a paper is ordered the same way (8 of 9 agree or tie, 1 pending). <i>Notes/18</i></td>
+<td><span class="tag yes">agrees</span> VSAS-Bench, Ego-MC-Bench, ProactEgoMem, BARISTA</td>
+<td><span class="tag part">n/a</span></td></tr>
+<tr><td><b>Can the understanding score be computed locally, and is it right?</b></td>
+<td>As a screen, not as the reference. Qwen3.5 9B (4-bit, thinking off) over 20 run-models: Spearman 0.77 with DeepSeek, 73 % of code-scored answers the same; it is lenient (39 vs 35 % on average). A local gap of 8 points or more keeps DeepSeek's order in 91 % of pairs. <i>E29</i></td>
+<td><span class="tag part">partly</span> LLM-as-judge agreement falls with smaller judges (Notes/21)</td>
+<td><span class="tag part">n/a</span></td></tr>
+<tr><td><b>Is K2's weakness precision or recall?</b></td>
+<td>Recall, mostly the verb: one frame shows "holding a tomato", not chopping. The memory named the step's verb for 45 % of steps; a short verb list in the prompt raises it to 64 % and cuts wrong action notes 25 → 17 % (E31, E37a). False notes are usually an entry's <i>first</i> note, so filters must work per call, not on the memory (E32a).</td>
+<td><span class="tag yes">agrees</span> short, distinct label lists help small VLMs; long lists hurt [T65, T81]</td>
+<td><span class="tag part">n/a</span></td></tr>
+<tr><td><b>Does giving K2 a list of the recipe's items help?</b></td>
+<td>No. With the recipe's ingredients and tools (an exception to "K2 knows no recipe", only in this test) verbs improve a little but the food line becomes less true (66 → 59–63 %), and it grows worse as other recipes' items are added. <i>E33</i></td>
+<td><span class="tag yes">agrees</span> listed items invite mentions; accuracy falls as the list grows [T65–T67]</td>
+<td><span class="tag yes">yes</span> K2 stays recipe-free</td></tr>
+<tr><td><b>Is Qwen3-VL 8B "slow to update", as I saw?</b></td>
+<td>Mostly the memory rule, not the model: its raw notes change at every call, but its uniform wording gets merged more. Under the current rule its change delay is 5.7 s (worst); with a 3 s merge 0.6 s and the best lift over chance (+24). <i>E24</i></td>
+<td><span class="tag part">no data</span></td>
+<td><span class="tag part">n/a</span></td></tr>
+</table></div>
+
+<!-- ============================================================ RESULTS -->
+<p class="sub"><b>Experiment details</b> (every run, table and decision) are in the online version of this report and in <code>k2/EXPERIMENTS.md</code>; this PDF keeps the conclusions.</p>
+<h2 id="examples">3. Examples: what the models wrote</h2>
+<p class="sub">Frames from the review videos (CaptainCook4D, public). Notes are exactly as the models wrote them; the clip
+letters I saw (A / B / C) are resolved to model names.</p>
+
+<h3>Anchoring: one thing followed over time (E21, Qwen3.5 4B, 16_44)</h3>
+<p>Each label is K2's registry: the id is kept by code, the state is the model's words at that moment. I marked every later frame here as the same physical thing.</p>
+<figure><img src="img/anchor_16_44_bowl.jpg" alt="A white bowl: raw egg at 12:32, whisked at 12:49, found again with leftover liquid at 15:45">
+<figcaption>The bowl of eggs is whisked, set aside, and found again three minutes later under the same id with what is left in it: the "bowl at 15:45 is the eggs whisked at 12:32" link the memory could not make before.</figcaption></figure>
+<figure><img src="img/anchor_16_44_onion.jpg" alt="An onion: in hand, being sliced, sliced on the board">
+<figcaption>The onion's state changes along one id: in hand → being sliced → sliced. With the list showing old states, the model copied them instead (20 % of calls); names only fixed it (3 %).</figcaption></figure>
+
+<h3>The memory rule hid the 8B's changes (22_137, 0:00–0:24)</h3>
+<figure><img src="img/m_22_137_7.6.jpg" alt="Three frames from 22_137 at 0:06, 0:11 and 0:17">
+<figcaption>
+<div class="wrap"><table>
+<tr><th>Call</th><th>Qwen3-VL 8B wrote</th><th>Qwen3.5 4B wrote</th><th>Gemini Flash wrote</th></tr>
+<tr><td>0:00</td><td>typing on laptop with one hand</td><td>using their right hand to click the mouse</td><td>using the laptop trackpad with their hand</td></tr>
+<tr><td>0:04</td><td>stirring contents in the pan</td><td>stirring something in a pan</td><td>hands are not visible</td></tr>
+<tr><td>0:08</td><td>reaching for utensils or ingredients</td><td>reaching for a container</td><td>reaching towards items on the kitchen counter</td></tr>
+<tr><td>0:12</td><td>mixing ingredients in a bowl</td><td>mixing ingredients in a bowl</td><td>searching through utensils in a bowl</td></tr>
+<tr><td>0:16</td><td>sorting colorful measuring spoons</td><td>holding and examining a small object</td><td>holding and sorting plastic measuring spoons</td></tr>
+<tr><td>0:24</td><td>holding green measuring spoon</td><td>holding and examining a green plastic spoon</td><td>holding and adjusting plastic measuring spoons</td></tr>
+<tr><td><b>Memory kept</b></td><td><b>"typing on laptop" for 0:00–0:24</b></td><td>"click the mouse" 0:00–0:16, then "small object"</td><td>"laptop trackpad" 0:00–0:12, then "searching through utensils"</td></tr>
+</table></div>
+My comment: <span class="quote">"C [the 8B] was really accurate on describing the first moment but then it didn't change the description when the person was doing something completely different."</span>
+Observation: the merge also hid some wrong notes ("stirring in the pan" at 0:04 from both Qwen models), which is why a looser rule must be checked for noise, not only speed.
+</figcaption></figure>
+
+<h3>Cherry tomatoes taken for eggs (22_137, 9:16–9:31)</h3>
+<figure><img src="img/m_22_137_559.5.jpg" alt="Three frames of a pan with cherry tomatoes">
+<figcaption><div class="notes">
+<div class="note best"><b>Gemini Flash · ranked 1</b>Food: Two whole orange cherry tomatoes frying in oil in the skillet.</div>
+<div class="note"><b>Qwen3-VL 8B · ranked 2, "says something false"</b>Food: two orange eggs sizzling in oil, slightly set edges.</div>
+<div class="note"><b>Qwen3.5 4B · ranked 2, "says something false"</b>Food: Two raw eggs in a pan.</div>
+</div>
+<p>My comment: <span class="quote">"A and B confuse the cherry tomatoes with eggs."</span> Food identity late in the video is where the local models lose most; it is what E21 (remembering what went into the pan) targets.</p></figcaption></figure>
+
+<h3>Describing instead of guessing (22_26, 6:24–6:39)</h3>
+<figure><img src="img/m_22_26_387.0.jpg" alt="Three frames of a pan with orange food">
+<figcaption><div class="notes">
+<div class="note best"><b>Qwen3-VL 8B · ranked 1</b>Food: diced red/orange veggies, sizzling in oil, slightly charred.</div>
+<div class="note"><b>Qwen3.5 4B · ranked 2, false</b>Food: yellow eggs in a bowl, looking soft and cooked.</div>
+<div class="note"><b>Gemini Flash · ranked 3, false</b>Food: Raw egg with chopped cilantro in bowl; chopped bacon frying in pan.</div>
+</div>
+<p>My comment: <span class="quote">"A is the most accurate one, it just failed to detect the orange thing is actually tomato; the others don't even go as far as detecting there's something orange in the pan."</span></p></figcaption></figure>
+
+<h3>Nothing happened, nothing changed: the right answer (22_26, 5:17–5:31)</h3>
+<figure><img src="img/m_22_26_319.7.jpg" alt="Three frames of a person holding a pan">
+<figcaption><div class="notes">
+<div class="note best"><b>Qwen3-VL 8B · tied 1</b>Action: holding pan handle over stove</div>
+<div class="note best"><b>Gemini Flash · tied 1</b>Action: holding the handle of the small frying pan</div>
+<div class="note best"><b>Qwen3.5 4B · tied 1</b>Action: Holding a frying pan on the stove.</div>
+</div>
+<p>My comment: <span class="quote">"Nothing happened in this clip, and none changed the description, which was the right answer."</span> Stability is part of awareness: a looser memory rule must not make K2 jumpy.</p></figcaption></figure>
+
+
+<h3>Non-recipe activity: true notes the step score marks wrong</h3>
+<div class="two">
+<figure><img src="img/16_3_89.8.jpg" alt="Person reaching into a fridge drawer">
+<figcaption><b>16_3, 1:30</b> · gold step: "Chop 1 tsp cilantro" · Qwen3.5 4B: <b>"reaching into the refrigerator."</b> · my label: correct · judge: correct. The step score counts this as a miss.</figcaption></figure>
+<figure><img src="img/22_2_177.8.jpg" alt="Person taking eggs from the fridge">
+<figcaption><b>22_2, 2:58</b> · gold step: "crack one egg in a bowl" · 4B: <b>"reaching into the fridge."</b> · my label: correct · judge (original): partly, "taking eggs from the fridge and bringing one to the counter".</figcaption></figure>
+<figure><img src="img/16_3_1292.8.jpg" alt="Person opening a dishwasher">
+<figcaption><b>16_3, 21:33</b> · between recipe steps (no gold) · 4B: <b>"opening the dishwasher."</b> · my label: correct. Time between steps is never asked by the step questions.</figcaption></figure>
+<figure><img src="img/22_2_455.5.jpg" alt="Person handling a frying pan">
+<figcaption><b>22_2, 7:36</b> · gold: "cook the tomatoes cut-side down" · 4B: <b>"cutting a tomato."</b> · my label: wrong · judge: wrong ("holds, places, checks and lifts a frying pan"). One note stood for a whole 17 s span while the activity moved on.</figcaption></figure>
+</div>
+
+<!-- ============================================================ AUTHOR -->
+<h2 id="author">4. My review of the models, and how it compares with the metrics</h2>
+<p class="sub">Every ranking, label and comment I gave, beside the numbers for the same videos. Full record: <code>k2/AUTHOR_REVIEW.md</code>.</p>
+
+<h3>Model by model</h3>
+<div class="wrap"><table>
+<tr><th>Model</th><th>What I said</th><th>What the metrics say</th><th>Agree?</th></tr>
+<tr><td><b>Qwen3.5 4B</b> (Mac, 4-bit) · current K2</td>
+<td>"Good recognition of what's happening, sometimes fails, and can be a bit slow to detect something is different, but otherwise it actually works really good." Later: "faster than Qwen3-VL 8B, but makes way more mistakes" (22_137). Blind: good at the start, food-name errors late.</td>
+<td>42 % (3 passes); change delay 3.1 s; notes 93 % true or partly (my labels); blind mean rank 1.94</td>
+<td><span class="tag part">partly</span> I rate its notes far higher than the score; on speed I agree</td></tr>
+<tr><td><b>Qwen3.5 2B</b> (Mac, 4-bit)</td><td>"Fast but makes more errors."</td><td>38 % under the gate (≈ 4B within noise); change delay 2.8–3.0 s, the fastest</td>
+<td><span class="tag part">partly</span> fast: agree; "more errors": the score cannot see it (wrong notes cost only if a question lands on them) → note truth per model</td></tr>
+<tr><td><b>Gemma 4 E4B</b> (Mac, 4-bit) · PIC model</td><td>"Slower and makes an amount of errors."</td><td>21 % under the gate, 27 % on the clock: last; change delay 2.2 s on 16_17, 3.7 s over all dev</td>
+<td><span class="tag part">partly</span> errors: agree; "slower": not on that video</td></tr>
+<tr><td><b>Qwen3-VL 8B</b> (API)</td><td>"Really slow but really accurate description." Blind: ties the 4B, slow to update at the start, most specific when right.</td>
+<td>40 % on the clock; change delay 5.7 s (worst), but 0.6 s with a looser memory rule (E24)</td>
+<td><span class="tag yes">agree</span> on slow and specific; the slowness is mostly K2's memory rule</td></tr>
+<tr><td><b>Gemini 3.8 Flash</b> (API, reference only)</td><td>"More general descriptions but it is really fast and seems right most of the time." Blind: best, won 13 of 18 clips.</td>
+<td>41 % on the clock (≈ 8B and 4B within noise); change delay 3.5–3.7 s</td>
+<td><span class="tag part">partly</span> I see a clear lead the score does not show</td></tr>
+</table></div>
+
+<h3>Blind moment review (18 clips of 15 s, names hidden)</h3>
+<div class="wrap"><table>
+<tr><th>Clips</th><th class="n">Gemini Flash</th><th class="n">Qwen3.5 4B</th><th class="n">Qwen3-VL 8B</th></tr>
+<tr><td>All 18</td><td class="n"><b>1.39</b> · won 13 · 2 false</td><td class="n">1.94 · won 5 · 4 false</td><td class="n">1.89 · won 6 · 3 false</td></tr>
+<tr><td>Start of video</td><td class="n">1.50</td><td class="n"><b>1.83</b> · 0 false</td><td class="n">2.33 · won 0</td></tr>
+<tr><td>Middle</td><td class="n">1.33</td><td class="n">1.83</td><td class="n"><b>1.33</b></td></tr>
+<tr><td>End</td><td class="n">1.33</td><td class="n">2.17 · won 0 · 3 false</td><td class="n">2.00 · 3 false</td></tr>
+<tr><td>Key moments (step starts)</td><td class="n">1.44</td><td class="n">1.89</td><td class="n">2.11</td></tr>
+<tr><td>Random moments</td><td class="n">1.33</td><td class="n">2.00</td><td class="n">1.67</td></tr>
+</table></div>
+<p class="legend">Mean rank (1 = best, ties allowed) · clips won · clips where I ticked "says something false". Head to head: Flash beats each Qwen 11–4 (p = 0.12, not yet significant); 4B vs 8B 5–7 with 6 ties (a tie).</p>
+
+<h3>My two reviews of 2026-11-13</h3>
+<div class="wrap"><table>
+<tr><th>Review</th><th>Result</th><th>What it changed</th></tr>
+<tr><td>Memory rule, old (6 s) vs new (3 s), 18 blind clips</td><td>New rule ranked better: 1.17 vs 1.56, won 15 / 18 (all 9 random clips). My words: "a lot more detail", "A was never wrong and it ended up understanding what the person was peeling". Cost: 3 clips with a short false note ("describes the herb as chopped which is not true yet").</td><td>3 s rule adopted; agrees with E24's numbers</td></tr>
+<tr><td>Anchoring audit, 47 things on 3 videos</td><td>78 / 89 later sightings the same thing (88 %); 39 / 47 things always right. Every wrong link: drawers, containers, a bottle, a bag, a plate. 4 duplicates (a pan, a spoon, the laptop coming back after 6–17 min).</td><td>E21c: 7 / 11 wrong links blocked, the 3 same-name duplicates joined; rules adopted. E28 (3D veto) parked: no drawer errors left</td></tr>
+</table></div>
+<h3>Where my view and the measurements agree and differ</h3>
+<div class="wrap"><table>
+<tr><th>Point</th><th>My view</th><th>Measurement</th><th></th></tr>
+<tr><td>Is the 4B any good?</td><td>Yes; 93 % of its notes true or partly true</td><td>42 % score; strict judge 11–17 % fully correct</td><td><span class="tag no">largest gap</span> the score grades recipe steps, I grade truth</td></tr>
+<tr><td>4B vs 8B</td><td>Tie (blind)</td><td>37 vs 40 % (tie)</td><td><span class="tag yes">agree</span></td></tr>
+<tr><td>Flash vs the rest</td><td>Clearly first</td><td>41 % (tie with the 8B and 4B)</td><td><span class="tag part">differ</span> 18 clips are few; consistent across my reviews</td></tr>
+<tr><td>Per video</td><td>22_26: 8B &gt; 4B &gt; Flash</td><td>22_26: 4B 47 &gt; Flash 40 &gt; 8B 31 %</td><td><span class="tag no">differ</span> ~30 questions per video are too few to rank by; my clips are the better judge there</td></tr>
+<tr><td>Who updates slowly</td><td>The 8B</td><td>8B change delay 5.7 s vs 3.1 s</td><td><span class="tag yes">agree</span> and E24 found the cause</td></tr>
+<tr><td>Extremes</td><td>Gemma E4B last; Flash first</td><td>Gemma E4B last; Flash first (within noise)</td><td><span class="tag yes">agree</span></td></tr>
+</table></div>
+
+<h3>What my comments say I value</h3>
+<ol>
+<li><b>Updating when something changes</b>: "A was the only one that changed the states"; "better because they say the food correctly and updated".</li>
+<li><b>Not changing when nothing happens</b>: "none changed the description, which was the right answer".</li>
+<li><b>Saying what is true</b>: "is what it says true" was my standard for every label.</li>
+<li><b>Being specific when sure</b>: the container named by its colour; "something orange in the pan" over a wrong name.</li>
+<li><b>Non-recipe actions count, but the main action matters more</b>: the 8B "only one that referenced the refrigerator but didn't talk about the most important part, which was grabbing the tomato".</li>
+</ol>
+<p>Only the first is measured today (change delay). Planned: a score built from these four qualities, checked against my 54 judged lanes.</p>
+
+
+<!-- ============================================================ OPEN -->
+<h2 id="open">5. Open questions and what answers them</h2>
+<div class="wrap"><table>
+<tr><th>Question</th><th>Experiment</th><th>Status</th></tr>
+<tr><td>Does the smallest good model (MiniCPM-V 4.7 1B, a quarter of the 4B) hold on all of dev?</td><td><b>E23 follow-up</b>: no. On all of dev (local reader) 29 % vs 47 % for the 4B.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Can the remaining anchoring errors be removed without an image model?</td><td><b>E21c</b>: my audit found 88 % of links right; every wrong one is a look-alike drawer, container, bottle, bag or plate, and pans / laptops came back under a new id after > 3 min. Fix: things can come back after any gap (not storage); storage things link only with a shared colour or material. Result, checked against my labels: 7 of 11 wrong links blocked (every drawer error), 4 of 78 right links split into a new id; duplicates on dev 97 → 18. Left: 4 carried look-alike containers, which only appearance could separate. Its understanding score waits for the API reset.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Does asking for non-recipe actions (fridge, washing, devices) fix the local models' weakest notes (43–51 % false there)?</td><td><b>E26</b>: one sentence added to the Action prompt. Understanding holds (44 % vs 42 %, 1 pass) and false "yes, it happened" drops 15 → 6 %; the deciding check, whether those notes are more true, waits for the API reset.</td><td><span class="tag yes">superseded by E37a</span> (verb list: non-recipe wrong 35 → 22 %)</td></tr>
+<tr><td>Does calling the model at every key moment help, now that the memory keeps short changes?</td><td><b>E27</b>, offline from the dense notes (validated: they reproduce the real gated run): five times the calls buy about 2 points of change detection above chance and a jumpier memory. Calling at gate moments with the cap stays.</td><td><span class="tag yes">answered offline</span></td></tr>
+<tr><td>Would knowing <i>where</i> things are in 3D fix the look-alike errors?</td><td><b>E28 pilot</b> (CaptainCook4D's HoloLens head pose, no new hardware): wrong links are far apart (gaze points 1.7 m, vs 0.2 m for right links of pans and bowls), but right links of carried things (a milk bottle, a bag) are also 1.3–1.9 m apart. Position identifies <i>fixtures</i> (drawers, cupboards), not things the hands carry; a fixtures-only veto catches both drawer errors on 2 videos. Too few to adopt yet.</td><td><span class="tag part">partly answered</span></td></tr>
+<tr><td>Are joined claims less true on food, claim by claim?</td><td><b>E36b</b>: no. Judged one by one, later claims are true more often than first ones (food wrong 6 vs 35 %, action 7 vs 14 %); the lower entry score was the judge reading long lines harshly.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Can the observer's own token confidence flag false notes?</td><td><b>E32b</b>: no. AUROC 0.45 on actions (rule: flag if ≥ 0.65); the 4B is as sure of its false notes as of its true ones. It found the real food problem: 92 of 111 food notes judged wrong say "none visible", because the prompt asks only about the pan or bowl.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Does asking for any food in view (not only the pan or bowl) make the food line true?</td><td><b>E38</b>: yes. "None visible" 46 → 20 % of food notes, food correct 57 → 77 % (local judge), "what is happening now" questions 34 → 50 %, understanding 46 → 48 %; wrong actions 10 → 13 %, at the limit I set. Adopted.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Can carried look-alikes (bags, bottles, containers) keep their identity?</td><td><b>E35</b>: online re-ID with a per-object crop bank and a hold lock (AMEGO-style [T75]).</td><td><span class="tag pend">designed</span></td></tr>
+<tr><td>Does anchoring make the notes more true? (my idea)</td><td><b>E34</b>: no, the opposite. Without the list of known things the food line is judged correct more often (83 vs 77 %) and understanding is 51 vs 46 %: the list pulls descriptions towards things seen earlier. <b>E34b</b> kept the Thing line but dropped the list: food truth stays at 77 % (so the cost is asking for a Thing at all) and identity falls (71 %, 3 of 11 "different" right, against 90 % and 6 of 11). The list does identity work; K2 v3 stays.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Should K2 record facts like counts, the heat dial, food off the pan?</td><td><b>E17</b>: facts prompt on the winning observer.</td><td><span class="tag pend">scope to decide</span></td></tr>
+<tr><td>Can timing experiments be run without new model runs?</td><td><b>Dense notes</b>: the 4B describes every second once; any schedule is then a selection. Done: 14,050 notes; they reproduce the real gated run and answered E27.</td><td><span class="tag yes">answered</span></td></tr>
+<tr><td>Does one score capture what I value?</td><td><b>Awareness score</b>: updating, stability, truth, specificity, checked against my blind labels.</td><td><span class="tag pend">planned</span></td></tr>
+<tr><td>How fast is K2 on the deployment GPU, and what is the smallest hardware?</td><td><b>H1–H5</b> on the RTX 5090.</td><td><span class="tag pend">needs access</span></td></tr>
+<tr><td>Do the dev results hold on unseen cooks and on my own recordings?</td><td><b>E12</b> test split once; <b>E11</b> my Ray-Ban recordings (local models only).</td><td><span class="tag pend">at the end</span></td></tr>
+<tr><td>Would a second outside dataset rank the models the same?</td><td>Optional: K2 on a few HD-EPIC kitchen videos.</td><td><span class="tag pend">to decide</span></td></tr>
+</table></div>
+
+<p class="sub" style="margin-top:32px">Generated from the experiment log on 2026-11-17. Numbers are dev split only; the test split is untouched.</p>
+</main></body></html>

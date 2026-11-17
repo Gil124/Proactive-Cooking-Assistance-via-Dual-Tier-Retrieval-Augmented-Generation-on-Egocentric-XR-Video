@@ -1,0 +1,138 @@
+# K2 — TODO, Concerns, and Status
+
+Living document. Update it in the same commit as the change it describes.
+Plan: [`../Notes/11-k2-plan.md`](../Notes/11-k2-plan.md) · Eval protocol:
+[`../Notes/12-k2-evaluation.md`](../Notes/12-k2-evaluation.md) · Candidates:
+[`../Notes/13-k2-model-candidates.md`](../Notes/13-k2-model-candidates.md) · Experiments:
+[`EXPERIMENTS.md`](EXPERIMENTS.md) · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+
+Status legend: `[ ]` open · `[~]` partially done · `[x]` done and verified
+
+---
+
+## Weekend plan (2026-11-14 → 11-17, author away; `Notes/21`, `AUTHOR_REVIEW.md` §8)
+
+No API. One GPU job at a time. When nothing promising is left: commit, then Fusion research.
+- [x] **E29** local reader: ρ = 0.77, 73 % code-scored agreement → fails the rule; used as a screen (≥ 8 points = real, 91 % of pairs keep order)
+- [x] local judge vs the 56 labels: exact 33 / 56 (Flash 27), true-vs-wrong 88 % → relative precision judge
+- [~] per-run precision (local judge) for dev21c/_cl, dev24g/_cl, E33, E37 (`queue_weekend6.sh`) → F1, F0.5
+- [x] **E30** identity: no items 0–17 %, dev21n 51 %, dev21c 74 % balanced accuracy (partly by construction)
+- [~] **E31** recall done (memory names verb + food for ~26 % of steps; merging loses a third); precision: local judge queued
+- [x] **E36** claims memory adopted: recall 26 → 33 %, understanding 43 → 50 % (dev21c), action wrong 25 → 22 %
+- [x] **E37a** verb list adopted (lift +26, wrong 25 → 17 %); E37c not adopted (recipe prior, worse off-recipe)
+- [x] **E37d** 2×2 grid: not adopted (action wrong 15 → 11 % but recall lift +26 → +16; loses brief add / heat / crack)
+- [x] **E33** runs done: recall lift none +16 / own +24 / 60 +24 / 114 +18; understanding 43 / 45 / 51 / 45 % (only 60 at the screen line); anchoring unchanged; food precision 66 → 59–63 % → not adopted
+- [x] **E32a** self-consistency filter: wrong 22 / 21 / 23 % (judge noise) → not adopted
+- [x] **K2 v2 together** (dev37a_cl1 / _cl2): understanding 46 / 45 %, action wrong 10 / 11 %, identity 84 %; support stays 1
+- [x] **E36b** (later claims truer: food wrong 6 vs 35 %; claims kept) judge each claim of a joined entry on its own (split on " / then: ", the entry's 3 frames; `queue_weekend11.sh`): is the claims memory a precision loss on food? (found by K2 v2 judge: action wrong 17 → 10 %, food correct 65 → 57 %)
+- [x] **E32b** token confidence: AUROC 0.45 action, no flag; replication = word for word (observer deterministic)
+- [x] **E38** food line not limited to pan / bowl: adopted (food correct 57 → 77 %, now 34 → 50 %)
+- [x] **E38b** pointer stripped from the food line: no measurable change (food 77 %, understanding 46 %); kept
+- [ ] **E32** other false-positive filters: k-of-n (offline, dense01), token confidence, SigLIP noun check, second look
+- [ ] E33 SigLIP per-frame shortlist arm (only if a list is wanted for deployment)
+- [x] **E34** anchoring costs food truth (83 vs 77 % without; understanding 51 vs 46 %)
+- [x] **E30b** identity scored by code from the items track (validated: audited run 0 / 11 different); E38 not worse (90 vs 77 %)
+- [x] **E34b** Thing line without the menu: not adopted (food 77 %, as with the menu; identity 71 %, 3 / 11 different); the food cost is the Thing line, the menu does identity work
+- [x] **E34c** split observer: understanding 50 vs 46 % (+4, under the bar): not adopted; deployment option (food 83 %, identity 90 % at 2 calls per frame)
+- [ ] **E35** online re-ID: exemplar bank + hold lock (AMEGO-style): parked 2026-11-17, only 11 "different" questions to judge it and 4 wrong links left (E21c); revisit if Fusion needs carried-object identity
+- [x] Score dev21c, dev23f, dev26 with the local reader (screen only, E29): dev21c 43 %, dev23f (MiniCPM 1B) 29 % → out; dev26 39 % vs dev06b 40 % (tie); E26 note truth queued (`queue_weekend7.sh`)
+- [~] Then: commit; Fusion research (K1 + K2 in theory, before deployment) — started 2026-11-17, `Notes/22-fusion-research.md`
+
+## A. Now
+
+- [x] **E04**: scored (`results/runs/devall01/`); review videos rendered.
+- [x] **E06** VLM at key moments vs clock: done. Gate forwards capped at 0.25/s (arm B) best;
+      no cap (C) no better at 2.2 × calls. Qwen3.5 4B MLX 44 %.
+- [x] **dev08f**: Qwen3.5 4B MLX + gate + `entities`: 35 % < 44 % default. Entities not
+      adopted for the 4B.
+- [~] **E08** understanding evaluation: result 1 done (`devall01`, 12 VLMs incl. Gemini 3.1
+      Pro, 2026-11-12; `EXPERIMENTS.md`). Result 2 done: `entities` better on what for 9B/27B,
+      worse on when, and worse overall on the 4B (dev08f). Next: timing fix (per-call times
+      inside segments; per-item change marker), tested on the 4B default format.
+- [x] Error layer per category (2026-11-12): technique / preparation ~10 %, measurement 2 %,
+      temperature 0 %. K2 should write counts, amounts, heat settings as facts.
+- [x] Gemini 3.1 Pro: all 14 dev videos, merged into `devall01` (2026-11-12).
+- [x] **E08 run 4** (`calls` log): timing better (median 29 → 13 s), false yes worse, overall
+      unchanged. Memory should keep evidence times + changed text only.
+- [~] **E13–E17**: E13 / E14 / E14c done 2026-11-12, no improvement (36 / 39 / 39 % vs 42 %).
+      E16 (onset refinement) deprioritised: timing is not the limit. Next E17 facts prompt.
+- [x] Author labelled 56 E20 notes (91 % agreement true-ish; judge too strict) and ranked 16_17 (4B > 2B > Gemma E4B)
+- [ ] E20 judge re-prompt to the author's standard, then standing metric; note truth per model (2B: tests the author's "more errors")
+- [x] Outside benchmarks referenced and compared pair by pair (`Notes/18`)
+- [x] Fill `Notes/18` Qwen3-VL 2B / 4B / 8B row (E23: partly agrees)
+- [ ] Author decision: run K2 on a small HD-EPIC set (`Notes/18`, next step)?
+- [ ] Change delay into `k2 eval` reports (now ad hoc; in `AUTHOR_REVIEW.md`)
+- [x] **E21 anchored memory**: arm B (`dev21n`, names-only menu) adopted provisionally, 46 % vs 42 %
+- [x] **Author**: E21 audit (88 % same; storage things are the errors)
+- [x] E21c `dev21c`: duplicates 97 → 18, wrong audited links 11 → 4; `anchor_names2` adopted (provisional)
+- [ ] E21 + E24: read `dev21c` (3 s rule built in) after the API reset
+- [x] E27 offline from dense notes: no gain from more calls (reading dropped unless wanted)
+- [x] CaptainCook4D HoloLens pose: 11 / 14 dev videos; E28 pilot: position helps fixtures only
+- [-] E28 fixtures-only veto: parked, E21c left no drawer errors on the audited videos
+- [ ] **Author (optional)**: audit `dev21c` revive joins (results/runs/dev21c/anchor/review.html)
+- [ ] Remaining anchoring errors (carried look-alike containers): appearance re-ID only if Fusion needs it
+- [x] **dense01** (4B every second) done; sanity vs dev06b in `results/schedule_explore.md`
+- [-] **E22 dropped** (2026-11-12, author: leave experiments that don't make sense now): the 8B ties the 4B blind, is heavier, and its slowness was the memory rule (E24)
+- [x] **E23 light challengers** screen: none beats the 4B; MiniCPM-V 1B promoted (`dev23f`, GPU queued; read after the API reset)
+- [x] E18 closed: E18g 38 %, E18s 45 % (within noise of 42 %); not adopted
+- [x] Author blind moment review `devall01/focus` (18 clips): Flash 1.39 > 8B 1.89 ≈ 4B 1.94 (`AUTHOR_REVIEW.md`)
+- [x] **Author: blind page old vs new memory rule** (done: 3 s rule wins 15 / 18) `results/runs/dev24cmp/rules/moments.html` (18 clips, A/B)
+- [x] **E24 memory rule**: gated 3-pass 45 vs 42 %, timing better on all counts → merge < 3 s adopted provisionally
+- [x] (old) **E24 memory rule** (done, 3 s adopted) (pre-registered): rebuild `devall01` memory with shorter flicker merge / previous-note cosine; CPU + reader only, can run beside the GPU queue
+- [ ] Blind moment page MiniCPM-V 1B vs 4B vs 8B if `dev23f` holds within 5 points (after the API reset)
+- [ ] Read `dev26` with 2 more passes and run E20b note truth on it after the API reset (1 pass tonight)
+- [x] **E15e run 2 (1 fps), E19**: done (EUPE decided; E19 in results/e19_cpu_cost.md) (`scripts/queue_fixes_e15e_e18.sh`)
+- [ ] **E09** encoder track + VLM at events vs VLM alone (understanding layers); LaViLa
+      narrator as a candidate (`Notes/13` N).
+- [ ] **E07 / E08 by hand**: author ranks models on `results/runs/devall01/understanding/`.
+
+## B. Author steps
+
+- [x] **Approve the E15e / E18 / E19 queue** (approved 2026-11-12, queue launched) (`scripts/queue_after_e14.sh`): it installs the
+      `light` extra and runs third-party model code (C-RADIOv4 `trust_remote_code`, EUPE and
+      V-JEPA 2.1 via torch.hub / git clone from Meta's repos). Blocked by the permission check.
+
+- [ ] **5090 access** (SSH host or login). Needed for Q3 latency, DART, VidOSC, Gemma 4 E4B
+      in bf16 / bitsandbytes 4-bit.
+- [ ] **Egg-state annotation** (Fusion phase, not K2): for Fusion's state rules and the
+      Fusion-side probes.
+- [ ] **Own Ray-Ban recordings** (plain scrambled eggs, deliberate burning, `t*`).
+- [ ] Review `Notes/14-k2-dataset-choice.md` (thesis text) and the `04` revisions.
+
+## C. To build
+
+- [ ] Fetch CaptainCook4D `error_annotations.json` in `k2 fetch`; score "events that matter"
+      (visually checkable categories) as detection (`Notes/15`).
+- [ ] Memory-question layer: templated questions from gold, answered from K2 memory only,
+      with time tolerance and validity windows (`Notes/15`, ProactEgoMem / EGOSTREAM style).
+- [ ] Review K2 memory's segmentation rule (boundaries only modestly above chance, E04).
+
+- [ ] Adapters: DART (CUDA/TensorRT), VidOSC (CUDA).
+- [ ] Fusion-side probes (CLIP ⊕ DINOv2, SigLIP 2) once egg-state gold exists on dev.
+- [ ] VLM scheduling on the gate's event-driven forwards (E06).
+- [ ] Gated-replay option in `k2 eval` (E05).
+- [ ] Annotation tool for egg state (`k2 annotate`), same format as `segments.csv`.
+
+## D. Known limitations (state in the dissertation)
+
+- Mac and OpenRouter runs give result quality only; latency comes from the 5090 (Notes/12).
+- OpenRouter providers may serve a model at an unstated precision; provider recorded per call.
+- Step starts stand in for key moments until egg-state transitions are annotated.
+- Dev runs at 4 fps (Mac speed); the PIC capture rate is ~8 fps.
+- CaptainCook4D: Indian-style scrambled eggs and a folded omelette, head-mounted GoPro, few
+  burnt eggs (Notes/14 Limitations).
+- Fusion alignment is a stand-in (text similarity / CLIP text); Fusion proper is its own phase.
+
+## E. Open questions
+
+- VLM call budget at key moments: event-driven only, or with a slower heartbeat?
+- Does the settle gate hold on the Ray-Ban glasses (different head motion than a GoPro mount)?
+
+## F. Done and verified
+
+- [x] Evaluation spec (`Notes/12`), candidates (`Notes/13`), dataset choice (`Notes/14`).
+- [x] CaptainCook4D egg recordings fetched (33), steps mapped, splits frozen by cook.
+- [x] Benchmark: fetch, run, post (K2 memory + Fusion alignment), merge, render, eval,
+      review, gate-eval. **15/15 tests pass.**
+- [x] K2 / Fusion boundary implemented (E02).
+- [x] Gate decision on dev (E03).

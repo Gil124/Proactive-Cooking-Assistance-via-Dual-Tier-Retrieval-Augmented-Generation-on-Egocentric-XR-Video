@@ -1,0 +1,525 @@
+{
+ "moments": {
+  "22_137@7.6": {
+   "t0": 4.6,
+   "t1": 19.6,
+   "lanes": {
+    "qwen35_4b_mlx4": {
+     "action": [
+      [
+       0.0,
+       16.0,
+       "The person is using their right hand to click the mouse."
+      ],
+      [
+       16.0,
+       32.0,
+       "The person is holding and examining a small object."
+      ]
+     ],
+     "food": [
+      [
+       0.0,
+       76.8,
+       "none visible"
+      ]
+     ]
+    },
+    "gemini_flash_ceiling": {
+     "action": [
+      [
+       0.0,
+       12.0,
+       "using the laptop trackpad with their hand"
+      ],
+      [
+       12.0,
+       20.0,
+       "searching through utensils in a bowl"
+      ]
+     ],
+     "food": [
+      [
+       0.0,
+       279.8,
+       "none visible"
+      ]
+     ]
+    },
+    "qwen3vl_8b_or": {
+     "action": [
+      [
+       0.0,
+       24.0,
+       "typing on laptop with one hand"
+      ]
+     ],
+     "food": [
+      [
+       0.0,
+       463.0,
+       "none visible"
+      ]
+     ]
+    }
+   }
+  },
+  "22_137@559.5": {
+   "t0": 556.5,
+   "t1": 571.5,
+   "lanes": {
+    "qwen3vl_8b_or": {
+     "action": [
+      [
+       544.3,
+       556.5,
+       "reaching for eggs in fridge door"
+      ],
+      [
+       556.5,
+       568.8,
+       "holding egg, stirring with wooden spoon."
+      ],
+      [
+       568.8,
+       580.8,
+       "holding pan handle, adjusting stove knob."
+      ]
+     ],
+     "food": [
+      [
+       507.8,
+       556.5,
+       "none visible"
+      ],
+      [
+       556.5,
+       580.8,
+       "two orange eggs sizzling in oil, slightly set edges."
+      ]
+     ]
+    },
+    "qwen35_4b_mlx4": {
+     "action": [
+      [
+       540.3,
+       560.5,
+       "holding an egg carton and reaching for something."
+      ],
+      [
+       560.5,
+       597.0,
+       "Holding a pan handle and stirring with a utensil."
+      ]
+     ],
+     "food": [
+      [
+       552.5,
+       589.0,
+       "Two raw eggs in a pan."
+      ]
+     ]
+    },
+    "gemini_flash_ceiling": {
+     "action": [
+      [
+       552.5,
+       560.5,
+       "Holding and cracking an egg."
+      ],
+      [
+       560.5,
+       589.0,
+       "Holding the pan handle while holding a utensil."
+      ]
+     ],
+     "food": [
+      [
+       528.0,
+       556.5,
+       "none visible"
+      ],
+      [
+       556.5,
+       589.0,
+       "Two whole orange cherry tomatoes frying in oil in the skillet."
+      ]
+     ]
+    }
+   }
+  },
+  "22_26@387.0": {
+   "t0": 384.0,
+   "t1": 399.0,
+   "lanes": {
+    "qwen3vl_8b_or": {
+     "action": [
+      [
+       362.0,
+       402.8,
+       "holding pan handle, preparing to stir."
+      ]
+     ],
+     "food": [
+      [
+       382.3,
+       390.5,
+       "diced red/orange veggies, sizzling in oil, slightly charred."
+      ],
+      [
+       390.5,
+       431.0,
+       "none visible"
+      ]
+     ]
+    },
+    "gemini_flash_ceiling": {
+     "action": [
+      [
+       382.3,
+       394.5,
+       "Touching a knife handle and holding a plate."
+      ],
+      [
+       394.5,
+       410.8,
+       "Emptying cooked bacon from pan onto a plate."
+      ]
+     ],
+     "food": [
+      [
+       382.3,
+       431.0,
+       "Raw egg with chopped cilantro in bowl; chopped bacon frying in pan."
+      ]
+     ]
+    },
+    "qwen35_4b_mlx4": {
+     "action": [
+      [
+       362.0,
+       386.5,
+       "Holding the pan handle with one hand, while the other hand rests near the cutting board."
+      ],
+      [
+       386.5,
+       410.8,
+       "Holding a plate and stirring a bowl."
+      ]
+     ],
+     "food": [
+      [
+       374.3,
+       390.5,
+       "none visible."
+      ],
+      [
+       390.5,
+       402.8,
+       "yellow eggs in a bowl, looking soft and cooked."
+      ]
+     ]
+    }
+   }
+  },
+  "16_44@182.4": {
+   "t0": 179.4,
+   "t1": 194.4,
+   "lanes": {
+    "qwen35_4b_mlx4": {
+     "action": [
+      [
+       175.3,
+       187.5,
+       "The person is resting their hands on the stove and cutting board."
+      ],
+      [
+       187.5,
+       244.8,
+       "holding a tomato."
+      ]
+     ],
+     "food": [
+      [
+       110.3,
+       216.0,
+       "none visible."
+      ]
+     ]
+    },
+    "gemini_flash_ceiling": {
+     "action": [
+      [
+       142.0,
+       187.5,
+       "Peeling a garlic clove over a trash can."
+      ],
+      [
+       187.5,
+       257.0,
+       "holding a tomato in hand"
+      ]
+     ],
+     "food": [
+      [
+       114.3,
+       421.0,
+       "none visible"
+      ]
+     ]
+    },
+    "qwen3vl_8b_or": {
+     "action": [
+      [
+       154.0,
+       183.3,
+       "Tearing wrapper over trash can rim"
+      ],
+      [
+       183.3,
+       195.5,
+       "reaching for item in refrigerator"
+      ]
+     ],
+     "food": [
+      [
+       0.0,
+       653.0,
+       "none visible"
+      ]
+     ]
+    }
+   }
+  },
+  "22_26@319.7": {
+   "t0": 316.7,
+   "t1": 331.7,
+   "lanes": {
+    "qwen3vl_8b_or": {
+     "action": [
+      [
+       313.3,
+       341.8,
+       "holding pan handle over stove"
+      ]
+     ],
+     "food": [
+      [
+       0.0,
+       341.8,
+       "none visible"
+      ]
+     ]
+    },
+    "gemini_flash_ceiling": {
+     "action": [
+      [
+       313.3,
+       337.8,
+       "holding the handle of the small frying pan"
+      ]
+     ],
+     "food": [
+      [
+       275.8,
+       362.0,
+       "Raw egg yolk, whites, and chopped green onions in a bowl."
+      ]
+     ]
+    },
+    "qwen35_4b_mlx4": {
+     "action": [
+      [
+       313.3,
+       333.5,
+       "Holding a frying pan on the stove."
+      ]
+     ],
+     "food": [
+      [
+       275.8,
+       333.5,
+       "A raw egg with chopped green herbs in a white bowl."
+      ]
+     ]
+    }
+   }
+  },
+  "16_44@914.5": {
+   "t0": 911.5,
+   "t1": 926.5,
+   "lanes": {
+    "qwen3vl_8b_or": {
+     "action": [
+      [
+       807.3,
+       913.8,
+       "stirring onions with wooden spoon."
+      ],
+      [
+       913.8,
+       922.0,
+       "holding fork, picking up tomato slice."
+      ],
+      [
+       922.0,
+       952.5,
+       "stirring food with wooden spoon."
+      ]
+     ],
+     "food": [
+      [
+       807.3,
+       934.0,
+       "chopped purple onions sizzling in oil."
+      ]
+     ]
+    },
+    "gemini_flash_ceiling": {
+     "action": [
+      [
+       905.8,
+       918.0,
+       "Pouring beaten egg from a bowl into skillet."
+      ],
+      [
+       918.0,
+       926.0,
+       "Hovering hands over the cutting board and pan."
+      ],
+      [
+       926.0,
+       942.3,
+       "Stirring eggs and onions with a spatula."
+      ]
+     ],
+     "food": [
+      [
+       852.0,
+       930.0,
+       "Diced purple red onions and aromatics frying in oil."
+      ]
+     ]
+    },
+    "qwen35_4b_mlx4": {
+     "action": [
+      [
+       901.8,
+       913.8,
+       "Holding a knife and cutting a tomato."
+      ],
+      [
+       913.8,
+       926.0,
+       "holding a fork over a cutting board."
+      ],
+      [
+       926.0,
+       947.8,
+       "stirring eggs with a spatula."
+      ]
+     ],
+     "food": [
+      [
+       782.8,
+       934.0,
+       "Chopped red onions in a pan, looking raw and moist."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "raw22137": {
+  "qwen3vl_8b_or": [
+   [
+    0.0,
+    "typing on laptop with one hand"
+   ],
+   [
+    4.0,
+    "stirring contents in the pan"
+   ],
+   [
+    8.0,
+    "reaching for utensils or ingredients"
+   ],
+   [
+    12.0,
+    "mixing ingredients in a bowl"
+   ],
+   [
+    16.0,
+    "sorting colorful measuring spoons"
+   ],
+   [
+    20.0,
+    "Assembling a colorful baby food puree."
+   ],
+   [
+    24.0,
+    "holding green measuring spoon"
+   ]
+  ],
+  "qwen35_4b_mlx4": [
+   [
+    0.0,
+    "The person is using their right hand to click the mouse."
+   ],
+   [
+    4.0,
+    "stirring something in a pan."
+   ],
+   [
+    8.0,
+    "The person is reaching for a container."
+   ],
+   [
+    12.0,
+    "mixing ingredients in a bowl."
+   ],
+   [
+    16.0,
+    "The person is holding and examining a small object."
+   ],
+   [
+    20.0,
+    "The person is holding and examining a small green object."
+   ],
+   [
+    24.0,
+    "The person is holding and examining a green plastic spoon."
+   ]
+  ],
+  "gemini_flash_ceiling": [
+   [
+    0.0,
+    "using the laptop trackpad with their hand"
+   ],
+   [
+    4.0,
+    "hands are not visible"
+   ],
+   [
+    8.0,
+    "reaching towards items on the kitchen counter"
+   ],
+   [
+    12.0,
+    "searching through utensils in a bowl"
+   ],
+   [
+    16.0,
+    "holding and sorting plastic measuring spoons"
+   ],
+   [
+    20.0,
+    "detaching or adjusting plastic measuring spoons"
+   ],
+   [
+    24.0,
+    "holding and adjusting plastic measuring spoons"
+   ]
+  ]
+ }
+}

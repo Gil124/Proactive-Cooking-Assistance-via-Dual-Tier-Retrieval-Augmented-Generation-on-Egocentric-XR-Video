@@ -1,0 +1,383 @@
+{
+ "run": "devall01",
+ "sub": "focus",
+ "moments": [
+  {
+   "id": "22_137@7.6",
+   "video": "22_137",
+   "t": 7.6,
+   "kind": "key",
+   "order": [
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling",
+    "qwen3vl_8b_or"
+   ]
+  },
+  {
+   "id": "22_137@168.9",
+   "video": "22_137",
+   "t": 168.9,
+   "kind": "random",
+   "order": [
+    "gemini_flash_ceiling",
+    "qwen35_4b_mlx4",
+    "qwen3vl_8b_or"
+   ]
+  },
+  {
+   "id": "22_137@245.8",
+   "video": "22_137",
+   "t": 245.8,
+   "kind": "random",
+   "order": [
+    "qwen3vl_8b_or",
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling"
+   ]
+  },
+  {
+   "id": "22_137@392.3",
+   "video": "22_137",
+   "t": 392.3,
+   "kind": "key",
+   "order": [
+    "gemini_flash_ceiling",
+    "qwen35_4b_mlx4",
+    "qwen3vl_8b_or"
+   ]
+  },
+  {
+   "id": "22_137@529.4",
+   "video": "22_137",
+   "t": 529.4,
+   "kind": "key",
+   "order": [
+    "gemini_flash_ceiling",
+    "qwen3vl_8b_or",
+    "qwen35_4b_mlx4"
+   ]
+  },
+  {
+   "id": "22_137@559.5",
+   "video": "22_137",
+   "t": 559.5,
+   "kind": "random",
+   "order": [
+    "qwen3vl_8b_or",
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling"
+   ]
+  },
+  {
+   "id": "16_44@38.2",
+   "video": "16_44",
+   "t": 38.2,
+   "kind": "random",
+   "order": [
+    "gemini_flash_ceiling",
+    "qwen3vl_8b_or",
+    "qwen35_4b_mlx4"
+   ]
+  },
+  {
+   "id": "16_44@182.4",
+   "video": "16_44",
+   "t": 182.4,
+   "kind": "key",
+   "order": [
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling",
+    "qwen3vl_8b_or"
+   ]
+  },
+  {
+   "id": "16_44@382.0",
+   "video": "16_44",
+   "t": 382,
+   "kind": "key",
+   "order": [
+    "qwen3vl_8b_or",
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling"
+   ]
+  },
+  {
+   "id": "16_44@695.1",
+   "video": "16_44",
+   "t": 695.1,
+   "kind": "random",
+   "order": [
+    "qwen35_4b_mlx4",
+    "qwen3vl_8b_or",
+    "gemini_flash_ceiling"
+   ]
+  },
+  {
+   "id": "16_44@903.1",
+   "video": "16_44",
+   "t": 903.1,
+   "kind": "key",
+   "order": [
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling",
+    "qwen3vl_8b_or"
+   ]
+  },
+  {
+   "id": "16_44@914.5",
+   "video": "16_44",
+   "t": 914.5,
+   "kind": "random",
+   "order": [
+    "qwen3vl_8b_or",
+    "gemini_flash_ceiling",
+    "qwen35_4b_mlx4"
+   ]
+  },
+  {
+   "id": "22_26@34.9",
+   "video": "22_26",
+   "t": 34.9,
+   "kind": "key",
+   "order": [
+    "gemini_flash_ceiling",
+    "qwen35_4b_mlx4",
+    "qwen3vl_8b_or"
+   ]
+  },
+  {
+   "id": "22_26@130.0",
+   "video": "22_26",
+   "t": 130,
+   "kind": "random",
+   "order": [
+    "qwen35_4b_mlx4",
+    "qwen3vl_8b_or",
+    "gemini_flash_ceiling"
+   ]
+  },
+  {
+   "id": "22_26@274.5",
+   "video": "22_26",
+   "t": 274.5,
+   "kind": "key",
+   "order": [
+    "qwen3vl_8b_or",
+    "qwen35_4b_mlx4",
+    "gemini_flash_ceiling"
+   ]
+  },
+  {
+   "id": "22_26@319.7",
+   "video": "22_26",
+   "t": 319.7,
+   "kind": "random",
+   "order": [
+    "qwen3vl_8b_or",
+    "gemini_flash_ceiling",
+    "qwen35_4b_mlx4"
+   ]
+  },
+  {
+   "id": "22_26@387.0",
+   "video": "22_26",
+   "t": 387,
+   "kind": "key",
+   "order": [
+    "qwen3vl_8b_or",
+    "gemini_flash_ceiling",
+    "qwen35_4b_mlx4"
+   ]
+  },
+  {
+   "id": "22_26@493.8",
+   "video": "22_26",
+   "t": 493.8,
+   "kind": "random",
+   "order": [
+    "qwen35_4b_mlx4",
+    "qwen3vl_8b_or",
+    "gemini_flash_ceiling"
+   ]
+  }
+ ],
+ "labels": {
+  "22_137@7.6": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen35_4b_mlx4": "2",
+    "qwen3vl_8b_or": "3"
+   },
+   "wrong": {},
+   "note": "C was really accurate on describing the first moment but then it didn't change the description when the person was doing something comely different."
+  },
+  "22_137@168.9": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen35_4b_mlx4": "2",
+    "qwen3vl_8b_or": "2"
+   },
+   "wrong": {},
+   "note": "B and C tied here, A was the only one that changed the sates"
+  },
+  "22_137@245.8": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "2",
+    "qwen35_4b_mlx4": "3"
+   },
+   "wrong": {},
+   "note": "C more specific in its description all on the same page and somewhat correct, although even for me it was difficult to understand it was a seasoning container. B is the only one that didn't refer about the container the person was holding by its color"
+  },
+  "22_137@392.3": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "2",
+    "qwen35_4b_mlx4": "3"
+   },
+   "wrong": {
+    "qwen35_4b_mlx4": true
+   },
+   "note": "user was just holding the pan and moving it no stirring was done it did lightly astute it though"
+  },
+  "22_137@529.4": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen35_4b_mlx4": "2",
+    "qwen3vl_8b_or": "3"
+   },
+   "wrong": {
+    "qwen3vl_8b_or": true
+   },
+   "note": "A is on spot that's literally it"
+  },
+  "22_137@559.5": {
+   "rank": {
+    "qwen35_4b_mlx4": "2",
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "2"
+   },
+   "wrong": {
+    "qwen3vl_8b_or": true,
+    "qwen35_4b_mlx4": true
+   },
+   "note": "a and b confuse the cherry tomatoes with eggs"
+  },
+  "16_44@38.2": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "2",
+    "qwen35_4b_mlx4": "3"
+   },
+   "wrong": {},
+   "note": "C didn't understand what was the utensil"
+  },
+  "16_44@182.4": {
+   "rank": {
+    "qwen3vl_8b_or": "3",
+    "qwen35_4b_mlx4": "1",
+    "gemini_flash_ceiling": "2"
+   },
+   "wrong": {},
+   "note": "C only one that referenced the refrigerator but dint talk about the most important part, which was grabbing the tomato"
+  },
+  "16_44@382.0": {
+   "rank": {
+    "qwen3vl_8b_or": "1",
+    "qwen35_4b_mlx4": "1",
+    "gemini_flash_ceiling": "1"
+   },
+   "wrong": {},
+   "note": "all correct but A slightly off because of saying drawer although it did seem the user was doing that"
+  },
+  "16_44@695.1": {
+   "rank": {
+    "qwen35_4b_mlx4": "1",
+    "qwen3vl_8b_or": "1",
+    "gemini_flash_ceiling": "2"
+   },
+   "wrong": {},
+   "note": "A and B better because they say the food correctly and updated"
+  },
+  "16_44@903.1": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "3",
+    "qwen35_4b_mlx4": "2"
+   },
+   "wrong": {
+    "qwen35_4b_mlx4": true,
+    "qwen3vl_8b_or": true
+   },
+   "note": "I understand why errors because out does. seem that way but its not guessing it right, b did and c guessed wrong"
+  },
+  "16_44@914.5": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "2",
+    "qwen35_4b_mlx4": "3"
+   },
+   "wrong": {},
+   "note": "the user does rest the hand and hover it over a from but he is not holding it only B detected this detail, and also only bed noticed it was actually eggs being stirred too"
+  },
+  "22_26@34.9": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen35_4b_mlx4": "2",
+    "qwen3vl_8b_or": "2"
+   },
+   "wrong": {},
+   "note": "A wa the fastest to say what the user was saying and guess correctly the herb"
+  },
+  "22_26@130.0": {
+   "rank": {
+    "gemini_flash_ceiling": "3",
+    "qwen3vl_8b_or": "2",
+    "qwen35_4b_mlx4": "1"
+   },
+   "wrong": {
+    "gemini_flash_ceiling": true
+   },
+   "note": "Only A has said correctly what the user was doing which was slicing the tomato and green herbs on a cutting board"
+  },
+  "22_26@274.5": {
+   "rank": {
+    "qwen3vl_8b_or": "1",
+    "gemini_flash_ceiling": "2",
+    "qwen35_4b_mlx4": "2"
+   },
+   "wrong": {},
+   "note": "A detected wha the user was doing which is most important but also it didn't detect eh food that was on the counter because it was nt ion the pan/pot which was the focus here, I don't know if that's good or bad."
+  },
+  "22_26@319.7": {
+   "rank": {
+    "qwen3vl_8b_or": "1",
+    "gemini_flash_ceiling": "1",
+    "qwen35_4b_mlx4": "1"
+   },
+   "wrong": {},
+   "note": "nothing happened in this clip, and none changed the description which was the right answer"
+  },
+  "22_26@387.0": {
+   "rank": {
+    "qwen3vl_8b_or": "1",
+    "qwen35_4b_mlx4": "2",
+    "gemini_flash_ceiling": "3"
+   },
+   "wrong": {
+    "gemini_flash_ceiling": true,
+    "qwen35_4b_mlx4": true
+   },
+   "note": "A is the most accurate one it just fail to detect the orange thing is actually tomato, the others don't even go as far as detecting there's something orange in the pan"
+  },
+  "22_26@493.8": {
+   "rank": {
+    "gemini_flash_ceiling": "1",
+    "qwen3vl_8b_or": "1",
+    "qwen35_4b_mlx4": "2"
+   },
+   "wrong": {},
+   "note": "it is just stirring with a poon which is correct for all although A did not say it was a spoon although it wasn't even needed"
+  }
+ }
+}

@@ -1,0 +1,444 @@
+# Changelog
+
+All notable changes to the K2 benchmark (live perception and state buffer) are documented
+here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). K1's changelog
+is [`../CHANGELOG.md`](../CHANGELOG.md). Experiments and their results are in
+[`EXPERIMENTS.md`](EXPERIMENTS.md); this file records changes to code, configuration and
+decisions.
+
+---
+
+## [Unreleased]
+
+### Decided — E34c not adopted (option), E35 parked; K2 experiments closed for now, 2026-11-17
+
+- E34c understanding 50 vs 46 % (+4 < 5): K2 v3 stays on the Mac; the split observer is the deployment option
+  (food 83 %, identity 90 %, twice the calls).
+- E35 parked (11 test questions, 4 wrong links); no promising K2 experiment left → commit, Fusion research.
+
+### Added — E34c split observer (offline), 2026-11-17
+
+- `scripts/e34c_split_observer.py`: dev34 notes + dev38_clean items → `dev34c`; `scripts/queue_weekend17.sh`.
+
+### Decided — E34b not adopted, 2026-11-17
+
+- `thing_nomenu` (Thing line, no menu, code matcher): food correct 77 % (same as with the menu,
+  83 % with no Thing line), recall lift +27, E30b identity 71 % and 3 / 11 "different" (K2 v3: 90 %,
+  6 / 11). The food cost comes from the Thing line; the menu does identity work. K2 v3 stays.
+
+### Measured — E34, E30b; queued E34b, 2026-11-17
+
+- E34: without anchoring, food correct 83 vs 77 %, action wrong 12 vs 15 %, understanding 51 vs
+  46 %; the menu pulls food notes towards known things.
+- E30b `scripts/e30b_identity_code.py`: identity from item ids by code; the reader-scored drop
+  (84 → 46 %) was the reader; by code E38 is not worse (90 vs 77 %), coverage fell with E37a.
+- E34b `thing_nomenu` (Thing line, no menu, code matcher); `scripts/queue_weekend16.sh`.
+
+### Decided — E37d not adopted, 2026-11-16
+
+- 2×2 grid of t−3…t: action wrong 15 → 11 %, "holding" 27 → 18 %, but recall lift +26 → +16
+  (add 74 → 61, heat 13 → 0 steps named): the grid favours ongoing motion and loses brief actions.
+
+### Added — E34 no-anchor arm, 2026-11-16
+
+- `food_noanchor` variant (no menu, no Thing line); `scripts/queue_weekend15.sh` runs `dev34`, scores,
+  identity for dev21c / dev38_clean / dev34.
+
+### Added — E37d grid observer, 2026-11-16
+
+- `grid4` variant: frames at t−3, t−2, t−1, t tiled 2×2 into one image (`vlm._tile`,
+  `bench._with_history`), IG-VLM style [T83]; `scripts/queue_weekend14.sh` (smoke, run, scores).
+- E38b: pointer strip changes nothing measurable (lift +26, understanding 46 vs 48 %, food
+  correct 77 % both); kept for cleaner memory text.
+
+### Decided — E38 adopted (observer `food_any`), 2026-11-16
+
+- Food line asks for the food the hands work with, not only the pan or bowl: "none visible"
+  46 → 20 %, food correct (local judge) 57 → 77 %, now 34 → 50 %, understanding 46 → 48 %,
+  action wrong 10 → 13 % (at the rule's limit), recall lift +28 → +26.
+- `memory._clean` strips a registry pointer ("= 3") copied into the food line (28 % of lines);
+  `dev38_clean` re-scored by `scripts/queue_weekend13.sh` (E38b).
+
+### Decided — E36b: claims memory kept, 2026-11-16
+
+- Each claim judged alone: later claims are true more often than first ones (food wrong 6 vs 35 %,
+  action 7 vs 14 %); claim-level food truth 76 %. The entry-level drop was the judge on long lines.
+- Local reader deterministic: `dev32b` understanding identical to `dev37a_cl1`.
+
+### Decided — E32b not adopted; E38 queued, 2026-11-16
+
+- Token confidence does not flag false notes: action AUROC 0.45 (rule ≥ 0.65); food 0.26, an
+  artefact of "none visible" (92 of 111 food notes judged wrong).
+- Cause: the food line asks only about the pan or bowl. New variant `food_any` in
+  `config/k2_observe.yaml`; `scripts/queue_weekend12.sh` runs `dev38` + recall, judge, understanding.
+
+### Changed — report, 2026-11-16
+
+- `results/report/index.html` + PDF (18 pages): weekend bottom line (K2 v2), three answered
+  questions (local scoring E29, precision vs recall E31/E37a, item lists E33), an E29–E37 card,
+  open questions (E23 / E26 closed; E36b, E32b, E35 added). Sources T65–T87.
+- E32b smoke passed (confidence logged); full `dev32b` run started 12:14.
+- `dev32b` = `dev37a` word for word (2,759 / 2,759 calls): the observer is deterministic at
+  temperature 0; observer run-to-run noise is zero on one machine.
+
+### Measured — K2 v2 understanding, 2026-11-16
+
+- `dev37a_cl1` (verb list + claims memory), local reader: 46 % (dev37a 47 %, dev21c_cl 50 %);
+  within noise. Local judge: action wrong 17 → 10 %, food correct 65 → 57 % (one verdict per joined
+  entry; per-claim judging E36b added to TODO). `_cl2` (support 2): 45 %, action wrong 11 %, food 61 %, no different: support stays 1.
+  Identity (E30): dev37a_cl1 84 % balanced vs dev21c 74 % (11 "different" items: not worse).
+
+### Added — E32b, 2026-11-16
+- `vlm.py`: `K2_CONF=1` logs per-line token confidence (MLX, `obs.measures`); `scripts/e32b_confidence.py`,
+  `scripts/queue_weekend9.sh` (K2 v2 eval), `scripts/queue_weekend10.sh` (dev32b).
+
+### Decided — E32a, 2026-11-16
+- Self-consistency filter on claims not adopted (judge "wrong" 22 / 21 / 23 %, verdict flips both ways).
+
+### Decided — E37, 2026-11-16
+- Observer = `verb_list` (anchor_names2 + a 13-verb list): recall lift +16 → +26, judge
+  "wrong" 25 → 17 %, understanding not worse. Verb-head hints (E37c) not adopted.
+- E26 `kitchen` prompt: met its rule (non-recipe false 40 → 30 %) but superseded by `verb_list`.
+
+### Decided — E33, 2026-11-16
+- Known item list not adopted: recall up (lift +16 → +24 / +24 / +18) but food precision down
+  (66 → 63 / 59 / 61 %); net F1 gain only for the recipe's own list.
+
+### Decided — E36, 2026-11-16
+- `config/k2_memory.yaml`: `segment_text: claims` (was `first`): recall 26 → 33 %, local understanding
+  43 → 50 % / 47 → 47 %, local-judge action wrong 25 → 22 % on the same segments.
+
+### Added — E32a, 2026-11-16
+- `memory.py`: `claims_min_support` / `claims_support_cos` (self-consistency filter for the claims
+  memory; default off). Rebuilt `dev21c_cl2`, `dev21c_cl3`; `scripts/queue_weekend8.sh`.
+
+### Decided — E29 / E30 / E31 judge, 2026-11-15
+- Local vision judge (Qwen3.5 9B MLX) adopted for relative note precision (author agreement
+  33 / 56 exact, 88 % true-vs-wrong; over-counts "wrong" ×2). `scripts/queue_weekend6.sh`.
+- E23 follow-up: MiniCPM-V 4.7 1B dropped (local score 29 % vs the 4B's 47 % on the same gate + 3 s rule).
+- E30 identity questions: anchoring (dev21c) 74 % balanced accuracy vs 0–17 % without items.
+- Local reader (Qwen3.5 9B MLX 4-bit, thinking off) **not adopted** as the understanding reference
+  (Spearman 0.77 < 0.8, code-scored agreement 73 % < 75 % over 20 run-models); kept as a screen:
+  local gaps ≥ 8 points read as real, smaller ones wait for DeepSeek after the reset.
+- `understanding.py`: tolerant `parse_json_list`; `scripts/e29_reparse.py`, `scripts/e29_compare.py`.
+
+### Changed — E21 / E23, night of 2026-11-13
+- E21 Thing prompt: worked example on its own line instead of `<placeholders>` (smoke 2: copied
+  14 / 35 times); empty menu reads "(nothing yet: anything you see now is new)".
+- `anchor.py`: parser rejects copies of the instruction or example and strips `< >`; pointer veto
+  also on colour or material conflict (checked separately; words of the state count, `attrs_of`);
+  "hand" things become `none`; `menu_state` option (names-only menu, variant `anchor_names`).
+- `scripts/e21_anchor_audit.py`: echo / frozen rates, replay vs live agreement, refs vetoed column,
+  `results/e21_anchor_{run}.json`.
+- Queues: `queue_overnight2.sh` stopped (smoke 2 failed in a way its check missed);
+  `queue_overnight3.sh` ran smoke 3 then was replaced by `queue_overnight4.sh` (dev21 → dev21n →
+  read the less-echoing arm, 2 passes → dev26, 1 pass → dense01 → dev23f). Reader passes cut to
+  fit the OpenRouter key ($4.05 left).
+
+### Added — E27 offline, E28 pilot (2026-11-13 afternoon)
+- `scripts/schedule_explore.py`: calling schedules from dense notes × memory rule, E24 metrics
+  (`results/schedule_explore.md`); runs `dsx_*`.
+- `src/k2_bench/hololens.py` (CaptainCook4D HoloLens pickles with an allow-list),
+  `scripts/e28_align.py` (pose ↔ GoPro offset per window); pose files for 22_137, 16_44 in
+  `data/datasets/hololens/`; downloader repo in `data/vendor/cc4d_downloader` (read, not run).
+
+### Added — report PDF and 3D note (2026-11-13)
+- `scripts/report_pdf.py`: A4 PDF of the report for sending (`results/report/K2_results_report.pdf`;
+  print version without the experiment details; headless Chrome; page numbers with
+  `uv run --with pypdf --with reportlab`).
+- Report: anchoring examples (`img/anchor_16_44_*.jpg`), E24 / E21 answered rows, the author's two
+  reviews, E26 partial result, E27 and E28 rows, figure 1 bars for E21 and E26.
+- `Notes/20-k2-spatial-anchoring.md` (3D anchoring: evidence, routes, next steps); bibliography T64;
+  EXPERIMENTS E27 (free calling with the 3 s rule) and E28 (3D position veto) planned.
+
+### Added — weekend experiments (2026-11-14, no API)
+- Local reader / judge: `K2_READER=local:<hf id>` (understanding, separate cache files) and
+  `e20_note_truth.py --judge local:<hf id>` (vision judge, mlx-vlm); Qwen3.5 9B MLX 4-bit downloaded.
+- `scripts/e29_compare.py` (local vs DeepSeek), `scripts/e30_identity.py` (identity questions from
+  the author's audit), `scripts/e31_recall.py` (step recall vs chance), `scripts/rebuild_memory.py`
+  (memory under other settings into a new run).
+- `memory._segments(text="claims")` / config `segment_text` (E36; default stays `first`).
+- Queues: `queue_e29.sh`, `queue_weekend2.sh`, `queue_weekend3.sh`.
+- `Notes/21` (precision, item lists, online re-ID) and references T65–T80 in `Notes/07`.
+
+### Decided — E21c (2026-11-13, provisional)
+- Anchoring variant `anchor_names2` (revive retired non-storage things; storage things link only
+  with a shared colour / material or within 10 s) replaces `anchor_names`: duplicates 97 → 18 on
+  dev, 7 / 11 of the author's wrong links blocked, 4 / 78 right ones split. Understanding read
+  after the API reset.
+- `scripts/e21c_counterfactual.py`: checks a registry rule against the author's audit labels.
+
+### Decided — author reviews (2026-11-13)
+- E24: `min_segment_s` 6.0 → 3.0 in `config/k2_memory.yaml` (blind page: new rule wins 15 / 18).
+- E21c: `Registry(revive=, storage_strict=)`, `STORAGE` heads, variant `anchor_names2`,
+  `scripts/queue_e21c.sh` (from the anchoring audit: 88 % same; wrong links all storage things).
+- Author labels kept in `data/author/`.
+
+### Decided — E21 anchored items, arm B (2026-11-13, provisional)
+- Observer variant `anchor_names` (names-only menu) adopted for K2: 46 % vs 42 % understanding,
+  echo 26 → 4 %. `anchor.py`: an established vague entry ("item", "object") is no longer renamed
+  by a specific pointer (dev21 merged a food item into the cutting board); `e21_anchor_audit.py`
+  builds the author page from the run's stored items.
+
+### Added — E23 result (2026-11-13)
+- `scripts/subset_understanding.py`: a run's understanding on a subset of videos from cached
+  answers (no API). Decision: Qwen3.5 4B stays; MiniCPM-V 4.7 1B promoted to a full dev run.
+
+### Added — overnight 2026-11-12/13
+- E21 anchored memory: `src/k2_bench/anchor.py`, observer variant `anchor`, `items` memory track,
+  runner passes video time to stateful observers, `scripts/e21_anchor_audit.py` (statistics +
+  author audit page).
+- `scripts/dense_select.py` (schedules from dense notes), `scripts/queue_overnight.sh`
+  (smoke21 → E23 → dev21 → dense01; replaces `queue_e23.sh` as the launcher).
+- E20b: `scripts/e20_note_truth.py --run --model --standard author --only-author-keys`; per-model
+  note truth on `devall01`.
+- `memory._segments(compare=first|previous)`, `text_compare` key (E24); `scripts/e24_memory_rule.py`.
+- Results report `results/report/index.html` with figures (`scripts/report_figures.py`).
+- `Notes/19-k2-design.md`: K2 design v1 (decided / provisional / open).
+
+### Removed — E22 (2026-11-12)
+- Qwen3-VL 8B MLX dev run dropped from the queue (author prefers efficient models; 8B ties the
+  4B blind). E23 now starts right after E15e / E19.
+
+### Added — E24 pre-registered (2026-11-12)
+- From the author's blind review: the memory's 6 s flicker merge hides one-call changes on a
+  4 s clock; memory-only rebuild arms in `EXPERIMENTS.md` E24.
+
+### Added — blind moment review (2026-11-12, author)
+- `scripts/moment_scores.py` scores a review (mean rank, wins, false, by kind / third / video).
+  First result: Flash 1.39, Qwen3-VL 8B 1.89, Qwen3.5 4B 1.94 (`AUTHOR_REVIEW.md`).
+- `scripts/moment_pages.py`: the author ranks ≤ 3 models at 15 s clips (per third of a video:
+  one key moment, one random; seed 0), models shown as A / B / C in a new order per clip,
+  names hidden until revealed; ranks, "says something false" and notes download as JSON.
+  First page: `results/runs/devall01/focus/moments.html` (18 clips, 22_137 / 16_44 / 22_26).
+
+### Results — E18s (2026-11-12)
+- Look again with SigLIP 2 retrieval: 45 % vs 42 % (within noise), false yes 20 % vs 15 %.
+  E18 closed, not adopted (with E18g 38 %).
+
+### Added — published kitchen / real-time benchmarks (2026-11-12)
+- `Notes/18-k2-external-benchmarks.md`: outside benchmarks vs ours, pair by pair (8 of 9 agree
+  or tie, 1 pending E22/E23); update with every new model.
+- `Notes/07` T54–T59: VSAS-Bench, Ego-MC-Bench, EgoStream, ProactEgoMem, HD-EPIC VQA and
+  others, with the scores of our models' relatives. No paper tests Qwen3.5 4B on kitchen
+  awareness; none uses CaptainCook4D for VLM evaluation.
+
+### Changed — objective restated by the author (2026-11-12)
+- K2's goal is the best model for real-time awareness in a kitchen, not the best model for egg
+  recipes; eggs are only the test content. Recorded in `AUTHOR_REVIEW.md` §1.
+
+### Results — E13 / E14 / E14c (2026-11-12)
+- 3-pass scores 36 / 39 / 39 % vs 42 % reference: no improvement; defaults unchanged (`cap`
+  schedule, default observer). Tables in `EXPERIMENTS.md`.
+
+### Changed — E21 design from the anchoring literature (2026-11-12)
+- VLM picks from a numbered menu (`REF / NEW / NONE`), code owns identities, bounded registry
+  with decay, deterministic matcher, optional container re-ID; anchoring metrics. Papers
+  [T45]–[T53] in `Notes/07`, summary `Notes/17` D12.
+
+### Added — author review (2026-11-12)
+- `AUTHOR_REVIEW.md`: every author comment, ranking and label so far, with the metrics for the
+  same videos and where they differ; linked from `EXPERIMENTS.md`, `Notes/13`, `Notes/17`.
+- Review pages show a saved author ranking (`results/runs/{run}/author/`) and pre-fill the form
+  with it.
+
+### Added — E23 setup (2026-11-12)
+- Six light MLX VLMs in `config/models.yaml` (Qwen3-VL 4B / 2B, LFM2.5-VL 1.6B, MiniCPM-V 4.7
+  1B, SmolVLM2 2.2B, Ministral 3 3B); `scripts/queue_e23.sh` screens them after E22.
+
+### Added — E22 setup (2026-11-12)
+- Model `qwen3vl_8b_mlx4` (`mlx-community/Qwen3-VL-8B-Instruct-4bit`); `scripts/queue_e22.sh`
+  runs `dev22` in `dev06b`'s setting once the GPU queue is empty. Author ranking of
+  `devall01` 22_137 saved in `results/runs/devall01/author/`.
+
+### Added — focused review pages (2026-11-12)
+- `scripts/focus_pages.py`: per-video pages for up to 3 models of a run from cached answers
+  (`write_pages(..., sub, grid)`); `devall01/focus/`: Qwen3.5 4B, Qwen3-VL 8B, Gemini Flash.
+  Author: 3 models is the most worth comparing by eye.
+
+### Added — E20 note truth (2026-11-12)
+- `scripts/e20_note_truth.py`: vision judge rates K2's notes against frames, blind to the
+  recipe; author check page `results/e20/review.html`. Results in `EXPERIMENTS.md` E20.
+- Author labels (`results/e20/author_labels.json`) and ranking of `16_17`
+  (`results/runs/dev06b/author/`) saved; E21 anchored memory pre-registered.
+
+### Fixed — E15e / E18 / E19 (2026-11-12)
+- Per-video understanding pages play the original CaptainCook4D video when the run has no
+  rendered overlays (was: no video); `dev06b` pages rebuilt from cached answers. The page uses
+  `data/review_video/{vid}.mp4`: the 360p file remuxed with the index first and only video +
+  audio (`ffmpeg -map 0:v:0 -map '0:a:0?' -c copy -movflags +faststart`), because the browser
+  did not play the original from disk.
+- `scripts/serve_review.py`: serves `k2/` on 127.0.0.1:8765 with byte ranges; Safari plays no
+  video from a `file://` page, so open the review pages through it.
+- `CRadioEncoder` snaps the input to a supported resolution; `EupeEncoder` accepts `.pt`;
+  `VJepaClipEncoder` downloads the official checkpoint (the hub code points at localhost);
+  SigLIP 2 `embed_text` truncates at 64 tokens.
+- `scripts/e15e_light_models.py --uniform`: 1 fps stream (`data/emb1/`), baselines from
+  `devmac02`. `scripts/queue_fixes_e15e_e18.sh` re-runs E18s, E15e and E19; E18s run 1
+  moved to `data/runs/invalid/`.
+
+### Added — E15e / E18 / E19 machinery, not yet run (2026-11-12)
+- Encoders `cradio4_so400m` (C-RADIOv4, `trust_remote_code`), `eupe_vits16`, `eupe_vitb16`
+  (EUPE: clones `facebookresearch/eupe` into `data/vendor/`, torch.hub local),
+  `VJepaClipEncoder` (V-JEPA 2.1 via torch.hub `facebookresearch/vjepa2`).
+- `boundaries.score` (F1 vs shifted chance, shared by E15 / E15e).
+- Reader-log mode `look` (`K2_READER_LOG=look`): memory + `{video}.look.json` lines.
+- Optional extra `light` (`sentence-transformers`, `einops`) for EmbeddingGemma 2 and V-JEPA.
+- Scripts `e15e_light_models.py`, `e18_look_again.py`, `e19_cpu_cost.py`,
+  `queue_after_e14.sh` (3-pass scoring of E13/E14/E14c, then E15e, E19, E18).
+- Test `test_look_text_adds_looked_again_lines` (27 tests).
+- Not launched: running the queue (third-party model code + new packages) needs the
+  author's approval.
+
+### Added — reader passes; light-model boundaries (2026-11-12)
+- `k2 understand --passes N`: N independent reader passes of the same memory, every metric
+  averaged, per-pass understanding in the report (cached as `{video}.understanding.pN.json`;
+  pass 1 keeps the old file name). Reason: the reader is not repeatable (test-retest `dev06r`).
+- `src/k2_bench/boundaries.py`: embedding prediction-error boundaries (E15).
+  `memory.segments_at`, `memory.build_with_cuts` (E15b), `memory.snap_starts` (E15c).
+  Scripts `e15_vision_boundaries.py`, `e15b_build.py`, `e15c_build.py`, `e15d_build.py`.
+- Tests: cut-based segments, vision boundaries, snapping (26 tests).
+
+### Added — E13–E15 machinery (2026-11-12)
+- `k2 run --schedule events [--max-idle 8]` (E13): within the call cap, gate *event* frames
+  first; a heartbeat frame only after `max_idle_s` without a call. Default `cap` unchanged;
+  the run records its schedule in `meta.json` and keeps it on resume.
+- Prompt variant `change` (E14, `config/k2_observe.yaml`): the VLM sees its previous note and
+  answers Food / Action / Changed. `_VLM.reset()` per video; such models run sequentially.
+  `memory.py`: when a `changed` field exists, segments start on "yes" (`_segments_by_flag`),
+  no wording threshold or flicker merge; `changed` is not a memory track.
+- Understanding: `when_onset` (answer within −5 / +10 s of the true start, EgoSDQES) and a
+  presence recall / false yes column in the report.
+- `scripts/gate_chance.py` (gate event recall vs its own shifted frames),
+  `scripts/e15_vision_boundaries.py` (E15), `scripts/run_e13_e14.sh`.
+- Tests: event-priority schedule, change-flag segments (23 tests).
+
+### Added — reader-log variant `calls` (2026-11-12, E08 run 4)
+- `K2_READER_LOG=calls k2 understand`: the reader sees every VLM observation at its own time
+  instead of K2's merged segments (which keep only their first text). Answers cached as
+  `{video}.understanding.calls.json`; the tag records the log mode. Default unchanged.
+- Test `test_calls_text_keeps_each_observation` (21 tests).
+
+### Added — `K2_DEVICE` override (2026-11-12)
+- `pick_device()` honours `K2_DEVICE` (e.g. `cpu`), so `k2 understand` / `k2 eval` can
+  post-process on the CPU while an MLX run holds the GPU (one-GPU-job rule).
+
+### Changed — Gemini 3.1 Pro merged into devall01 (2026-11-12)
+- `devapi02` resumed under its stored PIC gate; all 14 dev videos done; `devall01` re-merged
+  (`devmac02, devapi02, devmlx02`), re-scored (`k2 eval`) and understanding report rebuilt with
+  CIs and answered-only columns (E08 result 1).
+
+### Added — prompt variants, generic memory tracks, CIs (2026-11-11, E08)
+- `k2 run --observe NAME`: VLM prompt variants in `config/k2_observe.yaml` (`entities`: up to
+  4 items in use, each "item: its state", plus action). The run records its variant and keeps
+  it on resume, like its gate.
+- K2 memory builds one text track per answer field (food / action, or items / action).
+- `split_fields`: multi-line fields, labels after ";" on one line, unlabelled leading text.
+- Understanding report: 95 % bootstrap interval over videos; order and when accuracy among
+  answered questions (separates "not recorded" from "recorded wrongly").
+- Judge check on 25 `now` judgements: 22 / 25 exact agreement
+  (`results/understanding/judge_check_dev.md`). Tests 20/20.
+
+### Changed — egg doneness is Fusion's, not K2's (2026-11-11, author decision)
+- `Notes/15`, `12` Q1, `16` (E09 rescoped, egg-state timeline moved to Fusion), `17`, TODO.
+
+### Added — understanding evaluation (2026-11-11, E08)
+- `k2 understand`: frozen questions from gold (now / when / order / presence / error), answered
+  by a fixed reader from K2's memory only; per-model scores in `results/runs/{run}/
+  understanding.md`; per-video pages for judging and ranking by hand.
+- CaptainCook4D error annotations fetched (`errors.csv`, `convert_errors`).
+- `config/understanding.yaml` (reader model, reasoning). Tests 19/19.
+
+### Added — next-experiment plan with real-time precedents (2026-11-11)
+- `Notes/16-k2-next-experiments.md`: real-time systems (StreamMind, VideoLLM-online,
+  ProVideLLM, Vinci / Vinci2, Egocentric Co-Pilot, CookAR, Em-Garde, YETI) and the experiments
+  that fix the K2 architecture (E06, E08–E10) and hardware (H1–H5); references `[T11]`–`[T17]`.
+
+### Changed — K2 is evaluated on understanding, not step recognition (2026-11-11, author decision)
+- `Notes/15-k2-understanding.md` (thesis text): why (PIC §2.1, §3.1, §4.7), what the
+  literature scores, and the new primary layers: entity-state timeline, memory questions,
+  CaptainCook4D error events. Step macro-F1 and boundary F1 become diagnostics.
+- `Notes/07-bibliography.md`: references added after the PIC, `[T1]`–`[T10]`, each with where
+  it is used. `Notes/12` Q1 revision; `EXPERIMENTS.md` reading note; TODO updated.
+
+### Added — boundary precision, F1 and chance level (2026-10-27, E04)
+- `k2 eval` K2-alone table: boundaries per minute, recall ±2 / 5 / 10 s, precision and F1 at
+  ±5 s, and a chance level (the model's own boundaries shifted at random within each video,
+  200 seeded shifts). Recall alone rewarded over-segmentation. Test added (18/18).
+- E04 figures read `results/runs/devall01/metrics.json`; `e04_boundary_recall.png` replaced by
+  `e04_boundary_vs_chance.png`.
+
+### Fixed — one shared heartbeat in the depth + settle gate (2026-10-26, E03b)
+- Depth score and settle each ran their own heartbeat: twice the heartbeat frames, events
+  masked as `heartbeat`, settle novelty reference reset by heartbeat frames. Now
+  `gate.union_reasons` runs the detectors without heartbeats and applies one heartbeat to the
+  combined stream. Dev: 80 → 87 % dropped, event recall ±2 s 91 → 93 %, gap unchanged (3.24 s).
+- `k2 gate-eval` reports event recall at ±0.5 / 1 / 1.5 / 2 / 3 / 5 s; figure
+  `e03_recall_by_tolerance.png`.
+
+### Added — figures (2026-10-26)
+- `scripts/figures.py` → `results/figures/*.png`: E03 view stability around step starts and per
+  step, gate trade-off, gate variants; E04 provisional boundary recall, step recognition, egg
+  state during `cook` (from `results/analysis/e04_preview_dev.json`, 8 models under E04's
+  gate). matplotlib via `uv run --with` (not a project dependency).
+
+### Fixed — resumed runs keep their own gate (2026-10-26, E04)
+- `k2 run --resume` recomputed gate decisions from the current `gate.yaml` while the run's
+  metadata kept the gate it started with. A run now always uses the gate in its `meta.json`
+  (warning if `gate.yaml` differs). Gate mode `ssim_or_depth` (name before E03) is read as
+  `pic`. Test added (16/16).
+
+### Fixed — SigLIP 2 on transformers 5 (2026-10-25, E04)
+- `get_image_features` / `get_text_features` return a model output in transformers 5; the
+  encoder now takes `pooler_output` (tensor still accepted for 4.x).
+- Between models the runner also clears MLX's buffer cache (Mac out of memory, E04).
+
+### Added — experiment records (2026-10-25, author request)
+- `EXPERIMENTS.md` (one entry per experiment, aborted ones included), `TODO.md`, this file.
+- `k2 eval` and `k2 gate-eval` also write to `results/` (committed): report, metrics and run
+  metadata. `scripts/view_stability.py` writes `results/analysis/`.
+
+### Changed — gate: depth score + settle + heartbeat (2026-10-25, E03)
+- `config/gate.yaml` `mode: depth_settle`, `max_gap_s: 3.0` (was `pic`, 2.0). Settle gate:
+  forward the first steady frame after head movement if the view is new (CPU SSIM).
+- Every gate records why it forwarded a frame (`first`, `ssim`, `depth`, `settle`,
+  `heartbeat`); `k2 gate-eval` compares variants, with recall counted on event-driven
+  forwards only. `--sweep` tunes settle parameters, dev only.
+- Notes: `04` §4.4 erratum (PIC states SSIM backwards) and "when to look / when to speak";
+  `04` §4.9 pause signal for the policy; `12` Q2 metrics; `13` settle gate added.
+
+### Changed — K2 does not know K1 (2026-10-25, author decision)
+- Models are **observers**: `observe(frame) -> Observation` (text in their own words, image
+  embedding, or measures). Removed every K1 label from K2 prompts (`config/k2_observe.yaml`).
+- `memory.py` (K2): food / action / scene segments and SES transitions in K2's own terms
+  (`config/k2_memory.yaml`).
+- `fusion_align.py` (Fusion side): maps observations to K1 labels using
+  `config/fusion_vocab.yaml` (was `prompts.yaml`); smoothing moved here.
+- Report scores K2 alone (boundary recall ±2 / 5 / 10 s, segments per minute) and K2 +
+  alignment (step recognition, egg view) separately; overlay panel shows K2, Fusion, gold.
+- `dinov2_l14` observer added (embeddings for a later probe). Probes are now Fusion-side.
+- Notes: `04` §4.5 / §4.7 / §4.8 revisions; `12` bias control "K2 independence" and the two
+  scoring layers; `13` K1-constrained decoding removed.
+- E01 aborted (see EXPERIMENTS.md).
+
+### Added — quality runs without the 5090 (2026-10-25)
+- MLX 4-bit backend (`MlxVisionLanguage`, `uv sync --extra mlx`): Gemma 4 E4B / E2B,
+  Qwen3.5 4B / 2B, Molmo2 8B on the Mac.
+- OpenRouter backend for VLMs (Qwen3-VL 8B, Qwen3.5 9B, Gemma 4 26B / 31B, Qwen3.6 27B, Gemini
+  Flash / Pro): parallel calls, provider recorded per call, retries with Retry-After, failed
+  calls recorded instead of crashing, `--resume`.
+- Frames of non-public datasets are never sent to APIs (`datasets.yaml` `public`).
+- `k2 merge` combines runs from different machines; the report has a "Ran on" column.
+- Notes: `12` "Quality before runtime".
+
+### Changed — one public dataset (2026-10-25, author decision)
+- CaptainCook4D is the only public dataset for the thesis; Ego-Exo4D removed. Rationale:
+  `Notes/14-k2-dataset-choice.md`.
+
+### Added — benchmark scaffold (2026-10-25)
+- `k2` CLI: `fetch`, `convert`, `run`, `render`, `eval`, `review`, `models`.
+- CaptainCook4D fetcher (Scrambled Eggs, Herb Omelet; 33 videos, 360p); steps mapped to K1
+  action classes (`config/label_map.yaml`, frozen); splits by cook (`config/splits.yaml`,
+  fixed before any run).
+- Gate (SSIM + ViT depth score, signals cached), overlay videos, review app with ratings.
+- Model registry `config/models.yaml` (minimum set + extras).

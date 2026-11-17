@@ -1,0 +1,48 @@
+# K2 label map — Notes/12-k2-evaluation.md (Labels). Frozen before any model is scored on
+# test. Do not change after a test run; record any change in CHANGELOG.md.
+
+# ── Entity states (what K2 writes) ────────────────────────────────────────────
+# `unknown` = not visible / occluded / cannot tell. Never mapped to the nearest label.
+entity_states:
+  egg: [liquid, coagulating, solid, scorched]
+  butter: [solid, liquid]
+  pan_on_heat: ["yes", "no"]
+
+# ── Action classes (k1/config/variation_points.yaml) ──────────────────────────
+# `other` = an action outside K1 (chopping vegetables, adding herbs, milk, tomatoes).
+action_classes:
+  - crack
+  - mix_eggs
+  - season
+  - fat_into_pan
+  - heat_fat
+  - pan_to_heat
+  - eggs_into_pan
+  - cook
+  - remove_from_heat
+  - finish_off_heat
+  - plate
+  - other
+
+# ── CaptainCook4D step → action class ─────────────────────────────────────────
+# Exact step descriptions from the task graphs. A description not listed maps to `other`.
+captaincook4d_steps:
+  # Scrambled Eggs (Indian style: onion, tomato, chilli, garlic, turmeric are `other`)
+  "Crack-Crack one egg in the bowl": crack
+  "Whisk-Whisk the egg mixture in the bowl": mix_eggs
+  "add-add 1/3 tsp salt to the bowl": season
+  "add-add 1/3 tsp salt to the pan": season
+  "add-add 1 tbsp milk to the bowl": other          # milk is outside the K1 inventory
+  "Heat-Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat": heat_fat
+  "pour-Slowly pour the whisked eggs into the pan": eggs_into_pan
+  "mixing-Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked": cook
+  "Garnish-Garnish with 1 tbsp chopped cilantro and serve": plate
+  # Herb Omelet with Fried Tomatoes
+  "crack-crack one egg in a bowl": crack
+  "Beat-Beat the contents of the bowl": mix_eggs
+  "add-1/2 tsp ground black pepper to the bowl": season
+  "Heat-Heat 1 tbsp oil in a non-stick frying pan": heat_fat
+  "Pour-Pour the egg mixture into the pan": eggs_into_pan
+  "stir-stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space": cook
+  "Stop-Stop stirring when it's nearly cooked to allow it to set into an omelette": cook
+  "Transfer-Transfer omelette to the plate and serve with the tomatoes": plate

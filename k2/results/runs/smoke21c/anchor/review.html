@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Anchoring check</title>
+<style>:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#666;--card:#fff;--line:#ddd}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#eee;--mut:#aaa;--card:#222;--line:#444}}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui;margin:0 auto;max-width:1100px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:760px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+img{width:100%;border-radius:4px} h3{font-size:1rem;margin:0 0 8px} .ctl{font-size:.9rem}
+select,button{font:inherit}</style></head><body>
+<h1>Anchoring check — smoke21c</h1>
+<p>Each card is one thing K2's registry named (for example <code>bowl-1</code>). The first frame is
+when it was first named; the others are later moments when K2 said the hands were working with
+the <i>same</i> thing. For each later frame: is it the same physical thing? If two cards are the
+same object under two names, pick the other name in the box. Saved in this browser;
+<button id=dl>Download my labels</button> when done. <span id=n></span></p>
+<div class=card><h3>22_137 · <code>bowl-1</code> · "bowl" ·
+2 sightings, 00:13–00:31</h3><div class=row><div class=s><img loading=lazy src='frames/22_137_12.8.jpg'><div><b>00:13</b> first seen<br>white, on the counter</div></div><div class=s><img loading=lazy src='frames/22_137_31.3.jpg'><div><b>00:31</b> <br>white, on the counter</div><div class=ctl><label><input type=radio name='22_137|bowl-1|31.3' value=same> same thing</label><label><input type=radio name='22_137|bowl-1|31.3' value=different> different</label><label><input type=radio name='22_137|bowl-1|31.3' value=unclear> can't tell</label></div></div></div>
+<p>Is this the same physical thing as another entry? <select data-k="22_137|bowl-1" class=dup>
+<option value="">no</option><option>laptop-1</option><option>spoon-1</option><option>object-1</option><option>cloth-1</option><option>shelf-1</option><option>bag-1</option><option>container-1</option><option>cutting-board-1</option><option>container-2</option></select></p></div><div class=card><h3>22_137 · <code>spoon-1</code> · "measuring spoons" ·
+4 sightings, 00:18–02:00</h3><div class=row><div class=s><img loading=lazy src='frames/22_137_17.5.jpg'><div><b>00:18</b> first seen<br>in hand, green and yellow</div></div><div class=s><img loading=lazy src='frames/22_137_21.5.jpg'><div><b>00:22</b> <br>green, in hands</div><div class=ctl><label><input type=radio name='22_137|spoon-1|21.5' value=same> same thing</label><label><input type=radio name='22_137|spoon-1|21.5' value=different> different</label><label><input type=radio name='22_137|spoon-1|21.5' value=unclear> can't tell</label></div></div><div class=s><img loading=lazy src='frames/22_137_42.0.jpg'><div><b>00:42</b> <br>green, in hands</div><div class=ctl><label><input type=radio name='22_137|spoon-1|42.0' value=same> same thing</label><label><input type=radio name='22_137|spoon-1|42.0' value=different> different</label><label><input type=radio name='22_137|spoon-1|42.0' value=unclear> can't tell</label></div></div><div class=s><img loading=lazy src='frames/22_137_119.5.jpg'><div><b>02:00</b> <br>green, in hand</div><div class=ctl><label><input type=radio name='22_137|spoon-1|119.5' value=same> same thing</label><label><input type=radio name='22_137|spoon-1|119.5' value=different> different</label><label><input type=radio name='22_137|spoon-1|119.5' value=unclear> can't tell</label></div></div></div>
+<p>Is this the same physical thing as another entry? <select data-k="22_137|spoon-1" class=dup>
+<option value="">no</option><option>laptop-1</option><option>bowl-1</option><option>object-1</option><option>cloth-1</option><option>shelf-1</option><option>bag-1</option><option>container-1</option><option>cutting-board-1</option><option>container-2</option></select></p></div><div class=card><h3>22_137 · <code>shelf-1</code> · "refrigerator shelf" ·
+3 sightings, 00:51–01:00</h3><div class=row><div class=s><img loading=lazy src='frames/22_137_51.0.jpg'><div><b>00:51</b> first seen<br>holding green object</div></div><div class=s><img loading=lazy src='frames/22_137_55.3.jpg'><div><b>00:55</b> <br>holding green object</div><div class=ctl><label><input type=radio name='22_137|shelf-1|55.3' value=same> same thing</label><label><input type=radio name='22_137|shelf-1|55.3' value=different> different</label><label><input type=radio name='22_137|shelf-1|55.3' value=unclear> can't tell</label></div></div><div class=s><img loading=lazy src='frames/22_137_60.0.jpg'><div><b>01:00</b> <br>holding green object</div><div class=ctl><label><input type=radio name='22_137|shelf-1|60.0' value=same> same thing</label><label><input type=radio name='22_137|shelf-1|60.0' value=different> different</label><label><input type=radio name='22_137|shelf-1|60.0' value=unclear> can't tell</label></div></div></div>
+<p>Is this the same physical thing as another entry? <select data-k="22_137|shelf-1" class=dup>
+<option value="">no</option><option>laptop-1</option><option>bowl-1</option><option>spoon-1</option><option>object-1</option><option>cloth-1</option><option>bag-1</option><option>container-1</option><option>cutting-board-1</option><option>container-2</option></select></p></div><div class=card><h3>22_137 · <code>bag-1</code> · "plastic bag" ·
+18 sightings, 01:06–02:57</h3><div class=row><div class=s><img loading=lazy src='frames/22_137_65.8.jpg'><div><b>01:06</b> first seen<br>containing green vegetables, on the floor</div></div><div class=s><img loading=lazy src='frames/22_137_108.8.jpg'><div><b>01:49</b> <br>full of green herbs, on the cutting board</div><div class=ctl><label><input type=radio name='22_137|bag-1|108.8' value=same> same thing</label><label><input type=radio name='22_137|bag-1|108.8' value=different> different</label><label><input type=radio name='22_137|bag-1|108.8' value=unclear> can't tell</label></div></div><div class=s><img loading=lazy src='frames/22_137_150.0.jpg'><div><b>02:30</b> <br>full of green herbs, on the cutting board</div><div class=ctl><label><input type=radio name='22_137|bag-1|150.0' value=same> same thing</label><label><input type=radio name='22_137|bag-1|150.0' value=different> different</label><label><input type=radio name='22_137|bag-1|150.0' value=unclear> can't tell</label></div></div><div class=s><img loading=lazy src='frames/22_137_176.5.jpg'><div><b>02:57</b> <br>full of green herbs, on the cutting board</div><div class=ctl><label><input type=radio name='22_137|bag-1|176.5' value=same> same thing</label><label><input type=radio name='22_137|bag-1|176.5' value=different> different</label><label><input type=radio name='22_137|bag-1|176.5' value=unclear> can't tell</label></div></div></div>
+<p>Is this the same physical thing as another entry? <select data-k="22_137|bag-1" class=dup>
+<option value="">no</option><option>laptop-1</option><option>bowl-1</option><option>spoon-1</option><option>object-1</option><option>cloth-1</option><option>shelf-1</option><option>container-1</option><option>cutting-board-1</option><option>container-2</option></select></p></div>
+<script>
+const K='anchor-smoke21c';let L={};try{L=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){};
+ document.getElementById('n').textContent=Object.keys(L).length+' marked'};
+document.querySelectorAll('input[type=radio]').forEach(i=>{if(L[i.name]===i.value)i.checked=true;
+ i.onchange=()=>{L[i.name]=i.value;save()}});
+document.querySelectorAll('select.dup').forEach(s=>{s.value=L['dup|'+s.dataset.k]||'';
+ s.onchange=()=>{L['dup|'+s.dataset.k]=s.value;save()}});
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,1)],{type:'application/json'}));
+ a.download='anchor_smoke21c.json';a.click()};save();
+</script></body></html>

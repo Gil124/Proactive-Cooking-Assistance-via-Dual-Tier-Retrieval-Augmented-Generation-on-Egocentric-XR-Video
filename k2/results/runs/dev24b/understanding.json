@@ -1,0 +1,72 @@
+{
+ "run_id": "dev24b",
+ "split": "dev",
+ "reader": "deepseek/deepseek-v4-pro",
+ "log": "segments",
+ "questions": "e379e5d2168b",
+ "n_questions": 618,
+ "passes": 3,
+ "models": {
+  "qwen35_4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.14509169363538296,
+   "now": 0.3209109730848861,
+   "when_10s": 0.1981981981981982,
+   "when_30s": 0.34234234234234234,
+   "when_median_err_s": 18.563333333333322,
+   "when_onset": 0.18918918918918917,
+   "order": 0.6130952380952381,
+   "when_answered_rate": 0.5405405405405405,
+   "when_when_answered": 0.3671405139420449,
+   "order_answered_rate": 0.6785714285714285,
+   "order_when_answered": 0.9030306783929972,
+   "presence": 0.6976190476190477,
+   "presence_recall": 0.4761904761904761,
+   "presence_false_yes": 0.08095238095238096,
+   "error": 0.5638297872340425,
+   "error_recall": 0.16312056737588654,
+   "error_false_yes": 0.035460992907801435,
+   "understanding": 0.4787306488462826,
+   "pass_understanding": [
+    0.46501495350246513,
+    0.47380222266669997,
+    0.4973747703696826
+   ],
+   "ci95": [
+    0.40057550038395195,
+    0.5276178535785572
+   ]
+  },
+  "qwen3vl_8b_or": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.18338727076591155,
+   "now": 0.3178053830227743,
+   "when_10s": 0.15315315315315314,
+   "when_30s": 0.31531531531531537,
+   "when_median_err_s": 18.300000000000033,
+   "when_onset": 0.15315315315315314,
+   "order": 0.5029761904761905,
+   "when_answered_rate": 0.47147147147147145,
+   "when_when_answered": 0.3255228017132779,
+   "order_answered_rate": 0.511904761904762,
+   "order_when_answered": 0.9838709677419355,
+   "presence": 0.6904761904761904,
+   "presence_recall": 0.4523809523809524,
+   "presence_false_yes": 0.07142857142857144,
+   "error": 0.5602836879432623,
+   "error_recall": 0.1347517730496454,
+   "error_false_yes": 0.014184397163120588,
+   "understanding": 0.44493892101431404,
+   "pass_understanding": [
+    0.4462071470836503,
+    0.44847356706514885,
+    0.44013604889414315
+   ],
+   "ci95": [
+    0.3918051413406952,
+    0.49924139429608183
+   ]
+  }
+ },
+ "no_words": []
+}

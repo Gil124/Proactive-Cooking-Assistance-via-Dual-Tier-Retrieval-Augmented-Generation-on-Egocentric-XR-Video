@@ -1,0 +1,40 @@
+# Fusion side — K1's vocabulary, used to ALIGN K2 observations with K1 (Notes/04 §4.8).
+# K2 never reads this file. Each K1 label has plain-language descriptions; an observation
+# (a K2 description or a K2 image embedding) is aligned to the label whose descriptions it is
+# most similar to. `none` aligns to `unknown`. Fixed on dev; do not edit after a test run.
+
+tasks:
+  egg:
+    labels:
+      liquid: [raw runny beaten egg, glossy liquid egg in a frying pan, whisked eggs in a bowl]
+      coagulating: [egg starting to set with soft wet curds and runny parts, partly cooked scrambled egg with wet curds]
+      solid: [fully cooked firm scrambled egg, set dry cooked egg curds, a cooked folded omelette]
+      scorched: [burnt brown scrambled egg, overcooked browned dry egg]
+      none: [no egg visible, chopped vegetables on a cutting board, an empty pan, onions and tomatoes frying in a pan]
+
+  action:
+    labels:
+      crack: [cracking an egg into a bowl]
+      mix_eggs: [whisking eggs in a bowl with a fork]
+      season: [adding salt or pepper to a bowl]
+      fat_into_pan: [pouring oil into an empty pan]
+      heat_fat: [heating oil in a pan on the stove]
+      pan_to_heat: [putting a pan on the stove]
+      eggs_into_pan: [pouring beaten eggs into a hot pan]
+      cook: [stirring eggs in a pan with a spatula]
+      remove_from_heat: [taking the pan off the stove]
+      finish_off_heat: [eggs resting in a pan off the heat]
+      plate: [putting cooked eggs on a plate]
+      other: [chopping vegetables on a cutting board, peeling garlic, reaching for an ingredient, washing hands]
+
+# Alignment of K2 text descriptions: sentence embedding similarity.
+text_encoder: sentence-transformers/all-MiniLM-L6-v2
+
+# Alignment of the colour floor's measures (fractions of the centre crop). Untuned.
+floor_rules:
+  scorched_if_brown_above: 0.08
+  liquid_if_gloss_above: 0.04
+  coagulating_if_edges_above: 0.10
+
+# Fusion-side smoothing: an aligned label changes after k agreeing observations.
+smooth_k: 2

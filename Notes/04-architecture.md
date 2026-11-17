@@ -69,7 +69,52 @@ Together the two signals are a coarse binary screen that keeps throughput stable
 - YETI: **1 FPS SSIM gate** competitive with heavy frameworks on recall/F1.
 - Em-Garde: decoupling cheap gating from expensive reasoning sustains **10–15 fps on a single GPU** because the streaming loop never calls the large model [25].
 
+### Revision 2026-10-25 — key moments: when to look, when to speak
+
+> **Erratum in the PIC (§4.4).** The PIC says "Low-SSIM frames are judged redundant and
+> suppressed [8]". It is the reverse: SSIM is high when consecutive frames are alike. YETI
+> drops frames with SSIM ≥ τ = 0.9, "where the user is not doing anything", and keeps the
+> ones that changed [8, §3.4]. The implementation follows YETI; the thesis text must be
+> corrected.
+>
+> **What the data showed** (CaptainCook4D dev, 14 videos, 4 fps; `k2 gate-eval`). On
+> head-mounted video, consecutive frames almost always differ (median SSIM 0.50), so the SSIM
+> rule forwards 95 % of frames and selects nothing. Step changes are bursts of head movement
+> (median SSIM 0.32 at a step start), while work phases are steadier (0.60 while stirring at
+> the pan, 0.64 while whisking): the informative frame is the one where the view **settles**
+> after moving. The depth score alone selects key moments (drops 94 %) but finds only 70 % of
+> step starts within ±1 s and leaves gaps of up to 94 s while the egg cooks.
+>
+> **Gate used from now on (dev operating point; test pending).** Depth score **+ settle**
+> (forward the first steady frame after head movement if the view differs from the last
+> forwarded frame; CPU-only SSIM) **+ a 3 s heartbeat** (slow changes such as egg setting have
+> no visual onset), one heartbeat shared by both detectors: drops 87 % of frames, finds 79 /
+> 93 / 97 % of step starts within ±1 / 2 / 3 s, median delay 0.6 s, longest gap while cooking
+> 3.2 s (k2 E03, corrected in E03b). The settle rule and the heartbeat
+> are additions to the PIC and are justified by these numbers.
+>
+> **Two kinds of key moment.** The PIC places YETI's gate in front of perception, but YETI
+> uses its signals to decide *when the agent should intervene*: its intuition is that a person
+> pauses — stops moving objects — while processing guidance [8, §3.3], and it intervenes at
+> local extrema of the change in object count. That is a question of **when to speak**
+> (interruptibility, H2), which belongs to the intervention policy (§4.9). The gate answers
+> **when to look**: when to spend compute (and headset-to-server bandwidth) on a frame.
+> In the K2 design (§4.5) the cheap encoder can watch every frame on the server; the gate
+> mainly decides when to send video and when to wake the expensive VLM.
+
 ## 4.5 Perception and Tier-2 Extractor
+
+> **Revision 2026-10-25 — K2 does not know K1.** Author decision during K2 work. Perception and
+> `K2` describe what is happening in the cook's world, in each model's own terms, and record
+> what happened and when. They take no input from `K1`: no recipe, no expected state, no
+> `K1` label names. Mapping observations to `K1` (which state, which step) moves to Fusion
+> (§4.8). Consequences for this section: the propose phase (visual proposals written from
+> `K1`) and the matching of frames against them belong to Fusion, not to perception;
+> perception only observes. Why: if perception were steered by what `K1` expects, it would
+> tend to see the expected state, and Fusion would compare `K1` with something already pulled
+> towards `K1`, hiding the deviations the assistant exists to catch. Off-the-shelf models are
+> also not trained on `K1`'s vocabulary, so they report in their own words or embeddings.
+> The text below is the PIC's original design.
 
 Implements Em-Garde **propose–match** [25]: one-time heavy reasoning vs lightweight continuous matching.
 
@@ -171,7 +216,24 @@ S_{t-1}  --E_t-->  S_t
 
 Analogous to the internal-memory tier of the M² architecture [32]: compressed recent events informing the next decision.
 
+> **Revision 2026-10-25 (see §4.5).** A `K2` record is an **observation**, not a `K1` label:
+> `(entity / track, observation, confidence, t)`, where the observation is a model's own
+> description ("soft yellow curds, still wet"), an image embedding, or a measurement.
+> `K2` segments its observations over time (a new segment when the observation changes) and
+> stores the boundaries as SES transitions `S_{t-1} --E_t--> S_t`, with `E_t` the action
+> observed at that moment — all in `K2`'s own terms. Boundedness: segments outside a recency
+> window are cleared; clearing "when the recipe step is complete" needs `K1` and therefore
+> becomes a Fusion signal. Implementation: `k2/src/k2_bench/memory.py`.
+
 ## 4.8 Fusion and reasoning module
+
+> **Revision 2026-10-25 (see §4.5).** Fusion gains an **alignment** step before the conflict
+> score: it maps each `K2` observation to `K1`'s vocabulary — descriptions by text similarity
+> to `K1`'s state and action descriptions, embeddings through the same model's text side (the
+> "match" of propose–match), measurements by fixed rules — and then compares with `K1`'s
+> expectation. The evaluation scores `K2` alone (when things change) and `K2` + alignment
+> (what they mean in `K1` terms) separately. Stand-in implementation for the benchmark:
+> `k2/src/k2_bench/fusion_align.py`; Fusion proper is built in its own phase.
 
 Each gate-triggered cycle:
 
@@ -217,6 +279,13 @@ Let `c` be the Fusion conflict score:
 - `c > τ2` **or** a physics constraint edge in `K1` is violated → `D_t = 2`
 
 Two-threshold design grounded in MultiRAG MCC [35].
+
+> **Revision 2026-10-25 — when to speak (to try in the Fusion / policy phase).** YETI's own
+> use of its signals is interruptibility: a person who stops manipulating objects is
+> receptive to guidance [8, §3.3]. For `D_t = 1` suggestions, which are not urgent, the policy
+> can wait for such a pause (`K2`'s action track becoming steady, or the view settling) before
+> delivering, within a maximum delay. `D_t = 2` alerts are never delayed. This affects H2
+> (perceived intrusiveness) and `δt`; it is an input to the policy, not to the gate (§4.4).
 
 ### Cooldown suppression
 

@@ -1,0 +1,124 @@
+{
+ "run_id": "dev37c",
+ "env": {
+  "device": "mps",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.12",
+  "torch": "2.14.1",
+  "transformers": "5.20.2",
+  "reportable": false
+ },
+ "gate": {
+  "frames_dropped": 0.8666443091012436,
+  "onset_recall": {
+   "\u00b10.5s": 0.51931330472103,
+   "\u00b11.0s": 0.9098712446351931,
+   "\u00b12.0s": 1.0
+  },
+  "longest_gap_s": 3.2365666666669313
+ },
+ "models": {
+  "qwen35_4b_mlx4": {
+   "calls": 2759,
+   "k2_memory": {
+    "boundary_recall": {
+     "\u00b12s": 0.6666666666666666,
+     "\u00b15s": 0.9360730593607306,
+     "\u00b110s": 0.9726027397260274
+    },
+    "boundary_precision": {
+     "\u00b12s": 0.080608793686584,
+     "\u00b15s": 0.19334836527621196,
+     "\u00b110s": 0.34441939120631343
+    },
+    "boundary_f1": {
+     "\u00b12s": 0.14382700528036207,
+     "\u00b15s": 0.320497188841055,
+     "\u00b110s": 0.5086979719389998
+    },
+    "chance_recall": {
+     "\u00b12s": 0.5038127853881342,
+     "\u00b15s": 0.7863926940639266,
+     "\u00b110s": 0.8932191780821811
+    },
+    "chance_precision": {
+     "\u00b12s": 0.0611865839909816,
+     "\u00b15s": 0.14983934611048458,
+     "\u00b110s": 0.2868122886133046
+    },
+    "chance_f1": {
+     "\u00b12s": 0.10912077067539788,
+     "\u00b15s": 0.25171658735936875,
+     "\u00b110s": 0.4342023817660714
+    },
+    "boundaries_per_min": 7.469086864132931,
+    "segments_per_min": 19.961071489771264,
+    "transitions_per_min": 3.3850878459768188,
+    "tracks": [
+     "action",
+     "food",
+     "items"
+    ]
+   },
+   "latency_ms": {
+    "p50": 2367.95,
+    "p95": 2647.133,
+    "p99": 2754.325
+   },
+   "action": {
+    "frames": 47934,
+    "macro_f1": 0.2597815065633964,
+    "accuracy": 0.508136187257479,
+    "per_class_f1": {
+     "crack": 0.3817629179331307,
+     "mix_eggs": 0.07945823927765237,
+     "season": 0.22409798080105925,
+     "heat_fat": 0.008611410118406888,
+     "eggs_into_pan": 0.029159519725557463,
+     "cook": 0.5400615384615385,
+     "plate": 0.13850415512465375,
+     "other": 0.6765962910651724
+    }
+   },
+   "egg_by_gold_step": {
+    "other": {
+     "unknown": 26592,
+     "solid": 181,
+     "liquid": 4120
+    },
+    "crack": {
+     "unknown": 1588,
+     "liquid": 162
+    },
+    "season": {
+     "unknown": 2414,
+     "liquid": 255
+    },
+    "mix_eggs": {
+     "unknown": 603,
+     "liquid": 940
+    },
+    "heat_fat": {
+     "unknown": 2990,
+     "liquid": 710
+    },
+    "eggs_into_pan": {
+     "unknown": 442,
+     "liquid": 509,
+     "solid": 55
+    },
+    "cook": {
+     "liquid": 269,
+     "solid": 3735,
+     "unknown": 1213
+    },
+    "plate": {
+     "unknown": 507,
+     "solid": 631,
+     "liquid": 18
+    }
+   }
+  }
+ },
+ "skipped": {}
+}

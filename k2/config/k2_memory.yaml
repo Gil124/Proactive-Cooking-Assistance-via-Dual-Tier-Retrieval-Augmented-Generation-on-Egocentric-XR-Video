@@ -1,0 +1,19 @@
+# K2 memory — what is happening, what happened, and when (Notes/04 §4.7). No K1.
+# Consecutive observations that stay similar form one segment; a new segment starts when
+# the observation moves away from the segment's first one. The boundary between two food
+# segments is an SES transition S_{t-1} --E_t--> S_t, with E_t the action segment active then.
+# Thresholds are set on dev.
+
+text_encoder: sentence-transformers/all-MiniLM-L6-v2   # compares K2's own descriptions
+text_new_segment_below: 0.50     # cosine to the segment's first description
+emb_margin: 0.15                 # encoders: new segment when cosine to the segment's first frame
+                                 # drops this far below the running median of consecutive cosines
+                                 # (relative, so it works for any encoder's similarity scale)
+min_segment_s: 3.0               # shorter segments merge into the previous one (flicker);
+                                 # 6.0 until 2026-11-13: E24 + author's blind page (15 / 18 clips won)
+segment_text: claims             # E36 (adopted 2026-11-16): a segment says its first note plus up to
+                                 # 2 later distinct ones (recall 26 → 33 %, precision not worse);
+                                 # `first` until then (the stored runs before dev21c_cl used it)
+claims_dedupe: 0.8               # a later note is a new claim when cosine < this to every kept one
+max_claims: 3
+claims_min_support: 1            # E32a self-consistency filter (k = 2 under test); 1 = off

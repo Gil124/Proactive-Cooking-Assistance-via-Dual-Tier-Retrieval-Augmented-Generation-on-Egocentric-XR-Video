@@ -1,0 +1,42 @@
+{
+ "run_id": "dev18s",
+ "split": "dev",
+ "reader": "deepseek/deepseek-v4-pro",
+ "log": "look",
+ "questions": "e379e5d2168b",
+ "n_questions": 618,
+ "passes": 3,
+ "models": {
+  "qwen35_4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.18446601941747573,
+   "now": 0.35196687370600416,
+   "when_10s": 0.15015015015015015,
+   "when_30s": 0.3183183183183183,
+   "when_median_err_s": 20.32000000000001,
+   "when_onset": 0.13513513513513511,
+   "order": 0.5952380952380952,
+   "when_answered_rate": 0.48648648648648646,
+   "when_when_answered": 0.3090855638213565,
+   "order_answered_rate": 0.6547619047619048,
+   "order_when_answered": 0.9094357007585416,
+   "presence": 0.6428571428571429,
+   "presence_recall": 0.4857142857142857,
+   "presence_false_yes": 0.19999999999999998,
+   "error": 0.48936170212765956,
+   "error_recall": 0.04964539007092198,
+   "error_false_yes": 0.07092198581560283,
+   "understanding": 0.4459147928158104,
+   "pass_understanding": [
+    0.4159685845486031,
+    0.4699952049975177,
+    0.4517805889013104
+   ],
+   "ci95": [
+    0.32373899974006104,
+    0.49166964285714276
+   ]
+  }
+ },
+ "no_words": []
+}

@@ -1,0 +1,326 @@
+# K2 model registry — Notes/13-k2-model-candidates.md. One entry per model.
+# A new model is added here and goes through the same `k2 run` / `k2 eval` / `k2 render`.
+#
+#   slot:     G gate | L localiser | A observer (encoder / floor) | B VLM | C ceiling
+#
+# K2 models are OBSERVERS (Notes/04 §4.7, decided 2026-10-25): they report what they see in
+# their own form — VLMs in words, encoders as embeddings, the floor as measures — and never
+# see K1. Fusion aligns observations with K1 (k2_bench.fusion_align, config/fusion_vocab.yaml).
+#   pattern:  Notes/13 "How inference runs" (1 zero-shot match, 2 probe, 3 clip encoder,
+#             4 detect-then-label, 5 VLM prompt, 7 decision query)
+#   minimum:  in the minimum set (what the PIC commits to); run these first
+#   device:   any | cuda (5090 only) — MPS/CPU runs are development, never reported
+#   status:   ready | needs_probe (trained head; after splits are frozen) | todo (adapter
+#             not written yet)
+
+models:
+  colour_floor:
+    slot: A
+    pattern: 0
+    minimum: true
+    impl: k2_bench.models.floor:ColourFloor
+    description: Non-learned floor. Browning, gloss and texture measures on the centre crop; Fusion applies fixed rules
+    device: any
+
+  clip_l14:
+    slot: A
+    pattern: 1
+    minimum: true
+    impl: k2_bench.models.encoders:OpenClipEncoder
+    checkpoint: {arch: ViT-L-14, pretrained: openai}
+    description: CLIP ViT-L/14 image embedding; Fusion aligns via CLIP text (PIC encoder)
+    device: any
+
+  siglip2_so400m:
+    slot: A
+    pattern: 1
+    minimum: true
+    impl: k2_bench.models.encoders:HFSiglipEncoder
+    checkpoint: {hf_id: google/siglip2-so400m-patch14-384}
+    description: SigLIP 2 So400m image embedding; Fusion aligns via SigLIP text
+    device: any
+
+  cradio4_so400m:
+    slot: A
+    pattern: 1
+    impl: k2_bench.models.encoders:CRadioEncoder
+    checkpoint: {hf_id: nvidia/C-RADIOv4-SO400M}
+    description: C-RADIOv4 SO400M (SigLIP 2 + DINOv3 + SAM 3 distilled), summary embedding; E15e
+    device: any
+
+  eupe_vits16:
+    slot: A
+    pattern: 1
+    impl: k2_bench.models.encoders:EupeEncoder
+    checkpoint: {hf_id: facebook/EUPE-ViT-S, entry: eupe_vits16}
+    description: EUPE ViT-S/16 (20M, edge), class token; FAIR non-commercial licence; E15e, E19
+    device: any
+
+  eupe_vitb16:
+    slot: A
+    pattern: 1
+    impl: k2_bench.models.encoders:EupeEncoder
+    checkpoint: {hf_id: facebook/EUPE-ViT-B, entry: eupe_vitb16}
+    description: EUPE ViT-B/16 (86M), class token; FAIR non-commercial licence; E15e
+    device: any
+
+  dinov2_l14:
+    slot: A
+    pattern: 2
+    minimum: true
+    impl: k2_bench.models.encoders:HFDinoEncoder
+    checkpoint: {hf_id: facebook/dinov2-large}
+    description: DINOv2 ViT-L/14 image embedding (PIC global context); no text side, Fusion needs a probe
+    device: any
+
+  clip_dinov2_probe:
+    slot: A
+    pattern: 2
+    minimum: true
+    impl: k2_bench.models.pending:FeatureProbe
+    checkpoint: {encoders: [clip_l14, dinov2_l14]}
+    description: Fusion-side probe on CLIP ⊕ DINOv2 embeddings (PIC pairing)
+    device: any
+    status: needs_probe
+
+  siglip2_probe:
+    slot: A
+    pattern: 2
+    minimum: true
+    impl: k2_bench.models.pending:FeatureProbe
+    checkpoint: {encoders: [siglip2_so400m]}
+    description: Fusion-side probe on SigLIP 2 embeddings
+    device: any
+    status: needs_probe
+
+  vidosc:
+    slot: A
+    pattern: 3
+    minimum: true
+    impl: k2_bench.models.pending:VidOSC
+    checkpoint: {repo: facebookresearch/VidOSC}
+    description: Object-state-change specialist (initial / transitioning / end)
+    device: cuda
+    status: todo
+
+  dart:
+    slot: L
+    pattern: 4
+    minimum: true
+    impl: k2_bench.models.pending:Dart
+    checkpoint: {repo: mkturkcan/DART, classes: [pan, egg in pan, butter, hand]}
+    description: SAM 3 real-time open-vocabulary detector (crop + hands)
+    device: cuda           # TensorRT
+    status: todo
+
+  gemma4_e4b:
+    slot: B
+    pattern: 5
+    minimum: true
+    impl: k2_bench.models.vlm:HFVisionLanguage
+    checkpoint: {hf_id: google/gemma-4-e4b-it}
+    precision: [bf16, 4bit]
+    description: Gemma 4 E4B (PIC VLM), labels on gated frames
+    device: cuda           # bf16 needs ~16 GB; 4-bit needs bitsandbytes (CUDA)
+    max_rate_fps: 1.0      # VLM budget: at most one call per second of video
+
+  gemma4_e2b:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:HFVisionLanguage
+    checkpoint: {hf_id: google/gemma-4-e2b-it}
+    precision: [bf16]
+    description: Gemma 4 E2B; small enough to try on the Mac (development only)
+    device: any
+    max_rate_fps: 1.0
+
+  qwen35_4b:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:HFVisionLanguage
+    checkpoint: {hf_id: Qwen/Qwen3.5-4B}
+    precision: [bf16, 4bit]
+    description: Qwen3.5 4B natively multimodal
+    device: cuda
+    max_rate_fps: 1.0
+
+  # ── Quality-only routes while the 5090 is unavailable (Notes/13; 2026-10-25) ──
+  # MLX: 4-bit on the Mac (Apple silicon). OpenRouter: hosted, provider recorded per call.
+  # Both give valid result quality; neither gives K2 latency.
+
+  gemma4_e4b_mlx4:
+    slot: B
+    pattern: 5
+    minimum: true          # the PIC VLM at 4-bit, until the 5090 run
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: lmstudio-community/gemma-4-E4B-it-MLX-4bit}
+    precision: 4bit
+    description: Gemma 4 E4B, 4-bit MLX on the Mac
+    device: mlx
+    max_rate_fps: 1.0
+
+  gemma4_e2b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/gemma-4-e2b-it-4bit}
+    precision: 4bit
+    description: Gemma 4 E2B, 4-bit MLX on the Mac
+    device: mlx
+    max_rate_fps: 1.0
+
+  qwen3vl_4b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Qwen3-VL-4B-Instruct-4bit}
+    precision: 4bit
+    description: Qwen3-VL 4B, the 8B's family at the 4B's size (E23)
+    device: mlx
+    max_rate_fps: 1.0
+  qwen3vl_2b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Qwen3-VL-2B-Instruct-4bit}
+    precision: 4bit
+    description: Qwen3-VL 2B (E23)
+    device: mlx
+    max_rate_fps: 1.0
+  lfm25vl_16b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/LFM2.5-VL-1.6B-4bit}
+    precision: 4bit
+    description: Liquid LFM2.5-VL 1.6B, built for edge devices (E23)
+    device: mlx
+    max_rate_fps: 1.0
+  minicpmv47_1b_mlx8:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/MiniCPM-V-4.7-1B-8bit}
+    precision: 8bit
+    description: MiniCPM-V 4.7 1B (E23)
+    device: mlx
+    max_rate_fps: 1.0
+  smolvlm2_22b_mlx:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/SmolVLM2-2.2B-Instruct-mlx}
+    precision: bf16
+    description: SmolVLM2 2.2B, video-trained (E23)
+    device: mlx
+    max_rate_fps: 1.0
+  ministral3_3b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Ministral-3-3B-Instruct-2512-4bit}
+    precision: 4bit
+    description: Ministral 3 3B (E23)
+    device: mlx
+    max_rate_fps: 1.0
+  qwen3vl_8b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Qwen3-VL-8B-Instruct-4bit}
+    precision: 4bit
+    description: Qwen3-VL 8B, 4-bit MLX on the Mac (E22; the author's accuracy pick on 22_137)
+    device: mlx
+    max_rate_fps: 1.0
+  qwen35_4b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Qwen3.5-4B-MLX-4bit}
+    precision: 4bit
+    description: Qwen3.5 4B, 4-bit MLX on the Mac
+    device: mlx
+    max_rate_fps: 1.0
+
+  qwen35_2b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Qwen3.5-2B-4bit}
+    precision: 4bit
+    description: Qwen3.5 2B, 4-bit MLX on the Mac (headset class)
+    device: mlx
+    max_rate_fps: 1.0
+
+  molmo2_8b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Molmo2-8B-4bit}
+    precision: 4bit
+    description: Molmo2 8B, 4-bit MLX on the Mac
+    device: mlx
+    max_rate_fps: 1.0
+
+  qwen35_9b_or:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: qwen/qwen3.5-9b, reasoning: {enabled: false}}
+    description: Qwen3.5 9B via OpenRouter
+    device: api
+    max_rate_fps: 1.0
+
+  qwen3vl_8b_or:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: qwen/qwen3-vl-8b-instruct}
+    description: Qwen3-VL 8B via OpenRouter (EC-RAG backbone; best small open model in LifeEval)
+    device: api
+    max_rate_fps: 1.0
+
+  gemma4_26b_or:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: google/gemma-4-26b-a4b-it}
+    description: Gemma 4 26B-A4B via OpenRouter (open ceiling tier)
+    device: api
+    max_rate_fps: 1.0
+
+  gemma4_31b_or:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: google/gemma-4-31b-it}
+    description: Gemma 4 31B via OpenRouter (open ceiling tier)
+    device: api
+    max_rate_fps: 1.0
+
+  qwen36_27b_or:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: qwen/qwen3.6-27b, reasoning: {enabled: false}}
+    description: Qwen3.6 27B via OpenRouter (best open model that fits the 5090 alone)
+    device: api
+    max_rate_fps: 1.0
+
+  gemini_flash_ceiling:
+    slot: C
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: google/gemini-3.8-flash, reasoning: {effort: low}, max_tokens: 1024}
+    description: Proprietary ceiling (fast tier), offline only
+    device: api
+    max_rate_fps: 1.0
+
+  gemini_pro_ceiling:
+    slot: C
+    pattern: 5
+    impl: k2_bench.models.vlm:OpenRouterVision
+    checkpoint: {model: google/gemini-3.1-pro-preview, reasoning: {effort: low}, max_tokens: 2048}
+    description: Proprietary ceiling (best tier), offline only
+    device: api
+    max_rate_fps: 1.0

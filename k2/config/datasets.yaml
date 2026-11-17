@@ -1,0 +1,24 @@
+# K2 datasets — Notes/12-k2-evaluation.md (Data and splits), Notes/13 (recommendation).
+# Public and own results are reported in separate columns, never pooled.
+
+captaincook4d:
+  status: available            # Apache-2.0, no licence form
+  public: true                 # frames may be sent to API models
+  # The only public dataset for the thesis: Notes/14-k2-dataset-choice.md
+  license: Apache-2.0
+  source: https://github.com/CaptainCook4D
+  camera: GoPro, head-mounted (egocentric); 360p used for development
+  annotations_base: https://raw.githubusercontent.com/CaptainCook4D/annotations/main
+  links_url: https://raw.githubusercontent.com/CaptainCook4D/downloader/main/metadata/download_links.json
+  # Activities with eggs in a pan and steps close to K1 (crack, whisk, season, heat oil,
+  # pour eggs into the pan, stir until set, plate).
+  activities:
+    - Scrambled Eggs
+    - Herb Omelet with Fried Tomatoes
+  resolution: 360p
+
+own_rayban:
+  status: recording            # author's Ray-Ban Meta recordings, on-device, offline
+  public: false                # never sent to API models
+  camera: Ray-Ban Meta glasses (egocentric)
+  path: data/datasets/own_rayban

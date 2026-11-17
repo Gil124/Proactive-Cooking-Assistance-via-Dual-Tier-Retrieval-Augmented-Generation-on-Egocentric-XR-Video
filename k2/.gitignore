@@ -1,0 +1,26 @@
+.venv
+__pycache__/
+*.pyc
+
+# Data — re-producible from `k2 fetch`; do NOT commit (videos, licences)
+data/datasets/
+data/runs/
+data/cache/
+
+# Manual review ratings are the author's labels: committed
+!data/review/
+
+# Job logs (the record is EXPERIMENTS.md and results/)
+data/*.log
+
+# Dataset-derived media and embeddings (CaptainCook4D licence; re-producible): do NOT commit
+data/review_video/
+data/keyframes/
+data/emb/
+data/emb1/
+results/e20/frames/
+results/runs/**/*.jpg
+.DS_Store
+
+# Third-party repos (read, not executed; re-clone from their sources)
+data/vendor/

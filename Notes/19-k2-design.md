@@ -1,0 +1,105 @@
+# 19 — K2 design, version 1 (living spec)
+
+Started 2026-11-13. What K2 *is*, as far as the experiments have fixed it, so Fusion and the
+next experiments can build on it. Each part says whether it is **decided** (evidence strong
+enough to build on), **provisional** (best so far, an experiment is checking it) or **open**.
+Evidence: `k2/EXPERIMENTS.md` (E-numbers), `17-k2-design-findings.md` (A/B/D), the author's
+review `k2/AUTHOR_REVIEW.md`, outside benchmarks `18`. Report: `k2/results/report/index.html`.
+
+**Goal (author, 2026-11-12):** the best small model and design for **real-time awareness in a
+kitchen**: what the person is doing, with what, what just changed, and what happened when.
+Not step recognition and not egg doneness (Fusion's, with K1).
+
+**Main finding so far:** what limits K2 is **what its memory stores and how notes become
+memory**, not which model is used or when it is called (E13/E14/E14c, E18 ≈ 0; E24 memory rule
+up to +10; bigger models no better). The design effort goes into the memory.
+
+## Pipeline
+
+```text
+head camera, ~4 fps
+  │
+  ├─ Light stream (every frame / 1 fps) ─ gate: depth score + view settles + 3 s heartbeat
+  │                                      └ boundary signal: encoder prediction error (1 fps)
+  │
+  ├─ Observer (VLM, ≤ 0.25 calls/s on gate frames) ─ note: FOOD / ACTION / THING (E21)
+  │
+  └─ Memory ─ notes → entries (merge rule) ─ items registry (E21) ─ SES transitions
+                 │
+                 └─ to Fusion: time-stamped log + per-item states + transitions
+```
+
+## Components
+
+| Part | Design | Status | Evidence | Parameters |
+|---|---|---|---|---|
+| Gate (when to look) | Depth score (DINOv2-small novelty) **or** the view settling after head movement, plus one shared heartbeat | **Decided** (dev; confirm on test) | E03, E03b: 87 % of frames dropped, 93 % of step starts within 2 s, +14–21 points above chance at ±1–2 s | `config/gate.yaml` `depth_settle`, heartbeat 3 s |
+| Observer model | Qwen3.5 4B, 4-bit, local (MLX on the Mac; 5090 later) | **Decided (dev)**: E23 screened six lighter models, none better; MiniCPM-V 4.7 1B on all of dev scores 29 % vs 47 % (local reader, 2026-11-15): out | E06/E08: top group with 8B / Flash; blind review ties Qwen3-VL 8B; bigger is not better; E23: Qwen3-VL 4B / 2B, MiniCPM-V 1B 40–42 % vs 44 %, SmolVLM2 / LFM2.5 / Ministral 3 ≤ 29 % | ~1.6 s / call on the Mac |
+| When to call it | On gate frames, at most one call per 4 s (`cap`) | **Decided (dev)**: E27 from dense notes, 5× the calls add ≈ 2 points of lift and a jumpier memory | E06: +5 to +13 over a 4 s clock with 21 % fewer calls, *but with the looser memory rule the clock scores 48 % vs 45 % gated*: most of E06's gain was the memory rule. Gate kept for −21 % calls; dense notes will settle it | 0.25 calls/s |
+| What it writes | FOOD (own words, ≤ 12: the food the hands work with, else the pan or bowl; E38) / ACTION = one verb from a 13-verb list + the object (≤ 8) / THING (anchoring); no recipe, no K1 words | **Decided (dev)** 2026-11-16 (E38 `food_any`: food correct 57 → 77 %, now 34 → 50 %; E37a: recall lift +16 → +26, judge "wrong" 25 → 17 %); item lists not adopted (E33: food precision 66 → 59–63 %) | E08: item lists hurt the 4B (44 → 35 %); E20: notes 93 % true or partly (author) | `config/k2_observe.yaml` |
+| Memory rule (notes → entries) | A new entry when the wording moves away from the entry's first note (MiniLM cosine < 0.50); entries shorter than *m* s merge into the previous one | **Decided: *m* = 3 s** (E24: gate 42 → 45 %, timing better on all counts; clock 37 → 48 %, 8B 40 → 44 %; author's blind page: 15 / 18 clips won, 3 one-call false notes) | E24 (offline + reader); `dev06bcalls` (no merging at all: more false "yes") | `config/k2_memory.yaml` |
+| What a memory entry says | Its first note plus up to 2 later distinct notes ("… / then: …"; MiniLM cosine < 0.8) | **Decided (dev)** 2026-11-16 | E36: recall (verb + food named) 26 → 33 %, local understanding 43 → 50 %, judge "wrong" 25 → 22 % | `segment_text: claims`; K2 v2 (with `verb_list`): lift +28, action wrong 10 %, understanding 46 %, identity 84 % (E30); each claim judged alone: later claims truer than first ones (food wrong 6 vs 35 %, E36b) |
+| Items and identity (anchoring) | Bounded registry owned by code; the menu shows **names only** (`[1] frying pan (seen 4 s ago)`); the VLM writes `Thing: <name>: <state> = <number | new>`; code vetoes a pointer whose name, colour or material disagrees; deterministic matcher; ≤ 8 entries, top 4 with times, decay 0.75, retire after 3 min unseen | **Provisional (adopted)**; E34 / E34b: the Thing line costs food truth (77 vs 83 % without it) and the menu is needed for identity (without it 71 %, 3 / 11 different). E21 arm B 46 % vs 42 % (all parts better; within noise); author audit: 88 % of later sightings the same thing; errors only on storage things. **E21c** (`anchor_names2`): retired things can come back (duplicates 97 → 18), storage things link only with a shared colour / material or within 10 s (7 / 11 wrong links blocked, 95 % of kept links right) | E21: menu with states → the 4B echoes it (frozen 20 %); names only → 3 %; 12–40 % of things re-found > 2 min later; literature D12 [T45]–[T53] | `src/k2_bench/anchor.py`, variant `anchor_names2` |
+| Light model (boundaries) | Image encoder on a steady 1 fps stream; boundary = prediction error vs the past 2 s, z-score vs the past 60 s; used to *date* or *add* cuts, never to replace the VLM's notes | **Decided (dev)**: EUPE ViT-B (86M; 28 ms GPU, 51 ms phone-class CPU) by the pre-registered rule; V-JEPA 2.1 no better (+0.15) | E15 (+0.15–0.18 over chance vs +0.06 for wording); E15b (vision-only cuts −11 points); E15e | w = 2 s, z = 3 |
+| Looking again when asked | Not used | **Decided (no)** | E18g / E18s | – |
+| Errors and doneness | Not judged in K2; K2 writes facts, Fusion compares with K1 | **Decided** | E08 error layer at chance; B2/B3 | – |
+| Boundedness | Entries outside a recency window leave the working memory; the full log stays for Fusion | Provisional | PIC §4.7; registry retire 3 min | – |
+
+## The K2 record (what Fusion receives)
+
+```text
+[mm:ss–mm:ss] FOOD:   <model's words>
+[mm:ss–mm:ss] ACTION: <model's words>
+[mm:ss–mm:ss] ITEMS:  <id>: <state>        # E21: e.g. bowl-1: whisked eggs
+transition:   t, before, after, during      # SES S_{t-1} --E_t--> S_t, per food / item
+```
+
+Every line carries its time range from K2's clock (the VLM never writes times, D7). Items keep
+an id across the session, so Fusion can ask "where are the whisked eggs now?" and follow one
+thing through its states (the PIC's per-entity SES chain).
+
+## How K2 is evaluated
+
+1. **Understanding score** (E08): 618 frozen questions answered by a text reader from the memory
+   only; 3 reader passes for decisions; differences < 5 points are noise. Reader = DeepSeek V4
+   Pro; a local Qwen3.5 9B reader (E29) is a screen only (ρ = 0.77 vs DeepSeek over 20 run-models;
+   local gaps ≥ 8 points keep DeepSeek's order in 91 % of pairs).
+2. **Note truth** (E20): is what each note says true of the frames (judge at the author's
+   standard, checked against the author's 56 labels).
+3. **Change delay and lift** (E24): how soon a real change reaches the memory, against chance.
+4. **Author's blind moment review**: ≤ 3 models, names hidden, 15 s clips at key and random
+   moments (`scripts/moment_pages.py`).
+5. **Anchoring** (E21): correct links, wrong merges, names per physical object (author audit page);
+   identity questions (E30, 93 from the audit) now scored by code from item ids (E30b; the reader version swung on 11 items): dev21c 92 %, K2 v3 90 % on answered, the audited run 0 / 11 "different".
+6. **Note precision with a local judge** (E31): Qwen3.5 9B, 3 frames, author's standard; agrees with
+   the author 33 / 56 exact (Gemini Flash 27), over-counts "wrong" about ×2: relative use only.
+Outside benchmarks (`18`) are used to check that our ranking of models matches published ones.
+
+## Open, in order
+
+1. Read anchoring + 3 s rule together (`dev21c`) after the API reset. E21c done: the 4 wrong links left are carried look-alike containers (appearance re-ID only if Fusion needs it).
+3. E23 follow-up done: MiniCPM-V 1B 29 % vs 47 % on all of dev; the 4B stays.
+4. E17: facts in the notes (counts, heat dial, food off the pan) — scope from the author.
+5. Observer prompt for non-recipe activity: answered by E37a (verb list: non-recipe false 35 → 22 %); E26 met its rule but is superseded.
+6. Dense notes (1 / s, `dense01`): makes schedule experiments free.
+7. Runtime on the 5090 (H1–H5); test split (E12); own recordings (E11).
+8. E27 answered offline (dense notes): more calls add ≈ 2 points of lift and jumpiness; the cap stays.
+9. 3D position (Notes/20, E28 pilot): HoloLens head pose identifies fixtures (drawers) but not carried things; fixtures-only veto parked: E21c left no drawer errors.
+
+## Change log
+
+- 2026-11-13: created (v1) from E03–E24, the author's reviews and Notes/17–18.
+- 2026-11-13 (night): observer decided after E23; anchoring adopted provisionally (E21 arm B).
+- 2026-11-13: E21c adopted (`anchor_names2`); E27 cap kept; E28 parked.
+- 2026-11-15: E29 local reader kept as a screen, not the reference; E30 identity questions; local
+  judge adopted for relative precision.
+- 2026-11-16: E36 claims memory adopted; MiniCPM-V 1B out; observer = `verb_list` (E37a); item lists
+  not adopted (E33).
+- 2026-11-16 (later): K2 v2 measured together; `claims_min_support` stays 1; E36b per-claim judge queued.
+- 2026-11-16 (afternoon): E32b token confidence no signal (not adopted); observer deterministic at temperature 0; E38 food-line fix queued ("none visible" = 83 % of food errors).
+- 2026-11-16 (16:00): E36b: claims memory kept on both lines (later claims truer); claim-level food truth 76 %.
+- 2026-11-16 (evening): E38 adopted (observer `food_any`); K2 v3 = food_any + anchor_names2 + claims; registry pointer stripped from food lines.
+- 2026-11-16 (late): E37d 2×2 grid not adopted (loses brief actions; recall lift +26 → +16); E34 queued.
+- 2026-11-17: E34: the menu costs food truth (77 vs 83 %); E30b identity by code; E34b (no menu, code matcher) queued.
+- 2026-11-17 (morning): E34b not adopted: without the menu the Thing line still costs food truth (77 %) and identity falls (71 %, 3 / 11 different); K2 v3 stays; identity beyond the menu needs appearance (E35).
+- 2026-11-17 (08:00): E34c split observer (Food + Action without the menu, Thing with it): understanding 50 vs 46 %, under the bar; kept as the deployment option (food 83 %, identity 90 %, 2 calls per frame). E35 parked. K2 experiments closed for now; Fusion research next.

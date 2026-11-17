@@ -1,0 +1,1989 @@
+# K2 experiment log
+
+Every experiment gets an entry: the question, the exact setup, the command, the key numbers,
+the decision taken, and where the full results are. Aborted and superseded experiments stay
+in the log. Add the entry in the same commit as the results.
+
+- Full reports and run metadata: `results/runs/{run_id}/` (written by `k2 eval`), gate
+  comparisons `results/gate_eval/`, analyses `results/analysis/`, figures `results/figures/`
+  (`uv run --with matplotlib python scripts/figures.py`). Raw per-frame outputs and
+  videos stay in `data/runs/{run_id}/` (git-ignored, reproducible from the command).
+- Author's own review of the models (rankings, notes, labels, and where they differ from these
+  metrics): [`AUTHOR_REVIEW.md`](AUTHOR_REVIEW.md). Read it beside every model result. Outside benchmarks compared with ours: `../Notes/18-k2-external-benchmarks.md`.
+- Protocol: [`../Notes/12-k2-evaluation.md`](../Notes/12-k2-evaluation.md). Dataset rationale:
+  [`../Notes/14-k2-dataset-choice.md`](../Notes/14-k2-dataset-choice.md).
+- Unless stated: CaptainCook4D egg recordings, `config/splits.yaml` (dev 14 videos / test 19,
+  by cook), Mac M4 16 GB development machine. **No latency here is K2 latency**: that is
+  measured on the RTX 5090 only (Notes/12, Q3).
+
+Template:
+
+```
+## Exx — title (date, status: planned | running | done | aborted | superseded)
+Question · Setup (split, fps, gate, models, where they ran, config hashes) · Command ·
+Results (key numbers) · Decision · Artifacts
+```
+
+## How the experiments fit together
+
+The PIC's design splits **when to look** (the gate) from **what is happening** (the model).
+The experiments test each part alone, then together:
+
+| Exp | When to look | What is happening | Question |
+|---|---|---|---|
+| E03 | gate (depth + settle + heartbeat) | — (no model) | Does a cheap mechanism find key moments? |
+| E04 | fixed clock (VLM every 4 s; encoders every frame, PIC gate ≈ ungated) | each candidate | Baseline: what does each model see, how good are its descriptions? |
+| E05 | gate (offline replay) | encoders | Quality lost when encoders see only the gate's frames? |
+| E06 | gate (+ slower heartbeat) | VLMs | The PIC design: does calling at key moments beat the clock? |
+
+In E04 the models do not detect moments: K2 memory breaks a segment when a description
+changes, and boundary recall measures how close those breaks are to gold step starts. On a
+4 s clock a break can come up to 4 s late however good the model is; E06 removes that limit.
+
+## Findings so far (2026-10-27, dev only)
+
+> **Reading note (2026-11-11).** K2 is evaluated on understanding what is happening (entity
+> states, events, memory of what happened when), not on step recognition
+> (`Notes/15-k2-understanding.md`). Step macro-F1 and boundary F1 below are diagnostics; they
+> do not choose the model. The primary scores need the egg-state annotation.
+
+Solid (E03):
+1. The PIC gate as written does not filter head-mounted video (forwards ~95 %).
+2. Depth score + settle + one shared 3 s heartbeat (E03b): 87 % of frames dropped, 93 % of
+   step starts within 2 s (79 % within 1 s), longest unseen stretch while cooking 3.2 s. The
+   heartbeat costs frames only (90 → 87 % dropped), not recall. Dev operating point; confirm
+   on test.
+
+E04 (all 14 models, dev):
+3. Change is easier than identity, but K2's boundaries are only modestly better than chance
+   (F1 ±5 s 0.25–0.31 vs chance 0.21–0.24): recall alone (51–75 % at ±5 s) overstated it.
+4. Boundary timing is also bound by the 4 s call clock → E06.
+5. Size buys little: Qwen3.5 4B 4-bit on the Mac matches Qwen3.6 27B (step F1 0.30 vs 0.29;
+   boundary F1 0.30 vs 0.31); only Gemini Flash is clearly ahead on recognition (0.35).
+6. Gemma 4 E4B (PIC model) is weakest on recognition among the small VLMs (0.18 vs 0.30) and
+   barely above chance on boundaries (+0.02); it often answers without field labels — check
+   its videos (E07) before concluding.
+7. Low recognition looks like an alignment / context limit more than perception (K2 says
+   "stirring vegetables", the stand-in maps it to `cook`): argues for Fusion with K1 context.
+
+Weak spots:
+8. Egg doneness: no model describes an intermediate state; Gemma E4B says "liquid" for 43 % of
+   `cook` frames; SigLIP text alignment says `scorched` almost everywhere; colour floor useless
+   on the centre crop. Needs egg-state gold; possibly a doneness question in K2's own words.
+9. Encoders are cheap scene-change detectors (CLIP 52 % at ±5 s) but cannot read the egg
+   zero-shot; a probe needs egg-state gold.
+
+Figures: `results/figures/e03_*.png` (view stability, gate trade-off and variants, recall by
+timing tolerance), `e04_*.png` (boundary F1 vs chance, step recognition, egg state during
+`cook`).
+
+Not concludable yet: latency (5090), test split, own recordings, Gemini 3.1 Pro (7/14).
+
+Next: E06 and egg-state annotation first; shortlist Qwen3.5 2B / 4B with Gemma 4 E4B for the
+5090 latency runs.
+
+---
+
+## E00 — Pipeline smoke tests (2026-10-25, done)
+
+**Question.** Does the benchmark run end to end (fetch → gate → model → render → eval)?
+
+**Setup.** Single dev videos, 10–60 s, runs `smoke01`–`smoke05`, `smoke07` (deleted after
+checking; findings below are the record).
+
+**Results and fixes.**
+- Gate as written in the PIC (SSIM < 0.9 or depth peak) forwarded 467 of 480 frames on a
+  60 s clip: SSIM barely filters head-mounted video (followed up in E03).
+- YAML read the video id `16_3` as the integer 163: all ids in `splits.yaml` quoted; the
+  runner now refuses unquoted ids.
+- Gemma 4 E2B (bf16, PyTorch MPS) runs on the Mac: ~2.4 s per call after an ~80 s warm-up.
+- Gemma 4 E4B (MLX 4-bit) answers the two-line prompt without the `Food:`/`Action:` labels:
+  the parser now falls back to line order; the raw answer is always kept.
+- OpenRouter: every candidate returned a parseable answer; Gemma 4 31B answers in a sentence.
+- Colour floor on the centre crop calls a wooden board `scorched`: expected without a
+  localiser; kept as the floor.
+
+## E01 — First dev runs with K1 labels inside K2 (2026-10-25, aborted)
+
+**Question.** Quality of the minimum set on dev when models label frames with K1's
+vocabulary (egg states, action classes).
+
+**Setup.** `devmac01` (floor, CLIP, SigLIP 2, Gemma 4 E2B; Mac), `devapi01` (7 OpenRouter
+VLMs), 4 fps, VLMs one call per 4 s, PIC gate.
+
+**Why aborted.** Author decision: K2 must not know K1 (`Notes/04` §4.5 revision). Prompts
+listed K1 label names (`coagulating`, `finish_off_heat`), which off-the-shelf models were
+never trained on, and placed mapping inside K2. Runs stopped; partial outputs (Qwen3-VL, 647
+calls; CLIP, part of one video) deleted. Superseded by E04.
+
+## E02 — K2 observer design check (2026-10-25, done)
+
+**Question.** With K2 as an observer (own words / embeddings, no K1) and Fusion aligning to
+K1, does the chain work and what does it show?
+
+**Setup.** Run `smoke06`: video 22_13 (Herb Omelet, dev), full length (13.6 min), 4 fps, PIC
+gate; colour floor and CLIP ViT-L/14 on the Mac, Qwen3-VL 8B via OpenRouter (Parasail), one
+call per 4 s.
+
+```bash
+uv run k2 run --model colour_floor --model clip_l14 --model qwen3vl_8b_or --videos 22_13 \
+  --fps 4 --vlm-rate 0.25 --run smoke06
+uv run k2 eval --run smoke06
+```
+
+**Results** (`results/runs/smoke06/report.md`).
+- K2 descriptions are informative ("green scrambled eggs, slightly browned, creamy texture"),
+  but Qwen3-VL at 360p often calls the cilantro omelette "green chopped veggies": a K2
+  perception limit.
+- Fusion's stand-in alignment maps "slightly browned" to `scorched` too readily: a Fusion
+  limit, now visible separately from K2.
+- VLM action boundaries arrive 6–11 s after the gold step starts at one call per 4 s
+  (boundary recall ±2 / 5 / 10 s: 0 / 7 / 21 %); CLIP scene track 7 / 43 % at ±2 / 5 s.
+- Step recognition after alignment (one video, not a result): CLIP macro-F1 0.21, Qwen3-VL
+  0.06 — stirring vegetables is aligned to `cook`, since K2 does not know the recipe.
+
+**Decisions (dev settings).** K2 memory: text segments break below cosine 0.50 (0.70 split on
+rewording), minimum segment 6 s; encoder segments use a relative rule (0.15 below the running
+median of consecutive cosines) because similarity scales differ between encoders. Fusion
+smoothing k = 2. Fixed two bugs: unnamed embedding segments merged into one; Fusion dropped
+the action when a VLM omitted it.
+
+## E03 — Key moments: what the gate should forward (2026-10-25, done)
+
+**Question.** Does the PIC gate (YETI's SSIM + StreamRAG's depth score) select key moments on
+head-mounted video, and does "the view settles after head movement" (author's hypothesis
+after reading YETI) help?
+
+**Setup.** Dev split, 14 videos, 4 fps, cached gate signals (DINOv2-small `[CLS]` for the
+depth score, grey 160 px SSIM). Key moments = CaptainCook4D step starts (231 in dev).
+
+```bash
+uv run python scripts/view_stability.py dev
+uv run k2 gate-eval --split dev --sweep
+```
+
+**Results.**
+- View stability (`results/analysis/view_stability_dev.md`): median consecutive SSIM 0.50;
+  0.32 at step starts (head moves between tasks), 0.60 while stirring at the pan, 0.64 while
+  whisking.
+- YETI drops frames with SSIM ≥ 0.9 ("the user is not doing anything") and uses a *pause in
+  object-count change* to decide when to **intervene**; the PIC's sentence "low-SSIM frames are
+  redundant" is reversed (erratum in `Notes/04` §4.4).
+- Gate variants (`results/gate_eval/dev.md`; event recall excludes heartbeat frames):
+
+| Gate | Dropped | Event recall ±1 / 2 / 3 s | Median delay | Missed (10 s) | Longest gap while cooking |
+|---|---|---|---|---|---|
+| PIC: SSIM + depth | 5 % | 100 / 100 / 100 % | 0.0 s | 0 % | 8.5 s |
+| Depth score only | 94 % | 70 / 85 / 91 % | 0.7 s | 6 % | 94.3 s |
+| Settle only (best of sweep) | 91 % | 45 / 72 / 86 % | 1.3 s | 2 % | 27.2 s |
+| Depth + settle | 90 % | 79 / 93 / 97 % | 0.6 s | 0 % | 26.3 s |
+| Depth + settle + 3 s heartbeat (two heartbeats; bug, see E03b) | 80 % | 77 / 91 / 95 % | 0.6 s | 1 % | 3.2 s |
+| **Depth + settle + one shared 3 s heartbeat (E03b)** | **87 %** | **79 / 93 / 97 %** | **0.6 s** | **0.4 %** | **3.2 s** |
+
+**Decisions.**
+- Gate = depth score + settle + 3 s heartbeat (`config/gate.yaml` `mode: depth_settle`), dev
+  operating point; confirm on test.
+- "When to look" (gate, K2) is separated from "when to speak" (intervention policy): YETI's
+  pause signal goes to the policy for `D_t = 1` timing (`Notes/04` §4.9 revision).
+- Heartbeat is required: slow changes (egg setting) produce no key moment. (Its apparent cost
+  in recall here was a bug: see E03b.) Longest gap 3.24 s, not 3.0: the heartbeat fires on the
+  first frame ≥ 3 s after the last forward, and 4 fps frames are 0.23–0.27 s apart. Whether a
+  slower heartbeat (5–10 s) is enough is a question for E06 / the egg-state gold: how fast can
+  the egg change unseen?
+- Caveats: step starts stand in for egg-state changes until those are annotated; 4 fps, not 8.
+
+## E03b — One shared heartbeat (2026-10-26, done)
+
+**Question.** Why did adding the 3 s heartbeat to depth + settle lower event recall (±2 s
+93 → 91 %)? Raised by the author from `e03_gate_tradeoff.png`.
+
+**Finding: implementation bug, not a trade-off.** The union ran each detector with its own
+heartbeat. Isolated on dev (scratch script, same cached signals):
+
+| Variant | Dropped | Recall ±2 s | Longest cook gap |
+|---|---|---|---|
+| No heartbeat | 90.4 % | 92.7 % | 26.3 s |
+| Two heartbeats (as in E03) | 80.1 % | 90.6 % | 3.24 s |
+| Fix label precedence only | 80.1 % | 91.4 % | 3.24 s |
+| Heartbeat in depth branch only (settle reference untouched) | 85.2 % | 92.3 % | 3.24 s |
+| **One shared heartbeat after the union** | **86.7 %** | **92.7 %** | **3.24 s** |
+
+Three effects: (1) the two heartbeats ran on separate clocks, so twice the heartbeat frames;
+(2) when one branch said `heartbeat` and the other `settle` on the same frame, `d or r` kept
+`heartbeat`, hiding a real event; (3) heartbeat frames became the settle gate's "is this view
+new?" reference, suppressing later settle events.
+
+**Fix.** `gate.union_reasons`: detectors run without heartbeats, any event wins, then one
+heartbeat on the combined stream. Used by `gate_reasons` (`depth_settle`) and `k2 gate-eval`
+(`union`); test added (17/17). `k2 gate-eval` now reports event recall at ±0.5 / 1 / 1.5 / 2
+/ 3 / 5 s.
+
+**Results** (`results/gate_eval/dev.md`, `results/figures/e03_recall_by_tolerance.png`): the
+operating point is now 87 % dropped, event recall 45 / 79 / 88 / 93 / 97 / 99 % at ±0.5 / 1 /
+1.5 / 2 / 3 / 5 s, median delay 0.6 s, longest gap while cooking 3.24 s. With and without the
+heartbeat the recall curve is identical: the heartbeat costs only frames (90.4 → 86.7 %).
+
+**Consequences.** `devds01` (six models from E04's incident) ran under the E03 two-heartbeat
+gate (80 % dropped), not this one; E05 / E06 use the corrected gate. `Notes/04` §4.4 and
+`Notes/12` Q2 numbers updated.
+
+## E04 — Dev quality of the candidates, K2 observer design (2026-10-25 → 27, done)
+
+**Question.** Q1 quality on (nearly) all frames: what does each candidate see (K2 alone), and
+how well does it map to K1 after alignment (K2 + Fusion)?
+
+**Setup.** Dev split, 4 fps, **PIC gate** (`mode: pic`, `max_gap_s: 2.0`; started before E03's
+decision: forwards ~95 % of frames), VLMs **one call per 4 s of video** (fixed clock).
+
+| Run | Models | Where |
+|---|---|---|
+| `devmac02` | colour floor, CLIP ViT-L/14, SigLIP 2 So400m, DINOv2 ViT-L/14 | Mac, PyTorch MPS |
+| `devapi02` | Qwen3-VL 8B, Qwen3.5 9B, Gemma 4 26B-A4B, Gemma 4 31B, Qwen3.6 27B, Gemini 3.8 Flash, Gemini 3.1 Pro | OpenRouter (provider per call in meta); resumed once after rate limits |
+| `devmlx02` | Gemma 4 E4B, Gemma 4 E2B, Qwen3.5 4B, Qwen3.5 2B, Molmo2 8B | Mac, MLX 4-bit |
+
+```bash
+uv run k2 run --model colour_floor --model clip_l14 --model siglip2_so400m --model dinov2_l14 \
+  --fps 4 --run devmac02
+uv run k2 run --model qwen3vl_8b_or ... --fps 4 --vlm-rate 0.25 --run devapi02 --resume
+uv run k2 run --model gemma4_e4b_mlx4 ... --fps 4 --vlm-rate 0.25 --run devmlx02
+uv run k2 merge --runs devmac02,devapi02,devmlx02 --into devall01
+uv run k2 eval --run devall01 && uv run k2 render --run devall01
+```
+
+**Incidents.** `devmac02` stopped at the first SigLIP 2 frame after CLIP finished (14/14):
+transformers 5.20 returns a model output from `get_image_features`, not a tensor. Fixed in
+`models/encoders.py` (`_features`), resumed with `--resume` (floor and CLIP kept); crash log
+`data/runs/devmac02.crash1.log`.
+- `devmlx02` finished Gemma 4 E4B (14/14), then ran out of GPU memory at the first Gemma 4 E2B
+  call while SigLIP 2 shared the 16 GB of unified memory (Metal `kIOGPUCommandBufferCallback
+  ErrorOutOfMemory`; log `data/runs/devmlx02.crash1.log`). With the GPU to itself SigLIP 2 then
+  ran all 14 videos in under an hour. MLX resumed with `--resume` only after `devmac02`
+  finished; MLX's buffer cache is now cleared between models. **Rule for Mac runs: one GPU job
+  at a time.**
+- `devapi02` finished six of seven OpenRouter models (14/14 each; Qwen3-VL 2 failed calls of
+  2,894, the others none). Gemini 3.1 Pro stopped after 7 of 14 videos: HTTP 403, the API
+  key's monthly limit ($25) was reached (resets 2026-11-01). Six models are complete; Gemini
+  Pro is pending the author's decision (raise the limit or keep 7 videos). Log
+  `data/runs/devapi02.crash2.log`.
+
+- **Gate mix-up on resume (found at the first `devall01` eval, 2026-10-26).** `--resume` kept
+  the run's stored metadata (PIC gate) but recomputed gate decisions from the current
+  `gate.yaml` (`depth_settle`, changed by E03 while E04 ran). SigLIP 2, DINOv2, Gemma 4 E2B,
+  Qwen3.5 4B, Qwen3.5 2B and Molmo2 were therefore run on 20 % of frames instead of 96 %, while
+  `meta.json` said PIC. Visible in the call counts (SigLIP 2 11,333 vs CLIP 54,126; MLX 2,952
+  vs 3,501 VLM calls). The `devall01` report was deleted, not used.
+  - Fix: a run always uses the gate stored in its `meta.json` (`bench.py`; warning when
+    `gate.yaml` differs); old mode name `ssim_or_depth` accepted as `pic`; test added. Checked:
+    recomputed decisions equal CLIP's recorded forwards on 16_3 and 22_41.
+  - The six models' outputs were moved to run **`devds01`** (gate `depth_settle`, 3 s
+    heartbeat): kept as data for E05 / E06, not part of E04.
+  - The six models are being rerun under the PIC gate into `devmac02` / `devmlx02`
+    (sequential, one GPU job; ~10–12 h).
+
+**Results** (`results/runs/devall01/report.md`; figures `results/figures/e04_*.png`). All 14
+models under the PIC gate; Gemini 3.1 Pro excluded (7 / 14 videos, API budget). Boundary
+precision, F1 and a chance level were added to `k2 eval` before scoring (chance = the model's
+own boundaries shifted at random within each video, 200 shifts).
+
+| Model | Ran on | Boundary F1 ±5 s | Chance | Recall ±5 s | Step macro-F1 |
+|---|---|---|---|---|---|
+| CLIP ViT-L/14 | Mac | 0.30 | 0.22 | 52 % | 0.23 |
+| SigLIP 2 So400m | Mac | 0.30 | 0.21 | 47 % | 0.18 |
+| DINOv2 ViT-L/14 | Mac | 0.17 | 0.21 | 28 % | – |
+| Qwen3-VL 8B | OpenRouter | 0.25 | 0.23 | 51 % | 0.28 |
+| Qwen3.5 9B | OpenRouter | 0.30 | 0.24 | 73 % | 0.28 |
+| Gemma 4 26B-A4B | OpenRouter | 0.27 | 0.24 | 61 % | 0.26 |
+| Gemma 4 31B | OpenRouter | 0.28 | 0.24 | 69 % | 0.28 |
+| Qwen3.6 27B | OpenRouter | 0.31 | 0.24 | 70 % | 0.29 |
+| Gemini 3.8 Flash | OpenRouter | 0.30 | 0.24 | 72 % | 0.35 |
+| Gemma 4 E4B 4-bit | Mac MLX | 0.26 | 0.24 | 70 % | 0.18 |
+| Gemma 4 E2B 4-bit | Mac MLX | 0.29 | 0.24 | 71 % | 0.15 |
+| Qwen3.5 4B 4-bit | Mac MLX | 0.30 | 0.24 | 74 % | 0.30 |
+| Qwen3.5 2B 4-bit | Mac MLX | 0.29 | 0.24 | 75 % | 0.26 |
+| Molmo2 8B 4-bit | Mac MLX | 0.26 | 0.23 | 61 % | 0.26 |
+
+- **Boundaries beat chance only modestly** (+0.02 to +0.09 F1). Boundary precision is 12–22 %:
+  most K2 boundaries are not at step starts. Part of this is expected (K2 also marks changes
+  inside a step; gold steps are coarse), but recall alone overstated detection: Gemma 4 E4B's
+  70 % recall is 63 % at chance. Encoders (CLIP, SigLIP 2) have the largest margin; DINOv2's
+  scene track is below chance with the current segmentation rule.
+- **Step recognition** (K2 + stand-in alignment): Gemini Flash 0.35; Qwen3.5 4B on the Mac
+  0.30, level with Qwen3.6 27B (0.29). Gemma 4 E4B / E2B lowest (0.18 / 0.15).
+- **Egg during `cook`**: no model says "setting" more than 12 % of frames; Gemma 4 E2B leaves
+  93 % `unknown`; SigLIP 2's text alignment says `scorched` for 88 %.
+
+**Decision (dev, provisional).** Shortlist for E06 and the 5090: Qwen3.5 4B and 2B (best small
+VLMs), Gemma 4 E4B (PIC model, kept as the reference), CLIP (cheap scene track). The
+segmentation rule in K2 memory (text similarity on a 4 s clock) is a bottleneck in itself:
+E06 (calls at key moments) and a review of the rule come before more model comparisons.
+
+**Artifacts.** `results/runs/devall01/`; videos in `data/runs/devall01/videos/`.
+
+## E06 — VLM at key moments vs on a clock (2026-11-11 → 12, done)
+
+**Question.** Does calling the VLM at the gate's key moments (E03b gate) instead of every 4 s
+make K2's record more timely and its understanding better, at what call cost?
+
+**Setup.** Dev, 4 fps, gate `depth_settle` + one shared 3 s heartbeat (E03b). Arms:
+A = E04 (`devall01`, PIC gate ≈ ungated, clock 0.25 calls/s); B = `dev06b`: calls on gate
+forwards, at most one per 4 s (same budget as A); C = `dev06c`: calls on every gate forward
+(≤ 1/s, ~0.5/s). Models: Qwen3.5 2B and 4B, Gemma 4 E4B (B only, slowest), MLX 4-bit on the
+Mac, one GPU job at a time. Scored by the understanding evaluation (E08) and boundary F1.
+
+```bash
+uv run k2 run --model qwen35_2b_mlx4 --model qwen35_4b_mlx4 --model gemma4_e4b_mlx4 \
+  --fps 4 --vlm-rate 0.25 --run dev06b
+uv run k2 run --model qwen35_2b_mlx4 --model qwen35_4b_mlx4 --fps 4 --run dev06c
+```
+
+**Result, arm B vs A (`dev06b` vs `devall01`, 2026-11-12).** Same three MLX models, same
+call cap (0.25/s); B calls on gate forwards and makes 2 759 calls per model vs 3 501 for A
+(−21 %). Reports: `results/runs/dev06b/understanding.md`, `data/runs/dev06b/eval/report.md`.
+
+| Model | Understanding A → B (CI of B) | Now | When ±10 s | Order when answered (answered) | Presence recall / false yes | Unknown | Boundary F1 ±5 s (chance) |
+|---|---|---|---|---|---|---|---|
+| Qwen3.5 4B | 37 → **44 %** (37–50) | 33 → 33 % | 10 → 14 % | 80 % (49 %) → 87 % (67 %) | 29/13 → 41/19 % | 28 → 19 % | 0.30 → 0.28 (0.24) |
+| Qwen3.5 2B | 25 → **38 %** (28–46) | 20 → 30 % | 4 → 14 % | 85 % (37 %) → 91 % (49 %) | 27/40 → 29/21 % | 51 → 29 % | 0.29 → 0.26 (0.24) |
+| Gemma 4 E4B | 27 → 21 % (12–30) | 29 → 21 % | 7 → 4 % | 94 % (14 %) → 77 % (20 %) | 13/17 → 10/39 % | 40 → 52 % | 0.26 → 0.27 (0.24) |
+
+Reading:
+1. **For both Qwen models, gate-scheduled calls give a better record with fewer calls.**
+   +7 and +13 points; coverage is what moves (more order questions answerable, "unknown"
+   down by 9–22 points, error false yes down to 2–15 %). Calls land on the first steady view
+   after a movement (E03), which the model describes more concretely than an arbitrary frame.
+   The 4B point estimate (44 %) is above every model in E08 result 1, Gemini Flash (41 %)
+   included, though the CIs overlap: the best K2 so far is a 4-bit 4B model on the Mac.
+2. **Boundary F1 does not change** (within 0.03, still ~0.03–0.06 above chance). When K2
+   *notices* change is still set by text-change segmentation, not by when the VLM is called.
+   Understanding improves through better content, not better boundaries; segmentation stays
+   the open problem (E08 result 2, item 2).
+3. **Gemma 4 E4B gets worse**, abstaining on half the questions; its logs are sparse at the
+   steady views (to check on the pages). Model families respond differently to the schedule:
+   pick the schedule and the model together.
+
+**Result, arm C (`dev06c`, every gate forward, no cap, 2026-11-12).** 6 197 calls per model
+(2.2 × arm B, ~0.55 calls/s).
+
+| Model | A (clock) | B (gate, ≤ 0.25/s) | C (gate, no cap) | C: presence recall / false yes | C: unknown | C: boundary F1 ±5 s (chance) |
+|---|---|---|---|---|---|---|
+| Qwen3.5 4B | 37 % | **44 %** (37–50) | 42 % (36–48) | 41 / 10 % | 19 % | 0.28 (0.24) |
+| Qwen3.5 2B | 25 % | 38 % (28–46) | 39 % (32–45) | 37 / 23 % | 26 % | 0.24 (0.24) |
+
+Reading: **more calls do not help.** C equals B within a point or two at 2.2 × the calls;
+boundary F1 is unchanged (2B at chance). The gain comes from *where* the calls land (steady
+views after movement), not from how many. **Consequence for hardware (H1–H3):** K2 needs
+about 0.25 VLM calls/s, i.e. one 4B-class call every 4 s plus the per-frame gate; the latency
+budget per call is ~4 s minus the gate, not the 1 s that arm C would need.
+
+**E06 conclusion:** schedule VLM calls on gate forwards, capped at 0.25/s (arm B).
+
+## E08 — Does K2 understand what is happening? (2026-11-11 → 12; results 1–2 and runs 3–4 done)
+
+**Question.** Scored the way Notes/15 defines K2: can K2's memory alone say what is happening,
+when things happened, in what order, whether something happened, and whether an annotated
+mistake is visible?
+
+**Method** (`src/k2_bench/understanding.py`, `k2 understand`).
+- Questions generated once from CaptainCook4D gold with seed 0 and frozen in
+  `results/understanding/questions_dev.jsonl` (618 on dev): `now` 161 (what is happening at
+  the midpoint of a step ≥ 8 s; judged 0 / 1 / 2), `when` 111 (start of a unique step;
+  correct within 10 s), `order` 112 (two steps ≥ 20 s apart; chance 50 %), `presence` 140
+  (70 real steps / 70 decoys from other egg videos), `error` 94 (47 annotated visual errors —
+  technique, preparation, temperature, timing, measurement — / 47 same-category decoys from
+  other videos). Decoys that near-duplicate a real step or error (content-word Jaccard ≥ 0.6)
+  are excluded.
+- Reader: `deepseek/deepseek-v4-pro` (not a candidate family), temperature 0, reasoning
+  medium; sees only K2's memory as a time-stamped FOOD / ACTION log, never video, gold or K1.
+  The same model judges `now` answers against the gold description (no log shown).
+- Understanding = mean of now, when ±10 s, order, presence (balanced), error (balanced).
+- Human view: `results/runs/{run}/understanding/` — per video: grid video, timeline of gold
+  steps / errors / each model's memory, a panel showing every model's memory at the current
+  moment, every question with every model's answer, and a ranking form (JSON download for
+  `data/review/`).
+- Models with no words (colour floor, encoders) are not scored here.
+
+**Changes made on dev before the full run (recorded, not hidden).** (1) The first question
+set had decoys that near-duplicated real steps ("Crack one egg in a bowl" vs "… the bowl"):
+similarity guard added and the set regenerated; no answers had been scored. (2) The reader
+answered "unknown" to yes/no questions whenever the log had no mention; since K2's memory is
+meant to be complete, the prompt now says to answer "no" when the log shows no sign (seen on
+one video, 16_40, for one model). (3) DeepSeek V4 Pro returned empty replies without room to
+reason: reasoning set to medium, 24k tokens.
+
+**Result 1 — arm "E04 setting" (`devall01`, 2026-11-12).** 12 VLMs, PIC gate, VLM on a 4 s
+clock (as in E04). Full table: `results/runs/devall01/understanding.md`; per-video pages:
+`results/runs/devall01/understanding/index.html`. CI = 95 % bootstrap over the 14 videos.
+
+| Model | Understanding (CI) | Now | When ±10 s | Order | Presence recall / false yes | Error recall / false yes | Unknown | Order when answered | When ±10 s when answered |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemini 3 Flash (API ceiling) | **41 %** (31–50) | 27 % | 13 % | 56 % | 41 / 23 % | 17 / 13 % | 25 % | 86 % (65 % answered) | 29 % |
+| Qwen3-VL 8B | **40 %** (34–46) | 32 % | 13 % | 41 % | 26 / 4 % | 6 / 0 % | 21 % | 84 % (49 %) | 35 % |
+| Qwen3.5 4B, MLX 4-bit (Mac) | **37 %** (28–44) | 33 % | 10 % | 39 % | 29 / 13 % | 2 / 13 % | 28 % | 80 % (49 %) | 35 % |
+| Gemini 3.1 Pro (API ceiling) | **36 %** (24–47) | 24 % | 16 % | 47 % | 33 / 27 % | 4 / 28 % | 34 % | 87 % (54 %) | 41 % |
+| Gemma 4 26B | **36 %** (26–45) | 22 % | 10 % | 43 % | 33 / 17 % | 4 / 15 % | 30 % | 84 % (51 %) | 31 % |
+| Qwen3.5 9B | 33 % (25–41) | 31 % | 6 % | 29 % | 27 / 16 % | 4 / 15 % | 30 % | 86 % (33 %) | 21 % |
+| Qwen3.6 27B | 30 % (18–42) | 22 % | 11 % | 36 % | 27 / 33 % | 9 / 38 % | 44 % | 93 % (38 %) | 35 % |
+| Molmo2 8B, MLX | 29 % (22–35) | 24 % | 2 % | 19 % | 20 / 10 % | 2 / 13 % | 33 % | 75 % (25 %) | 9 % |
+| Gemma 4 E2B, MLX | 28 % (23–33) | 20 % | 5 % | 18 % | 11 / 16 % | 4 / 0 % | 36 % | 87 % (21 %) | 25 % |
+| Gemma 4 31B | 28 % (18–38) | 24 % | 5 % | 24 % | 29 / 26 % | 2 / 34 % | 42 % | 87 % (28 %) | 23 % |
+| Gemma 4 E4B, MLX | 27 % (19–34) | 29 % | 7 % | 13 % | 13 / 17 % | 2 / 26 % | 40 % | 94 % (14 %) | 44 % |
+| Qwen3.5 2B, MLX | 25 % (14–36) | 20 % | 4 % | 31 % | 27 / 40 % | 2 / 51 % | 51 % | 85 % (37 %) | 17 % |
+
+Reading (dev only; the top five CIs overlap, so no single winner):
+1. **Coverage, not correctness, separates models.** When K2's record contains both steps, the
+   order is right 75–94 % of the time for every model; the order score is low because 35–86 %
+   of order questions find one of the two steps missing. Presence recall is 11–41 %: most
+   steps never reach the memory in a recognisable form. Same finding as ProactEgoMem [T7]:
+   detection is the bottleneck.
+2. **Timing is coarse even when present.** When answered, start times are within 10 s only
+   9–44 % of the time (median error 17–41 s). The 4 s clock plus text-change segmentation
+   blurs the start; E06 (VLM on gate events) targets this.
+3. **API "ceilings" are not ceilings here.** Gemini 3.1 Pro (36 %) does not beat Gemini Flash
+   (41 %) or the local Qwen3.5 4B (37 %). The record format and when it is written limit K2,
+   not the describer's strength. A 4-bit 4B model on a 16 GB Mac is in the top group.
+4. **Error events are at chance.** Error recall 2–17 %; several models say yes to decoy errors
+   (false yes up to 51 %). Many annotated errors are quantities ("3 tbsp instead of 2") that a
+   12-word visual log cannot hold. Consistent with [T28] (egocentric assistants near random on
+   CaptainCook4D error detection). Per-category breakdown still to do (TODO); the error layer
+   stays pre-registered as is.
+5. **"Unknown" tracks quality.** The weakest models abstain most (40–51 %): their logs are
+   sparse or vague. Over-confident false yes rises in the same models (Qwen3.6 27B, Qwen3.5 2B,
+   Gemma 4 31B), so their presence/error balanced scores fall to or below 50 %.
+
+Implication for the K2 design: rank later variants by coverage (presence recall, answered
+rates) as well as by the overall score; the levers are *when* records are written (E06) and
+*what* each record lists (E08 variants, entities), not a bigger model.
+
+**Result 2 — record format: default vs entities (`dev08d`, `dev08e`, 2026-11-12).** Qwen3.5 9B
+and Qwen3.6 27B (OpenRouter), E03b gate (depth + settle + one 3 s heartbeat), VLM at gate
+events capped at 0.25 calls/s (2 759 calls per model vs 3 501 on the 4 s clock). Only the
+prompt differs: `default` = FOOD / ACTION lines; `entities` = up to 4 "item: its state" in
+the model's own words, plus ACTION. Reports: `results/runs/dev08{d,e}/understanding.md`.
+
+| Run | Model | Understanding (CI) | Now | When ±10 s (median err.) | Order when answered | Presence recall / false yes | Error recall / false yes | Unknown |
+|---|---|---|---|---|---|---|---|---|
+| devall01 (clock, PIC gate) | Qwen3.5 9B | 33 % (25–41) | 31 % | 6 % (25 s) | 86 % | 27 / 16 % | 4 / 15 % | 30 % |
+| dev08d default | Qwen3.5 9B | 38 % (28–46) | 31 % | 10 % (24 s) | 96 % | 20 / 19 % | 11 / 6 % | 29 % |
+| dev08e entities | Qwen3.5 9B | **39 %** (35–43) | 34 % | 5 % (38 s) | 89 % | 33 / 11 % | 2 / 2 % | 21 % |
+| devall01 (clock, PIC gate) | Qwen3.6 27B | 30 % (18–42) | 22 % | 11 % (23 s) | 93 % | 27 / 33 % | 9 / 38 % | 44 % |
+| dev08d default | Qwen3.6 27B | 32 % (21–42) | 23 % | 5 % (29 s) | 86 % | 34 / 27 % | 11 / 28 % | 37 % |
+| dev08e entities | Qwen3.6 27B | **38 %** (35–41) | 35 % | 5 % (30 s) | 91 % | 37 / 7 % | 2 / 4 % | 23 % |
+
+Reading (two models, dev; differences inside the CIs except where noted):
+1. **Entities improve "what".** Now +3 / +12 points, presence balanced 51→61 % and 54→65 %,
+   presence false yes falls to 7–11 %, "unknown" falls to 21–23 %. Listing the things in use
+   gives the reader concrete nouns to match and fewer vague lines to over-read. Variance across
+   videos also drops (CI widths 8 and 6 points vs 18–21).
+2. **Entities hurt "when".** When ±10 s 5 % for both, median error up to 30–38 s. Segment counts
+   are similar (items 397–444 vs food 384–574), so it is not fewer records. Hypothesis (not
+   tested): items stay listed long before and after they are acted on ("egg: in bowl"), so the
+   reader dates a step from the first mention of its object rather than the action. Next: read
+   start times from the ACTION track only, or mark which item changed.
+   Measured: memory segments are long in both formats (median 15–20 s, mean 21–37 s; one
+   segment merges up to ~10 VLM calls), so the log cannot date anything finer than its
+   segment start. This caps `when ±10 s` for every run so far, not only `entities`.
+3. **Errors go to zero recall with entities** (2 %), but false yes also nearly vanishes: the
+   reader no longer guesses. Errors stay outside what K2 can see (E08 result 1, item 4).
+4. **Gate events at 0.25 calls/s are not worse than the 4 s clock** with 21 % fewer calls
+   (devall01 → dev08d: 33→38 %, 30→32 %). Confounded with the gate change; E06 is the clean test.
+
+*Withdrawn 2026-11-12 after run 3 (`dev08f`): entities hurts the 4B model.* Decision proposal (for the author): adopt the `entities` format as K2's default record and fix
+the timing with an explicit change marker per item (one SES transition per item change), to be
+tested as `entities` v2. No K1 vocabulary is involved.
+
+**Error layer by category (all scored runs pooled: devall01, dev06b/c, dev08d/e; 2026-11-12).**
+Real errors per category on dev: preparation 21, technique 11, measurement 11, temperature 2,
+timing 2 (n below = model × question answers).
+
+| Category | Recall (real error said "yes") | Decoy said "yes" |
+|---|---|---|
+| Technique (e.g. "slice onion instead of chop") | 10 % (n = 197) | 3 % |
+| Preparation (e.g. "cherry tomato instead of a tomato") | 9 % (n = 364) | 1 % |
+| Timing (e.g. "didn't cook the tomatoes until they soften") | 6 % (n = 33) | 12 % |
+| Measurement (e.g. "3 tbsp oil instead of 2") | 2 % (n = 211) | 0 % |
+| Temperature (e.g. "low heat instead of medium") | 0 % (n = 36) | 3 % |
+
+Reading: the hits are all errors that K2 *records as a plain fact* — the log says "slicing
+onion" or "cherry tomato", and the reader matches it to the error text. Quantities and heat
+settings are almost never in the log. So K2 can supply the evidence for an error only when it
+writes the concrete object, action, count or setting; deciding that it *is* an error needs
+the recipe (K1) and belongs to Fusion. Implication for the K2 record: write counts ("third
+clove"), amounts when visible, and the heat dial when seen — facts, not judgements.
+
+**Run 3 — combined best so far (`dev08f`, 2026-11-12, done): does not combine.** Qwen3.5 4B
+MLX 4-bit, E03b gate, calls on gate forwards ≤ 0.25/s (E06 arm B), `entities` prompt.
+
+| Qwen3.5 4B MLX | Understanding (CI) | Now | When ±10 s | Order when answered (answered) | Presence recall / false yes | Error recall / false yes | Unknown | Boundary F1 ±5 s (chance) |
+|---|---|---|---|---|---|---|---|---|
+| `dev06b` default | **44 %** (37–50) | 33 % | 14 % | 87 % (67 %) | 41 / 19 % | 9 / 2 % | 19 % | 0.28 (0.24) |
+| `dev08f` entities | 35 % (30–41) | 28 % | 5 % | 79 % (38 %) | 30 / 7 % | 9 / 4 % | 25 % | 0.27 (0.22) |
+
+Reading: on the 4B model the `entities` format **loses 9 points**: fewer steps recorded
+(presence recall 41 → 30 %, order answerable 67 → 38 %) and the same timing loss as on the
+larger models (when ±10 s 14 → 5 %). The precision gain holds (false yes 19 → 7 %). Format
+failures are small (8 % of calls with an empty ACTION, 18 % echo the literal "item:") and do
+not explain the loss; the outputs show vaguer items ("food: in bowl", "utensil: in holder"):
+with 96 tokens the 4B model spends its words listing generic objects instead of saying what
+is done to which food. **The record format must be chosen per model**; for the 4B model the
+default FOOD / ACTION format stays. The result-2 proposal to adopt `entities` as K2's
+default is **withdrawn**.
+
+**Run 4 — is segmentation the timing bottleneck? (`dev06bcalls`, 2026-11-12, done).** A K2
+memory segment keeps only the text of its *first* observation (`memory._segments`), so later
+observations inside a 15–20 s segment never reach the reader. Reader-log variant `calls`
+(`K2_READER_LOG=calls`, `understanding.calls_text`): the reader sees every observation with
+its own time range (consecutive repeats dropped), same prompt and format. Same VLM outputs as
+`dev06b`, no new VLM calls; answers cached as `{video}.understanding.calls.json`. Log ~4 ×
+longer (16_10: 386 vs 92 lines).
+
+| Model (dev06b outputs) | Log | Understanding (CI) | Now | When ±10 s / ±30 s | Median error | Order | Presence recall / false yes | Error recall / false yes | Unknown |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.5 4B | segments | **44 %** (37–50) | 33 % | 14 / 23 % | 29 s | 58 % | 41 / 19 % | 9 / 2 % | 19 % |
+| Qwen3.5 4B | calls | 42 % (29–53) | 26 % | 18 / 32 % | **13 s** | 57 % | 43 / 31 % | 21 / 19 % | 29 % |
+| Qwen3.5 2B | segments | 38 % (28–46) | 30 % | 14 / 25 % | 19 s | 45 % | 29 / 21 % | 11 / 15 % | 29 % |
+| Qwen3.5 2B | calls | 41 % (28–52) | 30 % | 14 / 32 % | 17 s | **62 %** | 44 / 34 % | 15 / 32 % | 31 % |
+
+Reading: **segmentation is part of the timing problem, but the raw log is not the fix.**
+- Timing improves: median start error 29 → 13 s for the 4B, ±30 s 23–25 → 32 % for both;
+  order for the 2B 45 → 62 %. Information that segmentation threw away is real.
+- But the longer log makes the reader say "yes" more easily: presence false yes 19–21 → 31–34 %,
+  error false yes up to 32 %, and the 4B's `now` drops 33 → 26 % (more, noisier lines near
+  each moment). Overall score unchanged within the CIs, and the CIs widen.
+- Implication for K2's memory: keep **each observation's time** (or the times at which the
+  wording changed) inside a segment, but not every repeated description; i.e. the segment
+  should carry its evidence times, and new text only when something actually changed (D4).
+  The reader prompt is not changed (pre-registered).
+
+## E13–E17 — Fixing detection and timing (2026-11-12, running, pre-registered)
+
+**Why.** E04–E08 locate K2's losses *after* the gate (E06: with no call cap, 87 % of step
+starts get a VLM call within 1 s, yet understanding does not rise). Five measured problems:
+
+| # | Problem | Evidence |
+|---|---|---|
+| P1 | A segment starts only when the *wording* changes; real changes in similar words are merged, rewording looks like change | Boundary F1 0.24–0.30 vs chance 0.22–0.24 (E04, E06) |
+| P2 | A segment keeps only its first text; start times are coarse | Segments 15–20 s median; when ±10 s 5–14 %; `calls` log halves median error but adds noise (E08 run 4) |
+| P3 | Coverage: most steps never reach the memory recognisably | Presence recall 11–44 % (E08) |
+| P4 | The call cap takes the first forwarded frame after 4 s, whatever the reason | 43 % of arm-B calls land on heartbeat frames; moments inside the wait are skipped (E06) |
+| P5 | Amounts, counts, heat settings are not written, so most errors leave no evidence | Error recall: measurement 2 %, temperature 0 % (E08 by category) |
+
+**Fixed for every arm** (so results are comparable with `dev06b`, the best so far, 44 %):
+dev split, 4 fps, gate E03b (depth + settle + one 3 s heartbeat), Qwen3.5 4B MLX 4-bit on the
+Mac (one GPU job at a time), reader/judge and the 618 frozen questions of E08, reader log
+`segments` unless stated. Test split untouched.
+
+**Primary metrics** (decided before running): understanding (CI), when ±10 s, median start
+error, streaming onset recall (answer within −5 / +10 s of the true start, EgoSDQES [T38]),
+presence recall and false yes. Diagnostics: boundary F1 vs chance, calls per minute, share of
+calls on gate event frames. A change counts as an improvement only if the understanding CI
+does not overlap `dev06b`'s *or* timing improves (when ±10 s, median error, onset recall) with
+understanding and presence false yes not worse by more than 3 points.
+
+| Exp | Fixes | Change (one at a time) | Literature | Run |
+|---|---|---|---|---|
+| **E13** | P4 | **Event-priority schedule.** Same 0.25 calls/s cap, but after the cooldown only a gate *event* frame is called; a heartbeat frame is called only if nothing was called for 8 s | ColorTrigger [T37] (trigger + credit budget); A1 two speeds | `dev13`: default prompt. Compare `dev06b` |
+| **E14** | P1, P2 | **Change-aware observer.** The VLM sees its previous note and answers `Changed: yes/no`, then FOOD / ACTION. K2 starts a segment on `yes` (no wording threshold) and dates it with K2's own clock; the VLM never writes times | Streaming dense captioning [T33] (previous captions as context); time-output study [T36] (small models are good at discrete answers, bad at writing times); OSCaR [T24] | `dev14`: E13 schedule. Compare `dev13` |
+| **E14c** | P1 + cap | E14 without the cap: is the cap a blocker once the memory is change-aware? | E06 arm C | `dev14c`: every gate forward. Compare `dev14` |
+| **E15** | P1 | **Vision boundaries, no VLM.** Offline on stored image embeddings: windowed similarity with local minima (StreamForest) and prediction-error with an adaptive threshold (On-GEBD). Scored by boundary F1 vs chance, against E04's encoder rule and the VLM text rule | StreamForest [T39], On-GEBD [T29], VidParse [T30] (DINOv2 self-similarity) | Script on `devmac02` CLIP / SigLIP / DINOv2 embeddings; no new compute |
+| **E16** | P2 | **Onset refinement.** At each change (E14), ask the VLM about the buffered frame halfway back to the previous call ("has this already started?"), once or twice (binary search), and move the start | TimeRefine [T35]; hierarchical event memory [T34] | After E14; ≤ 2 extra calls per change |
+| **E17** | P5 | **Facts prompt.** FOOD / ACTION plus counts, amounts and the heat dial *when visible* ("third egg", "dial at 4"), still no judgements | Error breakdown (E08); K2 records facts, Fusion judges | After E14, on the winning observer |
+| **E18** | P3 | **Keyframe memory + retrieval at question time** (Astra-style recall, made affordable). K2 keeps the gated keyframes and their embeddings beside the text log; for each question the few relevant frames are fetched (SigLIP 2 text-image similarity, or the log's time window) and a local VLM answers from frames + log | Project Astra [T42], Gemini 1.5 long-context video recall [T43], Live API limits [T44]; `Notes/17` D10 | After E14; answerer Qwen3.5 4B (local) |
+| **E15e** | P1 | **Better light models for the boundary signal**: V-JEPA 2.1 (trained to predict what comes next: its prediction error is the "surprise") and C-RADIOv4 (one backbone for gate, boundaries, retrieval) vs CLIP / SigLIP 2 / DINOv2 under E15's rule | `Notes/17` D11 (unverified candidates) | Needs new embeddings on dev frames: after the Mac runs, or on the 5090 |
+
+Also added before these runs: a **gate chance level** (gate event frames shifted at random
+within each video, 200 shifts), so E03's recall is read against what its forwarding rate gives
+by itself.
+
+Order: gate chance + E15 (offline, free) → E13 → E14 → E14c → E16 → E17. Each MLX run of the
+4B on dev takes about 1–2.5 h; each understanding score about $0.50 (budget 2026-11-12:
+$23.80 left).
+
+**Gate chance level (done 2026-11-12, `scripts/gate_chance.py`).** E03b gate event frames
+(heartbeat excluded), shifted circularly at random within each video (200 shifts), 233 dev
+step starts:
+
+| Window | Gate event recall | Chance (same frames, shifted) | Margin |
+|---|---|---|---|
+| ±0.5 s | 45 % | 35 % | +10 |
+| ±1 s | 79 % | 58 % | +21 |
+| ±2 s | 93 % | 79 % | +14 |
+| ±5 s | 99 % | 95 % | +4 |
+
+Reading: the gate's skill is at ±1–2 s (+14 to +21 points over its own forwarding rate); at
+±5 s nearly any frame stream at ~0.4 frames/s would "catch" a step start. E03's ±5 s figure
+(99 %) says the right frame was *available*, not that the gate found it. Report gate recall
+with this chance level from now on.
+
+**E14 prompt, set on one smoke clip before the runs (recorded, not hidden).** `smoke14`:
+16_10, first 90 s, Qwen3.5 4B MLX, `--schedule events`. (1) With `Changed:` as the first line
+the 4B copied the two-line format of its previous note and dropped the flag in 4 / 10 answers:
+moved to the last line, "exactly three lines, in this order", previous note on one line.
+(2) Then 0 / 16 missing, but "yes" whenever the wording changed (12 / 16), i.e. no information
+beyond a text change: the question now says yes only for a new activity, a different food or
+object, or a visible change in the food, and no for "continuing … even if you describe it
+differently". (3) Final: 8 / 16 yes; rewordings ("holding the refrigerator door open",
+variants of "cutting") answered no; the boundary after the chilli step lands at 84 s vs gold
+76 s (the call gap). Runs `dev13`, `dev14`, `dev14c` started 2026-11-12
+(`scripts/run_e13_e14.sh`).
+
+**E15 result — vision boundaries without a VLM (done 2026-11-12).** `scripts/e15_vision_boundaries.py`
+on `devmac02` embeddings (CLIP at ~4 fps; SigLIP 2 and DINOv2 only on depth + settle gate
+frames, E04 incident); full table `results/e15_vision_boundaries.md`. Best per encoder, F1 vs
+chance (own boundaries shifted at random):
+
+| Encoder | Rule | Boundaries / min | F1 ±2 s (chance) | F1 ±5 s (chance) | Margin ±5 s |
+|---|---|---|---|---|---|
+| CLIP ViT-L/14 | E04 rule | 2.3 | 0.16 (0.09) | 0.30 (0.21) | +0.09 |
+| CLIP ViT-L/14 | prediction error, w = 2 s, z = 3 | 2.4 | 0.20 (0.09) | 0.37 (0.21) | **+0.16** |
+| SigLIP 2 So400m | E04 rule | 2.0 | 0.15 (0.09) | 0.30 (0.21) | +0.09 |
+| SigLIP 2 So400m | prediction error, w = 2 s, z = 3 | 2.3 | 0.21 (0.09) | 0.39 (0.21) | **+0.18** |
+| DINOv2 ViT-L/14 | E04 rule | 2.1 | 0.06 (0.09) | 0.17 (0.21) | −0.04 |
+| DINOv2 ViT-L/14 | prediction error, w = 2 s, z = 3 | 2.4 | 0.20 (0.09) | 0.36 (0.21) | **+0.15** |
+| *VLM text rule (best, E04/E06)* | *wording change* | *4.4* | – | *0.30 (0.24)* | *+0.06* |
+
+Reading:
+1. **The On-GEBD-style rule (prediction error against the past 2–4 s, z-score against the past
+   60 s) doubles the margin over chance** of E04's rule (+0.15 to +0.18 vs +0.09) and is about
+   3 × the VLM's wording rule (+0.06), with fewer boundaries per minute (1.8–2.4 vs 4.4).
+2. **Robust, not a lucky setting:** all eight prediction-error settings give +0.13 to +0.18 for
+   every encoder; the similarity-minimum rule (StreamForest-style) gives +0.07 to +0.12.
+3. **DINOv2 was not a bad encoder, the rule was:** −0.04 → +0.15 with the new rule.
+4. It works on the gate's forwarded frames (SigLIP 2, DINOv2 were embedded only there), so the
+   light model can run on gated frames only.
+5. Caveat: grid chosen and scored on dev (optimistic); the margin holds over the whole grid.
+
+**Consequence for K2's design:** the light model should decide *when* (boundaries from
+embedding prediction error), the VLM *what* (description at and after each boundary): the
+two-speed split of StreamMind / ColorTrigger. Next, **E15b** (free except the reader): rebuild
+`dev06b`'s Qwen3.5 4B memory with segments cut at CLIP prediction-error boundaries (w = 2 s,
+z = 3, chosen before scoring understanding) and score understanding, against `dev06b` (44 %).
+
+**E15b result — memory cut only at vision boundaries: worse (2026-11-12).** `dev15b`
+(`scripts/e15b_build.py`): dev06b's Qwen3.5 4B notes, segments cut at CLIP prediction-error
+boundaries (w = 2 s, z = 3), text = first note at or after each cut.
+
+| Qwen3.5 4B notes | Boundary F1 ±5 s (chance) | Understanding (CI) | Now | When ±10 s (median) | Order | Presence recall / false yes | Unknown |
+|---|---|---|---|---|---|---|---|
+| `dev06b` (text decides) | 0.28 (0.24) | **44 %** (37–50) | 33 % | 14 % (29 s) | 58 % | 41 / 19 % | 19 % |
+| `dev15b` (vision decides) | **0.37 (0.21)** | 33 % (26–41) | 16 % | 9 % (43 s) | 32 % | 29 / 7 % | 29 % |
+
+Reading: **better boundaries, worse understanding.** The cuts are closer to the true step
+starts, but (1) 20 % fewer segments (1 040 vs 1 309) and every note between two cuts is
+dropped, (2) the note kept is the first one after a vision change, which tends to be taken
+mid-movement ("reaching for…") rather than on the settled view the text rule keeps. So
+boundary F1 is **not** a proxy for understanding (as Notes/15 argued), and the light model
+cannot replace the VLM's change detection; at most it can date it. Follow-ups, rules fixed
+before scoring: **E15c** keep dev06b's segments, move each start back to a vision boundary
+within 4 s (one call gap; 243 of 1 281 starts move; boundary F1 0.28, unchanged); **E15d**
+cut at the union of text changes and vision boundaries (F1 ±5 s 0.31 vs chance 0.25,
+5.6 boundaries / min).
+
+| Qwen3.5 4B notes | Understanding (CI) | Now | When ±10 s (median) | Onset −5/+10 s | Order | Presence recall / false yes | Unknown |
+|---|---|---|---|---|---|---|---|
+| `dev06b` text decides | **44 %** (37–50) | 33 % | 14 % (29 s) | – | 58 % | 41 / 19 % | 19 % |
+| `dev15b` vision decides | 33 % (26–41) | 16 % | 9 % (43 s) | 8 % | 32 % | 29 / 7 % | 29 % |
+| `dev15c` text decides, vision dates | 37 % (27–46) | 29 % | 12 % (30 s) | 10 % | 54 % | 31 / 23 % | 28 % |
+| `dev15d` union of cuts | 41 % (31–49) | 29 % | 11 % (31 s) | 10 % | 54 % | 37 / 19 % | 25 % |
+
+Reading: no variant beats `dev06b`; snapping starts to vision boundaries does not improve
+timing (median 29 → 30 s). **But `dev15c` has the same segments and texts as `dev06b`
+(only 19 % of starts moved by ≤ 4 s) and still scores 7 points lower**, which is too large
+for that change: the reader itself may not be repeatable (DeepSeek V4 Pro with reasoning,
+temperature 0 does not guarantee identical answers). **Test-retest `dev06r`** (exact copy of
+dev06b's memory, re-scored) running before any of these differences is interpreted.
+
+**Reader test-retest (`dev06r`, 2026-11-12): the reader is not repeatable.** Identical memory
+(same log, byte for byte), same reader, prompt and settings, scored twice:
+
+| | Understanding (CI) | Now | When ±10 s | Order | Presence (bal.) | Error (bal.) | Unknown |
+|---|---|---|---|---|---|---|---|
+| `dev06b` | 44 % (37–50) | 33 % | 14 % | 58 % | 61 % | 53 % | 19 % |
+| `dev06r` (same memory) | 42 % (36–47) | 36 % | 12 % | 46 % | 67 % | 48 % | 19 % |
+| Same score per question | | 80 % | 89 % | **71 %** | 87 % | 93 % | |
+
+Reading:
+1. The overall score moved 2 points with nothing changed; the components move much more
+   (order −12, presence +6, error −5). Order questions are the least stable (29 % of them
+   flip).
+2. **Interpretation rule from now on** (also applied to past results): differences in
+   understanding below ~5 points, and in single components below ~12 points, are not read as
+   real from one reader pass. Past results re-read: E06 arm B vs C (44 vs 42 %) = **equal**;
+   E15d (41 %) = **equal** to dev06b; E15c (37 %) and the order drops in E15 are uncertain;
+   still clear: entities on the 4B (35 %), E15b (33 %), clock vs gate in E06 (37 vs 44 %, and
+   2B 25 vs 38 %), the E08 model ranking's ends.
+3. Fix for decisions: score the runs that decide a design choice with **3 reader passes and
+   average** (≈ $1.50 per model-run instead of $0.50), and report the spread between passes
+   next to the video-resampled CI.
+
+**3-pass baseline (`dev06b` Qwen3.5 4B, 2026-11-12):** understanding **42 %** (CI 37–50 %),
+passes **44 / 42 / 39 %**: a 5-point spread from the reader alone. Averages: now 33 %, when
+±10 s 13 % (median 26 s), onset −5/+10 s 12 %, order 53 %, presence recall / false yes
+39 / 15 %, unknown 20 %. Saved as `results/runs/dev06b/understanding_4b_3pass.{json,md}`
+(the run's main report keeps all three models, pass 1). **This 42 % is the reference for
+E13–E18**, each scored with 3 passes.
+
+**E13 / E14 / E14c runs done (2026-11-12 15:13); one reader pass each, 3-pass scoring
+queued.** Qwen3.5 4B MLX, dev, 4 fps, E03b gate. Calls and boundaries from `k2 eval`, the
+share of calls on gate event frames from the gate files.
+
+| | `dev06b` (cap) | `dev13` (events) | `dev14` (events + change) | `dev14c` (change, no cap) |
+|---|---|---|---|---|
+| Calls / min | 11.6 | 10.1 | 10.1 | 19.9 |
+| Calls on gate event frames | 57 % | **88 %** | 88 % | 96 % |
+| Boundary F1 ±5 s (chance) | 0.28 (0.24) | 0.31 (0.24) | 0.32 (0.23) | **0.36** (0.23) |
+| Boundary recall ±2 s | 38 % | 42 % | 37 % | **56 %** |
+| Understanding, pass 1 (CI) | 44 % (3-pass 42 %) | 38 % (30–45) | 41 % (35–46) | 39 % (32–47) |
+| When ±10 s / median error | 13 % / 26 s (3-pass) | 8 % / 32 s | 12 % / 27 s | 12 % / 27 s |
+| Onset −5/+10 s | 12 % | 6 % | 12 % | 12 % |
+| Presence recall / false yes | 39 / 15 % | 33 / 11 % | 39 / 6 % | 37 / 11 % |
+| Error recall | 5 % | 2 % | 9 % | 9 % |
+
+Provisional reading (pass 1 only, so the interpretation rule applies): (1) E13 does what it
+was built for, with 88 % of calls on event frames instead of 57 %, at the same budget, but
+the memory does not get better from it. (2) E14's change flag gives the cleanest boundaries
+so far from a VLM run, and the fewest false yes (6 %). (3) Taking the cap off (E14c) doubles
+the calls and gives the best boundaries (F1 0.36, close to E15's vision rule 0.37–0.39),
+with no gain in understanding. None of the three differs from the 42 % baseline by more than
+the reader's own spread; decision waits for the 3-pass averages.
+
+**E13 / E14 / E14c, 3 reader passes (2026-11-12, done). None beats the baseline.**
+
+| | `dev06b` (reference) | `dev13` events | `dev14` events + change | `dev14c` change, no cap |
+|---|---|---|---|---|
+| Understanding (CI), passes | **42 %** (37–50), 44/42/39 | 36 % (30–45), 38/29/42 | 39 % (35–46), 41/35/41 | 39 % (32–47), 39/33/43 |
+| Now | 33 % | 30 % | 25 % | 27 % |
+| When ±10 s / median error | 13 % / 26 s | 8 % / 31 s | 11 % / **22 s** | 13 % / 26 s |
+| Onset −5/+10 s | 12 % | 8 % | 11 % | 13 % |
+| Order | 53 % | 43 % | 44 % | 46 % |
+| Presence recall / false yes | 39 / 15 % | 29 / 16 % | 34 / **11 %** | 38 / 16 % |
+| Error events (bal.) / recall | 48 % / 5 % | 45 % / 3 % | 54 % / 9 % | 48 % / 9 % |
+| Boundary F1 ±5 s (chance) | 0.28 (0.24) | 0.31 (0.24) | 0.32 (0.23) | 0.36 (0.23) |
+
+Decision under the pre-registered rule: **no improvement**. No CI clears `dev06b`'s; timing
+does not improve on all three counts in any arm (E14's median error 22 s vs 26 s is the only
+gain, while when ±10 s and onset are equal). E13 is if anything worse: it calls the right frames
+(88 % on events vs 57 %) and loses `now` / order / presence a little, probably because the
+heartbeat frames it drops were giving steady coverage of long steps. Reading:
+1. **Which frames are called is not what limits K2's memory.** Three ways of placing the
+   calls better (E06 arm C, E13, E14c) and one way of cutting segments better (E14) all
+   improve boundary F1 and leave understanding where it was.
+2. **E14's change flag is worth keeping as a diagnostic, not a default**: fewer false
+   "present" answers and a lower median error, at no cost, but within noise.
+3. What remains open is what the memory *says* (E17, facts) and whether looking again at
+   kept frames when asked helps (E18).
+Defaults stay: `cap` schedule, default observer.
+
+**E15e run 1 and E18s run 1: invalid, fixed, re-queued (2026-11-12).**
+- E15e embedded only the gate's forwarded frames (≈ 1 every 2.2 s, irregular). E15's rule needs
+  a steady stream: on those frames CLIP / SigLIP 2 / DINOv2 reach a margin of only +0.09 to
+  +0.10, against +0.16 to +0.18 for the same encoders on a uniform 1 fps stream (checked
+  offline on `devmac02`, 4 fps → 1 fps: CLIP 0.32 (chance 0.16), SigLIP 2 0.34 (0.17),
+  DINOv2 0.33 (0.17)). **Design consequence: the light model must run on a steady low-rate
+  stream, not only on gate frames.** Run 2 (`--uniform`) embeds every encoder at 1 fps.
+- The four new loaders failed: C-RADIOv4 needs a size that is a multiple of its step (910 →
+  912, now snapped); EUPE ships `.pt`, not `.pth`; the V-JEPA 2 hub code points its
+  checkpoint URL at `localhost:8300` (upstream bug, 2026-11), so the official file
+  (`dl.fbaipublicfiles.com/vjepa2/`, 5.1 GB) is fetched first.
+- E18s crashed in retrieval (SigLIP 2 text side: questions longer than 64 tokens; now
+  truncated) before writing any look lines; the queue then scored `dev18s` anyway, which made
+  it a fourth reading of `dev06b` (44 %, passes 46/44/43; kept as extra test-retest data in
+  `data/runs/invalid/`). E19 lost the same three loaders.
+- Re-run queued in `scripts/queue_fixes_e15e_e18.sh` after E18g.
+
+**E15e run 2 result (1 fps, 2026-11-12/13).** V-JEPA 2.1 ViT-L (4-frame clips): F1 0.32 (chance 0.17),
++0.15, 371 ms — a video model trained to predict is *not* better than image encoders here. F1 ±5 s (chance), Mac MPS ms
+per frame: CLIP 0.32 (0.16) 141 ms; SigLIP 2 0.34 (0.17) 240 ms; DINOv2-L 0.33 (0.17) 86 ms; EUPE
+ViT-S 0.31 (0.17) 12 ms; **EUPE ViT-B 0.35 (0.18) 28 ms**; C-RADIOv4 0.36 (0.18) 762 ms. Margins
++0.14 to +0.18. Pre-registered rule (smallest within 0.02 of the best margin): **EUPE ViT-B**
+(+0.17 vs +0.18, 86M, 27× faster than C-RADIOv4). CLIP / SigLIP / DINOv2 reuse `devmac02`
+embeddings subsampled to 1 fps.
+
+**E19 result (CPU, 2026-11-13; `results/e19_cpu_cost.md`).** Median ms per frame on the Mac CPU (4 threads,
+phone-class stand-in): DINOv2-small (today's gate) 17, EUPE ViT-S 19, **EUPE ViT-B 51**, CLIP ViT-L 159,
+C-RADIOv4 1492. At 1 frame / s the chosen light model uses ~5 % of one CPU second: the gate and the
+boundary signal could run on the phone or glasses and send only key frames (H4 supported, to
+confirm on a real device).
+
+## E15e, E18, E19 — Light-model bake-off, look-again memory, on-device cost (2026-11-12, planned, pre-registered)
+
+**Why.** From the author's resources library (`Notes/17` D11), checked 2026-11-12: four
+candidates exist with public weights. E15 showed the light model decides *when* well; E08 showed
+coverage (P3) is K2's largest loss; Astra (D10) recalls by looking at kept frames again.
+
+| Candidate | Checked | Weights, licence | Role tested |
+|---|---|---|---|
+| V-JEPA 2.1 ViT-L/16 (Meta FAIR, arXiv:2603.14482) | paper, README | `torch.hub facebookresearch/vjepa2: vjepa2_1_vit_large_384` (300M, distilled from ViT-G); weight licence not stated (code MIT) | boundaries from a *video* model trained to predict |
+| C-RADIOv4-SO400M (NVIDIA, arXiv:2601.17237) | model card | `nvidia/C-RADIOv4-SO400M`, NVIDIA Open Model License (commercial OK) | one backbone for boundaries (and later gate, retrieval) |
+| EUPE ViT-S/16, ViT-B/16 (Meta, arXiv:2603.22387) | model card | `facebook/eupe` + repo, FAIR non-commercial research licence | edge-sized light model (20M / 86M) |
+| EmbeddingGemma 2 (Google DeepMind, 2026-10) | model card | `google/embeddinggemma-2`, Apache 2.0, 740M (440M text + image) | text-to-frame retrieval (E18) |
+
+Licences matter only beyond the thesis (non-commercial weights are fine for research).
+
+**E15e — which light model marks *when* best, at what cost?** Same rule and scoring as E15
+(prediction error w = 2 s, z = 3; F1 ±2 / ±5 s vs shifted chance), fixed before running. All
+encoders re-embedded on the **same frames: the E03b gate's forwarded frames** (`dev06b/gate`,
+~13 % of 4 fps), so cost is per forwarded frame. Encoders: CLIP ViT-L/14, SigLIP 2 So400m,
+DINOv2 ViT-L/14 (E15 references, re-embedded on these frames), C-RADIOv4-SO400M, EUPE ViT-S
+and ViT-B, V-JEPA 2.1 ViT-L (input: the 4 frames of the last second at 4 fps, mean of output
+tokens). Also reported: ms per frame on the Mac (MPS, indicative), parameters. Decision rule:
+the smallest model within 0.02 F1 of the best margin is the candidate for K2's light model
+(and goes to H1 on the 5090).
+
+**E18 — look again at kept frames when asked (Astra-style recall, local).** K2 keeps the gate's
+forwarded frames. For each question: `now` questions (they name a time) fetch the 3 kept frames
+nearest that time; other questions fetch the top 3 kept frames by text-to-frame similarity
+(query = the question text, as a user would ask it; frames ≥ 10 s apart). Each fetched frame is
+described once by the K2 VLM (Qwen3.5 4B MLX) with a generic prompt that does *not* see the
+question ("what is the person doing, with which food or object, at most 15 words"), and those
+lines are added to K2's log as `[mm:ss] ACTION (looked again): …`. Reader, prompt, questions:
+unchanged (3 passes). Arms: **E18s** retrieval by SigLIP 2; **E18g** retrieval by EmbeddingGemma 2.
+Base memory: `dev06b` Qwen3.5 4B (3-pass reference 42 %). Primary: understanding, presence
+recall and false yes (looking again may also make the reader say yes to decoys), when ±10 s,
+onset. Cost reported: frames described per video, storage of kept frames.
+
+**E19 — can the light model run on the glasses / phone?** CPU-only timing (Mac CPU as a stand-in
+for a phone-class chip, indicative only) of EUPE ViT-S, DINOv2-small (today's gate) and
+C-RADIOv4-SO400M per frame at the gate's input size, plus E15e's F1. Answers whether the
+gate + boundary detector could run on the device and only key frames be sent (H4).
+
+**Not planned now:** TULIP (weights link not confirmed), OccamToken / test-time registers
+(after H1), streaming VLM serving (literature search pending; H1–H3).
+
+Order: after `dev13 → dev14 → dev14c` free the GPU: E15e embeddings → E15e scoring → E19
+timing → E18 (frame descriptions on the Mac, then reader).
+
+## E20 — Are K2's notes true to the video, whatever the recipe says? (2026-11-12, done; judge not yet validated)
+
+**Why (author, reviewing `dev06b` pages).** The models look better than the score: they note
+things the person really does that are not recipe steps (fetching from the fridge, rinsing a
+tomato), and the step gold grades those as wrong. K2's job is what is happening, not only steps.
+
+**Method** (`scripts/e20_note_truth.py`). `dev06b` Qwen3.5 4B memory. Sample: the ACTION segment
+under each of the 161 `now` questions plus 8 random ACTION segments per video (seed 0): 262
+segments. Gemini 3.8 Flash (OpenRouter, public dataset) sees 3 frames of each segment (15 /
+50 / 85 % of its span) and K2's note, never the recipe or gold, and answers: what is happening;
+action note correct / partly / wrong; food note likewise; activity recipe / kitchen / unclear.
+Cost ≈ $0.30. Output `results/e20_note_truth.md`, frames `results/e20/frames/`.
+
+| Segments | n | Action correct | partly | wrong | Food correct | Other kitchen activity |
+|---|---|---|---|---|---|---|
+| All sampled | 262 | 17 % | 59 % | 24 % | 39 % | 30 % |
+| During a gold step | 222 | 19 % | 59 % | 23 % | 39 % | 26 % |
+| Between gold steps | 40 | 5 % | 60 % | 35 % | 35 % | 52 % |
+| Judge: recipe activity | 184 | 20 % | 65 % | 15 % | 40 % | – |
+| Judge: other kitchen activity | 78 | 9 % | 45 % | 46 % | 35 % | – |
+
+`now` questions scored 0 by the step judge (79): K2's note is correct to the video for 9 (11 %),
+partly for 49 (62 %), wrong for 21 (27 %).
+
+**Reading** (one judge, not yet checked by the author):
+1. **The author's point holds for the data:** 30 % of sampled K2 time is non-recipe kitchen
+   activity, a quarter of it *inside* gold step spans (a CaptainCook4D step includes fetching
+   and washing), so step gold cannot credit it. Example: `16_3` 01:30, gold "Chop 1 tsp
+   cilantro", K2 "reaching into the refrigerator", which is what the frames show.
+2. **But fully true notes are rare (17 %); most are partly true (59 %).** A segment keeps its
+   first note for its whole span (median 17 s) while the person does several things; the judge
+   sees the span. So the step-only score under-credits K2, but by less than "the notes are right":
+   about 1 in 9 red `now` cells is a fully correct note, about 6 in 10 are partly correct.
+3. **K2 is weakest exactly on non-recipe activity** (46 % wrong vs 15 % on recipe work): vague
+   notes like "holding something small in hands" while washing hands and taking a utensil.
+4. Implications: (a) K2 needs its own truth metric next to the step questions: E20's note
+   truth, validated by the author; (b) the segment should keep what changes inside it, not only
+   its first note (ties to `calls` log, E08 run 4); (c) the observer prompt should name
+   non-recipe kitchen actions as worth recording (fetching, fridge, washing, utensils).
+
+**Author check (done 2026-11-12, 56 segments of `16_3`, `16_40`, `22_2`;
+`results/e20/author_labels.json`).** The author marks K2's action note correct 61 %, partly
+32 %, wrong 7 %; the judge on the same segments 11 / 73 / 16 %. Exact agreement 24 / 56; on
+"true or partly true vs wrong" 51 / 56 (91 %). The disagreement is one direction (26 of 32: author
+correct, judge partly): the judge asks whether the note covers the whole 17 s span, the author
+whether what it says is true. On non-recipe activity the author marks 7 of 11 correct, 1 wrong.
+**Reading:** by the author's standard **K2's notes are true or partly true 93 % of the time and
+fully correct 61 %**; the step-only score and the strict judge both under-rate the observer. The
+weakness is *completeness and continuity* (a note is true for a moment and then stands for a
+span; vague nouns), not seeing wrongly. Judge to be re-prompted to the author's standard ("is
+what the note says true of these frames?") before E20 becomes a standing metric.
+
+**E20b — judge re-prompted to the author's standard (2026-11-12).** `--standard author`: "is what
+the note says true of these frames? judge only what it claims, not what it leaves out". On the
+author's 56 segments: correct 43 % / partly 36 % / wrong 21 % (author 61 / 32 / 7 %, original
+judge 11 / 73 / 16 %); exact agreement 27 / 56 (original 24), true-vs-wrong 48 / 56 (86 %, original
+91 %). Closer on "correct", stricter on "wrong": **not a substitute for the author**; used only to
+compare models with each other under one judge (`results/e20_note_truth_devall01_*_author.md`).
+
+**E20b per model (`devall01`, same 4 s clock, judge at the author's standard, ~263 segments each;
+cost ≈ $1.2).** Action note true / partly / false: **Gemini Flash 57 / 34 / 9 %**, Qwen3.5 4B 42 / 31 /
+27 %, Qwen3.5 2B 38 / 32 / 30 %, Qwen3-VL 8B 29 / 45 / 26 %; food note true 54 / 41 / 52 / 15 %;
+false during non-recipe activity 12 / 49 / 51 / 43 %. Agrees with the author's blind review (Flash
+first, fewest false). The 8B's low food truth and many "partly" follow from its long memory
+entries (E24: the merge rule holds its changes back), e.g. food "none visible" 0:00–7:43 on 22_137.
+
+Author ranking on `16_17` (`results/runs/dev06b/author/ranking_dev06b_16_17.json`): Qwen3.5 4B
+> Qwen3.5 2B > Gemma 4 E4B. 4B: "good recognition of what's happening, sometimes fails, can be a
+bit slow to detect something is different, but otherwise it actually works really good"; 2B
+"fast but makes more errors"; Gemma E4B "slower and makes an amount of errors". Agrees with E06.
+
+Author ranking on `devall01` `22_137` (focused page: 4B vs Qwen3-VL 8B vs Gemini Flash, same 4 s
+clock; `results/runs/devall01/author/`): **Flash > Qwen3-VL 8B > Qwen3.5 4B**. Flash "more general
+descriptions but really fast and seems right most of the time"; 8B "really slow but really
+accurate description"; 4B "faster than the 8B, but makes way more mistakes". Chosen as the
+video where the 4B trails most (20 / 25 / 52 %), so it is the worst case for the 4B, not a
+typical one; `16_44` (8B ahead) and `22_26` (4B ahead) still to rank. "Fast / slow" (author, confirmed): how
+soon a model's memory registers that the action or food is now different, not inference time
+(all three were called on the same clock). **Measured (change delay):** for each of the 219 dev
+gold step starts, the first new memory entry (action or food) from −2 to +30 s after it.
+`devall01`: Qwen3.5 4B median **3.1 s** (64 % within 5 s), Gemini Flash 3.5 s (62 %), Qwen3-VL 8B
+**5.9 s (46 %)**, Qwen3.5 2B 2.8 s, Gemma E4B 3.7 s; `dev06b` (gate): 4B 3.2 s (65 %). This
+matches the author's "really slow" for the 8B. Likely cause: the 8B words consecutive frames
+more alike ("chopping green herbs on cutting board"), so K2's wording threshold merges more (2.4
+action entries / min vs 2.7–2.8); E14's change flag removes that dependence. Caveat: with an
+entry every ≈ 22 s, about a third of "within 5 s" can happen by chance, so read the
+differences, not the levels. Side by side the 4B is vaguer ("holding a small object" vs "green
+measuring spoon") and sometimes names the wrong food ("stirring the eggs" while tomatoes cook).
+
+## E22 — Qwen3-VL 8B on the Mac under the gate (planned, pre-registered 2026-11-12)
+
+**Why.** The author ranks Qwen3-VL 8B above the 4B for accuracy on `22_137`, and it was 40 % vs
+37 % on the 4 s clock (E08). It has only run on OpenRouter, so it was never tested in K2's real
+setting (gate + cap, local). An 8B at 4-bit is ≈ 5 GB and fits the Mac.
+**Run.** `dev22`: Qwen3-VL 8B MLX 4-bit (`mlx-community`), same as `dev06b` arm B (E03b gate,
+`cap` 0.25 calls/s, default observer), 3 reader passes, E20 note truth, change delay (median s from a real change to a new memory
+entry; the author's "slow"); record seconds per call.
+**Decision.** Replace the 4B only if understanding or note truth is clearly better (interpretation
+rule) *and* the call time keeps up with 0.25 calls/s on the Mac / fits the 5090 budget.
+
+## E21 — Anchored memory: name things once, refer back (pre-registered 2026-11-12; arm B adopted provisionally 2026-11-13)
+
+**Why (author).** "If the model could anchor information it could easily remember stuff like:
+here is the bowl of mixed eggs we previously saw." Today each call describes from scratch ("a
+bowl of yellow liquid"), so the memory cannot say that the bowl at 12:00 is the eggs whisked at
+04:00, and the reader cannot follow an object through time (order, when, presence).
+
+**Design (revised 2026-11-12 after the literature, `Notes/17` D12, [T45]–[T53]).** In every
+system that keeps identity stable the language model never owns it; small models fail at free
+entity tracking (that is why `entities` hurt the 4B). So:
+1. **The VLM only picks or proposes.** Each call sees a numbered menu of known things,
+   `[1] bowl-1 · whisked eggs (04:00)`, and adds one line `REF: <n> | NEW: <noun> | NONE` to
+   FOOD / ACTION. K2's code, not the model, creates, renames and updates entries
+   (ReflectWorld-MM [T45]; VideoAgent's yes/no confirmation [T47]).
+2. **Bounded registry.** Entries `id, noun, short state, last seen`; score ×0.75 per call, +1
+   when referenced; top 4 shown in full, up to 8 by name; retired after ≈ 3 min unseen (kept in
+   the long-term log, not the prompt) (FOLIO [T46], ReflectWorld-MM [T45]).
+3. **Deterministic matcher before trusting NEW**: normalised head noun + alias table +
+   category; a colour or container conflict blocks a merge (FOLIO [T46]).
+4. **Arm b (fallback signal, not a judge): encoder re-ID of the container** (bowl, pan, board:
+   food changes appearance, VOST [T51]): open-vocabulary box (YOLO-World / OWLv2), DINOv2 crop
+   embedding, never-in-the-same-frame rule; confirms or suggests a REF, never overrides one
+   (≈ 50 % mAP expected [T52]).
+
+**Arms.** `dev21`: Qwen3.5 4B, `cap` schedule, default observer + menu (items 1–3). `dev21b`:
+plus encoder re-ID (item 4), only if `dev21` is not worse. Compare `dev06b`.
+**Metrics.** Downstream: understanding (3 passes), order and when (object continuity should
+help most), presence false yes, change delay, E20 note truth. Anchoring itself, on 3 annotated
+dev videos (the author's review videos; physical objects labelled by hand): correct REF vs wrong
+merge vs missed link, names per physical object, % correct anchors > 2 min after first sighting
+(FOLIO's audit, OSNOM [T48]). Baseline for anchoring: the old free `entities` variant (dev08f).
+**Decision.** Keep the registry if understanding is not worse and order / when or the
+author's review improve, with wrong merges ≤ 10 %.
+
+**E21 implementation (2026-11-13).** `src/k2_bench/anchor.py` (Registry: menu, decay, retire,
+head-noun matcher with alias table and colour / material conflict; `parse_thing`), observer
+variant `anchor` in `config/k2_observe.yaml` (FOOD / ACTION + `Thing: <n> <state> | new <noun>:
+<state> | none`, 80 tokens), wired in `models/vlm.py` (registry per video, menu filled with the
+video time K2 passes before each call; runs sequentially) and `memory.py` (an `items` track:
+`<id>: <state>`, new segment when the item or its state changes; the reader sees ITEMS lines,
+reader prompt unchanged). Evaluation: `scripts/e21_anchor_audit.py` replays the registry
+(deterministic) for anchoring statistics and writes the author audit page
+(`results/runs/dev21/anchor/review.html`: per item, first sighting vs later sightings, "same
+thing / different / can't tell", duplicates). Queue `scripts/queue_overnight.sh`: smoke21 (2 min of
+22_137; the full run starts only if ≥ 70 % of calls give a Thing line) → E23 → `dev21` (4B, dev06b
+setting, 3 passes, audit) → `dense01`.
+
+**E21 smoke 1 (`smoke21`, 2 min of 22_137) → prompt revised before the full run (2026-11-13).** With the
+example "`2 now in the pan`" the 4B (a) copied it with an empty list ("2 now in the laptop") and
+(b) kept pointing at item 1 ("1 now in the hand") while the action moved from a bag of greens to
+cutting herbs: the sticky pointer the literature warns about. Fixes: the Thing line is now *name
+first, number last* (`<what it is>: <state> = <n | new>`, no example number), and the code
+**vetoes a pointer whose name has a different head noun** (the claim becomes a NEW proposal
+through the matcher; a generic entry such as "object" is renamed when a specific name arrives).
+Unit-checked (`anchor.py`). Smoke 2 (`smoke21b`, 3 min) then `dev21` in `scripts/queue_overnight2.sh`
+after E23 (the first queue was stopped after starting E23).
+
+**E21 smoke 2 (`smoke21b`, 3 min of 22_137) → failed, prompt revised again (2026-11-13).** The
+instruction written as `<what it is>: <how it looks …> = <number or new>` was copied word for word in
+14 of 35 calls (the parse check passed because the copy parses; `dev21` had started and was stopped
+after ~5 min). Fixes: a worked example on its own line (`Thing: glass jar: half full of oil, on the
+counter = new`, a thing absent from CaptainCook4D), an empty list reads "(nothing yet: anything you
+see now is new)", and the parser now rejects copies of the instruction or the example
+(`TEMPLATE` in `anchor.py`) and strips `< >`.
+
+**E21 smoke 3 (`smoke21c`) → format works; a new failure, echo (2026-11-13).** 34 / 35 calls gave
+a real answer; 22 menu pointers, 0 vetoed, 9 NEW, 2 merged by the matcher. Identities look right
+early (laptop, white bowl, measuring spoons, purple cloth, plastic bag of greens, cutting board).
+But from 01:48 the 4B wrote `plastic bag: full of green herbs, on the cutting board = 1` 13 calls in
+a row, while its own Action line moved to "holding a green measuring spoon" and "holding a blue
+container": **it echoes the menu's first line**, state included, so the item's state stops
+tracking change (echo 33 % of consecutive calls, frozen while the action changed 30 %). It also
+pointed a *small blue* container at the *white* one, and named "hand" and "refrigerator shelf" as
+things. Registry fixes (code only, apply to replays): a pointer is vetoed on a colour or material
+conflict as well as a head-noun one (colour and material checked separately; states' words count);
+"hand" lines are `none`. Two arms on all of dev (`scripts/queue_overnight4.sh`):
+
+| Arm | Run | Menu | Code |
+|---|---|---|---|
+| A | `dev21` | `[1] plastic bag: full of green herbs, … (seen 4 s ago)` | registry as of smoke 2 (the run had started; its live items are kept, the audit's replay with the new code agrees on 94 % of smoke-3 calls) |
+| B | `dev21n` | `[1] plastic bag (seen 4 s ago)`: names only, the state must be described afresh | colour veto, hands = none |
+
+No API to choose: `scripts/e21_anchor_audit.py` gives echo and *frozen* (same Thing line while the
+Action changed) per arm (`results/e21_anchor_{run}.json`); the arm with frozen lower by > 5 points
+(else A) is read with 2 passes (budget: the OpenRouter key had $4.05 left on 2026-11-13). The other
+arm stays for the author's audit.
+
+**E21 arm A result, no API (`dev21`, all 14 dev videos, 2,759 calls; `results/e21_anchor_dev21.md`).**
+The format holds at scale: 0 % unparsed, 1 % bad pointers; 59 % of calls point at the menu, 13 %
+say none, 14 % propose a NEW thing that the matcher merges into a known one, 14 % create a thing.
+11 % of pointers are vetoed by the current code (name, colour or material disagree). 13–61 things
+per video (4–9 sightings each); **15–38 % of things are seen again more than 2 min after they
+were first named**, which is what the memory could not do before. Echo 26 %, frozen 20 % (smoke 3:
+33 / 30 %). What it looks like (stored items, 16_44): `pan-2 (pan)` 65 sightings over 8 min, "with
+food, on the stove" → "with scrambled eggs and onions, on the stove"; 22_26: `cutting-board-1`
+"light wood, in hands" (00:10) → "with chopped herbs, on the counter" (05:41) across a 2 min gap;
+`bowl-1 (white bowl)` "in hand, empty" → "tilted, holding egg". Failures seen: (a) **renaming a
+vague entry merges two things**: `item-1 (small white food item)` was renamed "cutting board" and
+then carried 56 sightings; `hand-3` became "knife" (fix after `dev21n`: rename only a fresh vague
+entry, ≤ 2 sightings, else treat as new); (b) "hand" and "refrigerator shelf" as things (hands = none
+in the current code); (c) a few duplicates (`tablet-1` / `tablet-2`, `drawer-1` / `drawer-2`) after
+the 3 min retirement. The replay with the current code agrees with the stored items on 77 % of
+calls, so the **audit page is built from the stored items** (what the run kept) and the table's
+counts describe the current code. Author audit page: `results/runs/dev21/anchor/review.html`
+(47 things on 22_137, 16_44, 22_26).
+
+**E21 arm B result, no API (`dev21n`, names-only menu; `results/e21_anchor_dev21n.md`).** Showing
+only the names removes the echo: **echo 26 → 4 %, frozen 20 → 3 %**, pointers 59 → 69 % of calls,
+vetoed 11 → 2 %, matcher merges 14 → 5 % (the model now finds the thing in the list itself), none
+13 → 10 %, 0 % unparsed, replay = live (100 %). Things seen again > 2 min later 12–40 % per video
+(similar to A). States now change along an item (16_44): `onion-1` "purple, in hand" → "being
+sliced, on cutting board" → "sliced, on the cutting board"; `bowl-3` "white, holding raw egg" →
+"white with yellow liquid"; `cutting-board-1` 57 sightings over 14 min, "wooden" → "with chopped
+green onions" → "with chopped herbs and chicken"; the small food item that arm A merged into the
+cutting board stays its own entry. **Arm B is the anchoring design**; it is the arm read (2 passes).
+Reading from the smoke (echo) to the fix: a small VLM shown its own previous state repeats it; a
+list of names keeps the identity task and leaves the description to the image.
+
+**E21 arm B, understanding (2 passes, 618 questions; `results/runs/dev21n/understanding.md`).**
+**46 %** (41–51 %; passes 46 / 47) vs **42 %** for the same 4B and setting without items (`dev06b`,
+3 passes). +4 is inside the 5-point noise, but every component moves the same way: now 33 → 36 %,
+when ±30 s 25 → 35 %, median timing error 26 → 19 s, order 53 → 61 %, presence 62 → 67 %, false
+"yes, it happened" 15 → 10 %, says unknown 20 → 14 %. Cost: one more line per call (80 tokens
+budget vs 64), same calls. **Decision: anchored items (arm B) are adopted, provisionally**: they
+add per-thing identity and state chains (what the PIC's SES per entity needs) with no loss and a
+consistent gain. Still open: the author's audit (`results/runs/dev21n/anchor/review.html`; is it
+the same object?), combined with the E24 3 s memory rule (not read: API budget), and the E21 arm b
+supporting signal (encoder re-ID of containers) only if the audit shows wrong links.
+
+**E21 author audit (2026-11-13, `AUTHOR_REVIEW.md` §7).** 88 % of later sightings are the same
+physical thing (78 / 89); 39 / 47 things always right. All 8 wrong links are look-alike storage
+things (drawers, containers, bottle, bag, plate); 4 duplicates, 3 of them after 6–17 min unseen.
+**E21c** (`dev21c`, `anchor_names2`, `scripts/queue_e21c.sh`, GPU only): arm B + retired non-storage
+things can be revived by the matcher + storage things link only with a shared colour / material or
+within 10 s. Judged without API: duplicates and storage links on the same 3 videos (a second
+author audit if the counts move). An image check (encoder re-ID) is only for the storage class.
+
+**E21c result (2026-11-13, no API).** Same calls as arm B (2,759); echo 4 %, frozen 2 % (3 %),
+menu references 66 % (69 %), vetoed 5 % (2 %), matcher merges 8 % (5 %).
+- **Duplicates**: extra ids of a non-storage head that already has one, all dev: **97 → 18**
+  (424 vs 432 ids). The 3 same-name duplicates in the author's audit are gone: laptop-1/2/3 →
+  laptop-1 (22_137), pan-1/2 → pan-1 and spoon-1/2 → spoon-1 (16_44). bulb-1 vs item-1 remains
+  (different names; no rule can join them).
+- **Storage links after > 10 s unseen**: **135 → 63** (290 → 224 storage links).
+- **Against the author's labels** (`scripts/e21c_counterfactual.py`: replay dev21n, ask at each
+  labelled sighting whether the storage rule keeps it): **7 of 11 wrong links blocked**, 4 of 78
+  right links blocked (they become a new id, a duplicate, which is the cheaper error). Links
+  kept: 74 / 78 right = **95 %** (88 % before). All 3 drawer errors are blocked. The 4 wrong
+  links left are carried things with the same colour or no colour (a white container, a small
+  blue container, a bottle 5 s later, a plastic bag): neither words nor position (E28) separate
+  them; only appearance or hand contact would.
+- **Decision (provisional)**: `anchor_names2` replaces `anchor_names`. Understanding of `dev21c`
+  (anchoring + 3 s rule) is read after the API reset; E28's fixtures veto is not needed for now
+  (no drawer errors left on the audited videos).
+- **Not yet checked**: whether the joins made by reviving are right (two different spoons could now
+  share an id). Audit page for that: `results/runs/dev21c/anchor/review.html` (38 things).
+
+## E18g result — look again, EmbeddingGemma 2 retrieval (2026-11-12, done): worse
+
+`dev18g`: `dev06b`'s 4B memory plus 1051 kept frames looked at again (3 per question, retrieved by
+EmbeddingGemma 2 text→image; `now` by time), each described by the 4B with a generic prompt.
+3 passes: **38 %** (passes 45 / 31 / 39 %) vs 42 %; presence false yes **29 %** vs 15 %, when
+±10 s 14 % (median 22 s) vs 13 % (26 s), now 32 % vs 33 %. Reading: the extra lines are
+retrieved for the question's words, so they often describe a similar-looking but different
+moment, and the reader takes them as evidence ("yes, it happened"); timing gains are small. A
+31–45 % pass spread also says the reader finds this log harder to use consistently. E18s
+(SigLIP 2 retrieval) re-run queued; decision on E18 waits for it.
+
+## E18s result — look again, SigLIP 2 retrieval (2026-11-12, done): no change
+
+`dev18s`: same as E18g but with frames retrieved by SigLIP 2 text→image (1090 frames looked at
+again). 3 passes: **45 %** (32–49 %; passes 42 / 47 / 45 %) vs 42 %: +3 points, inside the
+5-point noise rule. Now 35 % vs 33 %, when ±10 s 15 % vs 13 %, presence false yes 20 % vs 15 %.
+Reading: SigLIP retrieval does less harm than EmbeddingGemma (false yes 20 % vs 29 %) but the
+extra calls (about 1 per question, about 1.6 s each on the Mac) buy nothing measurable.
+**Decision: E18 closed, not adopted.** Looking again at frames when asked is not where K2's
+gap is; the memory written live is what limits it (E21, E22, E23).
+
+## E24 — Is "slow to update" the model or K2's memory rule? (pre-registered 2026-11-12; adopted 2026-11-13)
+
+**Why (author's blind review).** The author's strongest criterion is whether a model updates
+when the activity changes, and the 8B lost the start of 22_137 for "not changing the
+description". Its raw notes did change: every 4 s call at 0:04–0:20 says something different
+("stirring contents in the pan", "reaching for utensils", "mixing ingredients in a bowl", "sorting
+measuring spoons"), but the memory kept "typing on laptop" from 0:00 to 0:24. The memory rule
+(`config/k2_memory.yaml`) starts a segment only when a note's MiniLM cosine to the segment's
+*first* note drops below 0.50, and merges any segment shorter than 6 s into the previous one. On a
+4 s clock a change seen by one call is always merged, so a change must persist for two calls
+(8 s) to appear. The review pages and change delay show the memory, not the raw notes, so the
+author has been judging model + rule. The 8B has the fewest action segments (563 vs 645–668 for
+the others, same 3501 calls), consistent with its wording being more uniform and so merged more.
+**Design.** Memory-only rebuild of `devall01` (no new VLM calls): arms `min_segment_s` 6 (now) / 3
+/ 0, threshold 0.50 vs 0.60, and cosine to the previous note instead of the first. Per arm and
+model (Flash, 4B, 8B, 2B): change delay, false changes (a new segment where the gold has no step
+change and the author would say "nothing happened"; proxy: segments < 8 s inside one gold step),
+understanding (3 passes, reader cost only), then a blind moment page of the best arm vs now.
+**Decision.** Adopt the rule that lowers change delay without raising understanding false yes or
+the proxy false-change rate by more than 5 points; if the 8B's gap to the 4B in delay closes, the
+author's "8B is slow" is the rule, not the model (record in `AUTHOR_REVIEW.md`).
+
+**E24 offline result (2026-11-12, no API).** `scripts/e24_memory_rule.py`,
+`results/e24_memory_rule.md`; arm a reproduces `devall01` exactly. Change delay now has a chance
+baseline: the same "new entry within 5 s" test at random times (a jumpy memory passes it by
+luck), lift = real − chance.
+
+| Arm (rule) | Flash | 4B | 8B | 2B | Entries / min |
+|---|---|---|---|---|---|
+| a: first, 0.50, merge < 6 s (now) | 3.7 s, lift +16 | 3.1 s, +16 | **5.7 s, +12** | 3.0 s, +19 | 3.0–4.5 |
+| b: first, 0.50, merge < 3 s | 0.6 s, +22 | 0.4 s, +17 | **0.6 s, +24** | 0.5 s, +18 | 7.8–9.3 |
+| d: previous, 0.50, merge < 6 s | 4.0 s, +14 | 3.1 s, +20 | 6.0 s, +12 | 3.0 s, +17 | 2.9–4.3 |
+| f: first, 0.60, merge < 3 s | 0.3 s, +19 | 0.2 s, +16 | 0.4 s, +18 | 0.4 s, +9 | 9.2–10.9 |
+
+(c, no merge, equals b on a 4 s clock; e ≈ b.) Reading: **the current rule is what makes the 8B
+look slow.** Its notes change as often as the others', but its wording is more uniform, so the
+6 s merge and the similarity test hold more of its changes back: worst lift under the current
+rule (+12), best without the merge (+24); Flash also gains (+16 → +22), the Qwen3.5 models do not.
+The cost is a memory twice as jumpy (entries per minute and changes in the middle of long steps
+both double), which the reader may read as "it happened" (`dev06bcalls`: raw log raised false
+yes 19 → 31 %). Understanding for arm b (one pass, 4B and 8B) is running; the decision waits for
+it and for a blind moment page of a vs b.
+
+**E24 result on the real K2 setting (`dev24g`, 2026-11-13).** `dev06b`'s Qwen3.5 4B notes (gate + cap),
+memory rebuilt with merge < 3 s, 3 passes: **45 %** (CI 40–52; passes 46 / 45 / 44) vs 42 % (44 / 42 /
+39). When ±10 s 18 vs 13 %, onset −5/+10 s 16 vs 12 %, median error 25 vs 26 s, order 61 vs 53 %,
+presence false yes 18 vs 15 %, unknown 19 vs 20 %. Clock arm `dev24b`, 3 passes: **4B 48 %** (40–53; 47 / 47 / 50; false yes 8 %) vs 37 %, **8B 44 %**
+(45 / 45 / 44) vs 40 %. With the looser rule the 4 s clock (48 %) equals the gate (45 %): part of
+E06's gate gain was the old rule hiding one-call changes on the clock; E06's "decided" schedule is
+reopened as provisional (the gate still saves 21 % of calls). **Decision (pre-registered E13–E17 rule: timing better on all
+three counts, understanding and false yes not worse by more than 3): improvement; merge < 3 s
+adopted provisionally**, pending the author's blind page old vs new rule (stability: "nothing
+happened, none changed" must still hold). `config/k2_memory.yaml` keeps 6 s until then, so runs in
+flight stay comparable; every memory can be rebuilt with either rule at no cost.
+
+**E22 dropped (2026-11-12).** Not run: in the author's blind review the API 8B ties the 4B
+(1.89 vs 1.94), its slower updating is mostly the memory rule (E24), and it is heavier; the author
+prefers efficient models. The size question is answered by `devall01` and E23.
+
+**E24 author blind page (2026-11-13, `AUTHOR_REVIEW.md` §6).** New rule (3 s) ranked better: mean
+rank 1.17 vs 1.56, won 15 / 18 clips (all 9 random ones) vs 8 / 18; 3 clips with a false note
+(one-call errors the old rule hid), all at key moments. **Decision: `min_segment_s` 6 → 3 s,
+adopted** (`config/k2_memory.yaml`; runs from `dev21c` on; old memories are not rebuilt).
+
+## E23 — Can a lighter model beat the heavier ones? (pre-registered 2026-11-12; screen done 2026-11-13)
+
+**Why (author).** Light models are the most interesting: can one match or beat heavier ones?
+Already tested: Qwen3.5 2B / 4B, Gemma 4 E2B / E4B, Molmo 2 8B. Six untested light VLMs with MLX
+weights (mlx-vlm 0.7.10 supports all six):
+
+| Id | Model | Why |
+|---|---|---|
+| `qwen3vl_4b_mlx4` | Qwen3-VL 4B Instruct, 4-bit | The 8B's family (author: most accurate) at the 4B's size: does the precision survive? |
+| `qwen3vl_2b_mlx4` | Qwen3-VL 2B, 4-bit | Same family, half again |
+| `lfm25vl_16b_mlx4` | Liquid LFM2.5-VL 1.6B, 4-bit | Built for on-device latency |
+| `minicpmv47_1b_mlx8` | MiniCPM-V 4.7 1B, 8-bit | Smallest serious VLM |
+| `smolvlm2_22b_mlx` | SmolVLM2 2.2B (bf16) | Trained on video |
+| `ministral3_3b_mlx4` | Ministral 3 3B, 4-bit | A different family (Mistral) |
+
+**Screen** (`dev23`, `scripts/queue_e23.sh`, after E22): `dev06b` arm-B setting (E03b gate, cap
+0.25 calls/s, default observer) on the author's three review videos (`22_137`, `16_44`, `22_26`),
+2 reader passes; compare with the 4B and 8B on the same videos. Metrics: understanding on those
+videos, change delay, seconds per call, presence false yes. Three videos give wide intervals, so
+the screen only promotes: the best one or two go to a full dev run (3 passes, E20 note truth) and
+to a three-model page (challenger vs 4B vs 8B) for the author.
+
+**E23 screen result (2026-11-13, `dev23`, 2 passes; `scripts/subset_understanding.py` puts `dev06b`'s
+models on the same three videos from cached answers, no API).** Same setting, same 6 s memory rule:
+
+| Model | Size | Understanding (3 videos) | Passes | Now | Order | Presence | False yes | s / call (Mac) |
+|---|---|---|---|---|---|---|---|---|
+| **Qwen3.5 4B** (incumbent, dev06b) | 4B | **44 %** | 52 / 37 | 43 % | 48 % | 68 % | 0 % | 1.63 |
+| Qwen3.5 2B (dev06b) | 2B | 44 % | 44 | 32 % | 62 % | 60 % | 7 % | 0.97 |
+| MiniCPM-V 4.7 1B, 8-bit | 1B | 42 % | 42 / 42 | 38 % | 40 % | 72 % | 0 % | 0.93 |
+| Qwen3-VL 2B | 2B | 41 % | 41 / 42 | 31 % | 50 % | 63 % | 10 % | **0.65** |
+| Qwen3-VL 4B | 4B | 40 % | 40 / 39 | 34 % | 33 % | 70 % | 3 % | 1.38 |
+| SmolVLM2 2.2B (video-trained) | 2.2B | 29 % | 29 / 29 | 19 % | 15 % | 60 % | 0 % | 4.12 |
+| LFM2.5-VL 1.6B | 1.6B | 28 % | 24 / 32 | 25 % | 19 % | 52 % | 17 % | 0.59 |
+| Ministral 3 3B | 3B | 26 % | 27 / 26 | 28 % | 0 % | 52 % | 0 % | 2.80 |
+
+Reading. **No light model beats the 4B**; three (MiniCPM-V 1B, Qwen3-VL 2B, Qwen3-VL 4B) are within
+the 5-point noise of it, three are far behind (≤ 29 %: SmolVLM2 despite video training, LFM2.5,
+Ministral 3, which never gives orderable answers). These three videos flatter small models:
+Qwen3.5 2B scores 44 % here but 38 % on all of dev, so a challenger at 41–42 % here is likely
+below the 4B on dev. **Qwen3-VL 4B is no better than Qwen3.5 4B** on our task; VSAS-Bench found
+Qwen3-VL 4B ≥ its 8B asynchronously (Notes/18), consistent with "bigger is not better", but it
+does not rank Qwen3-VL above Qwen3.5. **Decision: the 4B stays the observer.** Promotion (the
+pre-registered "best one or two"): MiniCPM-V 4.7 1B, the smallest model in the top group (a
+quarter of the 4B's parameters, 0.93 s / call), runs on all of dev overnight (`dev23f`, GPU only);
+it is read after the monthly API reset and gets a 3-model page if it holds within 5 points.
+Qwen3-VL 2B (fastest of the group, 0.65 s) is the reserve.
+## E26 — Ask for non-recipe kitchen actions (pre-registered 2026-11-13)
+
+**Why.** E20b: the local models' action notes are false 43–51 % of the time during non-recipe
+kitchen activity (fetching, fridge, washing, devices), Gemini Flash 12 %; the author values
+non-recipe actions ("only one that referenced the refrigerator") and naming the object in hand.
+**Change (one variable).** Variant `kitchen`: only the Action sentence differs ("Name the object in
+their hands. Count everything they do, also fetching or putting away things, opening the fridge
+or a drawer, washing, or using a phone, tablet or laptop."). Food line unchanged (whether food off
+the pan belongs in K2 is the author's open E17 question). `dev26`: Qwen3.5 4B, `dev06b` setting.
+**Metrics.** Understanding (3 passes) vs 42 %, E20b note truth at the author's standard (overall
+and non-recipe false rate), change delay. **Decision.** Adopt if non-recipe false falls by ≥ 10
+points with understanding not worse by more than 3.
+
+**E26 result, understanding (`dev26`, 1 pass; budget).** **44 %** (39–50 %) vs 42 % (`dev06b`,
+3 passes): the understanding half of the rule holds (not worse by > 3). Now 33 → 28 % (the gold
+for "now" is recipe steps, so naming the fridge or the phone is not credited), when ±10 s 13 → 17 %,
+order 53 → 54 %, presence 62 → 66 %, false "yes" 15 → 6 %. Note truth (the deciding half) waits
+for the API reset. Not adopted yet; if adopted, it combines with `anchor_names` (Action line only).
+**Local reader (2026-11-15, E29 screen):** dev26 39 % vs dev06b 40 %: a tie, the understanding
+half holds again. The deciding half (non-recipe false rate) now uses the local judge (validated
+in E31): dev06b vs dev26, `scripts/queue_weekend7.sh`.
+**Note truth (local judge, 2026-11-16):** dev06b vs dev26, action wrong 19 vs 19 % overall; during
+non-recipe activity **40 → 30 %** (50 / 57 segments), food correct 66 → 71 %. The pre-registered
+rule (non-recipe false −10 points, understanding not worse by > 3) is met, exactly at the line.
+**Decision: not adopted on its own, superseded by E37a**: the adopted `verb_list` observer
+already names the non-recipe actions (taking, putting, opening, washing are in its list) and cut
+non-recipe false further (35 → 22 %) against its own baseline. A combined Action sentence is not
+worth a run: the two prompts ask for the same thing.
+
+## Dense notes — schedule experiments without new VLM runs (planned 2026-11-13)
+
+`dense01`: Qwen3.5 4B called every second, ungated, all dev (≈ 14 k calls, ≈ 6–7 h on the Mac).
+`scripts/dense_select.py --template RUN --out NAME` gives each call of a template run the dense
+note nearest in time (≤ 0.5 s), so any schedule (clock, gate + cap, events, no cap, future
+ones) is a selection, then memory + reader only. First check: template `dev06b` vs the real
+`dev06b` (the approximation error), then schedules not yet tried (e.g. 1 call / 2 s, light-model
+boundaries as triggers).
+
+## E27 — Free calling, re-read with the 3 s memory rule (2026-11-13; offline result: no gain)
+
+**Why (author).** Calling the VLM at every gate moment (E06 arm C, `dev06c`, 6 197 calls, one every
+~2.3 s: 42 %; E14c, `dev14c`: 39 %) never beat the cap (42 %), but both were read with the 6 s merge
+rule, which E24 showed hides one-call changes: the extra calls' changes were mostly erased. The
+cap with the 3 s rule scores 45 % (`dev24g`). **Plan.** Rebuild `dev06c` memory with 3 s (no GPU,
+no API), compare change delay and entries with `dev24g`; read 2 passes after the API reset; a
+blind page if it beats 45 %. Expected: small gain at best (more calls also bring more one-call
+errors, author's blind page §6).
+
+**E27 offline result (2026-11-13, `scripts/schedule_explore.py`, `results/schedule_explore.md`; dense
+notes, no VLM calls, no API).** Dense method validated: substituting dense notes into dev06b's
+schedule reproduces the real run (delay 3.5 vs 3.4 s, lift +16 vs +16 %, 4.40 vs 4.45 entries / min;
+only 39 % of notes word for word, the memory behaves the same). Lift over chance across schedules,
+3 s rule: gate + cap +19 % (2 759 calls), every gate moment +19 % (6 197), 4 s clock +18 % (3 501),
+2 s clock +16 % (7 024), every second +21 % (14 050). **Five times the calls buy ≈ 2 points of lift
+and a jumpier memory** (7.3 → 9.3 entries / min; quiet-step changes 6.2 → 8.1 / min). Prediction:
+free calling does not beat the cap on the score either; reading it (~$2) is dropped unless the
+author wants it. MiniCPM-V 1B (`dev23f`, 3 s rule): lift +14 % vs +19 % for the 4B, 0.94 vs 1.63 s
+/ call. **Scored locally (2026-11-15, E29 screen): MiniCPM-V 1B 29 % vs the 4B on the same gate +
+3 s rule (dev24g) 47 %** (now 21 vs 35 %, presence 44 vs 64 %, error 35 vs 63 %, false yes 36 vs
+19 %, "unknown" 53 vs 28 %); an 18-point gap, far beyond the screen's 8. **Decision: the 4B stays
+the observer; the 1B is out** (Notes/19).
+
+## E28 — 3D position veto for storage things (idea 2026-11-13, `Notes/20`)
+
+Only if E21c leaves storage-thing errors (drawers, containers, bottles, bags) and CaptainCook4D's
+HoloLens 2 depth / head pose are released for the dev videos: veto a storage link when the two
+sightings are > ~0.5 m apart in 3D. Scored with the same author audit page.
+
+**E28 pilot (2026-11-13, no API, no new runs).** Data: CaptainCook4D HoloLens 2 `sync` streams
+(downloader metadata, `data/vendor/cc4d_downloader`): head pose for 11 / 14 dev videos, depth for
+11 (22_26 depth without pose; 16_10, 22_30 GoPro only). Fetched camera pose + spatial for 22_137 and
+16_44 (35–57 MB each; pickles loaded with an allow-list, `src/k2_bench/hololens.py`).
+(1) **Alignment** (`scripts/e28_align.py`, `results/e28_align.json`): head rotation speed vs GoPro
+image motion correlate r = 0.57–0.81 in every 2 min window, but "sync" is off by +2.0 s (22_137) and
++1.5 → 0 s drifting (16_44): offsets must be estimated per window. 22_137's last minute has no pose.
+(2) **Position vs the author's audit** (gaze point = head + 0.6 m along the camera's forward axis,
+first sighting vs later sighting, 57 audited links with pose):
+
+| Links | n | Head moved (median) | Gaze point moved (median) |
+|---|---|---|---|
+| Same thing, not storage | 39 | 0.17 m | 0.21 m |
+| Same thing, storage | 10 | 0.78 m | 1.13 m |
+| Different (wrong links) | 8 | 1.18 m | 1.66 m |
+
+Wrong links are far apart (6 / 8 > 1.1 m), but so are right links of carried things (milk bottle
+1.85 m, plastic bag 1.35 m): **position identifies fixtures, not carried things**, which is why LMK
+[T48] trusts a position only until a hand moves the object. Narrow rule if pursued: veto a link for
+fixture heads (drawer, cupboard, cabinet, shelf, fridge) when gaze points are > ~1 m apart; on the
+pilot it catches both drawer errors and breaks no right link (2 videos, 18 storage links: too few
+to adopt). Not pursued further until E21c's counts are in.
+
+## Planned
+
+- **E05 — Gated replay (encoders).** Re-score E04's encoder observations as if only the frames
+  forwarded by the E03 gate had been processed (no new compute): what quality is lost at 87 %
+  of frames dropped?
+- **E07 — Manual review** of E04's videos (`k2 review`), ratings in `data/review/ratings.jsonl`.
+- **E08 — What K2 stores** (record format, segmentation rule), scored on memory questions and
+  error events. **E09** two speeds vs one; **E10** primary egg-state Q1; **H1–H5** 5090
+  runtime and minimum hardware; **E11** own recordings; **E12** test once. Plan and order:
+  `../Notes/16-k2-next-experiments.md`.
+
+## E29 — A local reader for the understanding score (2026-11-14 → 15, done: screen only)
+
+**Why.** The DeepSeek V4 Pro reader costs API money (≈ $1 left this month) and blocked three
+decisions (dev21c, dev23f, dev26). Author: "why can't this be done locally?" (`AUTHOR_REVIEW.md` §8).
+**Why a local reader can be checked.** Four of the five question types are scored by code
+against CaptainCook4D gold (when, order, presence, error); a reader is right there exactly when
+it reads the log right. Only `now` needs a judge (the same local model).
+**Setup.** `K2_READER=local:<hf id>` in `src/k2_bench/understanding.py` swaps in an MLX model,
+thinking off; answers cached as `{vid}.understanding.L<name>.json`, summaries
+`results/runs/{run}/understanding.L<name>.json`, so DeepSeek's files are never touched.
+**Smoke (22_137, dev06b 4B memory, 39 questions).**
+
+| Reader | Time / video | Answers parsed | Code-scored answers as DeepSeek |
+|---|---|---|---|
+| Qwen3.5 4B (thinking off) | 87 s | 39 / 39 | 10 / 26 (mostly "unknown") |
+| Qwen3.5 9B (thinking off) | 93 s | 39 / 39 | 20 / 26 |
+| Qwen3.5 9B (thinking on) | 627 s | 0 (ran past 12k tokens) | – |
+
+**Run.** 9B on 7 scored runs, ≈ 3 min / video (`scripts/queue_e29.sh`); comparison
+`scripts/e29_compare.py` → `results/e29_local_reader.md`: rank agreement (Spearman / Kendall),
+per-question agreement, mean difference. Pre-registered rule: adopt the local reader for
+decisions if Spearman ≥ 0.8 over the run-models and the code-scored answers agree on ≥ 75 %;
+otherwise it is a relative check only and DeepSeek stays the reference after the reset.
+**Early (11 videos, dev06b 2B):** understanding 37 % DeepSeek vs 40 % local; code-scored answers
+equal on 67 % (order 51 %, presence 73 %, error 78 %); 4 / 942 questions unanswered.
+
+**Result (2026-11-15, 20 run-models, 12,360 questions; `results/e29_local_reader.md`).**
+Parse fix first: two videos had `\'` in the JSON and one looped; a tolerant parser
+(`parse_json_list`, re-parse of cached raw output with `scripts/e29_reparse.py`) brought missing
+answers to 137 / 12,360 (1 %). dev18g is left out: DeepSeek scored it with "look again" on, the
+local reader without.
+
+| Check | Result | Rule |
+|---|---|---|
+| Rank agreement over 20 run-models | Spearman ρ = 0.77, Kendall τ = 0.58 | ≥ 0.80 → **fails, narrowly** |
+| Code-scored answers scored the same | 73 % (order 63 %, presence 78 %, error 80 %) | ≥ 75 % → **fails** |
+| Mean score | DeepSeek 35.1 %, local 39.2 % (mean gap 5.0 points) | – |
+| Pairs of run-models put in the same order | 79 % all; 88 % when DeepSeek's gap ≥ 5 points; 91 % ≥ 8; 94 % ≥ 10 | – |
+
+The local reader is **lenient** (more "error happened: no", fewer false "yes", more abstaining)
+and **compresses** differences: the weak runs gain most (devall01 Qwen3.5 2B 25 → 41 %, Gemini
+Pro 36 → 48 %), the 4B / 2B order on dev06b reverses (44 / 38 → 40 / 41). On error questions it is
+closer to gold than DeepSeek (dev06b 2B: 66 % vs 48 %); on "when" it is worse (±10 s 7 % vs 14 %).
+**Decision (pre-registered rule).** Not adopted as the reference. Used as a **screen** for the
+weekend arms: a local difference ≥ 8 points is read as real (≥ 91 % of such pairs keep
+DeepSeek's order), 5–8 points as a lean, < 5 as nothing; decisions that rest on smaller gaps wait
+for DeepSeek after the monthly reset. Always compare arms scored by the same reader (never local
+vs DeepSeek numbers). Not tried: smaller question batches, 9B 8-bit; kept for later if the
+screen proves too coarse.
+
+## E30 — Identity questions from the author's audit (2026-11-14 → 15, done)
+
+**Why.** The 618 questions barely ask whether a thing is the same one as before, which is what
+anchoring is for. **Questions** (`scripts/e30_identity.py`, frozen in
+`results/understanding/questions_identity_dev.jsonl`): 93 on 22_137 / 16_44 / 22_26, "Is the
+<thing> at mm:ss the same physical object as the <thing> at mm:ss?"; gold = the author's
+judgement (89 audited later sightings: 78 same, 11 different; 4 duplicates: same). Gold is
+physical identity, so every run on those videos can be asked. Score: balanced accuracy, recall
+of "same" and of "different" (only 11: read as a direction, not a decision). Runs: dev06b and
+dev24b (no items) vs dev21n, dev21c (anchoring).
+
+**Result (2026-11-15, local reader, `results/e30_identity.md`).**
+
+| Run | Balanced accuracy | "Same" recall | "Different" recall (11) | Unknown |
+|---|---|---|---|---|
+| dev06b (no items) | 17 % | 34 % | 0 % | 69 % |
+| dev24b (no items, 8B) | 0 % | 0 % | 0 % | 100 % |
+| dev21n (anchoring) | 51 % | 94 % | 9 % | 0 % |
+| **dev21c (anchoring, `anchor_names2`)** | **74 %** | 93 % | 55 % | 2 % |
+
+**Reading.** Without item ids the memory cannot answer identity at all (the reader abstains);
+anchoring makes it answerable, and E21c's link rules turn "everything is the same" (dev21n says
+"same" to 10 / 11 different pairs) into 6 / 11 right. **Caveats:** the questions use dev21n's
+nouns and times and the "different" pairs are dev21n's wrong links, which E21c was built to
+block, so dev21c's 55 % is partly by construction and dev21n's 9 % is the floor by construction;
+the "same" recall (93–94 %) is the fair part. 11 "different" pairs is a direction, not a
+decision. Local reader (E29: screen only); the gaps here are ≫ 8 points.
+
+## E31 — Precision or recall: which one limits K2? (2026-11-14, recall done; precision queued)
+
+**Recall** (`scripts/e31_recall.py` → `results/e31_recall.md`, no model): a gold step [s, e] is
+covered when a memory line overlapping [s − 4 s, e + 4 s] names its verb family (chop ~ cut,
+slice, dice, mince; add ~ pour, put, transfer, scoop …) and / or a food word of the step. Chance
+= the same memory shifted 90–180 s; lift = real − chance. 233 steps on the 14 dev videos.
+
+| Run (memory) | Verb | Food | Both | Either | Both, chance | Lift |
+|---|---|---|---|---|---|---|
+| dev06b 4B (gate, 6 s rule) | 40 % | 45 % | 23 % | 63 % | 8 % | +15 |
+| dev24g 4B (gate, 3 s rule) | 45 % | 53 % | 27 % | 71 % | 12 % | +15 |
+| dev21c 4B (anchoring, 3 s) | 45 % | 59 % | 26 % | 77 % | 10 % | +16 |
+| dev06b 2B | 43 % | 51 % | 28 % | 65 % | 9 % | +19 |
+| dev24b Qwen3-VL 8B (clock, 3 s) | 60 % | 48 % | 31 % | 78 % | 14 % | +17 |
+| devall01 Gemini Flash | 48 % | 57 % | 34 % | 71 % | 11 % | +24 |
+| dev23f MiniCPM-V 1B | 51 % | 54 % | 27 % | 77 % | 17 % | +10 |
+| **dev06b 4B, every note before merging** | 53 % | 59 % | 33 % | 79 % | 14 % | +19 |
+| dev21c 4B, every note before merging | 53 % | 61 % | 34 % | 80 % | 15 % | +20 |
+| dense01 4B, a note every second | 71 % | 69 % | 52 % | 89 % | 28 % | +23 |
+
+**Reading.** (1) Recall is the larger problem: the memory names the step's action and food
+together for about a quarter of the steps (Gemini Flash a third), while the author's precision
+is 61 % strict / 93 % lenient. (2) The verb is what is missing: ACTION lines say "holding a
+tomato", "holding a knife and tomato" during *Chop tomato*: one frame shows the hold, not the
+motion. (3) **The memory loses a third of what the observer saw**: every note before merging
+covers 33–34 % of steps, the memory 23–26 %, because a segment keeps only its first note and
+merged short segments lose their words. → E36. (4) Calling every second adds recall, but much
+of it is chance (28 %): lift +23 vs +19 (cf. E27). Matching is lexical, so absolute recall is a
+lower bound; comparisons between runs use the same matcher.
+**Precision.** First the local vision judge (Qwen3.5 9B MLX, 3 frames at half resolution,
+author's standard) on the author's 56 labelled segments (2026-11-15,
+`results/e20_note_truth_dev06b_qwen35_4b_mlx4_author_Lqwen359bmlx4bit.md`):
+
+| Judge | correct / partly / wrong | Exact agreement | True-or-partly vs wrong | Author's 4 wrong caught | Judge "wrong" the author calls wrong |
+|---|---|---|---|---|---|
+| Author | 34 / 18 / 4 | – | – | – | – |
+| Gemini Flash, strict (E20) | 6 / 41 / 9 | 24 / 56 | 51 / 56 (91 %) | 4 / 4 | 4 / 9 |
+| Gemini Flash, author's standard (E20b) | 24 / 20 / 12 | 27 / 56 | 48 / 56 (86 %) | 4 / 4 | 4 / 12 |
+| **Qwen3.5 9B local, author's standard** | 45 / 2 / 9 | **33 / 56** | 49 / 56 (88 %) | 3 / 4 | 3 / 9 |
+
+The local judge agrees with the author at least as well as the API judge (more exact matches,
+same true-vs-wrong), but rarely says "partly" and two thirds of its "wrong" are notes the author
+accepts. **Decision:** adopted as the judge for *relative* note precision between runs (same
+judge, same sampling); its absolute "wrong" rate (16 % here vs the author's 7 %) over-counts
+false notes about twofold. Per-run precision for dev21c / dev24g, their claims memories (E36),
+E33 and E37 queued (`scripts/queue_weekend6.sh`) → F1 and F0.5.
+
+## E36 — Memory keeps every distinct claim, not only the first note (2026-11-14 → 16, adopted)
+
+**Change** (`src/k2_bench/memory.py`, `segment_text: claims`, default still `first`): a segment's
+text is its first note plus up to 2 later notes that differ from those kept (MiniLM cosine
+< 0.8), including notes of short segments merged into it: "holding a pan over an oven / then:
+reaching into oven / then: holding the handle of the pan." Rebuilt offline
+(`scripts/rebuild_memory.py`, runs `dev24g_cl`, `dev21c_cl`).
+
+| Memory | Verb | Food | Both | Either | Lift (both) |
+|---|---|---|---|---|---|
+| dev24g (first note) | 45 % | 53 % | 27 % | 71 % | +15 |
+| **dev24g_cl (claims)** | 52 % | 59 % | 33 % | 78 % | +20 |
+| dev21c (first note) | 45 % | 59 % | 26 % | 77 % | +16 |
+| **dev21c_cl (claims)** | 52 % | 61 % | 33 % | 80 % | +21 |
+
+Recall returns to the level of the raw notes (33–34 %) with no extra calls. **Open:** whether
+the extra claims cost precision (local judge) and whether the reader uses them (local
+understanding, `scripts/queue_weekend3.sh`). Not adopted until both are in.
+**Understanding, local reader (2026-11-15, screen only, E29):** dev24g 47 % vs dev24g_cl 47 % (a
+tie); claims help timing (±30 s 24 → 32 %, median error 27 → 24 s, answered "when" 43 → 54 %) and
+presence recall (47 → 51 %, false yes 19 → 21 %), cost a little order (60 → 56 %). dev21c 43 % vs
+**dev21c_cl 50 %** (+7: a lean by E29's screen), from presence (54 → 66 %; recall 33 → 59 %, false
+yes 24 → 26 %), error events (52 → 64 %) and order (55 → 63 %); "now" 42 → 40 %. Both pairs: claims
+never worse beyond noise, better on presence. **Precision (local judge, same 267 segments):**
+action wrong 25 % (first note) vs **22 %** (claims), correct 74 → 77 %; food correct 66 → 63 %. dev24g pair (266 segments): wrong 18 → 17 %, correct 78 → 80 %, food 71 → 70 %.
+**Decision (2026-11-16): adopted** (`config/k2_memory.yaml` `segment_text: claims`): recall
++7 points, understanding equal or better, precision not worse.
+
+## E32a — Self-consistency filter for claims (2026-11-16, done: not adopted)
+
+**Why.** The claims memory (E36) adds later notes to a segment; a claim seen once is the likelier
+hallucination (self-consistency: statements a model repeats across samples are more often true,
+SelfCheckGPT [T87]; temporal k-of-n admission, `Notes/21` §4). **Change** (`memory.py`,
+`claims_min_support`, default 1 = off): a later claim is kept only if ≥ k notes of the segment
+(itself included) are within cosine 0.7 of it. Offline rebuilds of dev21c: `dev21c_cl2` (k = 2),
+`dev21c_cl3` (k = 3).
+
+| Memory | Verb | Food | Both | Either | Lift |
+|---|---|---|---|---|---|
+| dev21c (first note) | 45 % | 59 % | 26 % | 77 % | +16 |
+| dev21c_cl (all distinct claims) | 52 % | 61 % | 33 % | 80 % | +21 |
+| dev21c_cl2 (claims seen ≥ 2×) | 49 % | 61 % | 33 % | 78 % | +22 |
+| dev21c_cl3 (claims seen ≥ 3×) | 48 % | 60 % | 30 % | 78 % | +19 |
+
+k = 2 keeps the claims' recall (lift +22). Precision (local judge, same segments as dev21c_cl since
+segmentation is unchanged) queued: `scripts/queue_weekend8.sh`. Adopt k = 2 if the judge's
+"wrong" share falls with recall (both) within 2 points.
+**Precision (local judge, same 267 segments, 2026-11-16):** action wrong 22 % (all claims), 21 %
+(k = 2), 23 % (k = 3); food correct 63 / 64 / 64 %. The filter changes the text of 64 (k = 2) and 90
+(k = 3) segments, and their verdicts flip both ways (correct → wrong as often as wrong → correct):
+judge noise, not an effect. **Decision: not adopted** (`claims_min_support: 1` stays). Reading:
+the extra claims are not where the false notes are; a false note is usually the segment's
+*first* note, repeated by later calls, so a repetition filter cannot catch it. That points the
+remaining precision work at per-call checks (token confidence [T69], a second look [T71]), not
+at memory filters.
+
+## E32b — Does the observer's own token confidence flag false notes? (2026-11-16, done: no)
+
+**Why.** E32a: false notes are usually a segment's first note, so memory filters cannot catch
+them; the check must be per call. The cheapest per-call signal is the model's own confidence:
+low token probability marks hallucinated content in VLMs [T69] (a hidden-state probe is the
+stronger version, kept for later). **Change** (`src/k2_bench/models/vlm.py`, `K2_CONF=1`, MLX
+only, off by default): greedy decoding as before via `stream_generate`, plus per line (Food,
+Action, Thing) the mean and minimum chosen-token log-probability and the top-1 − top-2 margin,
+stored in `obs.measures`. **Run** `dev32b` = the adopted K2 (`verb_list` + claims memory) on all
+of dev; doubles as a **replication** of `dev37a_cl1` (same config, a new run: run-to-run noise
+of recall, precision and understanding). **Analysis** (`scripts/e32b_confidence.py`): AUROC of
+each signal for the local judge's "wrong" verdicts; the precision of a filter that drops the
+least confident 10–30 % of notes. **Rule (pre-registered):** worth building into K2 as an
+"unsure" flag if AUROC ≥ 0.65 for the Action line; adopt as a filter only if dropping 20 % cuts
+judged "wrong" among kept notes by ≥ 5 points. `scripts/queue_weekend10.sh` (smoke first).
+
+
+**Replication (2026-11-16):** `dev32b` (same config as `dev37a`, confidence logged through
+`stream_generate`) reproduces `dev37a` **word for word in all 2,759 calls**; recall is identical
+(+28 lift, 44 % both named). At temperature 0 on the same Mac the observer is deterministic, so
+run-to-run noise is zero and the confidence logging changes nothing. The "< 5 points is noise" rule
+is reader noise (DeepSeek passes), not observer noise; observer variance would only appear across
+machines or quantisations (the 5090 runs). Cost: ~2.1 s per call instead of ~1.6 s (streaming).
+Queue bug: zsh read `$R:q…` as the `:q` modifier; recall rerun by hand, script fixed.
+
+**Reader determinism:** local understanding of `dev32b` is identical to `dev37a_cl1`'s to the
+digit (46 %, every column): the local reader is deterministic too.
+
+**Result (2026-11-16): no signal; not adopted.** 266 judged segments, each matched to the call at
+its start (`results/e32b_confidence_dev32b.md`):
+
+| Line | AUROC mean log-prob | min log-prob | top-1 − top-2 margin | wrong / right |
+|---|---|---|---|---|
+| Action | 0.45 | 0.47 | 0.39 | 27 / 239 |
+| Food | 0.26 | 0.26 | 0.25 | 111 / 155 |
+| Food, without "none visible" notes | 0.46 | – | – | 19 / 118 |
+
+Dropping the 20 % least confident action notes leaves 10 % wrong among the rest (unchanged). By the
+rule set beforehand (flag at AUROC ≥ 0.65) there is no flag and no filter. The 4B is as sure of its
+false notes as of its true ones: it misreads what it sees rather than guessing, the failure that
+token confidence cannot catch (SelfCheckGPT also finds token-probability baselines weaker than
+consistency across samples [T87]; here E32a's consistency check failed too, see above). The food line's inverted AUROC is a single artefact:
+**92 of the 111 food notes judged wrong say "none visible"**, written with high confidence.
+I checked two strips by eye: one is plainly false ("none visible" while a tomato is cut on the
+board), one is strict (herbs and eggs in view, the person at the laptop). The cause is the prompt:
+the food line asks only about "the food in the pan or bowl" and says to write "none visible"
+otherwise, a leftover from the egg-doneness phase. "None visible" is 38–46 % of all food notes in
+every run since dev06b. → **E38**.
+
+## E38 — A food line not limited to the pan or bowl (2026-11-16, done: adopted)
+
+Found by E32b. Variant `food_any` = `verb_list` with the food line changed to "name the food the
+hands are working with, or else the food in the pan or bowl, and how it looks (colour, texture,
+how cut or cooked). Write none visible only if no food can be seen at all." Nothing else changes.
+Run `dev38` on all of dev, claims memory, compared with `dev37a_cl1` (K2 v2).
+
+Rule (set before): adopt if local judge food correct rises ≥ 5 points over 57 % and action wrong
+does not rise by more than 3 points (10 %), recall lift is not more than 2 points lower (+28) and
+local understanding is not ≥ 5 points lower (46 %). Also reported: the share of "none visible".
+Caveat: the judge has not been checked against the author on food (the 56 labels are on actions).
+`scripts/queue_weekend12.sh` (after E36b).
+
+**Result (2026-11-16): adopted.** All of dev, claims memory, vs K2 v2 (`dev37a_cl1`):
+
+| | K2 v2 | E38 `dev38` | Rule |
+|---|---|---|---|
+| Food notes "none visible" (all calls) | 46 % | **20 %** | – |
+| Food correct (local judge, entry level) | 57 % | **77 %** | ≥ +5 ✔ |
+| Action wrong | 10 % | 13 % | ≤ +3 ✔ (at the limit) |
+| Recall lift (verb / food / both named) | +28 (68 / 61 / 44 %) | +26 (75 / 60 / 45 %) | ≥ −2 ✔ |
+| Understanding (local reader) | 46 % | **48 %** (40–56 %) | ≥ −5 ✔ |
+| Now (what is happening) | 34 % | **50 %** | – |
+
+Where the food gain comes from: "none visible" judged wrong 92 → 30 entries; named food stays as
+true while there is more of it (wrong 19 / 137 → 26 / 214 named entries). The `now` questions
+gain most (+16): the food the hands hold is what a "what is happening" question asks about.
+Anchoring unchanged (Thing line parsed 86 vs 89 %, `= new` 15 vs 14 %). Side effect: 28 % of food
+lines end in the Thing line's registry pointer ("fresh and crisp = 3"; 2.5 % before), now stripped
+when memory is built (`memory._clean`, E38b re-scores `dev38_clean`). Caveat: the judge's food
+verdicts are not checked against the author (the 56 labels are on actions); I read four named food
+notes and their judge descriptions, all plausible. (`results/e20_note_truth_dev38_…`,
+`results/runs/dev38/understanding.Lqwen359bmlx4bit.md`, `data/runs/e38_recall.log`)
+
+**K2 v3 = `food_any` observer + `anchor_names2` + claims memory (+ pointer strip).**
+
+**E38b (pointer strip, `dev38_clean`, offline rebuild):** recall lift +26 (unchanged), local
+understanding 46 % (35–55 %) vs 48 %: within the local reader's noise. Judge: food correct 77 %
+(same), action wrong 15 vs 13 % (only the food text changed: judge noise). Nothing measurable;
+the strip is **kept** because the memory text is cleaner for Fusion and the reader.
+
+## E37d — Four moments in one image: does the 4B read the verb from motion? (2026-11-16, done: not adopted)
+
+The adopted observer (`food_any`) sees one frame, so "holding a tomato" is all it can say while
+chopping (E31). IG-VLM [T83] tiles video frames into one grid image and gets zero-shot video QA
+from an image VLM at one image's token cost. Variant `grid4`: the frames nearest t − 3, t − 2,
+t − 1 and t s, each at half size, in a 2×2 grid of one frame's size (`vlm._tile`, runner
+`bench._with_history`); the prompt says the grid is in reading order, bottom right = now, use the
+earlier moments for the action, describe food and thing as they are now. Everything else as
+`food_any`. Run `dev37d`, all of dev, vs `dev38_clean`.
+
+Rule (set before): adopt if the verb is named for ≥ 5 points more steps (75 %) **or** action wrong
+falls by ≥ 3 points (13 %), with food correct not more than 5 points lower (77 %), recall lift not
+lower by more than 2 (+26) and local understanding not ≥ 5 points lower. Also reported: seconds per
+call. Risk: half-size tiles lose the food detail that E38 just gained.
+`scripts/queue_weekend14.sh` (after E38b).
+
+**Result (2026-11-16): not adopted.** All of dev, vs `dev38_clean`:
+
+| | `dev38_clean` | `dev37d` (grid) | Rule |
+|---|---|---|---|
+| Verb / food / both named | 75 / 59 / 45 % | 62 / 52 / 36 % | verb ≥ +5 ✘ |
+| Recall lift | +26 | **+16** | ≥ −2 ✘ |
+| Action wrong (local judge) | 15 % | **11 %** | ≤ −3 ✔ |
+| Food correct | 77 % | 74 % | ≥ −5 ✔ |
+| "holding" share of calls | 27 % | 18 % | – |
+| Median s / call | 2.5 | 2.6 | – |
+
+The grid does show motion: "holding" falls, cutting / stirring rise, and fewer action notes are
+wrong. But it loses brief actions: per verb family, steps named fall for add 74 → 61 of 93,
+heat 13 → 0 of 37, crack 12 → 8 of 14, while cut (42) and mix (21–22) are unchanged. Four moments
+over 3 s favour the dominant, ongoing motion (cutting, stirring) and lose a one-second pour or
+crack; half-size tiles also cost some food (59 → 52 % named). The "or" condition is met, but the
+recall loss is five times the limit. A shorter span (t − 1 s … t) or two frames side by side may
+keep brief actions; not run, because E37b's verb head showed the 4-frame gain is small too
+(`results/e37_verb_head.md`). Cost per call almost unchanged (one image's tokens, as [T83] says).
+Local understanding 47 % (42–53 %) vs 46 %: no different overall, but *when* questions within
+±10 s fall 19 → 11 % and ±30 s 32 → 17 %, the same loss of brief, datable actions seen in recall.
+(`data/runs/e37d_recall.log`, `results/e20_note_truth_dev37d_…`,
+`results/runs/dev37d/understanding.Lqwen359bmlx4bit.md`)
+
+## E34 — Does anchoring make the notes more true? (2026-11-16, done: no, it costs food truth)
+
+The author's idea (AUTHOR_REVIEW §8): once K2 knows "this is bowl-1", the description can be held
+to what bowl-1 is. Measured as: the adopted observer (`food_any`, menu of known things + Thing
+line) against the same prompt with no menu and no Thing line (`food_noanchor`); run `dev34`, all of
+dev, vs `dev38_clean`. Read: local judge food correct and action wrong, recall lift, local
+understanding, identity questions (E30, expected near 0 without items).
+
+Rule (set before): this is a question, not an adoption; anchoring stays for identity either way.
+"Anchoring makes notes truer" if food correct or action wrong is ≥ 5 points better with it;
+"costs truth" if ≥ 5 points worse (then the menu should move out of the observer and into code,
+E35); otherwise no effect on truth. Note the earlier evidence: E21 (menu with states) made the 4B
+echo old states (frozen 20 %), names-only menu 3 %.
+`scripts/queue_weekend15.sh` (after E37d).
+
+**Result (2026-11-17): the menu costs food truth.** All of dev:
+
+| | With anchoring (`dev38_clean`) | Without (`dev34`) |
+|---|---|---|
+| Food correct (local judge) | 77 % | **83 %** |
+| Food wrong: "none visible" / named food | 29 / 28 | 20 / 20 |
+| Action wrong | 15 % | 12 % |
+| Verb / food / both named; recall lift | 75 / 59 / 45 %; +26 | 68 / 62 / 46 %; +26 |
+| Understanding (local reader) | 46 % | **51 %** (47–55 %) |
+| Words per food note | 8.5 | 7.4 |
+
+By the rule, anchoring "costs truth" (food +6 points better without it; action +3, understanding
++5, a lean on the local screen). Several of the wrong food notes with anchoring describe a known
+thing that is not being handled ("chopped green herbs on cutting board" while the person opens a
+drawer): the menu pulls the description towards things seen earlier, the opposite of the author's
+hope. Caveat: different runs → different segments; at n = 268 a 6-point gap is about 1.7 standard
+errors. Anchoring stays for identity; the follow-up moves identity out of the prompt (E34b).
+
+### E30b — identity scored by code, without the reader (2026-11-17)
+
+E30's reader-scored identity fell from 84 % (`dev37a_cl1`) to 46–50 % (`dev38`, `dev38_clean`).
+Reading the answers: 4 of `dev37a_cl1`'s 10 correct "different" answers were "no bottle / plate is
+mentioned", and `dev38`'s registry gave different ids (drawer-2 vs drawer-1) yet the reader answered
+"unknown". With 11 "different" questions the reader's habits decide the score. `scripts/
+e30b_identity_code.py` answers from the items track: noun-matched ids within ±4 s of both times;
+same id → same, both present with no shared id → different, else unknown
+(`results/e30b_identity_code.md`):
+
+| Run | Balanced (answered) | Same recall | Different recall | Unknown |
+|---|---|---|---|---|
+| dev21n (the audited run, links look-alikes) | 48 % | 95 % | **0 / 11** | 1 % |
+| dev21c (`anchor_names2`) | 92 % | 84 % | 8 / 11 | 12 % |
+| dev37a_cl1 (verb list) | 77 % | 54 % | 6 / 11 | 39 % |
+| dev38 / dev38_clean (food_any) | 90 % | 49 % | 6 / 11 | 47 % |
+| dev34 (no anchoring) | – | 0 % | 0 / 11 | 100 % |
+
+Validation: the audited run gets 0 / 11 "different" right, as the author's audit found. **E38 does
+not hurt identity** (90 vs 77 % on answered questions). What changed since the verb list (E37a) is
+coverage: its Thing line names drawers and bottles less often (unknown 12 → 39–47 %). At ±8 s the
+order is the same (dev21c 86, dev38 83, dev37a_cl1 71 %). E30b replaces E30 as the identity measure.
+
+## E34b — Thing line without the menu: code owns identity (2026-11-17, done: not adopted)
+
+Variant `thing_nomenu`: `food_any`'s Food and Action lines, a Thing line that only names the thing
+("blue bowl: plastic, on the counter"), no menu. Every Thing goes through the registry's
+deterministic matcher (same head noun after aliases, no colour / material conflict, storage things
+only with a shared attribute or within 10 s). Run `dev34b`, all of dev.
+Rule (set before): adopt over `food_any` if food correct is ≥ 4 points above `dev38_clean` (77 %),
+action wrong not higher, recall lift not lower by > 2, understanding not ≥ 5 lower, and E30b
+identity not worse (balanced on answered ≥ 80 %, different ≥ 6 / 11). `scripts/queue_weekend16.sh`.
+
+**Result (2026-11-17): not adopted, it fails on food truth and on identity.** All of dev:
+
+| | Menu + Thing (`dev38_clean`, K2 v3) | No menu, no Thing (`dev34`) | Thing, no menu (`dev34b`) |
+|---|---|---|---|
+| Food correct (local judge, n = 269) | 77 % | 83 % | 77 % (rule: ≥ 81 %) |
+| Action wrong | 15 % | 12 % | 12 % |
+| Verb / food / both named; recall lift | 75 / 59 / 45 %; +26 | 68 / 62 / 46 %; +26 | 70 / 61 / 46 %; **+27** |
+| E30b identity, balanced on answered | 90 % | – | **71 %** (rule: ≥ 80 %) |
+| E30b "different" right | 6 / 11 | 0 / 11 | **3 / 11** (rule: ≥ 6) |
+| E30b unknown | 47 % | 100 % | 40 % |
+| Understanding (local reader) | 46 % | 51 % | 46 % (37–55 %) |
+
+Two readings. (1) The food cost is the **Thing line**, not the menu: asking for a Thing at all
+brings food truth back to 77 %, with or without the list; the observer's attention goes to the
+thing it must name. (2) The menu does **real identity work**: without it the code matcher links
+look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "different" right instead of
+6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
+(E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
+`results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## E34c — Split observer: two short prompts per gate frame (2026-11-17, done: option)
+
+E34 / E34b show the Thing line costs food truth (83 → 77 %) and the menu is needed for identity.
+Split them: one prompt for Food + Action (no menu, `food_noanchor`), one for Thing (menu,
+`food_any`'s Thing line), on the same gate frame. Offline: both runs share the gate, so call times
+are identical (checked on all 14 videos); `scripts/e34c_split_observer.py` takes `dev34`'s notes
+and `dev38_clean`'s items track → `dev34c`. By construction food correct 83 %, action wrong 12 %,
+lift +26 (dev34) and E30b identity 90 %, 6 / 11 (dev38_clean); only understanding is new.
+Cost: two calls per gate frame (~3.2 s per 4 s on the Mac with the 4B; easy on the 5090).
+Rule (set before): adopt as K2 v4 (split observer) if local understanding is ≥ 51 % (≥ 5 points
+over K2 v3's 46 %, a lean on the screen; ≥ 54 % real); else K2 v3 stays and the split is a
+deployment option only for food truth. `scripts/queue_weekend17.sh`.
+
+**Result (2026-11-17): not adopted by the rule; kept as a deployment option.** Local understanding
+**50 %** (46–54 %) vs K2 v3 46 %, no menu 51 %, Thing without menu 46 %: +4, under the 5-point
+bar. Parts: order 54 → 72 %, presence 63 → 69 %, error events 62 → 56 %, now 37 % (same), says
+unknown 26 → 20 %. Since food truth (83 vs 77 %) and identity (90 %, 6 / 11) are better or equal by
+construction at twice the calls, the split observer is the recommended deployment arrangement where
+compute allows (the 5090); on the Mac K2 v3 stays. Result: `results/runs/dev34c/understanding.Lqwen359bmlx4bit.md`.
+## E33 — A known item list: with, without, growing (2026-11-14 → 16, done: not adopted)
+
+**Why.** Author: at deployment the user has a defined set of utensils and ingredients; K2 alone
+does not. Test with a list, without, and a list that keeps growing (precision may fall as it
+grows); research the fix (`Notes/21` §5). Literature: a list helps when short and hurts as it
+grows (LLaVA-1.5-7B 94 % at 2 candidates → 82 % at 20 → 47 % at 100 [T65]); look-alike
+distractors are worst [T66]; listing absent things invites mentions of them [T67]; fix: a
+per-frame shortlist by an image–text model (RAR, k ≈ 5 [T68]).
+**Lists** (`scripts/e33_item_lists.py` → `data/e33_item_lists.json`): foods and tools named in the
+video's CaptainCook4D recipe steps (curated word list) + 14 common kitchen things (knife,
+cutting board, pan, bowl, spoon, spatula, plate, stove, fridge, sink, cupboard, drawer, paper
+towel, phone): 27 for Scrambled Eggs, 21 for the Herb Omelet. Grown: + other recipes' items (24
+recipes, pool 114), shuffled: `k60`, `k120` (= all 114). Recipe knowledge is an author-approved
+exception to "K2 knows no recipe", only in E33.
+**Arms** (`config/k2_observe.yaml` `list_own`, `list_k60`, `list_k120`; observer = `anchor_names2`
+plus one sentence: "The kitchen has these foods and tools: …. Use these names when one fits; if
+something is not on this list, use your own words."). Baseline: `dev21c` (same observer, no list).
+Runs `dev33_own`, `dev33_k60`, `dev33_k120` (`scripts/queue_weekend4.sh`).
+**Measures.** Recall (E31), local-reader understanding (E29), anchoring counts and duplicates (E21
+audit script), precision by the local judge once validated; the shortlist arm (SigLIP top-k from
+the full list) only if the grown lists hurt.
+**First arm, recall (2026-11-15, `dev33_own` vs `dev21c`).** Verb 45 → 50 %, food 59 → 68 %, both
+26 → **36 %**, either 77 → 82 %; chance 10 → 12 %, lift +16 → **+24**. Calls 2.7 s instead of 1.6 s
+(longer prompt). **Caveat:** the list's foods are the words of the recipe steps that recall is
+matched against, so the food gain is partly vocabulary alignment rather than better seeing; the
+verb gain (+5) is not, since the list holds no verbs. Understanding (local reader), precision
+(local judge) and the grown lists pending.
+**Grown to 60 (`dev33_k60`, recall):** verb 53 %, food 63 %, both 36 %, either 79 %, lift +24: food
+recall falls 5 points from the own list (distractors), the combined score holds. Reading so far:
+the list helps more than the literature's drop with size suggests [T65], probably because the
+observer may still use its own words.
+**Grown to all 114 (`dev33_k120`, recall):** verb 49 %, food 60 %, both 32 %, either 78 %, chance
+14 %, lift **+18** (own +24, 60 +24, none +16). The drop with size appears between 60 and 114 items,
+smaller than in [T65] (94 → 47 % at 100 for LLaVA-7B), which closed-set prompts make. Recall
+summary: no list +16, own +24, 60 +24, 114 +18.
+**Understanding (local reader, E29 screen) and anchoring (2026-11-15).**
+
+| Arm | Understanding | Now | When ±10 s | Order | Presence | Error | Recall both (lift) | Item entries | Menu refs / none |
+|---|---|---|---|---|---|---|---|---|---|
+| no list (`dev21c`) | 43 % | 42 % | 13 % | 55 % | 54 % | 52 % | 26 % (+16) | 424 | 66 / 11 % |
+| own list (27 / 21 items) | 45 % | 44 % | 10 % | 55 % | 61 % | 53 % | 36 % (+24) | 440 | 69 / 5 % |
+| grown to 60 | **51 %** | 40 % | 20 % | 67 % | 63 % | 63 % | 36 % (+24) | 434 | 69 / 7 % |
+| grown to 114 | 45 % | 30 % | 15 % | 62 % | 62 % | 55 % | 32 % (+18) | 453 | 68 / 6 % |
+
+**Reading.** Every list arm is at least as good as no list on recall and understanding; only the
+60-item arm clears the screen's 8 points (+8, exactly at the line), and it does so on timing and
+order, which a noun list should not touch: more likely reader / run variation than an effect of
+the list, so not read as real. The own list does not beat the grown lists on understanding, so
+knowing the recipe's exact items is not what helps; the gain on recall (+8 lift) is the robust
+part and holds up to 60 items, falling at 114. "Now" drops at 114 (42 → 30 %): the long list costs
+the description of the moment. Anchoring is unchanged (entries, menu use, echo 4–5 %), apart from
+fewer "none" Thing lines (11 → 5–7 %): with names to hand the observer names more things.
+**Decision (provisional):** a known item list is safe up to ≈ 60 items and helps naming; it is
+not needed for understanding. For deployment, a user's own list (a kitchen of < 60 things) is
+reasonable; beyond that, a per-frame shortlist (RAR [T68]) would be needed. Precision (local
+judge, `queue_weekend6.sh`) decides whether the extra names are true; until then, not adopted.
+**Precision (local judge, author's standard, ~266 sampled segments per run; 2026-11-16).**
+
+| Arm | Action correct / wrong | Food correct | Food recall (E31) | Action wrong, non-recipe activity |
+|---|---|---|---|---|
+| no list (`dev21c`) | 74 / 25 % | 66 % | 59 % | – |
+| own list | 75 / 23 % | 63 % | 68 % | 38 % |
+| grown to 60 | 76 / 22 % | **59 %** | 63 % | 36 % |
+| grown to 114 | 76 / 22 % | 61 % | 60 % | 33 % |
+
+The list does not hurt the action notes; it costs **food precision** (66 → 59–63 %): with names
+to hand the observer names listed foods that are not visible, as the literature warns for
+listed-but-absent objects (ROPE [T67]). Food precision × recall: no list 66 × 59, own list
+63 × 68 (a small net gain, F1 ≈ 0.62 → 0.65), grown lists 59–61 × 60–63 (no net gain, F1 ≈ 0.61).
+**Decision: not adopted** for the default observer. The user's own short list helps a little
+and only with exact recipe knowledge; a grown list (a real kitchen's full inventory) gives
+nothing net. If a list is used in deployment it must be short and per-frame (RAR shortlist
+[T68]), the arm left untested here.
+
+## E37 — The missing verb (2026-11-14 → 16, E37a adopted)
+
+**Why.** E31: the memory names the step's verb family for ~45 % of steps; the 4B writes "holding
+a tomato" during *Chop tomato*. One frame shows a hold, not the motion; most video LLMs barely use
+time [T82]. Options (`Notes/21` §8), cheapest first:
+- **E37a verb list in the prompt** (0 cost): `Action` chosen from a short, distinct list (cut,
+  stir, pour, crack, whisk, peel, add, wash, open, take, put, hold, none) plus the object; lists
+  beat open answers on temporal verbs [T81], near-synonyms still confuse.
+- **E37b verb head on the 1 fps encoder** (no VLM; `scripts/e37_verb_head.py`): logistic
+  regression on 1 or 4 concatenated frames (EUPE-B, DINOv2-L, SigLIP 2, V-JEPA 2.1), leave one
+  video out [T84]. If its top-3 holds the gold verb often, **E37c**: the head proposes 3 verbs, the
+  VLM picks one or "none" (specialist proposes, VLM confirms).
+- **E37d 2–4 frames per call** at one image's token cost (2×2 grid [T83]).
+
+**E37b result (2026-11-14, CPU, `results/e37_verb_head.md`).** Verb family of the active gold
+step, per second inside steps (≈ 11.9k windows), leave one video out:
+
+| Features | 1 frame | 4 frames, mean | 4 frames, concatenated | Top-3 (best) |
+|---|---|---|---|---|
+| EUPE ViT-B/16 (K2's light model) | 49 % | 47 % | 47 % | 81 % |
+| DINOv2-L | 55 % | 56 % | 56 % | 84 % |
+| SigLIP 2 so400m | 56 % | 55 % | 55 % | 85 % |
+| V-JEPA 2.1 ViT-L | 46 % | 46 % | 45 % | 77 % |
+| Always the most common family (heat) | 32 % | | | 77 % (3 most common) |
+| **4B ACTION note at its calls (dev21c)** | **30 %** of 2,305 calls | | | |
+
+**Reading.** A linear head on features K2 already computes names the verb family far better than
+the 4B's own words (49–56 % vs 30 %; +17–24 over always guessing "heat"). More frames do not
+help and the video encoder is no better: the head reads the *scene* (knife on a board → cut, pan
+on the stove → heat), not the motion. Per family (DINOv2): cut 72 %, mix 61 %, heat 54 %, add
+48 %, crack 36 %, take 33 %, peel 17 %. Caveats: two recipes, same recipes in train and test
+(optimistic); trained on CaptainCook4D step verbs (dataset annotations, not K1). Top-3 holds the
+gold verb 81–85 % (vs 77 % for the three commonest), so **E37c** (the head proposes, the VLM
+picks) is worth a run; E37a (verb list) alongside (`scripts/queue_weekend5.sh`, runs `dev37a`,
+`dev37c`; hints `scripts/e37_verb_hints.py` → `data/e37_verb_hints.json`, EUPE, leave one out).
+
+**E37a result, recall (2026-11-16, `dev37a` vs `dev21c`, same observer otherwise).** Verb 45 → **64 %**,
+food 59 → 60 %, both 26 → **41 %**, either 77 → 83 %; chance 10 → 15 %, lift +16 → **+26**, the largest
+recall gain of the weekend at no cost per call. The notes now start with the listed verb
+("cutting, …" 465, "stirring" 457, "adding" 150, "opening" 159, "whisking" 47), but "holding"
+is still the commonest first word (1 003 of 2 759): the observer picks "holding" when it cannot
+see the motion. **Caveats:** the list's verbs are the matcher's family words, so part of the gain
+is shared vocabulary (the list is generic, not from the recipe, so it is fair to keep); chance
+also rises (a listed verb repeats more). Whether "cutting" is said when nothing is cut is the
+precision question (local judge, `queue_weekend6.sh`); understanding (local reader) next.
+
+**E37c result, recall (2026-11-16, `dev37c`: EUPE verb head proposes its top 3 per second, the
+observer picks).** Verb **74 %** (no list 45, verb list 64), food 57 %, both 42 %, either 89 %; chance
+15 %, lift **+26** (= E37a). The hints raise the verb rate further but not the lift over chance:
+the extra verbs come with more repetition ("stirring" opens 579 of 2 759 notes, "reaching" 285,
+"cooking" 159). **Caveats:** the head is trained on CaptainCook4D step verbs with the same two
+recipes in train and test (leave one video out), so it carries recipe priors that a new kitchen
+would not give it; and it needs annotated training data, the list does not. Reading so far:
+**E37a gives the same lift with no training and no extra model**; E37c's case rests on precision
+(judge) and understanding.
+
+**E37 understanding (local reader, E29 screen; 2026-11-16).**
+
+| Run | Understanding | Now | When ±10 s | Order | Presence | Error | False yes | Unknown |
+|---|---|---|---|---|---|---|---|---|
+| dev21c (no verb help) | 43 % | 42 % | 13 % | 55 % | 54 % | 52 % | 24 % | 39 % |
+| dev37a (verb list) | 47 % | 35 % | 15 % | 58 % | 65 % | 60 % | 14 % | 29 % |
+| **dev37c (head proposes, VLM picks)** | **52 %** | **51 %** | 17 % | 63 % | 63 % | 65 % | 21 % | 27 % |
+
+E37c is +9 over dev21c, past the screen's 8 points, and the only weekend arm to raise "now" (42 →
+51 %); E37a is +4 (not worse; "now" 42 → 35 %, so forcing a listed verb costs the description of
+the moment while it helps presence and false yes). **Caveat that limits E37c:** "now" is scored
+against CaptainCook4D step names and the head was trained on those step verbs from the same two
+recipes, so part of its gain may be recipe prior rather than seeing; a fair test needs a head
+trained on other recipes (only two recipes in dev) or on a different dataset. **Provisional:**
+E37a (verb list) is the deployable default (no training, same recall lift, understanding not
+worse); E37c is the better design *if* a verb head trained on other data holds up; both wait for
+the precision judge (`queue_weekend6.sh`, running next).
+
+**E37 precision (local judge, author's standard, ~266 segments each; 2026-11-16).**
+
+| Run | Action correct / wrong | Food correct | Action wrong, non-recipe activity |
+|---|---|---|---|
+| dev21c (own words) | 74 / 25 % | 66 % | 35 % (83) |
+| **dev37a (verb list)** | **81 / 17 %** | 65 % | **22 %** (69) |
+| dev37c (head proposes) | 81 / 16 % | 63 % | 38 % (68) |
+
+The verb list makes the action notes **more** true, not less (wrong 25 → 17 %), most of all during
+non-recipe activity (35 → 22 %, the weakness E20b / E26 targeted): a closed, distinct choice
+replaces vague free wording ("holding something small"), as reported for verb lists in
+[T81]. The head's hints give the same overall precision but are wrong more often off-recipe
+(38 %): they push recipe verbs where none happens.
+**Decision (2026-11-16): E37a adopted** — `verb_list` (= `anchor_names2` + the verb list) is
+K2's observer: recall lift +16 → +26, verb named 45 → 64 %, understanding 43 → 47 % (not worse),
+action wrong 25 → 17 %, no training, no extra model, no extra cost per call. **E37c not adopted**
+(understanding +9 but with a recipe prior from training on the same recipes, worse off-recipe);
+reopen with a verb head trained on other data (e.g. EPIC-KITCHENS verbs) if the 5090 allows.
+
+## K2 v2 — the adopted parts together (2026-11-16, offline rebuild; queued)
+
+`dev37a` (observer `verb_list`) rebuilt with the claims memory (E36): `dev37a_cl1` (all distinct
+claims), `dev37a_cl2` (+ E32a, claims seen ≥ 2×). Recall: verb 68 / 68 %, food 61 / 60 %, both
+**44 / 43 %**, lift **+28 / +27** (dev21c +16, dev37a +26). The gains add up only partly (E36 alone
++5, E37a alone +10, together +12). Understanding, precision and identity queued
+(`scripts/queue_weekend9.sh`).
+
+**Local understanding (2026-11-16):** `dev37a_cl1` **46 %** (41–51 %; dev37a 47 %, dev21c_cl 50 %,
+dev21c 43 %): within the local reader's noise (< 5 points = nothing), so the claims memory's recall
+gain does not show in the questions on top of the verb list. Now 34 %, order 59 %, presence 64 %
+(`results/runs/dev37a_cl1/understanding.Lqwen359bmlx4bit.md`). `_cl2` and identity running.
+
+**Precision, local judge (2026-11-16), same 266 segments as `dev37a`:** action wrong **10 %**
+(dev37a 17 %), food correct **57 %** (dev37a 65 %). Paired by segment: on the 52 segments whose text
+did not change, the judge rerun moves by 1–2 verdicts (action wrong 11 → 10, food wrong 18 → 20:
+rerun noise). On the 214 that changed (later claims added), action wrong 34 → 17 but food wrong
+75 → 91. Reading: the judge gives one verdict per segment, so a joined action line ("stirring the
+eggs / then: stirring the omelet") passes if any claim fits, while a joined food line fails if any
+detail is off. The claims memory trades food precision for action recall; **per-claim judging is
+needed** before calling it a precision gain or loss (E36b, queued in TODO).
+
+**`dev37a_cl2` (+ claims seen ≥ 2×) and identity (2026-11-16, queue 9 done):** understanding
+45 % (37–51 %), action wrong 11 %, food correct 61 %: no different from `_cl1` (46 %, 10 %, 57 %)
+within the judge's rerun noise, so **`claims_min_support` stays 1** (E32a's verdict holds for v2).
+Identity questions (E30, 93): `dev37a_cl1` balanced accuracy **84 %** (same 77 %, different 91 %)
+vs dev21c 74 % (93 % / 55 %); only 11 "different" questions, so the gain is one or two answers'
+worth; read it as *not worse*. (`results/runs/dev37a_cl2/understanding.Lqwen359bmlx4bit.md`,
+`results/e20_note_truth_dev37a_cl2_…_Lqwen359bmlx4bit.md`, `results/e30_identity.md`)
+
+**K2 v2 = `verb_list` observer + `anchor_names2` + claims memory (support 1)**: recall lift +28
+(dev21c +16), action wrong 10 % (25 %), understanding 46 % (43 %), identity not worse. Open: food
+precision under joined claims (E36b).
+
+### E36b — each claim judged on its own (2026-11-16, done: claims memory kept)
+
+`e20_note_truth.py --per-claim`: each joined entry is split on " / then: "; claim *i* pairs the
+*i*-th action claim with the *i*-th food claim (or the last one) and is judged with the same 3
+frames; only the line that is new at *i* is counted. Reports claim-level correct / wrong for first
+vs later claims, and the share of multi-claim entries whose every claim is correct or partly.
+Rule (set before): the claims memory keeps its place if later food claims are wrong no more than
+5 points more often than first claims; otherwise keep claims for the action line only (food = first
+note). Caveat: the frames span the whole entry, not the later claim's own call.
+`scripts/queue_weekend11.sh` (after queue 10).
+
+**Result (2026-11-16)** (`results/e20_note_truth_dev37a_cl1_qwen35_4b_mlx4_author_Lqwen359bmlx4bit_claims.md`):
+
+| Claims | Action correct | Action wrong | Food correct | Food wrong |
+|---|---|---|---|---|
+| First claim (n = 266) | 83 % | 14 % | 65 % | 35 % |
+| Later claims (n = 168 action / 154 food) | 92 % | 7 % | **94 %** | **6 %** |
+| All claims | 86 % | 11 % | 76 % | 24 % |
+
+Of entries with more than one claim, every claim is correct or partly in 83 % (action, 123) and
+90 % (food, 92). **Later claims are more often true than first claims, not less**; by the rule
+(later food wrong ≤ first + 5) the claims memory keeps its place on both lines. The drop of the
+entry-level food score (65 → 57 %) is the judge reading a long joined line more harshly, not false
+claims. The food errors that remain are first notes, mostly single-claim "none visible" entries
+(E32b), which E38 targets. Claim-level food truth, 76 %, is the number to quote for K2 v2.
+Caveat: later claims are judged on the entry's 3 frames, not the frame of their own call; a later
+claim describes something that happened inside the entry, so the 3 frames usually cover it.
+(`results/e20_note_truth_dev37a_cl1_qwen35_4b_mlx4_author_Lqwen359bmlx4bit.md`)
