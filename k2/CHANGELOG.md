@@ -10,6 +10,15 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU2, FU3, FU3b (Fusion matching and step tracking), 2026-11-17
+
+- `scripts/fusion/fu2_llm.py` (Qwen3.5 9B local, one answer per distinct note; named options after a
+  position-bias fix), `scripts/fusion/fu2_matching.py` → `results/fusion/fu2_matching.md`: per-channel
+  matching adopted (precision 41 vs 15 %); LLM tie-break not (+4); no arm reaches 0.7 per call.
+- `scripts/fusion/fu3_tracking.py` → `results/fusion/fu3_tracking_{B,C,D}.md`: online HMM / chain /
+  REQUIRES-DAG priors +2 at most; fixed-lag 32 s DAG over the LLM matcher 43 vs 33 % (FU3b rule met).
+- Decision: Fusion's step belief = REQUIRES DAG + 32 s fixed lag; LLM matcher on the 5090, arm B on the Mac.
+
 ### Measured — FU1 (Fusion noise model), 2026-11-17
 
 - `scripts/fusion/fu1_noise.py` → `results/fusion/fu1_noise.md`: wrong K1 evidence persists 30 %

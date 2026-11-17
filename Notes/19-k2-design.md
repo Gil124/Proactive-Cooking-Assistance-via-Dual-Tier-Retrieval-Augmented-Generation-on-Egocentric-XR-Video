@@ -104,3 +104,7 @@ Outside benchmarks (`18`) are used to check that our ranking of models matches p
 - 2026-11-17 (morning): E34b not adopted: without the menu the Thing line still costs food truth (77 %) and identity falls (71 %, 3 / 11 different); K2 v3 stays; identity beyond the menu needs appearance (E35).
 - 2026-11-17 (08:00): E34c split observer (Food + Action without the menu, Thing with it): understanding 50 vs 46 %, under the bar; kept as the deployment option (food 83 %, identity 90 %, 2 calls per frame). E35 parked. K2 experiments closed for now; Fusion research next.
 - 2026-11-17: Fusion research started (`Notes/22`); FU1: K2 v3's wrong K1 evidence persists 30 % (base 6 %), 3-of-4 accumulation → 0.43 spurious conflicts / 10 min.
+- 2026-11-17 (afternoon): FU2 / FU3 / FU3b (Fusion side, no K2 change): K2's notes match K1 steps with 41 %
+  precision per call (per channel) and are silent on most K1 time; a 32 s fixed-lag REQUIRES tracker
+  over a local LLM matcher gets the step right on 43 % of K1-step calls. What would help K2's side most:
+  notes that name the step's verb and food more often (the missing verb, E37).

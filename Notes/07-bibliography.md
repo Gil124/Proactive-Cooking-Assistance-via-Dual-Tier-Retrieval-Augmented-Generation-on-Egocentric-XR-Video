@@ -287,6 +287,8 @@ T152. RAGTruth (Niu et al., ACL 2024, arXiv:2401.00396) — *retrieval does not 
 T153. Numenta Anomaly Benchmark (Lavin & Ahmad, arXiv:1510.03336) — *windowed, earliness-weighted scoring with false-positive cost [via secondary descriptions].* 2026-11-17.
 T154. Range-based precision / recall (Tatbul et al., NeurIPS 2018, arXiv:1803.03639) — *existence, overlap and positional rewards for event intervals [abs].* 2026-11-17.
 T155. ODAS (Shou et al., ECCV 2018, arXiv:1802.06822) — *point-level AP at time tolerances [metric details unverified].* 2026-11-17.
+T156. Särkkä, *Bayesian Filtering and Smoothing* (Cambridge University Press, 2013; 2nd ed. with Svensson, 2023) — *fixed-lag smoothing: the estimate for time t uses observations up to t + L; used in FU3b.* 2026-11-17.
+T157. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition" (Proc. IEEE 77(2), 1989) — *forward, forward–backward and Viterbi for HMMs; used in FU3.* 2026-11-17.
 
 ## Quick lookup by system role
 
@@ -312,7 +314,7 @@ T155. ODAS (Shou et al., ECCV 2018, arXiv:1802.06822) — *point-level AP at tim
 | Intervention timing / JITAI | [19] IREC/JITAI |
 | Cognitive load / split attention | [20] cognitive ergonomics |
 | Fusion scoring | [35] MultiRAG MCC; evidence accumulation [T135] SPRT, [T136] CUSUM; thresholds [T137] CRC, [T138] LTT — see `22` |
-| Fusion alignment and step tracking | [T100] PrISM-Observer, [T99] BaGLM, [T94] Drop-DTW, [T96] GTG2Vid, [T92] video-mined task graphs, [T111] verb blur, [T112] ChatEL |
+| Fusion alignment and step tracking | [T100] PrISM-Observer, [T99] BaGLM, [T94] Drop-DTW, [T96] GTG2Vid, [T92] video-mined task graphs, [T111] verb blur, [T112] ChatEL, [T156] fixed-lag smoothing, [T157] HMM tutorial |
 | Fusion mistake detection | [T88] PREGO, [T89] TI-PREGO, [T90]/[T91] task graph learning, [T102] AMNAR, [T103] AEM, [T104] ZeProM, [T106] HoloAssist |
 | When to speak, false alarms | [T116] MMDuet, [T118] PAUC, [T125] Iqbal & Bailey, [T126] Horvitz, [T128]–[T132] alarm reliability |
 | Grounded warning text | [T148] Think-on-Graph, [T149] OKGQA, [T150] GraphEval, [T151] FActScore |

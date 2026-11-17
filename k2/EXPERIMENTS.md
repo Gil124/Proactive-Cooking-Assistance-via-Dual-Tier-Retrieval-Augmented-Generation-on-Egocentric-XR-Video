@@ -1739,6 +1739,126 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU3b — Fusion: fixed-lag step tracking (2026-11-17, done: adopted with arm D)
+
+Follow-up of FU3 (set after FU3's result, before this run): the offline DAG tracker gains where
+the online one does not (FU2 arm D: 55 vs 25 %), so the online tracker decides too early. Fixed-lag
+smoothing gives each call's estimate L calls later (L = 4, 8, 15: ~16, 32, 60 s), on arms B and D,
+same parameters as FU3. Fusion's "missed / out-of-order step" alerts can afford a delay (a pause
+alert is not urgent; burn alerts come from K1 safety bounds, not this path). Rule: a lag ≤ 32 s is
+adopted for the step belief that drives order / omission alerts if it beats online argmax by
+≥ 10 points on K1-step calls with a non-K1 rate no higher than argmax's + 5 points.
+
+**Result (2026-11-17): met with the LLM matcher (arm D), missed by one point with arm B.**
+`results/fusion/fu3_tracking_B.md`, `fu3_tracking_D.md` (K1-step calls right / non-K1 calls given a
+K1 step / K1 steps right by plurality):
+
+| Tracker | arm B | arm D |
+|---|---|---|
+| online argmax | 23 % / 7 % / 16 % | 33 % / 16 % / 29 % |
+| DAG online | 25 % / 10 % / 25 % | 25 % / 15 % / 17 % |
+| DAG lag 16 s | 32 % / 12 % / 29 % | 37 % / 18 % / 40 % |
+| **DAG lag 32 s** | 33 % / 13 % / 33 % | **43 % / 18 % / 40 %** |
+| DAG lag 60 s | 32 % / 14 % / 32 % | 48 % / 19 % / 44 % |
+| DAG offline | 34 % / 17 % / 32 % | 55 % / 16 % / 49 % |
+
+- Arm D at 32 s: +10 points over its online argmax with +2 non-K1: **rule met**. Arm B at 32 s: +10
+  with +6 non-K1 (bar + 5): missed by one point.
+- **Decision:** Fusion's step belief for order / omission alerts = REQUIRES DAG + 32 s fixed lag over
+  the local LLM matcher (D). D costs one text call per distinct note (~3.5 s with the 9B on the Mac,
+  too slow next to the 4B observer; feasible on the 5090; notes repeat, so a cache helps). On the Mac,
+  arm B with the same tracker is the fallback (33 %).
+- Step-to-step switches fall from 4.9 to 1.1 per 10 min (D), so the belief is also steadier.
+- What it does not fix: even the offline upper bound is right on about half of K1-step calls (55 %).
+  Evidence stays the limit (FU1: silent calls), and FU4 / FU5 must show whether this is enough to
+  separate real order / omission errors from tracker mistakes.
+- Source for fixed-lag smoothing: Särkkä, *Bayesian Filtering and Smoothing* [T156]; HMM forward–backward [T157].
+
+## FU3 — Fusion: a step tracker over matched labels (2026-11-17, done: prior alone not enough)
+
+Third Fusion experiment (`Notes/22` §3–4). Input: FU2's per-call labels (the adopted arm). At every
+VLM call the tracker estimates which K1 step the person is doing now, or `bg` (none of K1's),
+online. Arms: **argmax** (the call's own label, no memory); **free HMM** (same emissions and
+durations, any step may follow any step: smoothing alone); **chain** (one fixed order, K1's most
+common NEXT order crack → mix → season → heat fat → eggs into pan → cook → plate; others at cost δ);
+**DAG** (state = completed steps + current step; a step starts freely once its K1 REQUIRES
+parents are done, projected onto classes: crack → mix_eggs, eggs_into_pan; heat_fat →
+eggs_into_pan, cook; eggs_into_pan → cook → plate; season free; else at the omission cost δ = 0.02);
+**DAG offline** (forward–backward, the whole video: an upper bound standing in for Drop-DTW).
+Emissions P(label | step) and mean step durations are estimated leave-one-video-out from dev gold
+(K1 has durations for 2 of 25 nodes, `Notes/22` §5 q3). Fixed by hand, not tuned: δ = 0.02,
+P(a step starts | bg) = 0.05 per call, after a step ends bg vs next step 0.5, Laplace 1.
+`scripts/fusion/fu3_tracking.py`. Measures (calls on steps without an error annotation): share of
+K1-step calls with the right current step, share of non-K1 calls given a K1 step, K1 steps whose
+plurality estimate is right, step-to-step switches per 10 min (jumpiness).
+Rule (set before; a dry run on arm B with partial LLM answers was seen, parameters were not changed
+after it): the DAG prior is adopted for Fusion if it beats argmax by ≥ 10 points on K1-step calls
+at no higher non-K1 rate; the chain is enough if the DAG is within 5 points of it (the DAG is then
+kept only for its branches, which CaptainCook4D's two recipes barely test). If no online tracker
+beats argmax by ≥ 10 points, the bottleneck is evidence (FU1: 64 % of K1-step calls are silent),
+not the prior, and Fusion's step belief must lean on durations and K2's memory entries, not calls.
+
+**Result (2026-11-17): no online tracker beats argmax by 10 points; the evidence is the bottleneck.**
+`results/fusion/fu3_tracking_{B,C,D}.md`. On arm B (adopted by FU2): argmax 23 %, free HMM 26 %,
+chain 26 %, DAG 25 % of K1-step calls right (non-K1 calls given a K1 step 7 / 12 / 10 / 10 %); offline
+DAG 34 %. Arm C the same within 2 points. Arm D: online trackers are *worse* than argmax (33 → 25 %),
+the offline DAG much better (55 %). The priors make the belief steadier (switches 2.7 → 1.4 per
+10 min on B, 4.9 → 1.7 on D) but not more often right online: a step is recognised late, after
+enough calls. The offline gain led to FU3b (fixed lag). Chain vs DAG: within 1–2 points; the two
+CaptainCook4D recipes barely test branches.
+
+## FU2 — Fusion: matching K2 notes to K1 steps (2026-11-17, done: B adopted, C not)
+
+Second Fusion experiment (`Notes/22` §4). Each VLM call of K2 v3 (`dev38_clean`, Action + Food
+lines) gets one label: a K1 action class (the 11 of `config/label_map.yaml`, of which 7 occur on
+dev) or `other`. Gold = the class of the CaptainCook4D step at the call's time (`other` for
+non-K1 steps and between steps). Arms:
+- **A, whole note, one cosine:** MiniLM (all-MiniLM-L6-v2) between "action; food" and each class's
+  K1 node phrases (`k1/data/k1/graph.final.json` action phrases + variants; node → class by hand,
+  in the script); `other` below a threshold τ, chosen leave-one-video-out (LOVO) on dev.
+- **B, per channel:** verb family by code (`scripts/e31_recall.py`) + food by word stems or MiniLM
+  cosine to K1 ingredient words (FU1 table); several fitting classes → the one with the highest A
+  cosine; none → `other`.
+- **C, B + local LLM tie-break:** where B has ≥ 2 fitting classes, take the LLM's choice if it is
+  one of them.
+- **D, local LLM alone (reference):** Qwen3.5 9B MLX 4-bit, text only, thinking off, temperature 0:
+  the note and a numbered list of the 11 K1 steps + "none of these" (`scripts/fusion/fu2_llm.py`,
+  one answer per distinct note, cached).
+Measures (calls on steps without an error annotation; error steps reported apart): **precision
+of K1 labels** (share of calls given a K1 class whose gold is that class; Fusion's false alerts
+start here), **coverage** (share of K1-step calls given the right class), `other` recall,
+macro-F1 over the 8 dev classes, step-level plurality (the most frequent K1 label among a K1 step's
+calls is right), and ECE of the label being right for A and B (confidence: softmax of cosines,
+T = 0.05; B divides it among fitting classes).
+Rule (set before): B replaces A for Fusion if its precision is ≥ 5 points higher with coverage no
+more than 5 points lower; C is adopted only if it adds ≥ 5 points of precision or coverage over B;
+D is a reference (one LLM call per note is too slow for the Mac in real time). The
+matched stream is usable by the tracker only if the adopted arm's precision is ≥ 0.7.
+Prompt fix before scoring: a numbered menu with "0. none" last drew "4" (put oil in the pan) for
+"holding laptop" in the first 44 answers (position bias); replaced by named options with "none"
+first, checked on 11 hand notes, answers restarted. ~3.5 s per note on the Mac (2,069 distinct
+notes, ~2 h).
+
+**Result (2026-11-17): per-channel matching (B) replaces one cosine (A); the LLM tie-break (C) adds
+too little; no arm is precise enough per call.** `results/fusion/fu2_matching.md` (1,826 calls on
+steps without an error annotation; τ LOVO 0.52 on 12 of 14 folds):
+
+| Arm | precision of K1 labels | labels given | coverage | `other` recall | macro-F1 | ECE | K1 steps right (plurality) | `other` steps with a spurious class |
+|---|---|---|---|---|---|---|---|---|
+| A one cosine | 15 % | 474 | 14 % | 83 % | 0.22 | 0.44 | 22 % | 24 % |
+| **B per channel** | 41 % | 273 | 23 % | 93 % | 0.31 | 0.47 | 40 % | 8 % |
+| C B + LLM tie-break | 45 % | 273 | 25 % | 93 % | 0.33 | – | 43 % | 8 % |
+| D LLM alone | 36 % | 437 | 33 % | 84 % | 0.35 | – | 57 % | 21 % |
+
+- B vs A: +26 precision, +9 coverage: **B adopted**. C vs B: +4 / +2: under 5, **not adopted**.
+- **No arm reaches 0.7 precision per call**, so labels must be accumulated (FU1) and tracked (FU3)
+  before anything alerts. Most wrong labels fall on non-K1 steps: B gives `heat_fat` to oil for
+  onions (32), `cook` to cooking tomatoes (22); D gives `cook` to 125 such calls. The non-K1 parts of
+  CaptainCook4D's recipes use K1's verbs and pans on other foods.
+- Confidence is not calibrated (ECE 0.44–0.47): the softmax of cosines cannot be used as a probability.
+- D labels more (coverage 33 %, step level 57 %) at lower precision: the reference becomes the matcher
+  for FU3b, which adopted it.
+
 ## FU1 — Fusion: K2 as a noisy sensor (2026-11-17, done)
 
 First Fusion experiment (`Notes/22` §4). Each VLM call's Action + Food lines are mapped by code to

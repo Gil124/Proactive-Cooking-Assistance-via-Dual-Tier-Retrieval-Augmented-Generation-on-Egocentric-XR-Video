@@ -197,6 +197,23 @@ steps vs 9 % on correct ones, so they cannot find errors themselves; 64 % of cal
 say nothing about K1. Consequence: alerts come from the tracker (order against REQUIRES, absence
 past a duration), with k-of-n on the evidence that moves the tracker; silence is never absence.
 
+**FU2 result (2026-11-17, `k2/results/fusion/fu2_matching.md`).** Matching each call by channel
+(verb family by code, food by stems or embedding) gives K1 labels 41 % precise, one whole-note cosine
+15 %; a local LLM tie-break adds 4 points (not adopted); the LLM alone labels more (coverage 33 %) at
+36 % precision. No arm reaches 0.7 per call: most wrong labels fall on CaptainCook4D's non-K1 steps,
+which use K1's verbs and pans on other foods (oil for onions, cooking tomatoes). Cosine confidence is
+uncalibrated (ECE ≈ 0.45).
+
+**FU3 / FU3b result (2026-11-17, `k2/results/fusion/fu3_tracking_*.md`).** Online priors (free HMM,
+chain, REQUIRES DAG) are within 2 points of the per-call argmax: the step is only recognisable after
+several calls. Smoothing with a fixed lag [T156] (forward–backward [T157] over the next L calls)
+recovers most of the offline gain: DAG + 32 s lag over the LLM matcher is right on 43 % of K1-step
+calls vs 33 % online argmax (offline 55 %), with steadier steps (1.1 switches / 10 min). This is the
+step belief for order and omission alerts (a 32 s delay is acceptable for "you skipped the salt";
+burn alerts come from K1 safety bounds, not this path). Chain and DAG tie on CaptainCook4D's two
+recipes, which barely branch. Evidence stays the limit; FU4 / FU5 test whether this separates real
+deviations from tracker mistakes.
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
@@ -207,3 +224,4 @@ past a duration), with k-of-n on the evidence that moves the tracker; silence is
 
 - 2026-11-17: created from two literature passes (T88–T155), the K1 coverage check and the dev error counts; FU1–FU8 planned.
 - 2026-11-17: FU1 done (accumulation viable; contradictions do not separate errors).
+- 2026-11-17: FU2 (per-channel matching, 41 % precision), FU3 (online priors ≈ argmax), FU3b (32 s fixed lag + DAG + LLM matcher: 43 %, adopted); T156–T157 added.

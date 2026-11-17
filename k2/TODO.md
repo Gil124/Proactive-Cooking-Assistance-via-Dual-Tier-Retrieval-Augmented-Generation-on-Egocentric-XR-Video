@@ -39,7 +39,10 @@ No API. One GPU job at a time. When nothing promising is left: commit, then Fusi
 - [~] Then: commit; Fusion research (K1 + K2 in theory, before deployment) — started 2026-11-17, `Notes/22-fusion-research.md`
   - [x] literature (T88–T155), K1 coverage check, design draft
   - [x] FU1 noise model: persistence 30 %, 3-of-4 → 0.43 / 10 min; contradictions do not separate errors (13 vs 9 %)
-  - [ ] FU2 matching → FU3 tracking prior → FU4/FU5 detector replay + H3 offline → FU6 noise sweep → FU7 pause → FU8 wording (local Gemma)
+  - [x] FU2 matching: per channel (B) over one cosine (precision 41 vs 15 %); LLM tie-break +4 (not adopted); no arm ≥ 0.7 per call
+  - [x] FU3 tracking prior: online priors +2 at most (evidence is the bottleneck); offline DAG 34–55 %
+  - [x] FU3b fixed lag: DAG + 32 s lag over the LLM matcher 43 vs 33 % (rule met); arm B fallback 33 %
+  - [ ] FU4/FU5 detector replay + H3 offline → FU6 noise sweep → FU7 pause → FU8 wording (local Gemma)
   - [ ] Author: Fusion eval scope (K1-covered 43 % vs CaptainCook4D graphs), false-alert budget, K1 durations (`Notes/22` §5)
 
 ## A. Now
