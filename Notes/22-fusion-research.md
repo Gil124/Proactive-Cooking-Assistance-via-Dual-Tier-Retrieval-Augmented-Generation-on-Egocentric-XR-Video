@@ -231,6 +231,15 @@ unseen" is cheaper than "a violation". Tracking and detection need different set
 detector that asks a question when it is unsure: the PrISM-Observer idea of confirming before
 alerting [T100]). Perfect perception would make the path work; K2 v3 does not.
 
+**FU6 / FU6b result (2026-11-17, `k2/results/fusion/fu6*_*.md`).** Degrading perfect labels
+towards K2's noise shows what binds: a spurious K1 label during non-K1 activity (q) marks a parent
+step as done and hides the later deviation, and silence (s) starves the detector. Requiring two
+labels before a parent counts as seen helps. The rule is met only at s ≤ 0.25 and q ≤ 0.04 (with
+10 % wrong classes); K2 v3 is at s = 0.64, q = 0.072. **Requirement on K2 for recipe-order alerts:
+name the step's verb and food on three quarters of the calls during a K1 step, and invent a K1
+step on at most 4 % of the others.** As in [T89] (PREGO-style anticipation degrades sharply with
+recognition noise), the perception tier, not the reasoning, sets the ceiling.
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
@@ -245,3 +254,4 @@ alerting [T100]). Perfect perception would make the path work; K2 v3 does not.
 - 2026-11-17: FU2 (per-channel matching, 41 % precision), FU3 (online priors ≈ argmax), FU3b (32 s fixed lag + DAG + LLM matcher: 43 %, adopted); T156–T157 added.
 - 2026-11-17: FU5a: 1 / 26 dev order errors and 0 / 11 missing steps are K1 deviations; question 4 added.
 - 2026-11-17: FU4: order / omission detection not viable with K2 v3's labels (oracle 99 %); FU6 next.
+- 2026-11-17: FU6 / FU6b: K2 requirement located (silence ≤ 0.25, spurious ≤ 0.04 per call).

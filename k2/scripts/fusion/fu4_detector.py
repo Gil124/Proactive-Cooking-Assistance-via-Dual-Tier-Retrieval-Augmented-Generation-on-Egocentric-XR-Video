@@ -83,34 +83,58 @@ def fires(flags, cool=COOL):
     return out
 
 
-def det_raw(seq, arm, k=1, n=1):
-    seen, flag = set(), []
+def det_raw(seq, arm, k=1, n=1, once=False, min_seen=1):
+    seen, flag, steps = set(), [], []
+    cnt = collections.Counter()  # FU6b: a parent counts as seen after min_seen labels
     for r in seq:
         s = label(r, arm)
+        steps.append(s)
         # every call labelled with a step whose REQUIRES parent was never labelled before (as FU1);
         # a first version flagged only the step's first label, so k-of-n could never fire (fixed
         # before the results were read)
         flag.append(s in STEPS and bool(REQ.get(s, set()) - seen))
         if s in STEPS:
-            seen.add(s)
+            cnt[s] += 1
+            if cnt[s] >= min_seen:
+                seen.add(s)
     if n > 1:
         flag = [sum(flag[max(0, i - n + 1):i + 1]) >= k for i in range(len(flag))]
-    return fires(flag)
+    if not once:
+        return fires(flag)
+    out, told = [], set()  # FU6: one alert per violated step
+    for i, f in enumerate(flag):
+        if f and steps[i] in STEPS and steps[i] not in told:
+            out.append(i)
+            told.add(steps[i])
+    return out
 
 
-def det_dag(seq, arm, E, stay, lag):
+def det_dag(seq, arm, E, stay, lag, once=False):
     S, post = f3.track(seq, "dag", E, stay, lag=lag, return_post=True)
     bad = np.array([c in STEPS and bool(REQ.get(c, set()) - d) for d, c in S])
     mass = post[:, bad].sum(1)
-    return [i + lag for i in fires(mass >= THETA)]  # an alert for call i is known lag calls later
+    if not once:
+        return [i + lag for i in fires(mass >= THETA)]  # an alert for call i is known lag calls later
+    out, told = [], set()
+    for st in STEPS:
+        cols = np.array([b and c == st for b, (d, c) in zip(bad, S)])
+        if not cols.any():
+            continue
+        hit = np.nonzero(post[:, cols].sum(1) >= THETA)[0]
+        if len(hit):
+            out.append(int(hit[0]) + lag)
+    return sorted(out)
 
 
-def run(arm):
+def run(arm, only=None, once=False):
     f3.ARM = arm
-    dets = {"raw": lambda s, E, st: det_raw(s, arm),
-            "raw 3-of-4": lambda s, E, st: det_raw(s, arm, 3, 4),
-            "DAG online": lambda s, E, st: det_dag(s, arm, E, st, 0),
-            "DAG lag 32 s": lambda s, E, st: det_dag(s, arm, E, st, LAG)}
+    dets = {"raw": lambda s, E, st: det_raw(s, arm, once=once),
+            "raw 3-of-4": lambda s, E, st: det_raw(s, arm, 3, 4, once=once),
+            "raw 3-of-4, parent seen twice": lambda s, E, st: det_raw(s, arm, 3, 4, once=once, min_seen=2),
+            "DAG online": lambda s, E, st: det_dag(s, arm, E, st, 0, once=once),
+            "DAG lag 32 s": lambda s, E, st: det_dag(s, arm, E, st, LAG, once=once)}
+    if only:
+        dets = {k: f for k, f in dets.items() if k in only}
     res = {d: {"fa": 0, "min": 0.0, "hit30": 0, "hit60": 0, "ev": 0, "delay": [], "in": 0, "all": 0,
                "per_video": collections.defaultdict(lambda: [0, 0])} for d in dets}
     kinds = collections.Counter()
@@ -153,23 +177,28 @@ def boot(pv, n=2000, seed=0):
     return np.percentile(xs, [2.5, 97.5])
 
 
-L = ["# FU4 — order / omission detector on synthetic K1 deviations", "",
-     f"13 K1-clean dev videos (all but 22_41); θ = {THETA}, cooldown 60 s, lag {LAG * DT:.0f} s; "
-     "tracker as FU3 (leave-one-video-out). Recall window [−10, +30] / [−10, +60] s.", "",
-     "| Labels | Detector | false alerts / 10 min (unedited) | recall ≤ 30 s | recall ≤ 60 s (95 % CI over videos) | median time to alert | precision (edited) |",
-     "|---|---|---|---|---|---|---|"]
-names = {"B": "B per channel", "D": "D local LLM", "O": "oracle (gold)"}
-for arm in ("B", "D", "O"):
-    res, kinds = run(arm)
-    for d, rr in res.items():
-        lo, hi = boot(rr["per_video"])
-        md = f"{np.median(rr['delay']):.0f} s" if rr["delay"] else "–"
-        L.append(f"| {names[arm]} | {d} | {rr['fa'] / rr['min'] * 10:.2f} | {rr['hit30'] / rr['ev']:.0%} | "
-                 f"{rr['hit60'] / rr['ev']:.0%} ({lo:.0%}–{hi:.0%}) | {md} | "
-                 f"{rr['in'] / rr['all']:.0%} ({rr['in']} / {rr['all']}) |" if rr["all"] else
-                 f"| {names[arm]} | {d} | {rr['fa'] / rr['min'] * 10:.2f} | 0% | 0% | – | – |")
-L += ["", f"Edited streams per arm: {sum(kinds.values())} ({', '.join(f'{k} {n}' for k, n in kinds.items())}); "
-      f"unedited: {sum(rr['min'] for rr in [res['raw']]):.0f} min."]
-out = Path("results/fusion")
-(out / "fu4_detector.md").write_text("\n".join(L) + "\n")
-print("\n".join(L))
+def main():
+    L = ["# FU4 — order / omission detector on synthetic K1 deviations", "",
+         f"13 K1-clean dev videos (all but 22_41); θ = {THETA}, cooldown 60 s, lag {LAG * DT:.0f} s; "
+         "tracker as FU3 (leave-one-video-out). Recall window [−10, +30] / [−10, +60] s.", "",
+         "| Labels | Detector | false alerts / 10 min (unedited) | recall ≤ 30 s | recall ≤ 60 s (95 % CI over videos) | median time to alert | precision (edited) |",
+         "|---|---|---|---|---|---|---|"]
+    names = {"B": "B per channel", "D": "D local LLM", "O": "oracle (gold)"}
+    for arm in ("B", "D", "O"):
+        res, kinds = run(arm)
+        for d, rr in res.items():
+            lo, hi = boot(rr["per_video"])
+            md = f"{np.median(rr['delay']):.0f} s" if rr["delay"] else "–"
+            L.append(f"| {names[arm]} | {d} | {rr['fa'] / rr['min'] * 10:.2f} | {rr['hit30'] / rr['ev']:.0%} | "
+                     f"{rr['hit60'] / rr['ev']:.0%} ({lo:.0%}–{hi:.0%}) | {md} | "
+                     f"{rr['in'] / rr['all']:.0%} ({rr['in']} / {rr['all']}) |" if rr["all"] else
+                     f"| {names[arm]} | {d} | {rr['fa'] / rr['min'] * 10:.2f} | 0% | 0% | – | – |")
+    L += ["", f"Edited streams per arm: {sum(kinds.values())} ({', '.join(f'{k} {n}' for k, n in kinds.items())}); "
+          f"unedited: {sum(rr['min'] for rr in [res['raw']]):.0f} min."]
+    out = Path("results/fusion")
+    (out / "fu4_detector.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

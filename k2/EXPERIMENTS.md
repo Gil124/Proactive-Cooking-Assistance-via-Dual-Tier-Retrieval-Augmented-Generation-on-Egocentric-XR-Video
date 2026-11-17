@@ -1739,6 +1739,73 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU6b — Fusion: the spurious-label rate (2026-11-17, done: K2 requirement located)
+
+Set after FU6's result (no grid cell met the rule, even s = w = 0, with q fixed at 0.072). Sweep
+q ∈ {0, 0.01, 0.02, 0.04, 0.072} at w = 0.1 and s ∈ {0.25, 0.5, 0.64}, 3 seeds, detectors as FU6
+plus **raw 3-of-4 with the parent counted as seen only after 2 labels** (a single spurious parent
+label then cannot hide a deviation); the new detector also on the real B / D / oracle labels.
+Rule: the K2 requirement is the largest q (with s) where some detector meets FU4's rule; if none
+meets it even at q = 0, silence and wrong classes alone rule the path out at K2's level.
+`scripts/fusion/fu6b_spurious.py`.
+
+**Result (2026-11-17): the rule is met only where K2 names the step on ≥ 75 % of K1-step calls and
+gives ≤ 4 % spurious K1 labels elsewhere.** `results/fusion/fu6b_spurious.md` (recall ≤ 60 s /
+false alerts per 10 min / precision; detector: 3-of-4, parent seen twice):
+
+| silent s \ spurious q | 0 | 0.01 | 0.02 | 0.04 | 0.072 |
+|---|---|---|---|---|---|
+| 0.25 | 81 / 0.54 / 76 ✓ | 71 / 0.36 / 76 ✓ | 62 / 0.15 / 80 ✓ | 54 / 0.32 / 74 ✓ | 44 / 0.13 / 85 |
+| 0.5 | 57 / 0.43 / 65 | 51 / 0.32 / 69 | 50 / 0.36 / 70 (edge) | 46 / 0.23 / 77 | 29 / 0.21 / 71 |
+| 0.64 | 45 / 0.47 / 59 | 35 / 0.30 / 69 | 28 / 0.19 / 73 | 28 / 0.19 / 65 | 19 / 0.19 / 61 |
+
+- Requiring two labels before a parent counts as seen is the better detector wherever noise is low
+  (s = 0.25, q = 0.02: 62 vs 38 % for plain 3-of-4); on real K2 labels it adds recall but also false
+  alerts (B 31 % / 1.07 / 26 %, D 39 % / 1.46 / 24 %): still far from the rule.
+- **K2 requirement for recipe-order alerts (at w = 0.1):** silence ≤ 0.25 and spurious ≤ 0.04 per call.
+  K2 v3 (arm B): silence 0.64, wrong 0.36, spurious 0.072. The gap is mostly silence: K2 names the
+  step's verb and food on a third of K1-step calls. The observer change most likely to close it is
+  the one E31 / E37 point to: the missing verb (a verb head on the 1 fps encoder, top-3 confirmed by
+  the VLM, `Notes/21` §8). This goes to the deployment write-up as the requirement on K2.
+- Caveat: the noise is i.i.d. (FU6's validity check: real K2 does better than its i.i.d. copy), so the
+  real requirement may be somewhat looser.
+
+## FU6 — Fusion: how good must K2 be? (2026-11-17, done: no cell meets the rule)
+
+Sixth Fusion experiment (`Notes/22` §4; cf. T89). FU4's machinery on the oracle labels degraded
+i.i.d. per call: a K1-step call becomes silent with probability s, else the wrong K1 class with
+probability w; a non-K1 call gets a random K1 class with probability q = 0.072 (K2 v3 arm B's rate).
+Grid s ∈ {0, 0.25, 0.5, 0.64}, w ∈ {0, 0.1, 0.2, 0.36}, 3 seeds. K2 v3 (arm B) measured at
+s = 0.64, w = 0.36, q = 0.072 (arm D: 0.55, 0.28, 0.158). Detectors: raw, raw 3-of-4, DAG online,
+each **once per violated step** (a step alerts at most once until its parent is seen; FU4's rules
+re-fired every 60 s on a deviation that never resolves, which capped precision even with oracle
+labels at 62–87 %); the real B and D labels rerun with the once-only rule for comparison with FU4.
+δ sweep for the DAG (0.02, 0.1, 0.3) at the K2 point. Validity check: the simulated K2 point should
+give recall and false alerts within ~10 points / 0.5 per 10 min of the real arm B; if not, i.i.d.
+noise misses K2's persistence (FU1: 30 %) and the curve is optimistic.
+Rule (set before; a location, not an adoption): report the (s, w) region where some detector meets
+FU4's rule (recall ≥ 0.5 within 60 s, ≤ 1 false alert / 10 min, precision ≥ 0.7). The K2 target for
+recipe-order alerts is the largest silence rate s inside that region at w ≤ 0.2; it goes to the
+deployment write-up as the requirement on K2 (with the observer change that could reach it).
+`scripts/fusion/fu6_noise_sweep.py`.
+
+**Result (2026-11-17): no cell meets the rule, not even perfect labels on K1 steps; the binding
+noise is the spurious rate q, which the grid held fixed.** `results/fusion/fu6_noise_sweep.md`
+(cells recall ≤ 60 s / false alerts per 10 min / precision):
+
+- Real labels, once per step: B raw 3-of-4 27 % / 0.73 / 29 %; D 18 % / 0.23 / 32 %; oracle 88 % /
+  0.06 / 78 % ✓ (raw 100 % ✓, DAG 69 % / 96 % ✓). Once-per-step lowers K2's recall from FU4 (42 → 27 %):
+  an early spurious alert uses the step's one alert.
+- Degraded oracle at q = 0.072: best cell s = 0, w = 0 with 3-of-4 at 26 % / 0.00 / 89 %; recall falls
+  with s and w (0.64 / 0.36: 3 %). Raw always ≥ 1.3 false alerts / 10 min.
+- Mechanism: a single spurious parent label (e.g. "crack" during chopping) marks the parent as done,
+  so the later deviation never shows; q, not silence, decides.
+- Validity check **failed**: the simulated K2 point is worse than real K2 (3-of-4 3 % vs 27 %): K2's
+  errors are structured (FU1: they cluster on certain steps), not i.i.d., so this curve is
+  pessimistic for K2, not optimistic as feared.
+- δ sweep: a looser DAG (δ = 0.3) alerts at 13 % / 0.28 / 30 % on real B: still far off.
+- Next: FU6b sweeps q and a detector that needs two labels before a parent counts as seen.
+
 ## FU4 — Fusion: order / omission detector on synthetic K1 deviations (2026-11-17, done: not viable with K2 v3)
 
 Fourth Fusion experiment (`Notes/22` §4; synthetic edits as T90). Streams: the per-call labels of

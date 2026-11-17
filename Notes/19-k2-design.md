@@ -111,3 +111,6 @@ Outside benchmarks (`18`) are used to check that our ranking of models matches p
 - 2026-11-17 (evening): FU4: with K2 v3's labels, synthetic order / omission deviations are found 42 % of the time
   at the false-alert budget (precision 33 %); with perfect labels 99 %. K2's evidence, not Fusion's logic, is the
   limit for recipe-order alerts; FU6 will say how much better K2 must be.
+- 2026-11-17 (night): FU6 / FU6b: **requirement on K2 from Fusion**: during a K1 step, name its verb and food on
+  ≥ 75 % of calls (K2 v3: 36 %); elsewhere, a K1-looking note on ≤ 4 % of calls (K2 v3: 7 %). Open item:
+  the missing verb (E37, `Notes/21` §8) is the K2 change that would move this most.

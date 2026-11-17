@@ -10,6 +10,13 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU6 / FU6b (how good must K2 be), 2026-11-17
+
+- `scripts/fusion/fu6_noise_sweep.py`, `fu6b_spurious.py` → `results/fusion/fu6_noise_sweep.md`, `fu6b_spurious.md`:
+  detectors once per violated step; a parent counts as seen after two labels (FU6b). Order / omission alerts
+  meet the rule only at silence ≤ 0.25 and spurious ≤ 0.04 per call; K2 v3 is at 0.64 / 0.072.
+  `fu4_detector.py`, `fu6_noise_sweep.py` made importable.
+
 ### Measured — FU4 (synthetic order / omission deviations), 2026-11-17
 
 - `scripts/fusion/fu4_detector.py` → `results/fusion/fu4_detector.md`: with K2 v3's labels no detector meets
