@@ -10,6 +10,12 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU1 (Fusion noise model), 2026-11-17
+
+- `scripts/fusion/fu1_noise.py` → `results/fusion/fu1_noise.md`: wrong K1 evidence persists 30 %
+  (base 6 %); 3-of-4 gives 0.43 spurious conflicts / 10 min on clean videos (raw 6.2); contradictions
+  13 % on error steps vs 9 % on correct ones: errors must come from the step tracker.
+
 ### Added — Fusion research started, 2026-11-17
 
 - `Notes/22-fusion-research.md`: two literature passes (T88–T155 in `Notes/07`), K1 coverage of

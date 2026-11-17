@@ -190,6 +190,13 @@ gets a pre-registered rule in `k2/EXPERIMENTS.md` before it runs.
 
 FU1–FU6 use text logs and CPU only. FU2 and FU8 need a local LLM on the GPU, one job at a time.
 
+**FU1 result (2026-11-17, `k2/results/fusion/fu1_noise.md`).** Wrong K1 evidence from K2 persists
+30 % (base 6 %): clustered, but accumulation works. On the clean dev videos 3-of-4 gives 0.43
+spurious conflicts per 10 min (raw 6.2), CUSUM 0.96. But per-call contradictions are 13 % on error
+steps vs 9 % on correct ones, so they cannot find errors themselves; 64 % of calls during K1 steps
+say nothing about K1. Consequence: alerts come from the tracker (order against REQUIRES, absence
+past a duration), with k-of-n on the evidence that moves the tracker; silence is never absence.
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
@@ -199,3 +206,4 @@ FU1–FU6 use text logs and CPU only. FU2 and FU8 need a local LLM on the GPU, o
 ## Change log
 
 - 2026-11-17: created from two literature passes (T88–T155), the K1 coverage check and the dev error counts; FU1–FU8 planned.
+- 2026-11-17: FU1 done (accumulation viable; contradictions do not separate errors).

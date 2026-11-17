@@ -1739,6 +1739,45 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU1 — Fusion: K2 as a noisy sensor (2026-11-17, done)
+
+First Fusion experiment (`Notes/22` §4). Each VLM call's Action + Food lines are mapped by code to
+the K1 action classes they fit (verb family + food words; `scripts/fusion/fu1_noise.py`) and
+compared with the gold step: support / contradict (another K1 class) / silent. Measured on K1 steps
+done right, on `other` steps (any K1 evidence is spurious), on error steps; persistence of
+spurious calls; replay of the real stream of the 5 clean dev videos through raw, k-of-n and CUSUM
+rules (spurious conflicts per 10 min). Run `dev38_clean` (K2 v3) and `dev34c` (split observer).
+Rule (set before; a question, not an adoption): evidence accumulation is viable for Fusion if
+P(spurious | previous spurious) ≤ 0.5 and some k-of-n or CUSUM rule gives ≤ 1 spurious conflict
+per 10 min on the clean videos; if persistence is > 0.5, accumulation over consecutive calls
+cannot fix K2's errors and Fusion needs independent cues (a second channel, the light model,
+K1 durations) before any alert.
+
+**Result (2026-11-17): accumulation is viable, but contradictions do not find errors.**
+`results/fusion/fu1_noise.md` (K2 v3, `dev38_clean`; split observer `dev34c` in brackets):
+
+| Calls during | n | support | contradict | silent |
+|---|---|---|---|---|
+| K1 steps done right | 485 | 27 % | 9 % | 64 % |
+| `other` steps (K1 does not know them) | 887 | – | 5 % spurious | 95 % |
+| steps with an error annotation | 933 | 12 % | 13 % | 75 % |
+| between gold steps | 454 | – | 11 % spurious | 89 % |
+
+- **Persistence:** P(spurious | previous spurious) = **30 %** (32 %), against a 6 % base rate. Errors
+  cluster (5× the base rate) but stay under the 0.5 bar. Runs: 126 of 176 are a single call.
+- **Replay on the 5 clean videos (115 min):** raw 6.2 (5.4) spurious conflicts per 10 min;
+  3-in-a-row and 3-of-4 0.43 (0.35–0.43); 4-of-5 0.26 (0.17); CUSUM 0.96 (0.87). **Rule met:**
+  accumulation brings K2's noise under 1 per 10 min.
+- **But per-call contradictions barely separate errors:** 13 % on error steps vs 9 % on steps done
+  right, and support falls from 27 % to 12 %. A contradiction-counting detector would have q1 / q0
+  ≈ 1.4, far from the 0.6 / 0.12 the back-of-envelope assumed. So Fusion's error signal has to come
+  from the **step tracker** (order against REQUIRES, absence after a duration), not from single
+  notes disagreeing with the expected step. This supports the design in `Notes/22` §3.
+- **K2 is mostly silent about K1:** 64 % of calls during K1 steps carry no K1 evidence (holding,
+  other foods, "none visible"). The tracker must treat silence as no evidence, never as absence.
+- Caveat: the verb + food → K1 class table is hand-written (7 classes); FU2 replaces it with the
+  matching ablation.
+
 ## E34c — Split observer: two short prompts per gate frame (2026-11-17, done: option)
 
 E34 / E34b show the Thing line costs food truth (83 → 77 %) and the menu is needed for identity.
