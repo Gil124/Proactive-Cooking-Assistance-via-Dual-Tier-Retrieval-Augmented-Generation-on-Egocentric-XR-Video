@@ -10,6 +10,12 @@ decisions.
 
 ## [Unreleased]
 
+### Added — deployment write-up (theory), 2026-11-17
+
+- `Notes/23-deployment.md`: pipeline as measured, compute budget (Mac measured, 5090 estimated), departures
+  from the PIC with evidence, alert classes that work / do not (order not viable with K2 v3; doneness has no
+  K2 input), requirements on K2, three study options for the author.
+
 ### Measured — FU8 (suggestion wording), 2026-11-17
 
 - `scripts/fusion/fu8_wording.py` → `results/fusion/fu8_wording.md`, `fu8_messages.jsonl`: Gemma 4 E4B 83 %,

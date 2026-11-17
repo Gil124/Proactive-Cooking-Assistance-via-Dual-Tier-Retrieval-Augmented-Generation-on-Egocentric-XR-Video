@@ -270,4 +270,5 @@ stays; a gated model is an option after the author's labels.
 - 2026-11-17: FU4: order / omission detection not viable with K2 v3's labels (oracle 99 %); FU6 next.
 - 2026-11-17: FU6 / FU6b: K2 requirement located (silence ≤ 0.25, spurious ≤ 0.04 per call).
 - 2026-11-17: FU7: K2 pauses no better than chance; suggestions visual and immediate.
+- 2026-11-17: deployment write-up in `23-deployment.md`.
 - 2026-11-17: FU8: template wording kept (models 60 % right step); author review page.

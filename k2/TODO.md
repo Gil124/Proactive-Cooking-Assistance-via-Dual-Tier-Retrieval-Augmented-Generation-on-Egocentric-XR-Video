@@ -48,7 +48,9 @@ No API. One GPU job at a time. When nothing promising is left: commit, then Fusi
   - [ ] Author: label FU8 wording (`results/fusion/fu8_review.html`, 75 cases × 3) → `AUTHOR_REVIEW.md`
   - [x] FU5a data check: by K1's rules 1 / 26 dev order errors and 0 / 11 missing steps are deviations → FU5 scope is the author's (Notes/22 §5 q1, q4)
   - [x] FU3b fixed lag: DAG + 32 s lag over the LLM matcher 43 vs 33 % (rule met); arm B fallback 33 %
-  - [ ] FU5 H3 offline: waits for the author's reference decision (Notes/22 §5 q1, q4); then the theoretical deployment write-up
+  - [ ] FU5 H3 offline: waits for the author's reference decision (Notes/22 §5 q1, q4)
+  - [x] Theoretical deployment write-up: `Notes/23-deployment.md` (what can and cannot alert; study options a / b / c)
+  - [ ] Author: study design (a / b / c) and safety path scope (`Notes/23` §6–7)
   - [ ] Author: Fusion eval scope (K1-covered 43 % vs CaptainCook4D graphs), false-alert budget, K1 durations (`Notes/22` §5)
 
 ## A. Now
