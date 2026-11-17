@@ -41,6 +41,7 @@ No API. One GPU job at a time. When nothing promising is left: commit, then Fusi
   - [x] FU1 noise model: persistence 30 %, 3-of-4 → 0.43 / 10 min; contradictions do not separate errors (13 vs 9 %)
   - [x] FU2 matching: per channel (B) over one cosine (precision 41 vs 15 %); LLM tie-break +4 (not adopted); no arm ≥ 0.7 per call
   - [x] FU3 tracking prior: online priors +2 at most (evidence is the bottleneck); offline DAG 34–55 %
+  - [x] FU5a data check: by K1's rules 1 / 26 dev order errors and 0 / 11 missing steps are deviations → FU5 scope is the author's (Notes/22 §5 q1, q4)
   - [x] FU3b fixed lag: DAG + 32 s lag over the LLM matcher 43 vs 33 % (rule met); arm B fallback 33 %
   - [ ] FU4/FU5 detector replay + H3 offline → FU6 noise sweep → FU7 pause → FU8 wording (local Gemma)
   - [ ] Author: Fusion eval scope (K1-covered 43 % vs CaptainCook4D graphs), false-alert budget, K1 durations (`Notes/22` §5)

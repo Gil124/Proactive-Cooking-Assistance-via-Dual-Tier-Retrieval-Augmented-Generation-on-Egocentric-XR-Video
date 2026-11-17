@@ -1739,6 +1739,26 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU5a — Fusion: which dev errors are deviations by K1? (2026-11-17, done: a data check)
+
+Before FU5 (H3 offline on "the 68 K1-covered dev errors"): CaptainCook4D tags order errors against
+its own task graph, which includes steps K1 does not know. Check by code (no model, no rule needed):
+the gold sequence of K1 classes per dev video against K1's REQUIRES edges projected onto classes
+(as FU3); a missing step counts as a K1 deviation if a REQUIRES child of it was done.
+`scripts/fusion/fu5a_k1_deviations.py` → `results/fusion/fu5a_k1_deviations.md`.
+
+**Result: by K1's own rules almost none of them are deviations.** Order errors: **1 of 26** breaks a
+K1 REQUIRES edge (22_41, whisk before crack). The other 25 are out of order only against steps K1
+does not have ("heat the pan before preparing ingredients", "crack after cooking the tomatoes");
+heating the fat before cracking is justified variation in K1. Missing steps: **0 of 11**: K1 has no
+REQUIRES edge from whisking or seasoning to a later step (skipping either is not a K1 violation;
+seasoning has a preference point for *when*, not *whether*), and 22_137 stops after cracking.
+Consequence: FU5 as planned has ~1 positive with K1 as the reference, so H3 cannot be measured on
+CaptainCook4D's real order / omission errors against K1. Options for the author (`Notes/22` §5):
+CaptainCook4D's task graphs as the reference for these videos; or K1 plus a completeness rule (every
+step on the chosen branch is required, checked at plating); FU4's synthetic deviations against K1
+run either way.
+
 ## FU3b — Fusion: fixed-lag step tracking (2026-11-17, done: adopted with arm D)
 
 Follow-up of FU3 (set after FU3's result, before this run): the offline DAG tracker gains where

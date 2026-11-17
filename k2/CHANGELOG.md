@@ -10,6 +10,11 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU5a (dev errors that are K1 deviations), 2026-11-17
+
+- `scripts/fusion/fu5a_k1_deviations.py` → `results/fusion/fu5a_k1_deviations.md`: 1 / 26 order errors and
+  0 / 11 missing steps on K1 steps break K1's REQUIRES; FU5 needs an author decision on the reference.
+
 ### Measured — FU2, FU3, FU3b (Fusion matching and step tracking), 2026-11-17
 
 - `scripts/fusion/fu2_llm.py` (Qwen3.5 9B local, one answer per distinct note; named options after a

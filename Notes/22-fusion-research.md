@@ -214,14 +214,23 @@ burn alerts come from K1 safety bounds, not this path). Chain and DAG tie on Cap
 recipes, which barely branch. Evidence stays the limit; FU4 / FU5 test whether this separates real
 deviations from tracker mistakes.
 
+**FU5a check (2026-11-17, `k2/results/fusion/fu5a_k1_deviations.md`).** Of the dev errors on
+K1-covered steps, only 1 of 26 order errors breaks a K1 REQUIRES edge and none of the 11 missing
+steps does. CaptainCook4D's order errors are relative to its own graph (steps K1 does not know:
+chopping, tomatoes), and K1 treats heat-before-crack as justified variation. So "68 K1-covered
+errors" overstated what K1 can judge: for order and omission, Fusion cannot be tested against K1
+on CaptainCook4D's real errors without a scope decision (question 1, question 4).
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
 2. **The false-alert budget:** is at most 1 false suggestion per 10 min and no false audio alert acceptable as the target?
 3. **K1 duration bounds:** absence alerts need them, but only 2 of K1's 25 nodes have a numeric duration (30 s, 60 s); 12 more have a text deadline ("when butter starts to bubble"). Should durations be added in a K1 version bump, or estimated from CaptainCook4D dev step lengths?
+4. **K1's REQUIRES and skipped steps (FU5a):** K1 has no edge from whisking or seasoning to a later step, so skipping either is not a K1 deviation. Should a completeness rule (every step of the chosen branch is required, checked at plating) be part of Fusion, or added to K1 as REQUIRES edges (whisk → pour) in a version bump?
 
 ## Change log
 
 - 2026-11-17: created from two literature passes (T88–T155), the K1 coverage check and the dev error counts; FU1–FU8 planned.
 - 2026-11-17: FU1 done (accumulation viable; contradictions do not separate errors).
 - 2026-11-17: FU2 (per-channel matching, 41 % precision), FU3 (online priors ≈ argmax), FU3b (32 s fixed lag + DAG + LLM matcher: 43 %, adopted); T156–T157 added.
+- 2026-11-17: FU5a: 1 / 26 dev order errors and 0 / 11 missing steps are K1 deviations; question 4 added.
