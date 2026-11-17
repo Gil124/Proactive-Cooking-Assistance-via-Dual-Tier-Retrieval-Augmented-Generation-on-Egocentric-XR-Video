@@ -1,0 +1,377 @@
+{
+ "16_3@1190:crack>mix_eggs": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "16_3@2072:crack>eggs_into_pan": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "16_3@2072:heat_fat>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "16_3@2133:eggs_into_pan>cook": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "16_3@2133:heat_fat>cook": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "16_3@2319:cook>plate": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_40@638:crack>mix_eggs": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "16_40@1378:crack>eggs_into_pan": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "16_40@1378:heat_fat>eggs_into_pan": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "16_40@1385:eggs_into_pan>cook": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "16_40@1385:heat_fat>cook": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "16_40@1554:cook>plate": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "22_2@312:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_2@842:crack>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_2@842:heat_fat>eggs_into_pan": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "22_2@860:eggs_into_pan>cook": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_2@860:heat_fat>cook": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_2@995:cook>plate": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_31@614:crack>eggs_into_pan": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_31@614:heat_fat>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_31@633:eggs_into_pan>cook": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_31@633:heat_fat>cook": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_37@253:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_37@395:crack>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_37@395:heat_fat>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_37@432:eggs_into_pan>cook": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "22_37@432:heat_fat>cook": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_37@530:cook>plate": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_17@809:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_17@1466:crack>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "16_17@1466:heat_fat>eggs_into_pan": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "16_17@1485:eggs_into_pan>cook": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "16_17@1485:heat_fat>cook": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_17@1630:cook>plate": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_10@472:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "16_10@1058:crack>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_10@1058:heat_fat>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_10@1064:eggs_into_pan>cook": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "16_10@1064:heat_fat>cook": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "16_10@1134:cook>plate": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "16_44@745:crack>mix_eggs": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "16_44@903:crack>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "16_44@903:heat_fat>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "16_44@906:eggs_into_pan>cook": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "16_44@906:heat_fat>cook": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "16_44@1076:cook>plate": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "22_13@250:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_13@703:crack>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_13@703:heat_fat>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "22_13@718:eggs_into_pan>cook": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_13@718:heat_fat>cook": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "22_13@798:cook>plate": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "22_21@282:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_21@612:crack>eggs_into_pan": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_21@612:heat_fat>eggs_into_pan": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "22_21@622:eggs_into_pan>cook": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_21@622:heat_fat>cook": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_21@692:cook>plate": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_26@409:crack>eggs_into_pan": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_26@409:heat_fat>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_26@446:eggs_into_pan>cook": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_26@446:heat_fat>cook": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_26@555:cook>plate": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_30@394:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "template",
+  "C": "gemma4_e4b"
+ },
+ "22_30@422:crack>eggs_into_pan": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_30@422:heat_fat>eggs_into_pan": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_30@435:eggs_into_pan>cook": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_30@435:heat_fat>cook": {
+  "A": "gemma4_e4b",
+  "B": "qwen35_4b",
+  "C": "template"
+ },
+ "22_30@453:cook>plate": {
+  "A": "template",
+  "B": "qwen35_4b",
+  "C": "gemma4_e4b"
+ },
+ "22_41@295:crack>mix_eggs": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_41@419:crack>eggs_into_pan": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_41@419:heat_fat>eggs_into_pan": {
+  "A": "template",
+  "B": "gemma4_e4b",
+  "C": "qwen35_4b"
+ },
+ "22_41@438:eggs_into_pan>cook": {
+  "A": "qwen35_4b",
+  "B": "gemma4_e4b",
+  "C": "template"
+ },
+ "22_41@438:heat_fat>cook": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ },
+ "22_41@493:cook>plate": {
+  "A": "gemma4_e4b",
+  "B": "template",
+  "C": "qwen35_4b"
+ }
+}

@@ -247,6 +247,13 @@ the time. So the breakpoint deferral of [T125] is not available from K2; non-urg
 go on the visual channel at once (a glanceable cue the person can ignore), audio only for K1
 safety bounds. A step-boundary detector (the light model, E15) is the candidate breakpoint signal.
 
+**FU8 result (2026-11-17, `k2/results/fusion/fu8_wording.md`).** Two local 4B models word a
+"you have not done X yet" suggestion from K1 + K2 facts without inventing kitchen words, numbers
+or times, but 40 % of their messages do not ask for the missing step: they push on with the
+current step, fold the camera's view into the instruction, or invent doneness ("looks perfectly
+cooked"). A word-level check [T150, T151] cannot see that an instruction is wrong, so the template
+stays; a gated model is an option after the author's labels.
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
@@ -263,3 +270,4 @@ safety bounds. A step-boundary detector (the light model, E15) is the candidate 
 - 2026-11-17: FU4: order / omission detection not viable with K2 v3's labels (oracle 99 %); FU6 next.
 - 2026-11-17: FU6 / FU6b: K2 requirement located (silence ≤ 0.25, spurious ≤ 0.04 per call).
 - 2026-11-17: FU7: K2 pauses no better than chance; suggestions visual and immediate.
+- 2026-11-17: FU8: template wording kept (models 60 % right step); author review page.

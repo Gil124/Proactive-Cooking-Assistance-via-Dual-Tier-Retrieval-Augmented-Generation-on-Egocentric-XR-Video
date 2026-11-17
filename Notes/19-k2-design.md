@@ -116,3 +116,5 @@ Outside benchmarks (`18`) are used to check that our ranking of models matches p
   the missing verb (E37, `Notes/21` §8) is the K2 change that would move this most.
 - 2026-11-17 (night): FU7: a steady memory or an idle note is not a sign of a break (inside a gold step as often
   as chance); K2 does not provide interruptibility. The light model's boundary score (E15) is the candidate.
+- 2026-11-17 (night): FU8: K2's food line, given to a wording model as context, pulls it off the instruction
+  ("pour the yellow curry…"); Fusion's alert text uses K1's template, K2's notes only as evidence.

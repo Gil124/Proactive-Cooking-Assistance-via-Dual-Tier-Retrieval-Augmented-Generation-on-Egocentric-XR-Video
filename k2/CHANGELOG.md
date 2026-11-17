@@ -10,6 +10,12 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU8 (suggestion wording), 2026-11-17
+
+- `scripts/fusion/fu8_wording.py` → `results/fusion/fu8_wording.md`, `fu8_messages.jsonl`: Gemma 4 E4B 83 %,
+  Qwen3.5 4B 92 % pass the code check (60–61 % with the missing step's verb required); template kept.
+- `scripts/fusion/fu8_review_page.py` → `results/fusion/fu8_review.html`: blind page for the author's labels.
+
 ### Measured — FU7 (waiting for a pause), 2026-11-17
 
 - `scripts/fusion/fu7_pause.py` → `results/fusion/fu7_pause.md`: K2's steady-memory / idle-note signals

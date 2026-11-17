@@ -1739,6 +1739,48 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU8 — Fusion: wording the suggestion (2026-11-17, done: template stays)
+
+Eighth Fusion experiment (`Notes/22` §3: a small model words the alert from facts only, checked by
+code against K1 + K2 [T150, T151], template fallback). Cases: every K1 gold step start on dev whose
+class has K1 REQUIRES parents; for each parent, the alert "parent not seen before this step"
+(hypothetical: the wording, not the detection, is tested). Facts given: the missing step's and the
+current step's K1 phrases, their K1 ingredients and tools, and K2 v3's current action and food
+entries at that time. Arms: **template** ("Did you <missing step> before <current step>?");
+**Gemma 4 E4B** (MLX 4-bit, local); **Qwen3.5 4B** (the observer model, already loaded in
+deployment); both temperature 0, ≤ 15 words, "use only these facts". Code check per message:
+every kitchen word (food, tool, appliance lexicon) is in the facts; no number, duration or
+temperature not in the facts; no safety claim (burn, hot, fire, danger, careful) unless a K1 safety
+bound is in the facts (none here); names the missing step (its verb or main ingredient); ≤ 15 words.
+Rule (set before): an LLM arm replaces the template if ≥ 95 % of its messages pass every check;
+otherwise the template stays, and an LLM may only be used gated by the check (failures → template),
+reported with its pass rate. Author labels (correct / incorrect / safety-critical, `Notes/05` §H3)
+on a blind page of ≤ 3 arms follow; `k2/AUTHOR_REVIEW.md`. `scripts/fusion/fu8_wording.py`.
+
+**Result (2026-11-17): neither local model reaches 95 %; the template stays.**
+`results/fusion/fu8_wording.md`, messages in `fu8_messages.jsonl` (75 cases):
+
+| Arm | all checks | unsupported kitchen word | invented number | safety claim | names the missing step | ≤ 15 words | stricter: the missing step's verb, no safety claim (post hoc) |
+|---|---|---|---|---|---|---|---|
+| template | 100 % | 0 | 0 | 0 | 100 % | 100 % | 100 % |
+| Gemma 4 E4B | 83 % | 0 | 0 | 5 % | 85 % | 100 % | 60 % |
+| Qwen3.5 4B | 92 % | 0 | 0 | 1 % | 92 % | 100 % | 61 % |
+
+- **Rule not met** (≥ 95 %): the template ("Did you heat pan with oil or butter before you pour eggs in
+  pan?") stays. Stiff, but always the right step.
+- The pre-registered "names the missing step" check was too lenient: the missing step's ingredient
+  ("egg") is in almost every message. Requiring its verb (post hoc, reported, not used for the
+  decision) leaves 60–61 %. Typical failures: telling the cook to go on with the current step
+  ("Pour eggs into the pan. Whisking in the bowl is next." when cracking is missing), mixing K2's
+  view into the instruction ("Pour the yellow curry into the hot pan with oil or butter"), invented
+  doneness ("Eggs look perfectly cooked and fluffy"). No model invented a kitchen word, number or time.
+- K2's food line pulls the models off the instruction (other foods in view); the code check cannot
+  see whether the instruction is *right*, only whether its words are supported [T150, T151].
+- An LLM gated by the strict check would word ~60 % of alerts, the template the rest; not adopted
+  before the author's labels.
+- **Author review:** blind page `results/fusion/fu8_review.html` (3 arms shuffled per case, key in
+  `fu8_review_key.json`; `scripts/fusion/fu8_review_page.py`); labels → `k2/AUTHOR_REVIEW.md`.
+
 ## FU7 — Fusion: waiting for a pause (2026-11-17, done: rule met on paper, not adopted)
 
 Seventh Fusion experiment (`Notes/22` §3–4: a non-urgent suggestion waits ≤ 15 s for a pause;
