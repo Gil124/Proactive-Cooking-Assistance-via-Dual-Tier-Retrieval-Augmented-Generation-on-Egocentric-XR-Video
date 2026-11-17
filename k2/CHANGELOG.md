@@ -10,6 +10,12 @@ decisions.
 
 ## [Unreleased]
 
+### Measured — FU7 (waiting for a pause), 2026-11-17
+
+- `scripts/fusion/fu7_pause.py` → `results/fusion/fu7_pause.md`: K2's steady-memory / idle-note signals
+  are on 38–66 % of the time and fall inside gold steps as often as chance; not adopted. Decision:
+  non-urgent suggestions are visual and immediate; audio only for K1 safety bounds.
+
 ### Measured — FU6 / FU6b (how good must K2 be), 2026-11-17
 
 - `scripts/fusion/fu6_noise_sweep.py`, `fu6b_spurious.py` → `results/fusion/fu6_noise_sweep.md`, `fu6b_spurious.md`:

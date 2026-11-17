@@ -1739,6 +1739,40 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## FU7 — Fusion: waiting for a pause (2026-11-17, done: rule met on paper, not adopted)
+
+Seventh Fusion experiment (`Notes/22` §3–4: a non-urgent suggestion waits ≤ 15 s for a pause;
+interruption cost, T-refs in `Notes/22` §2). Alert moments: every K1 gold step start on dev + 12 s
+(when FU4's 3-of-4 detector would fire on a child step: the person is busy, the hard case).
+Pause signals, online from K2 v3 (`dev38_clean`): **P1 steady memory** (the action entry has not
+changed for ≥ 8 s); **P2 idle note** (the latest call's action has no verb family: holding,
+standing, looking); **P1 or P2**; reference **gold gap** (between two gold steps). Measures: share
+of alerts with a pause starting within 15 s, median added delay, and how often a K2 pause falls in a
+gold step (the person is in fact busy). `scripts/fusion/fu7_pause.py`.
+Rule (set before): pause-waiting is adopted for non-urgent suggestions if some K2 signal finds a
+pause within 15 s for ≥ 70 % of alerts; otherwise non-urgent suggestions are shown at once on the
+visual channel (no audio), and audio stays for K1 safety bounds only.
+
+**Result (2026-11-17): the K2 signals "find a pause" quickly because they are on most of the time;
+they do not mark real breaks.** `results/fusion/fu7_pause.md` (99 alert moments):
+
+| Pause signal | share of time on | alerts with a pause ≤ 15 s | median added delay | its time inside a gold step |
+|---|---|---|---|---|
+| P1 steady memory (≥ 8 s) | 38 % | 76 % | 1.2 s | 88 % |
+| P2 idle note | 36 % | 60 % | 0.5 s | 77 % |
+| P1 or P2 | 66 % | 96 % | 0.5 s | 83 % |
+| gold gap (reference) | 16 % | 34 % | 6.2 s | 0 % |
+
+- By the letter of the rule P1 (76 %) and P1 or P2 (96 %) pass. But 84 % of all time is inside a
+  gold step, and P1's "pauses" are inside one 88 % of the time: no better than chance. P2 is
+  slightly better (77 %). The rule asked only for a pause *soon*, not a *real* pause; it was badly
+  posed, and I do not adopt pause-waiting on it.
+- Real breaks between steps are rare: only 34 % of alert moments have one within 15 s (median
+  6 s). Deferring to breakpoints [T125] would mostly mean waiting past 15 s.
+- **Decision:** non-urgent suggestions are shown at once on the visual channel (no audio); audio
+  only for K1 safety bounds. A real breakpoint signal would be a step-boundary detector, e.g. the
+  light model's boundary score (E15), not K2's notes; left for the deployment write-up.
+
 ## FU6b — Fusion: the spurious-label rate (2026-11-17, done: K2 requirement located)
 
 Set after FU6's result (no grid cell met the rule, even s = w = 0, with q fixed at 0.072). Sweep

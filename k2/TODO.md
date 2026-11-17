@@ -43,7 +43,8 @@ No API. One GPU job at a time. When nothing promising is left: commit, then Fusi
   - [x] FU3 tracking prior: online priors +2 at most (evidence is the bottleneck); offline DAG 34–55 %
   - [x] FU4 synthetic deviations: not viable with K2 v3 (best: B 3-of-4, 42 % recall, 0.84 false / 10 min, precision 33 %); oracle 99 % / 0.06; DAG tracker forgives gaps → never alerts on K2 labels
   - [x] FU6 / FU6b noise sweep: rule met only at silence ≤ 0.25 and spurious ≤ 0.04 (K2 v3: 0.64 / 0.072) → the K2 requirement for recipe-order alerts; the gap is the missing verb
-  - [ ] FU7 pause waiting → FU8 wording (local Gemma, GPU) on oracle + K2 alerts
+  - [x] FU7 pause waiting: K2 "pauses" are no better than chance at marking breaks (88 % inside steps); real breaks within 15 s for 34 % → show non-urgent suggestions at once, visually
+  - [ ] FU8 wording (local Gemma 4 E4B, GPU) on oracle + K2 alerts
   - [x] FU5a data check: by K1's rules 1 / 26 dev order errors and 0 / 11 missing steps are deviations → FU5 scope is the author's (Notes/22 §5 q1, q4)
   - [x] FU3b fixed lag: DAG + 32 s lag over the LLM matcher 43 vs 33 % (rule met); arm B fallback 33 %
   - [ ] FU4/FU5 detector replay + H3 offline → FU6 noise sweep → FU7 pause → FU8 wording (local Gemma)
