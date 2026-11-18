@@ -25,7 +25,8 @@ from k2_bench.models import load_model  # noqa: E402
 LABELS, STEPS, DEV = F9.LABELS, F9.STEPS, F9.DEV
 # FU2's node -> class table, read from its source (importing fu2_matching would run it)
 NODE_CLASS = ast.literal_eval(re.search(r"NODE_CLASS = (\{.*?\n\})", open("scripts/fusion/fu2_matching.py").read(), re.S).group(1))
-SCALE = {"clip_l14": 100.0, "siglip2_so400m": 10.0}[ENC]  # the encoders' fixed logit scales
+TEXT = ENC in ("clip_l14", "siglip2_so400m")  # encoders with a text tower; others: prototype arms only (E44c)
+SCALE = {"clip_l14": 100.0, "siglip2_so400m": 10.0}.get(ENC, 10.0)  # fixed logit scales (E44c: SigLIP's)
 B_Q = np.arange(0.0, 1.001, 0.05)  # `other` logit candidates: quantiles of the per-second best class logit
 
 graph = json.load(open("../k1/data/k1/graph.final.json"))
@@ -37,8 +38,9 @@ for n in graph["nodes"]:
     for p in [n["action_phrase"]] + list(n.get("variant_phrases") or []):
         phr.append(f"a photo of someone {p.replace('heat_source', 'heat source').rstrip('.')}.")
         cls.append(c)
-T = load_model(ENC, "cpu").embed_text(phr)
-T /= np.linalg.norm(T, axis=1, keepdims=True)
+if TEXT:
+    T = load_model(ENC, "cpu").embed_text(phr)
+    T /= np.linalg.norm(T, axis=1, keepdims=True)
 gold = {v: np.array([LABELS.index(r["gold"] if r["gold"] in STEPS else "other") for r in F9.data[v][0]]) for v in DEV}
 X = {v: F9.data[v][1] for v in DEV}
 
@@ -85,13 +87,15 @@ def bal(pr, g):
 
 
 def main():
-    raw = {"a": {v: text_logits(v) for v in DEV}, "b": {v: proto_logits(v) for v in DEV}}
-    raw["c"] = {v: (raw["a"][v] + raw["b"][v]) / 2 for v in DEV}
+    raw = {"b": {v: proto_logits(v) for v in DEV}}
+    if TEXT:
+        raw["a"] = {v: text_logits(v) for v in DEV}
+        raw["c"] = {v: (raw["a"][v] + raw["b"][v]) / 2 for v in DEV}
     L = [f"# E44 — K1 steps retrieved from the frame ({ENC})", "",
          f"{len(phr)} K1 phrases over {len(STEPS)} classes; `other` logit fitted leave-one-video-out.", "",
          "| Arm | per-second right (all) | balanced | K1-step seconds right | top-1 of the 7 on K1-step seconds (no `other`; chance 14 %) | `other` logit (median) |",
          "|---|---|---|---|---|---|"]
-    for arm in "abc":
+    for arm in [a for a in "abc" if a in raw]:
         d = Path(f"data/e44_post/{ENC}_{arm}")
         d.mkdir(parents=True, exist_ok=True)
         ok = n = kok = kn = k7 = 0
@@ -119,7 +123,7 @@ def main():
     L += ["", "## E44b — `other` from 8 frame prototypes (no fitted constant)", "",
           "| Arm | per-second right (all) | balanced | K1-step seconds right | `other` seconds right |", "|---|---|---|---|---|"]
     oth = {v: other_logit(v) for v in DEV}
-    for arm, base in (("a2", "a"), ("b2", "b")):
+    for arm, base in [(a, b) for a, b in (("a2", "a"), ("b2", "b")) if b in raw]:
         d = Path(f"data/e44_post/{ENC}_{arm}")
         d.mkdir(parents=True, exist_ok=True)
         PR, G = [], []
