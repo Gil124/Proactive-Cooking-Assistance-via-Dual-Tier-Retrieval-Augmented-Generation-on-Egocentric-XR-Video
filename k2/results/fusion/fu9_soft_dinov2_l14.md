@@ -6,11 +6,11 @@ Head argmax right on 51% of 2515 K1-step seconds (leave one video out).
 
 | β | Tracker | K1-step calls right | non-K1 calls given a K1 step | K1 steps right (plurality) |
 |---|---|---|---|---|
-| 0.25 | argmax | 54% | 31% | 38 / 63 (60%) |
-| 0.25 | DAG online | 46% | 8% | 25 / 63 (40%) |
-| 0.25 | DAG lag 32 s | 56% | 8% | 34 / 63 (54%) |
-| 1.0 | DAG online | 45% | 8% | 30 / 63 (48%) |
-| 1.0 | DAG lag 32 s | 56% | 11% | 34 / 63 (54%) |
+| 0.25 | argmax | 53.6% (260 / 485) | 30.9% (414 / 1341) | 38 / 63 (60%) |
+| 0.25 | DAG online | 46.2% (224 / 485) | 7.8% (104 / 1341) | 25 / 63 (40%) |
+| 0.25 | DAG lag 32 s | 55.9% (271 / 485) | 8.1% (108 / 1341) | 34 / 63 (54%) |
+| 1.0 | DAG online | 45.4% (220 / 485) | 8.4% (113 / 1341) | 30 / 63 (48%) |
+| 1.0 | DAG lag 32 s | 55.7% (270 / 485) | 10.5% (141 / 1341) | 34 / 63 (54%) |
 
 ## Order / omission detection on FU4's synthetic deviations (13 K1-clean videos, per-second streams)
 
@@ -30,4 +30,4 @@ Rule: recall ≤ 60 s ≥ 0.5 at ≤ 1 false alert / 10 min and precision ≥ 0.
 | 1.0 | DAG online, once per step | 0.40 | 21% | 22% | 6 s | 35% (19 / 55) | – |
 | 1.0 | DAG lag 32 s, once per step | 0.53 | 6% | 33% | 38 s | 32% (24 / 75) | – |
 
-Cost: head training (all folds) 18 s; detector per second of video median 0.0 ms (Mac CPU, includes the 32 s lag).
+Cost: head training (all folds) 14 s; detector per second of video median 0.0 ms (Mac CPU, includes the 32 s lag).

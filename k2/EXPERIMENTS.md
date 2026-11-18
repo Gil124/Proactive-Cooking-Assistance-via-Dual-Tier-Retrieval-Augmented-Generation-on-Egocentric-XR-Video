@@ -1950,6 +1950,24 @@ DINOv2 (56 %, exact count printed in the same run) + 3 points with non-K1 given 
 hand is adopted over lowc only if ≥ lowc + 3. Secondary: per-second argmax on K1-step seconds.
 Cost would matter: OWLv2 alone ≈ 0.4 s per frame.
 
+**Result (2026-11-18): no crop helps; not adopted.** (`results/fusion/fu9_soft_dinov2_l14{,_fr_lowc,_fr_hand,_lowc,_hand}.md`,
+same run, `queue_week6.sh`; OWLv2 found a hand in 38–99 % of frames per video, 655–690 ms per frame.)
+
+| Features | DAG lag 32 s (β = 1) K1-step calls right | non-K1 given a step | per-second argmax (K1-step seconds) |
+|---|---|---|---|
+| frame only (reference) | 55.7 % (270 / 485) | 10.5 % (141 / 1341) | 51 % |
+| frame + lowc | 49.5 % (240 / 485) | 8.1 % (109 / 1341) | 44 % |
+| frame + hand | 55.5 % (269 / 485) | 7.5 % (101 / 1341) | 49 % |
+| lowc alone | 44.5 % (216 / 485) | 11.1 % (149 / 1341) | 42 % |
+| hand alone | 53.8 % (261 / 485) | 9.8 % (132 / 1341) | 50 % |
+
+The bar was 58.7 %; the best arm (frame + hand) ties the frame (−1 call), so the rule is not met. Hand beats lowc by
+more than 3 points, but neither clears the bar, so no crop is adopted. The fixed box is worse than the whole frame: the
+head loses the scene context (which pan, the plate, the bowl) that tells look-alike steps apart. One observation that
+was not pre-registered, so it is not claimed: frame + hand has 3 points fewer false steps (7.5 vs 10.5 %) at the same
+recall. The cost of 0.66 s per frame would make it a deployment trade-off at best. Reading: the hands carry no step
+evidence that the frame lacks at 1 fps DINOv2 resolution, so FU11's look-alike confusions are not fixed by zooming in.
+
 ## E42 — Does the 4B "know" when its note is false? A hidden-state probe (pre-registered 2026-11-18)
 
 **Why.** E32b: the observer's token confidence does not flag false notes (Action AUROC 0.45). Probes on

@@ -39,6 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E41** `scripts/e41_hand_crops.py` (fixed lower box and OWLv2 hand box → DINOv2-L, `data/emb1/dinov2_l14_{lowc,hand,fr_*}`),
+  `queue_week6.sh`: no crop helps (best 55.5 vs 55.7 %); not adopted.
 - **E43a result**: streaming observer not adopted (verb named 70 vs 75 %, lift +24 vs +26, 4.8 s per call).
 - **E43a** streaming observer: `MlxVisionLanguage._ask_stream` (episode of 4 chat turns with frames, mlx-vlm
   prompt cache), variant `food_any_stream4`; **E39c** variant `food_any_hint39`; `scripts/queue_week2.sh`.
