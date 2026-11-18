@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E45 — Several encoders at once for the step head (pre-registered 2026-11-18, before running; CPU)
+
+**Why.** FU11 / E41 / E44d: the limit is the per-second step sensor confusing look-alike steps. The three best
+frame encoders were trained differently — SigLIP 2 (image–text contrast; FU9 head 60.6 % right, 11.4 % false),
+DINOv2-L (self-supervised, 55.7 / 10.5 %), Qwen3-VL-Embedding-2B (multimodal retrieval, 57.5 / 8.8 %) — so they
+may err on different seconds. Concatenating features is the standard cheap ensemble; E41 (frame + crop) tested
+concatenation of one encoder's two views, not of encoders. No new embedding: all three exist.
+**Design** (`scripts/fusion/e45_concat.py`). At SigLIP 2's 1 fps times, unit-norm features concatenated (Qwen3-VL by
+nearest time, ≤ 0.5 s). FU9 head (logistic, class-balanced, leave one video out) and tracker unchanged.
+**Primary** `cat_sig_dino_qwen` (all three); secondary `cat_sig_qwen`, `cat_sig_dino`.
+**Rule (fixed before).** Concatenation *helps* if DAG lag 32 s (β = 1) K1-step calls right ≥ SigLIP 2 alone
+(60.6 %, re-run in the same queue for exact counts) + 3 points, with non-K1 given a step ≤ SigLIP 2 + 3 points.
+If met, a blind author page (`fu9_review.py`) before any claim. Cost note: three encoders per second on the
+device (≈ 0.3 + 0.2 + 0.4 s).
+
 ## E40b — Doneness as pan-region drift (pre-registered 2026-11-18, before running)
 
 **Why.** E40: whole-frame drift is flat inside the cook step and jumps only at plating; hands, utensils and
