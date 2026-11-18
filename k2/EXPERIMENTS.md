@@ -1952,6 +1952,26 @@ head (60.6 %, 294 / 485) + 3 points, with non-K1 given a step ≤ 11.4 % + 3. If
 any claim. Risk stated before: 13 training videos is very little for a sequence model (MS-TCN's smallest
 benchmark, 50Salads, has 50); overfitting would show as per-second argmax below the logistic head's 53 %.
 
+**Result (2026-11-18): rule not met; the TCN is a much better per-second sensor, but the DAG tracker no
+longer adds to it.** (`results/fusion/fu9_soft_{siglip2_so400m,cat_sig_dino_qwen}_tcn_*.md`, `data/runs/e46.log`;
+≈ 10 min per feature set on CPU.)
+
+| Head (SigLIP 2 features unless noted) | per-second argmax (K1-step s) | DAG lag 32 s (β = 1) right / false | DAG online (β = 1) | argmax per call, no tracker (β = 0.25 rows) |
+|---|---|---|---|---|
+| logistic (FU9, reference) | 53 % | 60.6 % / 11.4 % | 47.4 % / 9.0 % | 52.4 % / 30.0 % |
+| **TCN (primary)** | **62 %** | **57.9 % / 10.1 %** | 50.3 % / 10.1 % | 62.7 % / 15.4 % |
+| TCN on SigLIP 2 + DINOv2 + Qwen3-VL | 63 % | 57.5 % / 10.9 % | 51.5 % / 9.6 % | 63.1 % / 14.0 % |
+
+The rule's measure (DAG lag 32 s) falls 2.7 points, so not met. No overfitting by the stated test: per-second
+argmax rises 9 points (53 → 62 %), the largest sensor gain of the week. Reading: the TCN already integrates
+about 2 minutes of the past, so its per-second posteriors are strongly correlated. FU9's tracker treats each
+second as independent evidence (scaled likelihoods multiplied over time), so it double-counts and over-commits.
+Not pre-registered, so not claimed: the TCN's own argmax, which is causal and needs no tracker, gives 62.7 % right
+with 15.4 % false steps. The best online figure before was DAG online at 47–50 %, and the logistic argmax had
+30 % false. A follow-up must be pre-registered on fresh terms (e.g. emissions tempered for correlation, or
+the TCN alone as the online sensor, with a false-step bound) before anything is adopted. Overfitting risk
+stays: 13 training videos, two recipes; the gain could be partly recipe-specific step timing.
+
 ## E45 — Several encoders at once for the step head (pre-registered 2026-11-18, before running; CPU)
 
 **Why.** FU11 / E41 / E44d: the limit is the per-second step sensor confusing look-alike steps. The three best
