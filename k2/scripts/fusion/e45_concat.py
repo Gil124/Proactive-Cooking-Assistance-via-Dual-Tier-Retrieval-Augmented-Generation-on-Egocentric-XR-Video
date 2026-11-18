@@ -1,7 +1,7 @@
 """E45: several frame encoders at once for FU9's step head (k2/EXPERIMENTS.md E45). No API; CPU.
 
 At the 1 fps times of data/emb1/siglip2_so400m, concatenates unit-norm features of the listed encoders
-(others matched by nearest time, ≤ 0.5 s) → data/emb1/cat_{names}/{v}.npz, for `fu9_soft.py cat_{names}`.
+(others matched by nearest time, ≤ 0.6 s) → data/emb1/cat_{names}/{v}.npz, for `fu9_soft.py cat_{names}`.
 Usage: uv run python scripts/fusion/e45_concat.py siglip2_so400m dinov2_l14 qwen3vl_emb2b
 """
 import sys
@@ -22,7 +22,7 @@ for v in DEV:
         X = z["e"].astype(np.float32)
         X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-8
         k = np.abs(z["t"][None, :] - T[:, None]).argmin(1)
-        assert np.abs(z["t"][k] - T).max() <= 0.5, (v, e)
+        assert np.abs(z["t"][k] - T).max() <= 0.6, (v, e)  # 16_3: 18 of 2461 seconds sit 0.50 s from a Qwen frame
         parts.append(X[k])
     np.savez(out / f"{v}.npz", t=T, e=np.hstack(parts).astype(np.float16))
 print(out)

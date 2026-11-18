@@ -39,6 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E45** `scripts/fusion/e45_concat.py` (`data/emb1/cat_*`: unit-norm encoders concatenated at SigLIP 2's times): not met
+  (61.2 % right, 7.4 % false steps vs SigLIP 2 60.6 / 11.4 %).
 - **E40b** `scripts/e40b_pan_drift.py`, `queue_week7.sh` (OWLv2 pan crop → SigLIP 2 / DINOv2 / CIELAB drift since the pour):
   not met (within-cook ρ 0.24 vs whole frame 0.59).
 - **E41** `scripts/e41_hand_crops.py` (fixed lower box and OWLv2 hand box → DINOv2-L, `data/emb1/dinov2_l14_{lowc,hand,fr_*}`),

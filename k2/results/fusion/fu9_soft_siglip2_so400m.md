@@ -30,4 +30,4 @@ Rule: recall ≤ 60 s ≥ 0.5 at ≤ 1 false alert / 10 min and precision ≥ 0.
 | 1.0 | DAG online, once per step | 0.26 | 18% | 18% | 7 s | 29% (12 / 41) | – |
 | 1.0 | DAG lag 32 s, once per step | 0.22 | 1% | 25% | 40 s | 39% (17 / 44) | – |
 
-Cost: head training (all folds) 14 s; detector per second of video median 0.0 ms (Mac CPU, includes the 32 s lag).
+Cost: head training (all folds) 13 s; detector per second of video median 0.0 ms (Mac CPU, includes the 32 s lag).

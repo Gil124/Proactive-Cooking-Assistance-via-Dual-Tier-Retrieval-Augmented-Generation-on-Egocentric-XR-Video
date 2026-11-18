@@ -1942,12 +1942,32 @@ DINOv2-L (self-supervised, 55.7 / 10.5 %), Qwen3-VL-Embedding-2B (multimodal ret
 may err on different seconds. Concatenating features is the standard cheap ensemble; E41 (frame + crop) tested
 concatenation of one encoder's two views, not of encoders. No new embedding: all three exist.
 **Design** (`scripts/fusion/e45_concat.py`). At SigLIP 2's 1 fps times, unit-norm features concatenated (Qwen3-VL by
-nearest time, ≤ 0.5 s). FU9 head (logistic, class-balanced, leave one video out) and tracker unchanged.
+nearest time, ≤ 0.6 s: a few seconds fall exactly between two Qwen frames). FU9 head (logistic, class-balanced, leave one video out) and tracker unchanged.
 **Primary** `cat_sig_dino_qwen` (all three); secondary `cat_sig_qwen`, `cat_sig_dino`.
 **Rule (fixed before).** Concatenation *helps* if DAG lag 32 s (β = 1) K1-step calls right ≥ SigLIP 2 alone
 (60.6 %, re-run in the same queue for exact counts) + 3 points, with non-K1 given a step ≤ SigLIP 2 + 3 points.
 If met, a blind author page (`fu9_review.py`) before any claim. Cost note: three encoders per second on the
 device (≈ 0.3 + 0.2 + 0.4 s).
+
+**Result (2026-11-18): not met; more encoders cut false steps, not missed ones.**
+(`results/fusion/fu9_soft_{siglip2_so400m,cat_sig_dino_qwen,cat_sig_qwen,cat_sig_dino}.md`, same session.)
+
+| Features | DAG lag 32 s K1-step calls right | non-K1 given a step | per-second argmax |
+|---|---|---|---|
+| SigLIP 2 alone (reference) | 60.6 % (294 / 485) | 11.4 % (153 / 1341) | 53 % |
+| **SigLIP 2 + DINOv2 + Qwen3-VL (primary)** | **61.2 % (297 / 485)** | **7.4 % (99 / 1341)** | 54 % |
+| SigLIP 2 + Qwen3-VL | 55.1 % (267 / 485) | 8.0 % (107 / 1341) | 52 % |
+| SigLIP 2 + DINOv2 | 58.1 % (282 / 485) | 6.9 % (92 / 1341) | 53 % |
+
+The bar was 63.6 %: + 3 calls, not + 15. Not pre-registered as a target, so not claimed: every concatenation
+lowers false steps by 3–5 points (as frame + hand crop did in E41), while the share of right steps stays put.
+Reading: the encoders agree on which look-alike seconds are hard. A wider feature vector makes the head
+less confident outside steps, but it does not separate crack from mix. Together with E41 and E44d, three
+ways of widening the per-second evidence (a crop, a second model, retrieval) all plateau at 55–61 % right.
+This is the ceiling of a per-second linear head on frozen 1 fps features on this dev set (14 videos,
+2 recipes); a sequence model or more training videos would be the next lever, not another encoder.
+A lower false-step rate *would* matter to the detector (FU6b's spurious-label requirement), so it is listed
+as an option to pre-register, not adopted.
 
 ## E40b — Doneness as pan-region drift (pre-registered 2026-11-18, before running)
 
