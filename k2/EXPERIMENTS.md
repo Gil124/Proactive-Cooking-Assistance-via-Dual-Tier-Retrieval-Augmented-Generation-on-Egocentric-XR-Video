@@ -1956,6 +1956,25 @@ secondary, and a blind author page (crops at pour / middle / cook end) built bef
 Caveats: a monotone trend can also come from the eggs being stirred and spread, onions or tomatoes added
 (recipe 16 adds them), or lighting; the trend is evidence of *change in the pan*, not doneness itself.
 
+**Result (2026-11-18): rule not met; the pan crop shows less within-cook trend than the whole frame.**
+(`results/e40b_pan_drift.md`, `queue_week7.sh`; pan found 62–100 % of seconds per video, ≈ 800 ms per frame.)
+
+| Signal | median within-cook ρ | videos ρ ≥ 0.5 | median ρ − whole frame | plateau error (baseline 52 s) |
+|---|---|---|---|---|
+| whole frame SigLIP 2 (control) | 0.59 | 7 / 13 | – | 32 s |
+| **pan SigLIP 2 (primary)** | **0.24** | **3 / 13** | **− 0.20** | 52 s |
+| pan DINOv2-L | 0.57 | 7 / 13 | + 0.01 | 58 s |
+| pan colour (CIELAB mean) | − 0.04 | 1 / 13 | − 0.36 | 65 s |
+
+All three parts of the rule fail. Reading: the whole frame's rising drift inside the cook step (small in size,
+E40, but steady) comes from the scene and the view changing over time, not from the egg, and cropping
+removes it rather than revealing a pan signal. The pan's own mean colour has no consistent direction
+(ρ from − 0.62 to + 0.76): stirring, added vegetables (recipe 16) and the box sometimes catching a bowl or
+handle vary more than the egg setting. The plateau is no better than the duration baseline. With frozen
+encoders on 360p egocentric video, doneness is not visible from pixels in this dataset. The safety path's
+`D_t = 2` input (`Notes/23` §4) stays without a sensor; elapsed time since the pour, against a typical cook
+duration, remains the only usable cue. No blind page (no claim).
+
 ## E41 — Hand-region features for the step head (pre-registered 2026-11-18, before running)
 
 **Why.** E37 / E39: the weak step classes are hand actions (crack 0 % in E39, take, peel); a whole
