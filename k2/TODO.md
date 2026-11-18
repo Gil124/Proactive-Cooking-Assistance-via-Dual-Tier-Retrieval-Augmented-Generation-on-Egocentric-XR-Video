@@ -38,7 +38,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E44c (2)** Qwen3-VL-Embedding-2B: retrieval with frame + `other` prototypes **meets its rule** (47.8 % right,
       2.5 % false; words 43 / 18 %); zero-shot text 44 % of 7, not trackable; trained head 57.5 % (not met by 1 call)
 - [ ] **Author:** blind check `results/fusion/e44c_review.html` (E44c (2) retrieval tracker vs words)
-- [ ] **E42** hidden-state probe on the 4B: does the observer "know" when a note is false? (token confidence failed)
+- [ ] **E42** hidden-state probe on the 4B: does the observer "know" when a note is false? (token confidence failed) — pre-registered, running (`scripts/e42_probe_states.py`, `e42_probe.py`)
 - [ ] **E43** streaming on the Mac: the 4B with a rolling multi-frame KV cache (sees the last few frames
       without recomputing them), or a ≤ 4B streaming video LLM with MLX weights; must fit 16 GB and the 4 s
       cycle. Literature done (T158–T162). Found 2026-11-17: Qwen3.5 is a hybrid — 3 of 4 layers Gated

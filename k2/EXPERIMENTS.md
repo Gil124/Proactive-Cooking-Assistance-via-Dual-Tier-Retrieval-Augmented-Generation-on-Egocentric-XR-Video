@@ -1881,6 +1881,31 @@ and the word tracker disagree; the dataset's annotation as third option; built b
 `scripts/fusion/fu9_review.py qwen3vl_emb2b post:data/e44_post/qwen3vl_emb2b_b2 e44c_review`). Not adopted
 before that check.
 
+## E42 — Does the 4B "know" when its note is false? A hidden-state probe (pre-registered 2026-11-18)
+
+**Why.** E32b: the observer's token confidence does not flag false notes (Action AUROC 0.45). Probes on
+an LLM's hidden states separate true from false statements where its output probabilities do not
+(SAPLMA, Azaria & Mitchell 2023, arXiv:2304.13734; "the internal state of an LLM knows when it's
+lying"); for VLM hallucination, linear probes on hidden states also beat token confidence (T69's
+line of work). If the 4B's states over its own note carry truth, K2 could mark notes "unsure" at no
+extra call.
+**Data.** K2 v3 (`dev38_clean`); the 268 segments the local judge scored (E20 judge,
+`data/e20/judgments_dev38_clean_…`; action wrong 41, food wrong 57); each matched to the call that
+opened it (nearest call, as E32b). For each call the exact prompt is rebuilt (the E21 menu replayed
+from the run's own Thing lines; smoke: 3 / 3 notes regenerate word for word, `data/runs/e42_smoke.log`)
+and frame + prompt + the written note run once teacher-forced (`scripts/e42_probe_states.py`).
+Features: residual stream after decoder layers 8, 16, 24 (of 32) and the final norm, mean over the
+Action line's tokens (Food line's for food).
+**Probe** (`scripts/e42_probe.py`): standardise, logistic regression (L2, C = 0.01, class-balanced),
+leave one video out; AUROC of the pooled held-out scores for "wrong" vs correct / partly, bootstrap
+95 % CI over segments. **Primary:** Action line, layer 16 (middle layer, as SAPLMA's best region),
+fixed before; the other layers and the Food line are reported as secondary. A shuffled-label control
+(labels permuted within video, 20 seeds) gives the chance level of this small set.
+**Rule (as E32b).** Worth an "unsure" flag if the primary AUROC ≥ 0.65 with the CI's lower end > 0.5;
+adopted as a filter only if dropping the 20 % highest-scored notes cuts judged "wrong" among kept
+notes by ≥ 5 points. Caveat fixed now: 41 wrong actions is small; a met rule would be confirmed on a
+second judged run before any adoption.
+
 ## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
 
 **Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.
