@@ -1934,6 +1934,28 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E40b — Doneness as pan-region drift (pre-registered 2026-11-18, before running)
+
+**Why.** E40: whole-frame drift is flat inside the cook step and jumps only at plating; hands, utensils and
+the view swamp whatever the egg does. E40's own follow-up: drift of the pan region only, judged by a trend
+*inside* the cook step rather than by the cook end (which is a person's choice). E41 just showed that crops
+do not help the *step* sensor; doneness is a different question (a slow change of one object), where the
+crop removes exactly the variation that hid it.
+**Design** (`scripts/e40b_pan_drift.py`). E40's 13 cases. At the 1 fps SigLIP 2 times in [pour, cook end + 60 s]:
+OWLv2 base "a photo of a frying pan" (score ≥ 0.1); the first box must have both sides ≥ 0.12 × width; later the
+top box whose centre is within 0.3 × width of the last (follows the egg pan, not the tomato pan); lost 3 s →
+re-acquire. Crop = inner 70 % of the box. Signals: SigLIP 2 so400m (**primary**), DINOv2-L, CIELAB mean colour
+of the crop. Drift from the mean of the first 5 seconds with a pan, median over 9 s (as E40). Control: whole-frame
+SigLIP 2 (E40's features) on the same seconds. Smoke (16_3, 40 s): pan found 92 %, 778 ms per frame; by eye
+(scratchpad grid) the crops show the egg pan, but the box often includes the handle or a bowl beside the pan,
+and the first second caught a paper roll (hence the size floor and the "first seconds with a pan" reference).
+**Rule (fixed before).** A within-cook trend exists if pan SigLIP 2 Spearman ρ(time, drift) over
+[pour + 5 s, cook end] has median ≥ 0.5 across videos, ≥ 8 of 13 videos at ρ ≥ 0.5, and median ρ minus the
+whole frame's ρ ≥ + 0.2. Only then is the plateau test of E40 (≤ 0.75 × baseline error, ρ ≥ 0.5) read, as
+secondary, and a blind author page (crops at pour / middle / cook end) built before any claim.
+Caveats: a monotone trend can also come from the eggs being stirred and spread, onions or tomatoes added
+(recipe 16 adds them), or lighting; the trend is evidence of *change in the pan*, not doneness itself.
+
 ## E41 — Hand-region features for the step head (pre-registered 2026-11-18, before running)
 
 **Why.** E37 / E39: the weak step classes are hand actions (crack 0 % in E39, take, peel); a whole

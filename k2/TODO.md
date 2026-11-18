@@ -21,7 +21,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E39** verb head trained on the other CaptainCook4D recipes: not met narrowly (top-1 44 %, top-3 78 % < 80 %;
       crack 0 %) → **E39c** not run. **FU9b** (FU9 with this head): not met (37 % right, 45 % false steps)
 - [x] **E40** doneness as whole-frame drift: not met (drift flat inside the cook step; jumps at plating)
-- [ ] **E40b** pan-region drift (open-vocabulary pan crop), judged by a within-cook trend
+- [ ] **E40b** pan-region drift (open-vocabulary pan crop), judged by a within-cook trend — pre-registered, running (`scripts/e40b_pan_drift.py`, `queue_week7.sh`)
 - [x] **FU10a** K1-lite (dataset step list + ingredients / utensils + task graph): rules not met (16 vs 10 %);
       the lists halve false steps (41 → 23 %); only 17 / 76 real order errors break the task graph
 - [x] **FU10c** cross-recipe verb head as K1-lite's verb channel: not met (L3 25 % right but 63 % false steps)
