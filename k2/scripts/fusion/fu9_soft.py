@@ -34,6 +34,9 @@ MERGE = {"fat_into_pan": "heat_fat"}
 BETAS = (0.25, 1.0)
 THETA, COOL, LAG = 0.5, 60, 32
 P_START_S = 1 - 0.95 ** 0.25
+# FU9b (EXPERIMENTS.md E39 rule 3): K1 class -> E39 verb family; "other" = max(none, other)
+FAM = {"crack": "crack", "mix_eggs": "mix", "season": "add", "eggs_into_pan": "add", "heat_fat": "heat",
+       "cook": "heat", "plate": "take"}
 
 gold = collections.defaultdict(list)
 for r in csv.DictReader(open(D / "segments.csv")):
@@ -75,6 +78,15 @@ def heads():
     P = {}
     for v in DEV:
         seq, X = data[v]
+        if HEAD == "e39":  # FU9b: E39's cross-recipe family head, mapped to K1 classes (pre-registered)
+            z = np.load(f"data/e39_family_post/{ENC}/{v}.npz")
+            cls = list(z["classes"])
+            ts = np.array([r["t"] for r in seq])
+            k = np.clip(np.searchsorted(z["t"], ts, side="right") - 1, 0, len(z["t"]) - 1)
+            Q = z["P"][k]
+            col = lambda f: Q[:, cls.index(f)] if f in cls else np.full(len(ts), 1e-3)
+            P[v] = np.stack([col(FAM[l]) if l in FAM else np.maximum(col("none"), col("other")) for l in LABELS], 1)
+            continue
         if HEAD == "oracle":
             P[v] = np.array([[1.0 if (r["gold"] if r["gold"] in STEPS else "other") == l else 0.0 for l in LABELS]
                              for r in seq]) * 0.98 + 0.02 / len(LABELS)

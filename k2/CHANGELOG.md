@@ -21,6 +21,8 @@ decisions.
 - **E40** `scripts/e40_doneness_drift.py`: whole-frame drift since the pour does not see doneness (not met).
 - **E39** download + embedding of the 351 other recordings (`scripts/fetch_other_recipes.py`, `e39_embed.py`,
   `queue_week1.sh`); head `scripts/e39_cross_recipe_head.py` (smoke on 34 recordings: 43 % / 83 %, not a result).
+- **E39 result** (2026-11-18): cross-recipe verb head (203 recordings, 22 recipes) top-1 44 %, top-3 78 % — rule
+  not met narrowly (crack 0 %); E39c not run. **FU9b** (`fu9_soft.py … e39`): not met (37 % right, 45 % false steps).
 - **E43a** streaming observer: `MlxVisionLanguage._ask_stream` (episode of 4 chat turns with frames, mlx-vlm
   prompt cache), variant `food_any_stream4`; **E39c** variant `food_any_hint39`; `scripts/queue_week2.sh`.
 - `scripts/claim_review_page.py` (blind clip page, ≤ 3 options, sources hidden); `scripts/fusion/fu9_review.py`.

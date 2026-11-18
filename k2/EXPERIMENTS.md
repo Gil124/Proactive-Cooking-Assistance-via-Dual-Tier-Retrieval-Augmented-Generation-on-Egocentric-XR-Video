@@ -1888,6 +1888,26 @@ v3 + 2, and off-recipe action wrong ≤ 27 % (E37a 22 % + 5; E37c's in-recipe he
 (crack → crack; mix_eggs → mix; season, eggs_into_pan → add; heat_fat, cook → heat; plate → take /
 other), same rules as FU9.
 
+**Result (2026-11-18, `scripts/e39_cross_recipe_head.py`, `results/e39_cross_recipe_head_eupe_vitb16.md`).**
+Rule (1) **not met, narrowly**: primary head (203 recordings, 22 recipes, 176 575 s, no dev person)
+top-1 **44 %** (≥ 40 % met) but top-3 **78 %** (< 80 %; three commonest 77 %). All persons (350
+recordings): 45 % / 79 %. Per family (primary, top-1): heat 62 %, peel 56 %, take 49 %, cut 44 %, add 39 %,
+mix 18 %, **crack 0 %** (439 s), stop 0 %. The off-recipe head is 5 points below the in-recipe one
+(E37b 49 % / 81 %), so most of the verb signal transfers — but not the egg-specific verbs: cracking
+barely occurs in the other recipes, and mixing eggs looks unlike stirring a pot. Doubling the training
+persons adds 1 point. → **E39c not run** (rule 2 conditional on rule 1). Interpretation: E37c's gain
+was partly recipe prior; a verb proposer for a new recipe needs that recipe's (or a near one's)
+examples, which K1-lite (FU10) could supply as text but not as pixels.
+
+**FU9b result (2026-11-18, `scripts/fusion/fu9_soft.py eupe_vitb16 e39`,
+`results/fusion/fu9_soft_eupe_vitb16_e39.md`).** **Not met.** Head argmax right on 22 % of K1-step
+seconds (FU9 in-recipe EUPE 48 %). Best tracker (β = 1, DAG lag 32 s): **37 %** K1-step calls right,
+**45 %** non-K1 given a step (rule ≥ 53 % / ≤ 23 %; FU3b words 43 % / 18 %). Detection: best recall ≤ 60 s
+19 % at 1.9 false alerts / 10 min, precision ≤ 8 %. The family → K1-class mapping is many-to-one (season
+and eggs_into_pan both "add", heat_fat and cook both "heat") and crack has no signal, so the
+per-second evidence cannot separate the K1 steps; the REQUIRES DAG recovers some order (22 → 37 %) but
+not enough. A cross-recipe light head does not replace K2's words as step evidence for an unseen recipe.
+
 ## FU9 — Fusion: soft per-second evidence from the light model instead of words (pre-registered 2026-11-17)
 
 **Why.** FU4 / FU6: order alerts need K2 to name the current step on ≥ 75 % of calls during it; K2 v3

@@ -18,9 +18,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **FU9** soft evidence: tracking rule met with DINOv2 (56 vs 43 % right, 8 % false steps), not EUPE (50 %);
       detection not (16–34 % recall at 0.04–0.8 / 10 min). **FU9c** joint with K2 words: +0–2 (words add little).
       Blind author page `results/fusion/fu9_review.html` (41 clips)
-- [ ] **E39** verb head trained on the other CaptainCook4D recipes (no egg recipe, no dev person) → tested
-      on dev; if it holds, **E39c** observer hints from it (E37c without the recipe prior) and **FU9b**
-      (FU9 with the cross-recipe head). Download: `scripts/fetch_other_recipes.py` (351 recordings, ~42 GB)
+- [x] **E39** verb head trained on the other CaptainCook4D recipes: not met narrowly (top-1 44 %, top-3 78 % < 80 %;
+      crack 0 %) → **E39c** not run. **FU9b** (FU9 with this head): not met (37 % right, 45 % false steps)
 - [x] **E40** doneness as whole-frame drift: not met (drift flat inside the cook step; jumps at plating)
 - [ ] **E40b** pan-region drift (open-vocabulary pan crop), judged by a within-cook trend
 - [x] **FU10a** K1-lite (dataset step list + ingredients / utensils + task graph): rules not met (16 vs 10 %);
