@@ -1797,10 +1797,14 @@ the 8 × scale; no fitted constant. Arms **(a′)** K1 step text + `other` proto
 the background model can be learned offline from any kitchen video), **(b′)** step prototypes + `other`
 prototypes. SigLIP 2 and CLIP. Same tracker and rule as E44: usable if DAG lag 32 s K1-step calls right
 ≥ 43 % with non-K1 given a step ≤ 23 %; (b′) also against FU9's DINOv2 head (56 %, 8–11 %).
-Then **E44c** (author, 2026-11-18: "maybe better to use the encoder of the model we use?"):
-the same arms with Qwen3.5 4B's own vision tower (mean-pooled patch features, 1 fps, after FU10b frees
-the GPU); (a′) needs a text side in the same space, so it is run only if a same-family embedding model
-(e.g. Qwen3-VL-Embedding) runs locally on MLX; otherwise (b′) only.
+Then **E44c** (author, 2026-11-18: "maybe better to use the encoder of the model we use?"; refined
+before running, after E44b): two encoders, 1 fps dev frames, after FU10b frees the GPU.
+(1) **Qwen3.5 4B's own vision tower** (K2's observer; mean-pooled merged patch features via mlx-vlm):
+FU9's trained head (the arm that worked in E44b) and (b′). Practical point: the observer already
+encodes the frame it is called on, so a head on these features would need no second image encoder on
+the device. (2) **Qwen3-VL-Embedding-2B** [T183] (same family, trained for image–text retrieval): arms
+(a) zero-shot text, (b′), FU9 head. *Rules:* as E44 for (a); a trained head on (1) or (2) is *as good as
+SigLIP 2* if DAG lag 32 s right ≥ 61 % − 3 with non-K1 given a step ≤ 11 % + 3 (FU9 head on SigLIP 2).
 
 **E44b result (2026-11-18, same files, section "E44b"; tracker `fu9_soft_{enc}_{enc}_{a2,b2}.md`). Not met.**
 (a′) never names a step (0 % of K1-step seconds, SigLIP and CLIP): text–frame cosines (SigLIP ≈ 0.12,
