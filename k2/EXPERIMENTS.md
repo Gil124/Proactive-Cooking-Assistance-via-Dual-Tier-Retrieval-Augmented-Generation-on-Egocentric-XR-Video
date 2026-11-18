@@ -1761,6 +1761,18 @@ Mac seconds per call (median, p90).
 the Mac. Smoke first (one video, 20 calls): answers in the three-line format, cost measured.
 If E43a helps, E43b tries longer episodes with a sink + recent-window trim of the attention layers [T158].
 
+**E43a result (2026-11-18, run `dev43a`, `data/runs/e43a_recall.log`, `data/runs/dev43a/eval/report.md`).**
+**Not adopted** — both gain conditions and the cost condition fail. E31 recall (233 steps): verb named
+**70 %** (K2 v3 75 %; rule ≥ + 5), both 40 % (45 %), recall lift **+24** (+26; rule ≥ + 3). Notes starting
+"holding": 23 % (27 %). Mac call time median **4.8 s**, p90 7.7 s (K2 v3 2.5 / 2.8 s; rule ≤ 4 s). Same
+2759 calls (the cap is on the video clock). Judge (action wrong / food correct) and local-reader
+understanding: pending, recorded below for completeness; they cannot change the verdict.
+Reading: seeing the previous 1–3 frames does not make the 4B name motion more often; it names fewer
+verbs and food (the episode's earlier answers get repeated — smoke notes copied "= 2" lines across
+turns). Cost grows because mlx-vlm re-prefills all frames when the new turn has an image
+(`mlx_vlm/generate/dispatch.py:969`). E43b (longer episodes) was conditional on E43a helping → not run
+as pre-registered; the append-only prefill fix is noted in TODO as an engineering idea, not a test.
+
 ## FU10 — Fusion with a K1-lite of the dataset's own recipe (pre-registered 2026-11-17)
 
 **Why (author, 2026-11-17).** "Our graph is not prepared for the recipes in that dataset; they use a lot
