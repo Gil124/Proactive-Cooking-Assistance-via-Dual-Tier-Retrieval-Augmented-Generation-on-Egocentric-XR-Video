@@ -319,6 +319,8 @@ T181. HOD / EgoVideo (Pei, Huang et al., ICLR 2025, arXiv:2503.00986) — *hand�
 T182. Mind the Gap (Liang, Zhang, Kwon, Yeung, Zou, NeurIPS 2022, arXiv:2203.02053) — *image and text embeddings of contrastive models occupy separate cones; cross-modal cosines sit far below within-modal ones.* Cited by E44b. 2026-11-18.
 T183. Qwen3-VL-Embedding / Qwen3-VL-Reranker (Qwen team, 2026, arXiv:2601.04720; huggingface.co/qwen/qwen3-vl-embedding-8b) — *multimodal retrieval embeddings (2B: 2048-d, 8B: 4096-d) on Qwen3-VL; MLX via mlx-embeddings (github.com/Blaizzy/mlx-embeddings).* Candidate for E44c. 2026-11-18.
 
+T184. Gazing Into Missteps (Mazzamuto, Furnari, Sato, Farinella, CVPR 2025, arXiv:2406.08379) — *unsupervised mistake detection from the mismatch of predicted and measured gaze; relative gains up to +14 % EPIC-Tent, +11 % HoloAssist [abs]. Needs gaze: not used.* 2026-11-18.
+
 ## Quick lookup by system role
 
 | If implementing… | Start with |

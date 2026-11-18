@@ -1898,6 +1898,39 @@ precision 66 %, 0.17 false alerts / 10 min (rule ≥ 50 %, ≥ 70 %, ≤ 1); pre
 (First run overwrote the (b′) results file, both named after the posterior folder; restored from git,
 `fu9_soft.py` now names ensemble outputs `_ens_`.)
 
+## FU11 — Was the prerequisite actually seen? A duration check for order / omission alerts (pre-registered 2026-11-18, before running; CPU)
+
+**Why.** Every sensor so far misses FU4's detection rule (best E44d: 36 % recall ≤ 60 s, precision 66 %).
+The DAG tracker can pay the small start cost δ and pass through a deleted parent step in a second or
+two, so "a step started before its parents were done" rarely fires. Literature (search 2026-11-18):
+PrISM-Observer reasons about step durations and flags forgotten steps [T100]; GTG2Vid drops steps by a
+cost tied to the step's best evidence [T96]; AMNAR tolerates single mislabels [T102]; with predicted steps
+every published online detector loses most of its precision (DTGL 75.9 → 53.5 F1 [T90], PREGO [T88]).
+**Detector `dur`** (`fu9_soft.py`, env `FU11=1`): child onset = first second the online DAG marginal of
+step c reaches θ = 0.5; at that second, for each parent p of c (K1 REQUIRES), evidence seconds
+E_p = Σ_{t ≤ onset} P_head[t, p] (the per-second posterior, not the tracker, so a hallucinated pass
+through p does not count); alert if any E_p < ρ · d̄_p, d̄_p the parent's mean duration on the training
+videos (leave one video out). Once per step by construction. **Primary (fixed before):** ρ = 0.3, β = 1,
+E44d's ensemble posteriors (Qwen3-VL-Embedding-2B); also reported: ρ = 0.15 / 0.5, the trained head
+alone and FU9 DINOv2. **Rule:** FU4's (recall ≤ 60 s ≥ 50 %, ≤ 1 false alert / 10 min, precision ≥ 70 %).
+Synthetic deviations as FU4 (deletions and swaps on 13 K1-clean videos); only the primary decides.
+
+**Result (2026-11-18, `results/fusion/fu9_soft_{qwen3vl_emb2b_ens_qwen3vl_emb2b_b2,qwen3vl_emb2b,dinov2_l14}_fu11.md`). Not met.**
+
+| Sensor | ρ = 0.15 recall ≤ 60 s / precision | **ρ = 0.3** | ρ = 0.5 | false alerts / 10 min at ρ = 0.3 |
+|---|---|---|---|---|
+| E44d ensemble (**primary**) | 6 % / 67 % | **25 % / 63 %** | 34 % / 52 % | 0.17 |
+| Qwen3-VL head | 18 % / 65 % | 30 % / 41 % | 48 % / 43 % | 0.39 |
+| FU9 DINOv2 head | 12 % / 41 % | 21 % / 35 % | 39 % / 38 % | 0.35 |
+
+The duration check alerts sooner (median 6–9 s after the child starts, vs 12–38 s) but trades recall for
+precision along the same curve as the DAG detector; the primary is below E44d's own DAG online detector
+(36 % / 66 %). Reading: the misses are not the tracker passing through a deleted step cheaply — the
+parent's *evidence* is also there, because the head fires the parent's class on look-alike seconds
+(crack ↔ mix, heat ↔ cook share pan and bowl views). The limit is the per-second sensor, as T90 found for
+predicted steps; the alert rule is not the bottleneck.
+
+
 ## E41 — Hand-region features for the step head (pre-registered 2026-11-18, before running)
 
 **Why.** E37 / E39: the weak step classes are hand actions (crack 0 % in E39, take, peel); a whole

@@ -12,6 +12,7 @@ Writes results/fusion/fu9_soft_{encoder}.md.
 """
 import collections
 import csv
+import os
 import sys
 import time
 from pathlib import Path
@@ -230,6 +231,30 @@ def det_raw(P, once):
 _memo = {}
 
 
+def det_dur(P, stay, beta, model, rho, theta=0.5):
+    """FU11: at a step's onset (online DAG marginal ≥ θ), alert if a parent's evidence seconds so far
+    (Σ head posterior, not the tracker's) are below ρ × the parent's mean training duration."""
+    key = (hash(P.tobytes()), beta, 0)
+    if key not in _memo:
+        _memo.clear() if len(_memo) > 8 else None
+        _memo[key] = track(P, stay, beta, 0, model)
+    S, al = _memo[key]
+    out = []
+    for c in STEPS:
+        par = REQ.get(c, set()) & set(STEPS)
+        if not par:
+            continue
+        m = al[:, [i for i, (_, x) in enumerate(S) if x == c]].sum(1)
+        on = np.nonzero(m >= theta)[0]
+        if not len(on):
+            continue
+        k = int(on[0])
+        ev = {p: P[:k + 1, LABELS.index(p)].sum() for p in par}
+        if any(ev[p] < rho / (1 - stay[p]) for p in par):  # mean duration d̄ = 1 / (1 − stay)
+            out.append(k)
+    return sorted(out)
+
+
 def det_dag(P, stay, beta, lag, once, model):
     key = (hash(P.tobytes()), beta, lag)  # once / not once share one posterior
     if key not in _memo:
@@ -316,6 +341,9 @@ def main():
                 dets["argmax 12-of-16 s" + sfx] = (lambda Pv, st, m, o=once: det_raw(Pv, o))
             dets["DAG online" + sfx] = (lambda Pv, st, m, o=once, b=beta: det_dag(Pv, st, b, 0, o, m))
             dets["DAG lag 32 s" + sfx] = (lambda Pv, st, m, o=once, b=beta: det_dag(Pv, st, b, LAG, o, m))
+        if os.environ.get("FU11") and beta == 1.0:
+            for rho in (0.15, 0.3, 0.5):
+                dets[f"FU11 dur ρ = {rho}"] = (lambda Pv, st, m, r=rho: det_dur(Pv, st, 1.0, m, r))
         res = {d: {"fa": 0, "min": 0.0, "h30": 0, "h60": 0, "ev": 0, "in": 0, "all": 0, "delay": []} for d in dets}
         for v in CLEAN:
             stay = stay_fit([u for u in DEV if u != v])
@@ -351,7 +379,7 @@ def main():
     L += [f"Cost: head training (all folds) {t_head:.0f} s; detector per second of video "
           f"median {np.median(t_track) * 1000:.1f} ms (Mac CPU, includes the 32 s lag)."]
     tag = ('_ens_' if HEAD.startswith('ens:') else '_') + Path(HEAD).stem
-    out = Path("results/fusion") / f"fu9_soft_{ENC}{'' if HEAD == 'lovo' else tag}.md"
+    out = Path("results/fusion") / f"fu9_soft_{ENC}{'' if HEAD == 'lovo' else tag}{'_fu11' if os.environ.get('FU11') else ''}.md"
     out.write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
