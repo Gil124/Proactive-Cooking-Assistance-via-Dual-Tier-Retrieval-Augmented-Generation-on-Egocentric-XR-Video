@@ -1853,6 +1853,34 @@ cooking step." (the model card recommends a task instruction on the query side);
 Arms (a), (b), (b′) via `e44_retrieval.py qwen3vl_emb2b`, FU9 head via `fu9_soft.py qwen3vl_emb2b`; rules as above.
 Smoke (`data/runs/e44c2_smoke.log`, 10 frames, 640 × 360): 2048-d unit vectors, **≈ 530 ms per frame** on MPS (2.2 × the Qwen3.5 tower). Full run `queue_week5.sh`.
 
+**E44c (2) result (2026-11-18, `queue_week5.sh`; `results/fusion/e44_retrieval_qwen3vl_emb2b.md`,
+`fu9_soft_qwen3vl_emb2b{,_qwen3vl_emb2b_a,_qwen3vl_emb2b_b2}.md`; full run 549 ms per frame median).**
+Tracker counts now printed exactly (`fu9_soft.py`, calls right / 485, non-K1 given a step / 1341):
+
+| Qwen3-VL-Embedding-2B, arm | top-1 of 7 / per-second | DAG lag 32 s right (β = 1) | non-K1 given a step | Rule | Verdict |
+|---|---|---|---|---|---|
+| (a) zero-shot text | **44 %** of 7 (SigLIP 35 %) | 31 % | 28 % | ≥ 43 % / ≤ 23 % | not met |
+| (b) prototypes | 65 % of 7 | – | – | – | (no `other` model, as E44) |
+| (b′) prototypes + `other` prototypes | 51 % / 78 % `other` | **47.8 %** (232) | **2.5 %** (34) | ≥ 43 % / ≤ 23 % (E44b) | **met** |
+| FU9 head | 56 % | 57.5 % (279) | 8.8 % (118) | ≥ 57.6 % / ≤ 14.4 % (SigLIP 2 60.6 / 11.4 − / + 3) | **not met** (by 1 call) |
+
+(The rounded table first read 58 % for the head — the exact count is below the bar; recorded as not met.)
+Detection on FU4's synthetic deviations still not met for any arm (best recall ≤ 60 s 24 %).
+
+Readings. (1) The **author's RAG design works with a retrieval-trained encoder**: an offline index of
+example frames per K1 step plus frames of "nothing of the recipe", matched by cosine, no trained
+classifier, tracks the step better than K2's words + LLM matcher (FU3b 43 % right, 18 % false) with
+the fewest false steps of any tracker (2.5 %). With SigLIP 2 / CLIP the same arm stayed in `other`
+(15 / 20 %, E44b): the retrieval-trained embedding's cosines are well enough spread to act as
+likelihoods. (2) Zero-shot text is the best so far (44 % of 7) but still not trackable — the modality
+gap again. (3) A trained head on this encoder is level with SigLIP 2 (57.5 vs 60.6 %), not better.
+(4) Cost 549 ms per frame — 1 fps fits the 4 s cycle only beside the observer if both share the GPU
+for ≈ 2.2 s of every 4 s; not yet checked as a live pipeline.
+**Claimed gain → blind author check** `results/fusion/e44c_review.html` (41 clips where the (b′) tracker
+and the word tracker disagree; the dataset's annotation as third option; built by
+`scripts/fusion/fu9_review.py qwen3vl_emb2b post:data/e44_post/qwen3vl_emb2b_b2 e44c_review`). Not adopted
+before that check.
+
 ## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
 
 **Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.

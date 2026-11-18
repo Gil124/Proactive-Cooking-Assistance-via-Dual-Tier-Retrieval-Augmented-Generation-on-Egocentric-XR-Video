@@ -294,7 +294,7 @@ def main():
                 for xs in steps.values():
                     tot += 1
                     hit += collections.Counter(a for a, _ in xs).most_common(1)[0][0] == xs[0][1]
-            L.append(f"| {beta} | {name} | {okc / nc:.0%} | {fp / nb:.0%} | {hit} / {tot} ({hit / tot:.0%}) |")
+            L.append(f"| {beta} | {name} | {okc / nc:.1%} ({okc} / {nc}) | {fp / nb:.1%} ({fp} / {nb}) | {hit} / {tot} ({hit / tot:.0%}) |")
 
     # ---- detection on synthetic deviations ----
     L += ["", "## Order / omission detection on FU4's synthetic deviations (13 K1-clean videos, per-second streams)", "",

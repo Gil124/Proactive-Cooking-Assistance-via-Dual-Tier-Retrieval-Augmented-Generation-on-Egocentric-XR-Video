@@ -231,10 +231,12 @@ revived (not storage), storage things link only with a shared colour / material 
 | Page | Claim it checks | Labels file to send |
 |---|---|---|
 | `results/fusion/fu9_review.html` (41 clips) | FU9: the soft-evidence tracker names the current step better than the word tracker (also checks the dataset's own annotation) | `fu9_review.json` |
+| `results/fusion/e44c_review.html` (41 clips) | E44c (2), the author's RAG idea: K1 steps indexed offline as example frames (+ "nothing of the recipe" frames) in Qwen3-VL-Embedding-2B space names the current step better than the word tracker (also checks the annotation) | `e44c_review.json` |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` while `scripts/serve_review.py` runs.
 
 ## Change log
+- 2026-11-18: E44c blind page (retrieval tracker vs words).
 - 2026-11-17: week direction (§9); FU9 blind page.
 - 2026-11-14: weekend direction (§8): local scorer, known item set, precision / F1, online re-ID.
 - 2026-11-13: blind page old vs new memory rule (new wins 15 / 18, 3 false clips); anchoring audit (88 % same).

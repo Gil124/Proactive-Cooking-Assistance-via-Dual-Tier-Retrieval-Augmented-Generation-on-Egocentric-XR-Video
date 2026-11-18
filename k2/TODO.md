@@ -35,7 +35,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
       Reference: FU9 trained head on SigLIP 2 = 61 % right, 11 % false steps (best tracker so far, exploratory)
 - [x] **E44c (1)** Qwen3.5 4B's own vision tower + FU9 head: 55 % right, 7 % false (rule ≥ 58 %, narrowly not met;
       fewest false steps so far); prototypes + `other` collapse again
-- [ ] **E44c (2)** Qwen3-VL-Embedding-2B: zero-shot text, (b′), FU9 head (GPU)
+- [x] **E44c (2)** Qwen3-VL-Embedding-2B: retrieval with frame + `other` prototypes **meets its rule** (47.8 % right,
+      2.5 % false; words 43 / 18 %); zero-shot text 44 % of 7, not trackable; trained head 57.5 % (not met by 1 call)
+- [ ] **Author:** blind check `results/fusion/e44c_review.html` (E44c (2) retrieval tracker vs words)
 - [ ] **E42** hidden-state probe on the 4B: does the observer "know" when a note is false? (token confidence failed)
 - [ ] **E43** streaming on the Mac: the 4B with a rolling multi-frame KV cache (sees the last few frames
       without recomputing them), or a ≤ 4B streaming video LLM with MLX weights; must fit 16 GB and the 4 s

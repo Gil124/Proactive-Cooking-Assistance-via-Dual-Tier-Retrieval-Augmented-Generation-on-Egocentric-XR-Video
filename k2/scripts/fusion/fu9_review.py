@@ -4,7 +4,8 @@
 The dataset's annotation is the third option, so the page also checks the gold. Up to 3 clips per
 video at disagreeing calls (seed fixed, ≥ 30 s apart), 12 s each. Writes
 results/fusion/fu9_review_clips.json and results/fusion/fu9_review.html (scripts/claim_review_page.py).
-Usage: uv run python scripts/fusion/fu9_review.py
+Usage: uv run python scripts/fusion/fu9_review.py [enc head stem]
+  E44c (2): fu9_review.py qwen3vl_emb2b post:data/e44_post/qwen3vl_emb2b_b2 e44c_review (retrieval tracker vs words).
 """
 import json
 import random
@@ -13,7 +14,9 @@ import sys
 
 import numpy as np
 
-sys.argv = [sys.argv[0], "dinov2_l14", "lovo"]
+ENC, HEAD, STEM = (sys.argv[1:4] if len(sys.argv) > 3 else ("dinov2_l14", "lovo", "fu9_review"))
+SOFT = "soft tracker (FU9)" if STEM == "fu9_review" else "retrieval tracker (E44c)"
+sys.argv = [sys.argv[0], ENC, HEAD]
 sys.path.insert(0, "scripts/fusion")
 import fu9_soft as f9  # noqa: E402
 
@@ -52,13 +55,13 @@ for v in f9.DEV:
             break
     for t, s, w, g in sorted(picked):
         opts = {}
-        for src, lab in (("soft tracker (FU9)", s), ("word tracker (FU3b)", w), ("dataset annotation", g)):
+        for src, lab in ((SOFT, s), ("word tracker (FU3b)", w), ("dataset annotation", g)):
             opts.setdefault(lab, []).append(src)
         clips.append({"id": f"{v}@{t:.1f}", "video": v, "t0": max(0.0, t - 6), "t1": t + 6,
                       "question": "Which describes what the person is doing in the middle of this clip?",
                       "options": [{"src": " + ".join(srcs), "text": PHRASE[lab]} for lab, srcs in opts.items()]})
-json.dump(clips, open("results/fusion/fu9_review_clips.json", "w"), indent=1)
-subprocess.run([sys.executable, "scripts/claim_review_page.py", "results/fusion/fu9_review_clips.json",
-                "results/fusion/fu9_review.html", "FU9 — which step is it?",
+json.dump(clips, open(f"results/fusion/{STEM}_clips.json", "w"), indent=1)
+subprocess.run([sys.executable, "scripts/claim_review_page.py", f"results/fusion/{STEM}_clips.json",
+                f"results/fusion/{STEM}.html", "Which step is it?" if STEM != "fu9_review" else "FU9 — which step is it?",
                 "Each clip is 12 s around a moment where two step trackers disagree. Tick every option that "
                 "describes what the person does in the middle of the clip (more than one can be right)."], check=True)
