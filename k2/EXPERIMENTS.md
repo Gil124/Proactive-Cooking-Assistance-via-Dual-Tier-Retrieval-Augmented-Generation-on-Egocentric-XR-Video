@@ -1767,7 +1767,8 @@ If E43a helps, E43b tries longer episodes with a sink + recent-window trim of th
 "holding": 23 % (27 %). Mac call time median **4.8 s**, p90 7.7 s (K2 v3 2.5 / 2.8 s; rule ≤ 4 s). Same
 2759 calls (the cap is on the video clock). Judge (action wrong / food correct) and local-reader
 Local judge (`data/runs/e43a_judge.log`, 267 segments): action wrong 14 % (K2 v3 15 %), **food correct
-68 %** (77 %; rule ≥ 74 % — a fourth failed condition). Local-reader understanding: pending, for completeness.
+68 %** (77 %; rule ≥ 74 % — a fourth failed condition). Local-reader understanding (`results/runs/dev43a/understanding.Lqwen359bmlx4bit.md`): **48 %** (41–55 %) vs
+K2 v3 46 % (35–55 %) — within the E29 screen (< 8 points), not a gain.
 Reading: seeing the previous 1–3 frames does not make the 4B name motion more often; it names fewer
 verbs and food (the episode's earlier answers get repeated — smoke notes copied "= 2" lines across
 turns). Cost grows because mlx-vlm re-prefills all frames when the new turn has an image
