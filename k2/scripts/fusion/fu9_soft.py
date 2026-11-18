@@ -87,6 +87,11 @@ def heads():
             col = lambda f: Q[:, cls.index(f)] if f in cls else np.full(len(ts), 1e-3)
             P[v] = np.stack([col(FAM[l]) if l in FAM else np.maximum(col("none"), col("other")) for l in LABELS], 1)
             continue
+        if HEAD.startswith("post:"):  # E44: saved per-second posteriors over LABELS (data/e44_post/...)
+            z = np.load(f"{HEAD[5:]}/{v}.npz")
+            assert list(z["classes"]) == LABELS
+            P[v] = z["P"]
+            continue
         if HEAD == "oracle":
             P[v] = np.array([[1.0 if (r["gold"] if r["gold"] in STEPS else "other") == l else 0.0 for l in LABELS]
                              for r in seq]) * 0.98 + 0.02 / len(LABELS)

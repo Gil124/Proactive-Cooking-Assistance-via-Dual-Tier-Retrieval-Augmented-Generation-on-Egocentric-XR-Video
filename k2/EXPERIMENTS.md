@@ -1739,6 +1739,90 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## E44 — Multimodal retrieval of K1 steps: the frame against the step text (pre-registered 2026-11-18)
+
+**Why.** Author (2026-11-18, from the PIC research): "for k1 we use a multimodal encoder to create
+embeddings that represent it, so when receiving the output from the model in k2 we can compare to which
+of the steps the embedding is closer, RAG-like". The *text* version (K2's note vs K1's phrases, one
+cosine) was FU2 arm A: precision 15 %, coverage 14 % — the notes reuse K1's verbs on non-K1 steps. The
+*cross-modal* version was planned in `Notes/13` ("step recognition … zero-shot action prompts on the same
+CLIP / SigLIP 2") and never run: K1's step phrases and the frame in one image-text space, nearest step
+per second, no K2 words and **no training on the recipe** (E39 / FU9b showed trained heads do not move to
+unseen recipes; a text query does by construction). E04 found SigLIP 2 zero-shot useless for egg
+*state*; steps are coarser (hands, bowl vs pan), so the question is open.
+
+**Design.** `scripts/fusion/e44_retrieval.py`. Encoders: SigLIP 2 So400m and CLIP ViT-L/14 (the two with a
+text tower; 1 fps dev frames in `data/emb1/`). K1 text = FU2's phrases (`k1/data/k1/graph.final.json`
+action phrase + variants, node → class by FU2's table), template "a photo of someone {phrase}."; class
+score = max cosine over its phrases. Arms: **(a) zero-shot**: softmax over the 7 dev K1 classes of
+cosine × the encoder's fixed logit scale (CLIP 100, SigLIP 10; not tuned) plus one `other` logit b fitted
+leave-one-video-out (grid, per-second accuracy on the other 13 videos); **(b) prototypes**
+("multimodal K1": each class also has example frames): class centroid of the other 13 videos' frames,
+same softmax; **(c)** mean of (a) and (b) logits. Posteriors → FU9's tracker unchanged (`fu9_soft.py`
+head `post:`; β = 1, DAG lag 32 s and online), same measures and FU4 synthetic detection.
+**Rules (fixed before).** (a) is a *usable recipe-agnostic step sensor* if DAG lag 32 s K1-step calls
+right ≥ 43 % (FU3b, K2's words + LLM matcher) with non-K1 calls given a step ≤ 23 %. (b) / (c) are
+compared with FU9's trained heads (DINOv2 56 %, EUPE 50 %); (c) is adopted over (b) only if ≥ + 3 points.
+Expected: (a) not met (E04), but by how much is the useful number for K1's design.
+
+**Run note (before any tracker result).** The pre-registered `other` fit (plain per-second accuracy)
+is degenerate: 70 % of dev seconds are `other`, so every fold picks "always other" (K1-step seconds
+right 0–11 %). Refit on **balanced accuracy** (the criterion FU9's class-balanced heads use) — a
+post-hoc correction, both runs kept in the log (`data/runs/e44_*`).
+
+**Result (2026-11-18, `scripts/fusion/e44_retrieval.py`, `results/fusion/e44_retrieval_{siglip2_so400m,clip_l14}.md`,
+tracker `results/fusion/fu9_soft_{enc}_{enc}_{a,b,c}.md`). Rule (a) not met; (b) / (c) not usable.**
+
+| Encoder, arm | top-1 of the 7 K1 classes on K1-step seconds (chance 14 %) | DAG lag 32 s K1-step calls right | non-K1 given a step |
+|---|---|---|---|
+| SigLIP 2, (a) zero-shot text | **35 %** | 21 % | 38 % |
+| SigLIP 2, (b) prototypes | **62 %** | **65 %** | 99 % |
+| SigLIP 2, (c) mean | 59 % | 64 % | 96 % |
+| CLIP L/14, (a) | 31 % | 16 % | 17 % |
+| CLIP L/14, (b) | 50 % | 51 % | 99 % |
+| Rule / FU3b words / FU9 DINOv2 head | – | ≥ 43 % / 43 % / 56 % | ≤ 23 % / 18 % / 8–11 % |
+
+Readings. (1) The cross-modal query carries real step signal with no training (35 % of 7 vs 14 %
+chance; K2's words through MiniLM, FU2 arm A, 14 % coverage) but too little to track. (2) Frame
+prototypes ("K1 with example frames") are the best step *discriminator* so far (SigLIP 62 % per
+second, 65 % tracked — FU9's trained DINOv2 head 56 %), **but the design has no model of `other`**:
+one constant logit cannot say "nothing of the recipe", so 96–99 % of non-K1 time gets a K1 step and
+detection is unusable. That is a flaw in the design, not a finding about the encoder → E44b.
+
+### E44b — retrieval with a learned "nothing of the recipe" (pre-registered 2026-11-18, before running)
+
+Same as E44, but `other` gets its own frame prototypes: k-means (k = 8, seed 0) of the training videos'
+`other` seconds (between steps and non-K1 steps; leave-one-video-out), `other` logit = max cosine over
+the 8 × scale; no fitted constant. Arms **(a′)** K1 step text + `other` prototypes (the K1 side stays text;
+the background model can be learned offline from any kitchen video), **(b′)** step prototypes + `other`
+prototypes. SigLIP 2 and CLIP. Same tracker and rule as E44: usable if DAG lag 32 s K1-step calls right
+≥ 43 % with non-K1 given a step ≤ 23 %; (b′) also against FU9's DINOv2 head (56 %, 8–11 %).
+Then **E44c** (author, 2026-11-18: "maybe better to use the encoder of the model we use?"):
+the same arms with Qwen3.5 4B's own vision tower (mean-pooled patch features, 1 fps, after FU10b frees
+the GPU); (a′) needs a text side in the same space, so it is run only if a same-family embedding model
+(e.g. Qwen3-VL-Embedding) runs locally on MLX; otherwise (b′) only.
+
+**E44b result (2026-11-18, same files, section "E44b"; tracker `fu9_soft_{enc}_{enc}_{a2,b2}.md`). Not met.**
+(a′) never names a step (0 % of K1-step seconds, SigLIP and CLIP): text–frame cosines (SigLIP ≈ 0.12,
+the fitted logits above) sit far below frame–frame ones (≈ 0.7) — the image–text *modality gap*
+[T182] — so one softmax cannot mix a text query with image prototypes. (b′) per second: SigLIP 47 % of
+K1-step seconds and 78 % of `other` seconds right (balanced 45 %), but tracked (β = 1, lag 32 s) only
+**15 %** right at 1 % false steps (CLIP 20 % / 5 %): softmaxed cosines are not calibrated likelihoods, so
+the tracker stays in `other`.
+
+**Reference, not pre-registered for this encoder:** FU9's trained head (logistic, class-balanced,
+leave-one-video-out) on the same SigLIP 2 features (`results/fusion/fu9_soft_siglip2_so400m.md`):
+argmax 53 % of K1-step seconds, **DAG lag 32 s 61 % right, 11 % non-K1 given a step** (FU9 DINOv2 56 % / 8–11 %,
+EUPE 50 %; FU9's rule ≥ 53 % / ≤ 23 % would be met). Detection still not (best recall ≤ 60 s 25 %).
+Exploratory: SigLIP 2 was a listed FU9 encoder but not its primary; no adoption without the author's
+blind check (`fu9_review.html` covers DINOv2).
+
+**Reading for K1 (author's RAG idea).** Build the K1 index offline, as the author proposes, but from
+*example frames*, not step text, and put a small calibrated head over it (a trained logistic per class
+= FU9) instead of nearest-neighbour cosines: text queries carry a little signal (35 % of 7), frame
+prototypes discriminate well (62 %), and only the trained head also models "nothing of the recipe".
+For an unseen recipe this needs example frames of its steps (E39: verbs alone do not transfer).
+
 ## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
 
 **Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.

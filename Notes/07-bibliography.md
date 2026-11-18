@@ -316,6 +316,7 @@ T178. Jiang, Kachinthaya, Petryk, Gandelsman (ICLR 2025, arXiv:2410.02762) — *
 T179. Semantic Entropy Probes (Kossen et al., arXiv:2406.15927, 2024) — *linear probes on hidden states predict semantic entropy from one generation.* 2026-11-17.
 T180. Helping Hands (Zhang, Gupta, Zisserman, ICCV 2023, arXiv:2308.07918) — *hand / object boxes as a training target only; RGB alone at inference.* 2026-11-17.
 T181. HOD / EgoVideo (Pei, Huang et al., ICLR 2025, arXiv:2503.00986) — *hand–object dynamics in narrations + a light motion adapter, +5.7 % on EK-100.* 2026-11-17.
+T182. Mind the Gap (Liang, Zhang, Kwon, Yeung, Zou, NeurIPS 2022, arXiv:2203.02053) — *image and text embeddings of contrastive models occupy separate cones; cross-modal cosines sit far below within-modal ones.* Cited by E44b. 2026-11-18.
 
 ## Quick lookup by system role
 
