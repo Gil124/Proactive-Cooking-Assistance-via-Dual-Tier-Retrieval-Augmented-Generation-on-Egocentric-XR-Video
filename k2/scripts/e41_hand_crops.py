@@ -51,13 +51,12 @@ def main():
         z = np.load(EMB / "dinov2_l14" / f"{v}.npz")
         T, F = z["t"], z["e"].astype(np.float32)
         F /= np.linalg.norm(F, axis=1, keepdims=True)
-        want = {round(float(t), 2): k for k, t in enumerate(T)}
         out = {"lowc": [None] * len(T), "hand": [None] * len(T)}
         boxes, found, ms = np.zeros((len(T), 4), int), np.zeros(len(T), bool), []
         n = 0
         for t, frame in sample_frames(captaincook4d.video_path(v), 4.0):
-            k = want.get(round(float(t), 2))
-            if k is None:
+            k = int(np.argmin(np.abs(T - t)))  # same 4 fps decode: times agree to < 1 ms
+            if abs(T[k] - t) > 0.01 or out["lowc"][k] is not None:
                 continue
             t0 = time.perf_counter()
             h, w = frame.shape[:2]
