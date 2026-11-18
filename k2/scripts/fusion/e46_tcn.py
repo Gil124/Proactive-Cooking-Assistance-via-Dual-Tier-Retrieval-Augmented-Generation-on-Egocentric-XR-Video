@@ -40,8 +40,8 @@ class TCN(nn.Module):
         return self.out(h)
 
 
-def run(v):
-    tr = [u for u in DEV if u != v]
+def run(v, tr=None):
+    tr = tr or [u for u in DEV if u != v]
     X = {u: F9.data[u][1] for u in DEV}
     y = {u: np.array([LABELS.index(r["gold"] if r["gold"] in STEPS else "other") for r in F9.data[u][0]]) for u in DEV}
     mu = np.concatenate([X[u] for u in tr]).mean(0)

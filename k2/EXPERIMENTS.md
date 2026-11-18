@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E46c — Is the TCN's gain recipe timing? Cross-recipe test (pre-registered 2026-11-18, before running; CPU)
+
+**Why.** E46: the causal TCN lifts per-second argmax from 53 to 62 %, but with 13 training videos of two recipes
+it may have learned *when* each step comes in these recipes rather than what it looks like. Both egg recipes
+(16 scrambled eggs, 22 herb omelet) contain all 7 step classes but in different amounts and timings (e.g. recipe
+16 adds vegetables; 22 fries tomatoes). This split has not been run or seen.
+**Design** (`scripts/fusion/e46c_cross_recipe.py`). SigLIP 2 features; FU9's logistic head and E46's TCN (identical
+settings), trained on all dev videos of one recipe, tested on all of the other, both directions. Measure:
+per-second argmax on K1-step seconds, and balanced over the 7 steps.
+**Rule (fixed before).** The TCN's gain is *not only recipe timing* if, in both directions, TCN ≥ logistic + 5
+points on per-second argmax (K1-step seconds). If it fails, E46's within-recipe gain is read as mostly timing,
+and the TCN is not a candidate for the final test comparison (E46b).
+
 ## E46 — A temporal model instead of the per-second head (pre-registered 2026-11-18, before running; CPU)
 
 **Why.** E41 / E44d / E45: widening the per-second evidence plateaus at 55–61 % of step calls right. More
