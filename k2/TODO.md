@@ -21,6 +21,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E39** verb head trained on the other CaptainCook4D recipes: not met narrowly (top-1 44 %, top-3 78 % < 80 %;
       crack 0 %) → **E39c** not run. **FU9b** (FU9 with this head): not met (37 % right, 45 % false steps)
 - [x] **E40** doneness as whole-frame drift: not met (drift flat inside the cook step; jumps at plating)
+- [ ] **E46** causal temporal conv net (MS-TCN-style) instead of the per-second head — pre-registered, running
 - [x] **E45** three encoders concatenated for the step head: not met (61.2 vs 60.6 %, bar 63.6 %); false steps
       11.4 → 7.4 % (not pre-registered). Per-second linear heads plateau at 55–61 % right (E41, E44d, E45)
 - [x] **E40b** pan-region drift (OWLv2 pan crop): not met — pan SigLIP 2 within-cook ρ 0.24 vs whole frame 0.59;

@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E46 — A temporal model instead of the per-second head (pre-registered 2026-11-18, before running; CPU)
+
+**Why.** E41 / E44d / E45: widening the per-second evidence plateaus at 55–61 % of step calls right. More
+same-recipe training videos are not available (every other recording of recipes 16 and 22 is in the test
+split). The remaining lever is the model: temporal action segmentation on frozen features uses temporal
+conv nets over the whole stream (MS-TCN, Farha & Gall, CVPR 2019, arXiv:1903.01945), which learn what a step
+looks like over tens of seconds (crack = bowl, then shells, then pan), where E37b's 4-frame context was
+only 4 s. The DAG tracker already smooths, but only through step order and duration, not appearance over time.
+**Design** (`scripts/fusion/e46_tcn.py`). A causal TCN (online-valid: past only, ≈ 127 s receptive field;
+64 channels, 6 dilated residual layers, input dropout 0.5), class-balanced cross-entropy, 60 epochs, mean of
+3 seeds, leave one video out over the 14 dev videos; all settings fixed here, no tuning. Its per-second
+posteriors replace the logistic head in FU9's tracker (`post:` head). **Primary** features SigLIP 2;
+secondary `cat_sig_dino_qwen` (E45).
+**Rule (fixed before).** The TCN *helps* if DAG lag 32 s (β = 1) K1-step calls right ≥ the SigLIP 2 logistic
+head (60.6 %, 294 / 485) + 3 points, with non-K1 given a step ≤ 11.4 % + 3. If met, blind author page before
+any claim. Risk stated before: 13 training videos is very little for a sequence model (MS-TCN's smallest
+benchmark, 50Salads, has 50); overfitting would show as per-second argmax below the logistic head's 53 %.
+
 ## E45 — Several encoders at once for the step head (pre-registered 2026-11-18, before running; CPU)
 
 **Why.** FU11 / E41 / E44d: the limit is the per-second step sensor confusing look-alike steps. The three best
