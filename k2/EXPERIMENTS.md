@@ -1962,6 +1962,18 @@ is the rerun of (i) with that list, with K2 v3's 46 % shown beside it. Recipe er
 as balanced accuracy (chance 50 %), reported apart from the 5-type understanding; rule applies to the
 5-type score as written.
 
+**FU10b result (2026-11-18, `results/fusion/fu10b_reader.md`, log `data/runs/fu10b.log`). Not met — the
+recipe does not help the reader.** Understanding (5 types, 618 questions, bootstrap 95 %): log only
+**48 %** (41–54; K2 v3's standard run 46 %), + steps 47 % (41–51), + steps and lists 47 % (38–53); presence
+false-yes 29 / 26 / 23 % (not worse). Answered 95 / 96 / 93 % of the 717 questions. Per type with
+steps: "now" 42 → 49 % (the reader names the step in the recipe's words), "when ≤ 10 s" 20 → 15 %, presence
+56 → 49 %. **Recipe errors** (99 questions, 58 real, balanced; chance 50 %): 48 / 45 / 54 % — the reader
+says "yes" to almost every error question (missing steps: 94 % of real and 85 % of decoys called
+skipped, with or without the recipe); with the lists, order-error decoys right 18 → 54 % but real ones
+72 → 62 %. Reading: from K2's log a reader cannot tell which recipe steps were skipped or swapped —
+the log does not record the absence of a step well enough; detecting recipe errors needs a step
+tracker (FU3 / FU9), not a reader with the recipe.
+
 ## E40 — Doneness as drift since the pour (pre-registered 2026-11-17)
 
 **Why.** `Notes/23` §4: the safety path (`D_t = 2`) has no input. Small VLMs cannot say "setting"

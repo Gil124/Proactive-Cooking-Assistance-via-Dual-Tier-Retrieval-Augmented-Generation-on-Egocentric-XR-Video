@@ -25,6 +25,8 @@ decisions.
   not met narrowly (crack 0 %); E39c not run. **FU9b** (`fu9_soft.py … e39`): not met (37 % right, 45 % false steps).
 - **FU10c** (`FU10_VERB=head|both` in `fu10a_k1lite.py`): E39's head as K1-lite's verb channel — not met
   (L3 25 % right, 63 % false steps).
+- **FU10b** `scripts/fusion/fu10b_reader.py`: local reader with the recipe's steps / lists — not met (48 / 47 / 47 %);
+  99 frozen recipe-error questions (`results/fusion/fu10b_recipe_questions.jsonl`) at chance.
 - **E44 / E44b** `scripts/fusion/e44_retrieval.py` (author's idea: K1 steps embedded offline, nearest step per frame):
   SigLIP 2 zero-shot 35 % of 7 classes, prototypes 62 %; tracked, no arm meets the rule (no calibrated "other").
   FU9 head on SigLIP 2 (reference): 61 % right, 11 % false steps. `fu9_soft.py` head `post:<dir>`. T182.

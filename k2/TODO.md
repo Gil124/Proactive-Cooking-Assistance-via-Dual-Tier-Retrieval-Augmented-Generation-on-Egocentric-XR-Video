@@ -25,7 +25,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **FU10a** K1-lite (dataset step list + ingredients / utensils + task graph): rules not met (16 vs 10 %);
       the lists halve false steps (41 → 23 %); only 17 / 76 real order errors break the task graph
 - [x] **FU10c** cross-recipe verb head as K1-lite's verb channel: not met (L3 25 % right but 63 % false steps)
-- [ ] **FU10b** reader with the recipe (GPU)
+- [x] **FU10b** reader with the recipe: not met (48 → 47 %); recipe-error questions at chance (reader says yes)
 - [ ] **E41** hand-crop verb head (crack / take / peel are the weak verbs)
 - [x] **E43a** streaming observer (4-turn episodes): not adopted — verb named 70 vs 75 %, lift +24 vs +26,
       median call 4.8 s (> 4 s). Cost cause: mlx-vlm re-prefills every frame when the new turn has an image
