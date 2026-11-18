@@ -5,7 +5,7 @@ p(class | frame) for the 7 dev K1 classes + `other`, leave one video out. With c
 the head's posterior is proportional to the likelihood under a uniform prior, i.e. already the
 hybrid-HMM scaled likelihood p(x | c) / p(x); emissions are that to the power β. Tracker = FU3's
 DAG at 1 s steps; detectors and synthetic edits as FU4 / FU6, re-timed in seconds.
-Usage: uv run python scripts/fusion/fu9_soft.py [encoder] [head]   (head: lovo | oracle | joint)
+Usage: uv run python scripts/fusion/fu9_soft.py [encoder] [head]   (head: lovo | oracle | joint | e39 | post:<dir> | ens:<dir>)
 joint (FU9c): the lovo head times K2's own evidence — at each VLM call's second, FU3's leave-one-out
 emission P(K2 label | step) for arm B (the Mac matcher); both channels in one tracker.
 Writes results/fusion/fu9_soft_{encoder}.md.
@@ -103,6 +103,11 @@ def heads():
         p = clf.predict_proba(sc.transform(X))
         P[v] = np.stack([p[:, list(clf.classes_).index(l)] if l in clf.classes_ else np.full(len(X), 1e-3)
                          for l in LABELS], 1)
+        if HEAD.startswith("ens:"):  # E44d: normalised geometric mean with saved posteriors (retrieval arm)
+            z = np.load(f"{HEAD[4:]}/{v}.npz")
+            assert list(z["classes"]) == LABELS
+            G = np.sqrt(np.clip(P[v], 1e-6, 1) * np.clip(z["P"], 1e-6, 1))
+            P[v] = G / G.sum(1, keepdims=True)
         if HEAD == "joint":  # FU9c: K2's label as a second channel, carried as extra columns
             f3.ARM = "B"
             E, _ = f3.fit([r for r in f3.rows if r["v"] != v])
@@ -345,7 +350,8 @@ def main():
         L.append("")
     L += [f"Cost: head training (all folds) {t_head:.0f} s; detector per second of video "
           f"median {np.median(t_track) * 1000:.1f} ms (Mac CPU, includes the 32 s lag)."]
-    out = Path("results/fusion") / f"fu9_soft_{ENC}{'' if HEAD == 'lovo' else '_' + Path(HEAD).stem}.md"
+    tag = ('_ens_' if HEAD.startswith('ens:') else '_') + Path(HEAD).stem
+    out = Path("results/fusion") / f"fu9_soft_{ENC}{'' if HEAD == 'lovo' else tag}.md"
     out.write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

@@ -37,6 +37,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
       fewest false steps so far); prototypes + `other` collapse again
 - [x] **E44c (2)** Qwen3-VL-Embedding-2B: retrieval with frame + `other` prototypes **meets its rule** (47.8 % right,
       2.5 % false; words 43 / 18 %); zero-shot text 44 % of 7, not trackable; trained head 57.5 % (not met by 1 call)
+- [x] **E44d** retrieval × trained head (geometric mean): 56.9 % right, 7.2 % false — not met (≤ 5 %); best detection yet
+      (recall ≤ 60 s 36 %, precision 66 %), still under FU4's rule
 - [ ] **Author:** blind check `results/fusion/e44c_review.html` (E44c (2) retrieval tracker vs words)
 - [x] **E42** hidden-state probe on the 4B: AUROC 0.74 for false actions, but the note's text alone gives 0.75 and
       within one verb there is no signal — word priors, not "knowing"; not adopted. By-product: "Action: none" always judged wrong

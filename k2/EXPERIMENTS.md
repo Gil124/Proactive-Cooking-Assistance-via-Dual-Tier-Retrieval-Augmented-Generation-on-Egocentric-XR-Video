@@ -1881,6 +1881,23 @@ and the word tracker disagree; the dataset's annotation as third option; built b
 `scripts/fusion/fu9_review.py qwen3vl_emb2b post:data/e44_post/qwen3vl_emb2b_b2 e44c_review`). Not adopted
 before that check.
 
+## E44d — Retrieval and trained head together (pre-registered 2026-11-18, before running; CPU)
+
+**Why.** On Qwen3-VL-Embedding-2B the two E44c arms sit at opposite corners: the trained head names
+more steps (57.5 % right, 8.8 % false), the retrieval index (b′) makes fewest false steps (47.8 %, 2.5 %).
+FU6b: alerts need a sensor that is both right more often and rarely false. **Design.** Per second,
+the normalised geometric mean of the two posteriors (equal weights, fixed; `fu9_soft.py qwen3vl_emb2b
+ens:data/e44_post/qwen3vl_emb2b_b2`), same tracker and measures. **Rule (fixed before).** Useful if
+DAG lag 32 s (β = 1) right ≥ 55 % with non-K1 given a step ≤ 5 % (a corner neither arm reaches); FU4's
+detection rule reported as always.
+
+**Result (2026-11-18, `results/fusion/fu9_soft_qwen3vl_emb2b_ens_qwen3vl_emb2b_b2.md`). Not met.** DAG lag 32 s:
+56.9 % right (276 / 485), **7.2 %** false (97 / 1341) — between the two arms, not in the corner (≤ 5 %).
+Detection: the closest any sensor has come to FU4's rule — DAG online, once per step: recall ≤ 60 s **36 %**,
+precision 66 %, 0.17 false alerts / 10 min (rule ≥ 50 %, ≥ 70 %, ≤ 1); previous best 33 % (FU9 DINOv2, precision 29 %).
+(First run overwrote the (b′) results file, both named after the posterior folder; restored from git,
+`fu9_soft.py` now names ensemble outputs `_ens_`.)
+
 ## E41 — Hand-region features for the step head (pre-registered 2026-11-18, before running)
 
 **Why.** E37 / E39: the weak step classes are hand actions (crack 0 % in E39, take, peel); a whole

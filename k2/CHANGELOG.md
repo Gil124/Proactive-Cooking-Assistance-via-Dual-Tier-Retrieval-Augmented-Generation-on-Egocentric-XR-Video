@@ -35,6 +35,7 @@ decisions.
 - **E44c (2)** `scripts/e44c_qwen3vl_embed.py`, `queue_week5.sh` (Qwen3-VL-Embedding-2B via sentence-transformers, MPS):
   frame + `other` prototypes meet the retrieval rule (47.8 % right, 2.5 % false steps); trained head 57.5 % (not met).
   `fu9_soft.py` prints exact counts; `fu9_review.py [enc head stem]` builds the blind page `results/fusion/e44c_review.html`.
+- **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
 - **E43a result**: streaming observer not adopted (verb named 70 vs 75 %, lift +24 vs +26, 4.8 s per call).
