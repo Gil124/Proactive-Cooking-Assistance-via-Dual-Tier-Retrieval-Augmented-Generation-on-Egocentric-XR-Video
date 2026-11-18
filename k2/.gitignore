@@ -24,3 +24,6 @@ results/runs/**/*.jpg
 
 # Third-party repos (read, not executed; re-clone from their sources)
 data/vendor/
+
+# Per-second head posteriors (re-producible from data/emb1 by scripts/e39_cross_recipe_head.py)
+data/e39_family_post/

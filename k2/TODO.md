@@ -10,6 +10,31 @@ Status legend: `[ ]` open · `[~]` partially done · `[x]` done and verified
 
 ---
 
+## Week plan (2026-11-17 →, author: "free liberty to test all your theories"; K2 reopened)
+
+Mac only (M4, 16 GB), designed as if no stronger hardware existed (author, 2026-11-17). No API.
+One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the run.
+
+- [x] **FU9** soft evidence: tracking rule met with DINOv2 (56 vs 43 % right, 8 % false steps), not EUPE (50 %);
+      detection not (16–34 % recall at 0.04–0.8 / 10 min). **FU9c** joint with K2 words: +0–2 (words add little).
+      Blind author page `results/fusion/fu9_review.html` (41 clips)
+- [ ] **E39** verb head trained on the other CaptainCook4D recipes (no egg recipe, no dev person) → tested
+      on dev; if it holds, **E39c** observer hints from it (E37c without the recipe prior) and **FU9b**
+      (FU9 with the cross-recipe head). Download: `scripts/fetch_other_recipes.py` (351 recordings, ~42 GB)
+- [x] **E40** doneness as whole-frame drift: not met (drift flat inside the cook step; jumps at plating)
+- [ ] **E40b** pan-region drift (open-vocabulary pan crop), judged by a within-cook trend
+- [x] **FU10a** K1-lite (dataset step list + ingredients / utensils + task graph): rules not met (16 vs 10 %);
+      the lists halve false steps (41 → 23 %); only 17 / 76 real order errors break the task graph
+- [ ] **FU10b** reader with the recipe (GPU) · **FU10c** cross-recipe verb head as step sensor for all steps
+- [ ] **E41** hand-crop verb head (crack / take / peel are the weak verbs)
+- [ ] **E42** hidden-state probe on the 4B: does the observer "know" when a note is false? (token confidence failed)
+- [ ] **E43** streaming on the Mac: the 4B with a rolling multi-frame KV cache (sees the last few frames
+      without recomputing them), or a ≤ 4B streaming video LLM with MLX weights; must fit 16 GB and the 4 s
+      cycle. Literature done (T158–T162). Found 2026-11-17: Qwen3.5 is a hybrid — 3 of 4 layers Gated
+      DeltaNet (fixed-size recurrent state, `ArraysCache`), every 4th full attention (`KVCache`), see
+      mlx_vlm/models/qwen3_5/language.py. So a continuous context costs constant memory in the linear
+      layers; only the full-attention KV needs a StreamingVLM-style sink + recent-window trim [T158]
+
 ## Weekend plan (2026-11-14 → 11-17, author away; `Notes/21`, `AUTHOR_REVIEW.md` §8)
 
 No API. One GPU job at a time. When nothing promising is left: commit, then Fusion research.

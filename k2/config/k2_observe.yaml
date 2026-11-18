@@ -199,6 +199,75 @@ variants:
     vlm_fields: [food, action, thing]
     vlm_max_tokens: 80
 
+  # E43a (2026-11-18): food_any in a short continuous context. Each call is one turn of a chat that
+  # keeps the previous turns (their frames, prompts and answers) for `turns` calls, then starts a new
+  # episode; mlx-vlm's prefix cache prefills only the new frame (Qwen3.5: recurrent + attention cache).
+  food_any_stream4:
+    stream: {turns: 4, lead: "This frame is about {dt} s after the previous one. "}
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, name the food the hands are working with, or else the food in
+      the pan or bowl, and how it looks (colour, texture, how cut or cooked). Write none visible
+      only if no food can be seen at all.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other.
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
+  # E39c (2026-11-18): food_any + the top-3 verbs of a head trained WITHOUT the egg recipes (E39);
+  # E37c's mechanism without its recipe prior.
+  food_any_hint39:
+    verb_hints:
+      file: data/e39_verb_hints.json
+      words: {cut: cutting, add: adding, heat: cooking, mix: stirring, crack: cracking,
+              peel: peeling, take: taking, stop: stopping, none: something else}
+    anchor: {decay: 0.75, full: 4, names: 8, retire_s: 180, menu_state: false, revive: true,
+             storage_strict: true}
+    vlm_prompt: >-
+      You are looking through the eyes of a person cooking. Things seen earlier in this
+      session:
+
+      {menu}
+
+      Look at the image now and answer in exactly three lines, in this order:
+
+      Food: in at most 12 words, name the food the hands are working with, or else the food in
+      the pan or bowl, and how it looks (colour, texture, how cut or cooked). Write none visible
+      only if no food can be seen at all.
+
+      Action: what the hands are doing right now: one verb from this list, then the object, in
+      at most 8 words: cutting, peeling, cracking, stirring, whisking, pouring, adding, taking,
+      putting, opening, washing, holding, other. A motion model suggests: {verbs}. Prefer one of
+      these if it fits what you see.
+
+      Thing: the main food or container the hands are working with. Write its name, a colon,
+      how it looks or where it is (at most 6 words), then = and its number in the list above if
+      it is the same physical thing, or = new if it is not in the list. For example:
+
+      Thing: glass jar: half full of oil, on the counter = new
+
+      If the hands are not working with any food or container, write: Thing: none
+    vlm_fields: [food, action, thing]
+    vlm_max_tokens: 80
+
   # E34 (2026-11-16): food_any without anchoring (no menu of known things, no Thing line), to see
   # whether anchoring makes the Food / Action notes more true. Same wording otherwise.
   food_noanchor:

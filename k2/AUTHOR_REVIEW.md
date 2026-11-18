@@ -212,7 +212,30 @@ revived (not storage), storage things link only with a shared colour / material 
 - **Kept from the plan:** better notes (prompt fixes, second-look confirmation, a local judge
   checked against the 56 labels) and identity questions from the audit.
 
+## 9. Direction for the week (2026-11-17, author's words summarised)
+
+- **Free rein.** "Free liberty to test all your theories and make breakthroughs of stuff that has never
+  been tested"; paper / web research allowed; work through the week. K2 is reopened (E39+, FU9+).
+- **Mac only.** All experiments on the Mac, designed as if there were no stronger hardware; a streaming
+  variant still has to be tried on the Mac ("can't you still do it on mac?").
+- **K1-lite.** K1 is not prepared for the dataset's recipes (more steps, more utensils): test whether a
+  simpler K1 — the recipe's step list and its ingredients / utensils — already improves on K2 alone (FU10).
+- **Objectivity.** "Is the evaluation completely objective?" Answer (2026-11-17): code-scored measures
+  against CaptainCook4D's annotations are objective but rest on that annotation and on dev-only
+  pre-registered parameters; the local judge and reader are model-scored (validated, screen only);
+  the hypotheses and tests are mine. So the claimed improvements get a **blind video check by the
+  author** (pages below).
+
+### Pending author checks (blind; sources hidden; ≤ 3 options)
+
+| Page | Claim it checks | Labels file to send |
+|---|---|---|
+| `results/fusion/fu9_review.html` (41 clips) | FU9: the soft-evidence tracker names the current step better than the word tracker (also checks the dataset's own annotation) | `fu9_review.json` |
+
+Open at `http://127.0.0.1:8765/results/fusion/<page>` while `scripts/serve_review.py` runs.
+
 ## Change log
+- 2026-11-17: week direction (§9); FU9 blind page.
 - 2026-11-14: weekend direction (§8): local scorer, known item set, precision / F1, online re-ID.
 - 2026-11-13: blind page old vs new memory rule (new wins 15 / 18, 3 false clips); anchoring audit (88 % same).
 

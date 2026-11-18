@@ -1,0 +1,707 @@
+[
+ {
+  "id": "16_3@1371.8",
+  "video": "16_3",
+  "t0": 1365.77,
+  "t1": 1377.77,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_3@2108.3",
+  "video": "16_3",
+  "t0": 2102.273,
+  "t1": 2114.273,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_3@2361.0",
+  "video": "16_3",
+  "t0": 2355.025,
+  "t1": 2367.025,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "putting the food on a plate / serving"
+   }
+  ]
+ },
+ {
+  "id": "16_40@689.0",
+  "video": "16_40",
+  "t0": 683.022,
+  "t1": 695.022,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "pouring the eggs into the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40@805.5",
+  "video": "16_40",
+  "t0": 799.505,
+  "t1": 811.505,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "whisking / beating the eggs"
+   }
+  ]
+ },
+ {
+  "id": "16_40@1669.0",
+  "video": "16_40",
+  "t0": 1663.001,
+  "t1": 1675.001,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "putting the food on a plate / serving"
+   }
+  ]
+ },
+ {
+  "id": "22_2@325.0",
+  "video": "22_2",
+  "t0": 319.025,
+  "t1": 331.025,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_2@358.0",
+  "video": "22_2",
+  "t0": 352.024,
+  "t1": 364.024,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_2@519.0",
+  "video": "22_2",
+  "t0": 513.019,
+  "t1": 525.019,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_31@225.3",
+  "video": "22_31",
+  "t0": 219.258,
+  "t1": 231.258,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "cracking eggs"
+   }
+  ]
+ },
+ {
+  "id": "22_31@256.0",
+  "video": "22_31",
+  "t0": 250.022,
+  "t1": 262.022,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_31@328.8",
+  "video": "22_31",
+  "t0": 322.762,
+  "t1": 334.762,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_37@79.0",
+  "video": "22_37",
+  "t0": 73.012,
+  "t1": 85.012,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_37@360.8",
+  "video": "22_37",
+  "t0": 354.76,
+  "t1": 366.76,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "whisking / beating the eggs"
+   }
+  ]
+ },
+ {
+  "id": "22_37@429.0",
+  "video": "22_37",
+  "t0": 423.029,
+  "t1": 435.029,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_137@17.5",
+  "video": "22_137",
+  "t0": 11.518,
+  "t1": 23.518,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_137@247.0",
+  "video": "22_137",
+  "t0": 241.013,
+  "t1": 253.013,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_137@679.8",
+  "video": "22_137",
+  "t0": 673.779,
+  "t1": 685.779,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cracking eggs"
+   }
+  ]
+ },
+ {
+  "id": "16_17@26.3",
+  "video": "16_17",
+  "t0": 20.26,
+  "t1": 32.260000000000005,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "cracking eggs"
+   }
+  ]
+ },
+ {
+  "id": "16_17@1102.8",
+  "video": "16_17",
+  "t0": 1096.768,
+  "t1": 1108.768,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_17@1141.3",
+  "video": "16_17",
+  "t0": 1135.273,
+  "t1": 1147.273,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_10@246.8",
+  "video": "16_10",
+  "t0": 240.78,
+  "t1": 252.78,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_10@629.3",
+  "video": "16_10",
+  "t0": 623.262,
+  "t1": 635.262,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_10@914.0",
+  "video": "16_10",
+  "t0": 908.013,
+  "t1": 920.013,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "putting the food on a plate / serving"
+   }
+  ]
+ },
+ {
+  "id": "16_44@741.0",
+  "video": "16_44",
+  "t0": 735.007,
+  "t1": 747.007,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "whisking / beating the eggs"
+   }
+  ]
+ },
+ {
+  "id": "16_44@901.3",
+  "video": "16_44",
+  "t0": 895.267,
+  "t1": 907.267,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_13@279.0",
+  "video": "22_13",
+  "t0": 273.012,
+  "t1": 285.012,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_13@318.8",
+  "video": "22_13",
+  "t0": 312.752,
+  "t1": 324.752,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_13@803.0",
+  "video": "22_13",
+  "t0": 797.002,
+  "t1": 809.002,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "putting the food on a plate / serving"
+   }
+  ]
+ },
+ {
+  "id": "22_21@300.0",
+  "video": "22_21",
+  "t0": 294.033,
+  "t1": 306.033,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "whisking / beating the eggs"
+   }
+  ]
+ },
+ {
+  "id": "22_21@335.8",
+  "video": "22_21",
+  "t0": 329.769,
+  "t1": 341.769,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_21@435.3",
+  "video": "22_21",
+  "t0": 429.268,
+  "t1": 441.268,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_26@223.0",
+  "video": "22_26",
+  "t0": 217.023,
+  "t1": 229.023,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "cracking eggs"
+   }
+  ]
+ },
+ {
+  "id": "22_26@319.5",
+  "video": "22_26",
+  "t0": 313.519,
+  "t1": 325.519,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_26@429.0",
+  "video": "22_26",
+  "t0": 423.029,
+  "t1": 435.029,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "pouring the eggs into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_30@33.0",
+  "video": "22_30",
+  "t0": 27.033,
+  "t1": 39.033,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_30@308.0",
+  "video": "22_30",
+  "t0": 302.008,
+  "t1": 314.008,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_30@344.8",
+  "video": "22_30",
+  "t0": 338.778,
+  "t1": 350.778,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_41@10.8",
+  "video": "22_41",
+  "t0": 4.776999999999999,
+  "t1": 16.777,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9)",
+    "text": "putting the food on a plate / serving"
+   },
+   {
+    "src": "word tracker (FU3b) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_41@436.8",
+  "video": "22_41",
+  "t0": 430.77,
+  "t1": 442.77,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_41@490.8",
+  "video": "22_41",
+  "t0": 484.757,
+  "t1": 496.757,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "soft tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "word tracker (FU3b)",
+    "text": "putting the food on a plate / serving"
+   }
+  ]
+ }
+]

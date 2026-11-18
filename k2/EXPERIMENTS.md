@@ -1739,6 +1739,225 @@ look-alikes by name (same head noun, no colour stated) and gets 3 / 11 "differen
 6 / 11. Identity cannot move entirely into code with the current matcher; it needs appearance
 (E35). K2 v3 stays. Judge: `results/e20_note_truth_dev34b_*Lqwen*.md`; identity:
 `results/e30b_identity_code.md`; recall: `data/runs/e34b_recall.log`.
+## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
+
+**Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.
+Streaming video LLMs keep a running cache instead (StreamingVLM [T158], ReKV [T159], StreamBridge
+[T160]), but all are 7B on CUDA. Two facts make a Mac version possible: mlx-vlm 0.7.10 reuses the
+prompt cache across chat turns with images (`apc.py`, `chat.py`), and **Qwen3.5 is a hybrid** — 3 of
+4 layers are Gated DeltaNet with a fixed-size recurrent state, every 4th is full attention
+(`mlx_vlm/models/qwen3_5/language.py`): a continuous context costs constant memory in most layers.
+Author: "can't you still do it on mac?" (2026-11-17). Never tested on a hybrid model as far as T158–T162 show.
+
+**E43a design.** Variant `food_any_stream4` = K2 v3's prompt, each call one turn of a chat that keeps
+the last turns' frames, prompts and answers; a new episode every 4 calls (≈ 16 s at the 4 s cap);
+later turns start "This frame is about N s after the previous one." Same gate, cap, memory
+(claims + `anchor_names2`) and frames as K2 v3 (`dev38_clean`); run `dev43a`.
+**Measures:** recall lift and verb named (E31), local-judge action wrong / food correct (E20 judge),
+local-reader understanding (E29 screen), share of notes starting with "holding", identity (E30b), and
+Mac seconds per call (median, p90).
+**Rules (fixed before).** Adopted if recall lift ≥ K2 v3 + 3 **or** verb named ≥ + 5, with action wrong
+≤ K2 v3 + 2, food correct ≥ K2 v3 − 3, understanding ≥ K2 v3 − 3, and median call ≤ 4 s (the cycle) on
+the Mac. Smoke first (one video, 20 calls): answers in the three-line format, cost measured.
+If E43a helps, E43b tries longer episodes with a sink + recent-window trim of the attention layers [T158].
+
+## FU10 — Fusion with a K1-lite of the dataset's own recipe (pre-registered 2026-11-17)
+
+**Why (author, 2026-11-17).** "Our graph is not prepared for the recipes in that dataset; they use a lot
+more stuff and utensils. See if a simpler K1 — the list of steps and the ingredients and utensils of those
+recipes — already helps, compared with only K2." Until now Fusion read K2 through K1 projected onto 7
+egg classes: 57 % of dev steps (onion, tomato, chilli, garlic, milk, cilantro, pepper …) became `other`,
+and FU5a found only 1 / 26 dev order errors visible to K1's rules. CaptainCook4D ships, per recipe, the
+step list and a task graph (precedence edges) — a K1-lite that covers every step.
+
+**K1-lite levels** (per dev recipe: Scrambled Eggs 23 steps, Herb Omelet 15; START / END dropped):
+- **L1 steps:** the step texts only.
+- **L2 + ingredients / utensils:** per step, its verb (text before "-", mapped to `e31_recall` families)
+  and the kitchen nouns in its text (FU8's lexicon + the recipe's nouns, by rule); the recipe's
+  ingredient / utensil list = their union.
+- **L3 + order:** the task graph's edges as REQUIRES.
+
+**FU10a — tracking and real errors (CPU; K2 v3 notes, `dev38_clean`, 14 dev videos).**
+- *L1:* each call's note ("action; food") → MiniLM cosine to every step text; label = argmax, `bg` if
+  below τ (τ leave one video out, as FU2 arm A).
+- *L2:* score = [note verb family = step verb family] + max cosine(note food, step nouns) +
+  [thing / food names one of the step's utensils]; a call naming nothing on the recipe's list counts as
+  `bg` evidence; label = argmax, `bg` below τ (leave one out).
+- *L3:* L2's scores as emissions exp(score / T) (T leave one out from {0.1, 0.2, 0.5}), a beam tracker
+  (300 hypotheses of (done set, current step)) where a step may start once its task-graph parents are
+  done, else at cost δ = 0.02 (as FU3); stay from leave-one-out mean durations; online.
+- *Measures:* share of recipe-step calls (non-error steps) given the right step; non-step calls given a
+  step; plurality per step. *Real errors* (`errors.csv`, dev): order errors (event = the erroneous step's
+  start) and missing steps (hit = an alert naming the missing step), with an online detector "a step starts
+  while a task-graph parent is not done" (3 of 4 calls, once per step): recall within [−10, +60] s, false
+  alerts / 10 min on error-free stretches, precision.
+- *Rules (fixed before):* K1-lite *helps tracking* if L3 (or L2) gets ≥ 10 points more recipe-step calls
+  right than L1 with non-step calls given a step ≤ L1's + 5; on real errors, FU4's rule (recall ≥ 0.5
+  within 60 s, ≤ 1 false alert / 10 min, precision ≥ 0.7). The K1 subset (7 classes) is reported beside
+  FU3b so both graphs are compared on the same calls.
+
+**FU10a result (2026-11-18): rules not met; the recipe's lists filter, but K2's notes are too thin to name its steps.**
+`scripts/fusion/fu10a_k1lite.py` → `results/fusion/fu10a_k1lite.md`, `fu10a_est.jsonl` (1,372 recipe-step
+calls, 454 between steps; 933 calls on error-annotated steps excluded):
+
+| K1-lite level | recipe-step calls right (23 / 15 steps; chance ≈ 4–7 %) | non-step calls given a step | steps right (plurality) | on K1's 7 classes |
+|---|---|---|---|---|
+| L1 steps | 10 % | 41 % | 10 % | 12 % |
+| L2 + ingredients / utensils | 12 % | **23 %** | 12 % | 18 % |
+| L3 + order (beam, online) | 16 % | 33 % | 12 % | 16 % |
+| *K1 graph (FU2 B / FU3 DAG online)* | – | – | – | *23 % / 25 %* |
+
+- **Tracking rule not met** (L3 − L1 = +6 < 10). The ingredient / utensil list does what the author
+  expected of it as a *filter*: false steps outside the recipe's steps halve (41 → 23 %). Naming the
+  right one of 15–23 steps from a 4-s note stays rare.
+- **On K1's own classes the hand-built K1 beats the parsed K1-lite** (25 vs 16–18 %): K1's curated
+  phrases and the FU1 verb / food table carry knowledge the step texts do not. K1-lite's gain is
+  coverage (all steps), not precision.
+- **Real errors:** 11 / 76 order errors alerted within 60 s (14 %), 2 / 18 missing steps; 1.39 false-or-
+  unconfirmed alerts / 10 min, precision 48 % → FU4's rule not met.
+- **Data finding that matters for FU5:** only **17 / 76** dev order errors break the dataset's own task
+  graph in the gold sequence. CaptainCook4D's "order error" mostly means "not in the recipe's written
+  order", which the task graph (precedence only) allows. A detector that should catch them needs the
+  written sequence as reference, not REQUIRES edges (`Notes/22` §5 q1, q4).
+- Next (FU10c, after E39): the cross-recipe verb head as the step sensor for all recipe steps (verb
+  family per second) with K2's food / thing for the object and K1-lite for the step's (verb, nouns).
+
+**FU10b — understanding with the recipe (GPU, local reader as E29).** The fixed reader answers the
+618 dev questions from (i) K2's log alone (K2 v3: 46 %), (ii) log + the recipe's step list, (iii) log +
+step list + ingredients / utensils. Added question type **recipe errors** (order errors and missing
+steps from `errors.csv`, with decoys from other videos, as the `error` type) — unanswerable without a recipe.
+*Rule:* the recipe *helps understanding* if (ii) or (iii) ≥ (i) + 5 overall with presence false-yes not
+worse by more than 5 points (a recipe invites "yes" to steps that did not happen) — read with E29's
+screen (≥ 8 points real).
+
+## E40 — Doneness as drift since the pour (pre-registered 2026-11-17)
+
+**Why.** `Notes/23` §4: the safety path (`D_t = 2`) has no input. Small VLMs cannot say "setting"
+(E04), SigLIP calls 88 % of cook frames `scorched`, and CaptainCook4D has no doneness labels. Untested
+idea: judge each cook against *its own start* — raw egg turning set is a one-way change in colour and
+texture, so the light model's embedding should drift away from the first seconds after the pour and
+level off as the eggs set. No labels beyond step times; works in any kitchen.
+
+**Design.** Dev videos with an `eggs_into_pan` and a `cook` step. Reference = mean EUPE ViT-B/16
+embedding of the first 5 s after `eggs_into_pan` starts; drift d(t) = 1 − cos(e_t, reference),
+median-filtered over 9 s, for t from the pour to the pour + 600 s. Whole frame (the 1 fps features K2
+already has); a pan-region crop only if the whole frame shows a signal. **Offline existence test:**
+"done" = first time d reaches 90 % of its maximum over the window. Target = gold end of `cook` (the
+cook's own judgement of done, a proxy). Baseline = pour start + mean `cook` duration (leave one video out).
+**Rule (fixed before).** The drift deserves an online version (plateau detector) if its median absolute
+error to the cook end is ≤ 0.75 × the baseline's and Spearman ρ(estimate, cook end − pour) ≥ 0.5.
+Caveats: the cook end is a person's choice, not a measured doneness; hands and spatula move the frame.
+
+**Result (2026-11-17): rule not met; whole-frame features do not see the eggs set.**
+`scripts/e40_doneness_drift.py` → `results/e40_doneness_drift_{enc}.md` (13 dev videos):
+
+| Encoder | median abs error | Spearman ρ | rule |
+|---|---|---|---|
+| EUPE ViT-B/16 (primary) | 63 s | 0.07 | not met |
+| DINOv2-L | 29 s | 0.23 | not met |
+| SigLIP 2 so400m | 32 s | 0.46 | not met |
+| baseline: pour + mean cook duration | 52 s | – | |
+
+- Inside the cook step the drift is **flat** (SigLIP: 0.04–0.09 from 30 s after the pour to 10 s before
+  the cook end in 11 of 13 videos) and jumps only **after** the cook ends (plating, a new scene). The
+  smaller DINOv2 / SigLIP errors come from that jump: the estimate finds the next step, not doneness.
+- So the whole frame is dominated by hands, utensils and the view; whatever the egg does is below
+  that variation. A pan-region version (crop from an open-vocabulary detector, drift on the crop only)
+  is the remaining form of the idea, as **E40b**, judged by a within-cook trend, not by the cook end.
+
+## E39 — A verb head that has never seen the egg recipes (pre-registered 2026-11-17)
+
+**Why.** E37c (the light model's verb head proposes 3 verbs, the 4B picks) gave the largest weekend
+gain, understanding 43 → 52 % (local reader) and the only rise on "now", but was not adopted: the
+head was trained on the same two recipes it was tested on, so part of the gain could be recipe prior.
+CaptainCook4D has 22 other recipes (351 recordings), so the fair test is inside the one dataset.
+
+**Design.** EUPE ViT-B/16 1 fps features of the 351 other recordings (`scripts/fetch_other_recipes.py`,
+`scripts/e39_embed.py`). Label per second = verb family (`e31_recall.verb_family` of the step's verb)
+of the active step, `none` outside steps, `other` for verbs outside the families. Logistic regression as
+E37b. **Primary training set: other recipes, persons not in dev (3, 4, 6)** — no egg benchmark recipe, no
+dev person or kitchen; secondary: all other recipes (person overlap reported). Some other recipes use
+eggs (e.g. Microwave Egg Sandwich): generic verb knowledge, allowed, counted in the result.
+Test: the 14 dev videos, in-step seconds (as E37b).
+**Rules (fixed before).** (1) The head *holds* off-recipe if top-1 family ≥ 40 % (always-"heat" 32 %,
+in-recipe head 49 %) and top-3 ≥ 80 % (three commonest 77 %). (2) If it holds, **E39c**: K2 v3's
+observer with the cross-recipe head's top-3 as hints (E37c's mechanism); adopted if local-reader
+understanding ≥ K2 v3 + 5 points (screen line E29: ≥ 8 reads as real), local-judge action wrong ≤ K2
+v3 + 2, and off-recipe action wrong ≤ 27 % (E37a 22 % + 5; E37c's in-recipe head had 38 %).
+(3) **FU9b**: FU9 with this head, K1 class emission = its verb family's scaled likelihood
+(crack → crack; mix_eggs → mix; season, eggs_into_pan → add; heat_fat, cook → heat; plate → take /
+other), same rules as FU9.
+
+## FU9 — Fusion: soft per-second evidence from the light model instead of words (pre-registered 2026-11-17)
+
+**Why.** FU4 / FU6: order alerts need K2 to name the current step on ≥ 75 % of calls during it; K2 v3
+does 36 %. The bottleneck may be the *channel*, not the seeing: every 4 s the evidence is squeezed into
+one sentence, then one label (FU2), and whatever the sentence leaves out is lost. E37b showed a linear
+head on the light model's 1 fps features names the verb family 49–56 % (top-3 81–85 %) against the 4B's
+30 %. Hybrid HMM decoding of frame-level classifier posteriors (scaled likelihood p(c | x) / p(c),
+Bourlard & Morgan; the standard in action segmentation, e.g. [T88] and FU3's [T157]) gives the
+tracker a soft reading every second instead of a hard label every 4 s. Never tested here.
+
+**Design.** Head: logistic regression (as E37b, C = 0.05, balanced) on EUPE ViT-B/16 1 fps features
+(K2's light model; DINOv2-L as a reference row), one frame, classes = the 7 dev K1 classes + `other`
+(non-K1 steps and time outside steps), leave one video out over the 14 dev videos. Tracker: FU3's
+REQUIRES DAG (576 states, δ = 0.02) at 1 s steps; stay probabilities from leave-one-out mean
+durations in seconds; P_START per second = 1 − 0.95^(1/4) (FU3's 0.05 per 4 s); emissions
+(p(c | x) / p(c))^β, **β = 0.25 primary** (about one independent reading per 4 s: neighbouring seconds
+are correlated), β = 1 reported. Detectors as FU4 / FU6: argmax per second with 12-of-16 s, DAG
+online and DAG lag 32 s (alert mass ≥ 0.5), each also once per violated step; cooldown 60 s.
+Synthetic edits: FU4's deletions and swaps applied to the per-second stream (13 K1-clean videos).
+**Check first:** one-hot gold posteriors must reproduce FU4's oracle (≈ 99 % / 0.06).
+
+**Caveat fixed in advance.** Same two recipes in train and test: the head learns recipe scenes, so
+FU9 is an optimistic bound for a recipe-specific head. **FU9b** repeats it with E39's cross-recipe head
+(verb families mapped to K1 classes), the deployable version.
+
+**Rules (fixed before running).**
+- *Detection:* FU4's rule — some detector reaches recall ≥ 0.5 within 60 s at ≤ 1 false alert / 10 min
+  on unedited streams and precision ≥ 0.7 on edited ones → order alerts viable with soft evidence.
+- *Tracking:* scored at FU2's call times with FU3's code (nearest earlier second); adopted for Fusion's
+  step belief if DAG lag 32 s gets ≥ 53 % of K1-step calls right (FU3b best 43 % + 10) with non-K1
+  calls given a K1 step ≤ 23 % (FU3b 18 % + 5).
+- *Cost:* head + tracker < 0.1 s per second on the Mac CPU (the encoder already runs).
+
+**Result (2026-11-17): tracking rule met with DINOv2-L (not with EUPE, the primary); detection rule not met.**
+`scripts/fusion/fu9_soft.py` → `results/fusion/fu9_soft_{eupe_vitb16,dinov2_l14,…_oracle}.md`.
+Check passed: one-hot gold posteriors give DAG once-per-step recall 91–93 % at 0.04 false alerts / 10 min
+(FU4's oracle 99 % / 0.06 on call streams).
+
+| Head | per-second right (K1 steps) | DAG lag 32 s: K1-step calls right | non-K1 given a step | best detector: recall ≤ 60 s / FA per 10 min / precision |
+|---|---|---|---|---|
+| K2 words (FU3b, arm D) | – | 43 % | 18 % | 42 % / 0.84 / 33 % (FU4, arm B 3-of-4) |
+| EUPE ViT-B/16 (primary) | 48 % | 49 % (β 0.25), 50 % (β 1) | 13–16 % | 16 % / 0.09 / 69 % |
+| DINOv2-L (reference) | 51 % | **56 %** (both β) | **8–11 %** | 34 % / 0.79 / 45 % |
+
+- **Tracking:** the soft readings beat K2's words for *where in the recipe* (DINOv2 +13 points, under half
+  the false steps); EUPE +6/+7 misses the +10 bar. A head on the light model is a better step sensor than
+  the observer's sentence, as E37b suggested for verbs.
+- **Detection:** fewer false alerts than any word-based detector (0.04–0.4 / 10 min) but recall 15–34 %:
+  a 48–51 % per-second head is still far below FU6b's ~75 % requirement, and a deleted parent's scene is
+  often similar to its neighbours' (crack ≈ mix in a bowl), so the head "sees" it anyway.
+- **Caveat (pre-registered):** same two recipes in train and test — optimistic. FU9b (E39's cross-recipe
+  head) is the deployable test. DINOv2-L is 300M parameters (E15e: slower than EUPE on the Mac; within
+  the 1 fps budget). Cost timing in the table is not valid (cached posteriors); re-measure in FU9b.
+- Next, pre-registered before running: **FU9c** joint emissions (head × K2 labels, both channels), the
+  natural fusion of the two sensors.
+
+**FU9c (pre-registered 2026-11-18).** Emission per second = head^β × (at seconds with a VLM call) FU3's
+leave-one-out P(K2 label | step) for arm B (the Mac matcher), i.e. two conditionally independent
+channels; K2's evidence moves with its frames in the synthetic edits. Same heads (EUPE primary, DINOv2
+reference), trackers, detectors and rules as FU9; additionally the joint version is *better than either
+channel* if its DAG lag 32 s tracking beats both FU9 (same head) and FU3b by ≥ 3 points.
+
+**FU9c result (2026-11-18): not better than the head alone; K2's words add almost nothing.**
+`results/fusion/fu9_soft_{eupe_vitb16,dinov2_l14}_joint.md`. DAG lag 32 s, K1-step calls right:
+EUPE 49 / 50 → 51 / 51 % (β 0.25 / 1), DINOv2 56 / 56 → 56 / 55 %; non-K1 given a step unchanged
+(8–15 %). Detection unchanged (best: DINOv2 DAG online once per step 16 % recall at 0.04 / 10 min,
+precision 85 %). With arm B's labels silent on 64 % of calls (FU1) and their emission table nearly
+flat outside a few classes, the head dominates. Reading: for *where in the recipe*, the light model's
+per-second head is the sensor; the VLM's notes are for *what / which thing* (K2's understanding).
+
 ## FU8 — Fusion: wording the suggestion (2026-11-17, done: template stays)
 
 Eighth Fusion experiment (`Notes/22` §3: a small model words the alert from facts only, checked by

@@ -196,8 +196,43 @@ class MlxVisionLanguage(_VLM):
         self.model, self.processor = load(spec["checkpoint"]["hf_id"])
         self.config = self.model.config
         self.conf = os.environ.get("K2_CONF") == "1"  # E32b: log token confidence per line
+        self.stream = observe_config().get("stream")  # E43a: short continuous context
+        self._turns, self._pcs, self._t_prev = [], None, None
+
+    def reset(self) -> None:
+        super().reset()
+        self._turns, self._pcs, self._t_prev = [], None, None
+
+    def _ask_stream(self, frame_rgb: np.ndarray, question: str) -> str:
+        """E43a: one turn of an episode of `turns` calls; earlier frames and answers stay in the chat,
+        so mlx-vlm's prompt cache prefills only the new turn. A new episode starts every `turns` calls."""
+        from mlx_vlm import stream_generate
+        from mlx_vlm.generate import PromptCacheState
+
+        if len(self._turns) >= self.stream["turns"] or self._pcs is None:
+            self._turns, self._pcs = [], PromptCacheState()
+        q = question
+        if self._turns and self._t_prev is not None:
+            q = self.stream["lead"].format(dt=round(self.t_now - self._t_prev)) + question
+        msgs = []
+        for img, qq, a in self._turns:
+            msgs += [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": qq}]},
+                     {"role": "assistant", "content": a}]
+        msgs.append({"role": "user", "content": [{"type": "image"}, {"type": "text", "text": q}]})
+        images = [t[0] for t in self._turns] + [Image.fromarray(frame_rgb)]
+        prompt = self._template(self.processor, self.config, msgs, num_images=len(images))
+        text = ""
+        for r in stream_generate(self.model, self.processor, prompt, image=images,
+                                 max_tokens=self.max_tokens, temperature=0.0,
+                                 prompt_cache_state=self._pcs):
+            text += r.text
+        self._turns.append((images[-1], q, text.strip()))
+        self._t_prev = self.t_now
+        return text
 
     def _ask(self, frame_rgb: np.ndarray, question: str) -> str:
+        if self.stream:
+            return self._ask_stream(frame_rgb, question)
         prompt = self._template(self.processor, self.config, question, num_images=1)
         if self.conf:
             return self._ask_conf(frame_rgb, prompt)

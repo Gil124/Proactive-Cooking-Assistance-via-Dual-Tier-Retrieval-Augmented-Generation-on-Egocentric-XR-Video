@@ -10,6 +10,23 @@ decisions.
 
 ## [Unreleased]
 
+### Week plan started (author: free rein, Mac only; K2 reopened), 2026-11-17 → 18
+
+- `TODO.md` "Week plan"; `AUTHOR_REVIEW.md` §9 (direction, objectivity answer, pending blind checks).
+- **FU9** `scripts/fusion/fu9_soft.py`: per-second light-model head → REQUIRES-DAG tracker at 1 fps
+  (scaled-likelihood emissions); tracking rule met with DINOv2-L (56 vs 43 %), not EUPE; detection not met.
+  **FU9c** (`joint`): K2's labels as a second channel add 0–2 points.
+- **FU10a** `scripts/fusion/fu10a_k1lite.py`: K1-lite from CaptainCook4D's own recipe (step list, ingredients /
+  utensils, task graph); rules not met; the lists halve false steps; 17 / 76 real order errors break the task graph.
+- **E40** `scripts/e40_doneness_drift.py`: whole-frame drift since the pour does not see doneness (not met).
+- **E39** download + embedding of the 351 other recordings (`scripts/fetch_other_recipes.py`, `e39_embed.py`,
+  `queue_week1.sh`); head `scripts/e39_cross_recipe_head.py` (smoke on 34 recordings: 43 % / 83 %, not a result).
+- **E43a** streaming observer: `MlxVisionLanguage._ask_stream` (episode of 4 chat turns with frames, mlx-vlm
+  prompt cache), variant `food_any_stream4`; **E39c** variant `food_any_hint39`; `scripts/queue_week2.sh`.
+- `scripts/claim_review_page.py` (blind clip page, ≤ 3 options, sources hidden); `scripts/fusion/fu9_review.py`.
+- References T158–T181 (`Notes/07`): streaming VLM memory, step tracking / CaptainCook4D alerts, verb heads,
+  state change, hallucination probes, hands. Qwen3.5 found to be a hybrid (Gated DeltaNet + attention).
+
 ### Added — deployment write-up (theory), 2026-11-17
 
 - `Notes/23-deployment.md`: pipeline as measured, compute budget (Mac measured, 5090 estimated), departures

@@ -290,6 +290,33 @@ T155. ODAS (Shou et al., ECCV 2018, arXiv:1802.06822) — *point-level AP at tim
 T156. Särkkä, *Bayesian Filtering and Smoothing* (Cambridge University Press, 2013; 2nd ed. with Svensson, 2023) — *fixed-lag smoothing: the estimate for time t uses observations up to t + L; used in FU3b.* 2026-11-17.
 T157. Rabiner, "A tutorial on hidden Markov models and selected applications in speech recognition" (Proc. IEEE 77(2), 1989) — *forward, forward–backward and Viterbi for HMMs; used in FU3.* 2026-11-17.
 
+Week plan (2026-11-17 →; E39–E43, FU9–FU10). Found by a literature pass on 2026-11-17; "[unverified]" marks details taken from secondary sources only.
+
+T158. StreamingVLM (Xu, Xiao et al., ICLR 2026, arXiv:2510.09608) — *KV cache = attention sinks + short window of recent vision tokens + longer window of recent text, contiguous bounded RoPE; real-time on infinite streams; code public (CUDA, 7B). The cache policy is what E43 ports.* 2026-11-17.
+T159. ReKV (Di et al., ICLR 2025, arXiv:2503.00540) — *training-free: video KV stored off-GPU, only question-relevant chunks retrieved; supports LLaVA-OV 0.5B.* 2026-11-17.
+T160. StreamBridge (Wang et al., NeurIPS 2025, arXiv:2505.05467) — *round-decayed memory compression + a separate light activation model that decides when to speak [code unverified].* 2026-11-17.
+T161. StreamMem (arXiv:2508.15717, 2025) and InfiniPot-V (Kim et al., NeurIPS 2025, arXiv:2506.15745) — *query-agnostic KV compression under a fixed memory cap; StreamMem tested on Qwen2.5-VL-3B; InfiniPot-V drops temporally redundant tokens [code unverified].* 2026-11-17.
+T162. TimeChat-Online (arXiv:2504.17343, 2025) — *dropping tokens unchanged between frames removes 82.8 % of video tokens at 98 % of StreamingBench.* 2026-11-17.
+T163. Bhattacharyya et al., "Can Multi-Modal LLMs Provide Live Step-by-Step Task Guidance?" (NeurIPS 2025, arXiv:2511.21998) — *Qualcomm Interactive Cooking benchmark built on CaptainCook4D (timed instructions, mistake alerts within ±15 s); streaming LiveMamba vs Gemini 2.5 Flash [numbers from a secondary overview: IC-Acc 31.5 vs 23.1 %, mistake F1 0.13 vs 0.02].* 2026-11-17.
+T164. PROVIA (Wen et al., arXiv:2609.20638, 2026) — *posterior over an automaton learned from correct demonstrations + a sequential test turning per-frame mistake probabilities into alarms; 58–70 fps; CaptainCook4D recall at 0.1 false alarms / min 0.154 vs 0.128; warns that first-mistake-cut evaluation is solvable by timing alone; code public.* 2026-11-17.
+T165. STORM-PSR (Schoonbeek et al., CVIU 262, 2025, arXiv:2510.12385) — *single-frame state detection + temporal stream; recognition delay −26 % on IndustReal.* 2026-11-17.
+T166. HiERO (Peirone, Pistilli, Averta, ICCV 2025, arXiv:2505.12911) — *zero-shot procedure learning with a segment graph, +12.5 F1 on EgoProceL.* 2026-11-17.
+T167. Ding, Sener, Yao, "Temporal Action Segmentation: An Analysis of Modern Techniques" (TPAMI 46(2), 2024, arXiv:2210.10352) — *survey incl. HMM / Viterbi decoding of frame classifiers.* 2026-11-17.
+T168. Li & Todorovic, Set-Constrained Viterbi (arXiv:2002.11925, 2020) — *closest precedent found for HMM decoding of frame posteriors under a task's step set; no 2023–26 work found using scaled-likelihood hybrid HMMs on frozen features for egocentric step recognition (FU9's niche).* 2026-11-17.
+T169. X-MIC (Kukleva, Sener et al., CVPR 2024, arXiv:2403.19811) — *frozen CLIP + hand crops + adapter; verb accuracy 50.0 % within EPIC vs 18.1 % on Ego4D: verb heads transfer poorly across datasets; hand crops ≈ +2 points.* 2026-11-17.
+T170. V-JEPA 2 (Assran et al., arXiv:2506.09985, 2025) — *frozen-encoder attentive probes on SSv2: DINOv2 50.7, SigLIP 2 49.9, V-JEPA 2 ViT-g 77.3 — image encoders lose ~25 points on motion verbs.* 2026-11-17.
+T171. EgoHOIBench (Xu et al., ICLR 2025, arXiv:2405.17719) — *egocentric VLMs fail when only the verb of a caption changes; verbs harder than nouns.* 2026-11-17.
+T172. ChangeIt (Souček et al., TPAMI 46(7), 2024, arXiv:2211.13500) — *object states and state-modifying actions learned self-supervised from initial → action → end order.* 2026-11-17.
+T173. Tateno et al. (WACV 2025, arXiv:2405.01090) — *LLM-derived state pseudo-labels from action narrations, +29 % mAP on MOST.* 2026-11-17.
+T174. Donahue & Elhamifar (CVPR 2024) — *label-free activity progress by self-supervised video alignment.* 2026-11-17.
+T175. de Boer et al., "Is There Progress in Activity Progress Prediction?" (ICCVW 2023, arXiv:2308.05533) — *progress models do not beat frame counting: a doneness score needs an elapsed-time baseline (E40 has one).* 2026-11-17.
+T176. OSCAR (Li, Ng, Zhu, Carrington, ASSETS 2025, arXiv:2507.03330) — *object status improves VLM recipe-step prediction; lighting and camera placement hurt.* 2026-11-17.
+T177. HALP (Kogilathota et al., EACL 2026, arXiv:2603.05465) — *hallucination probes on one forward pass, up to 0.93 AUROC; best layer varies by architecture [no ≤ 4B model confirmed].* 2026-11-17.
+T178. Jiang, Kachinthaya, Petryk, Gandelsman (ICLR 2025, arXiv:2410.02762) — *logit lens on image tokens: real objects get higher internal confidence than hallucinated ones; training-free.* 2026-11-17.
+T179. Semantic Entropy Probes (Kossen et al., arXiv:2406.15927, 2024) — *linear probes on hidden states predict semantic entropy from one generation.* 2026-11-17.
+T180. Helping Hands (Zhang, Gupta, Zisserman, ICCV 2023, arXiv:2308.07918) — *hand / object boxes as a training target only; RGB alone at inference.* 2026-11-17.
+T181. HOD / EgoVideo (Pei, Huang et al., ICLR 2025, arXiv:2503.00986) — *hand–object dynamics in narrations + a light motion adapter, +5.7 % on EK-100.* 2026-11-17.
+
 ## Quick lookup by system role
 
 | If implementing… | Start with |
@@ -318,3 +345,6 @@ T157. Rabiner, "A tutorial on hidden Markov models and selected applications in 
 | Fusion mistake detection | [T88] PREGO, [T89] TI-PREGO, [T90]/[T91] task graph learning, [T102] AMNAR, [T103] AEM, [T104] ZeProM, [T106] HoloAssist |
 | When to speak, false alarms | [T116] MMDuet, [T118] PAUC, [T125] Iqbal & Bailey, [T126] Horvitz, [T128]–[T132] alarm reliability |
 | Grounded warning text | [T148] Think-on-Graph, [T149] OKGQA, [T150] GraphEval, [T151] FActScore |
+| Streaming VLM memory on small hardware (E43) | [T158] StreamingVLM, [T159] ReKV, [T160] StreamBridge, [T161] StreamMem / InfiniPot-V, [T162] TimeChat-Online |
+| Step tracking from frame posteriors, CaptainCook4D alerts (FU9, FU10) | [T163] Interactive Cooking, [T164] PROVIA, [T165] STORM-PSR, [T166] HiERO, [T167] TAS survey, [T168] set-constrained Viterbi |
+| Verb heads, hands, doneness, truth probes (E39–E42) | [T169] X-MIC, [T170] V-JEPA 2 probes, [T171] EgoHOIBench, [T172]–[T176] state change / progress, [T177]–[T179] hallucination probes, [T180] [T181] hands |
