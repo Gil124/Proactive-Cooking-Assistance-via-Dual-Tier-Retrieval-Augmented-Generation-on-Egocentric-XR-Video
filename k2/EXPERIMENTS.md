@@ -1906,6 +1906,28 @@ adopted as a filter only if dropping the 20 % highest-scored notes cuts judged "
 notes by ≥ 5 points. Caveat fixed now: 41 wrong actions is small; a met rule would be confirmed on a
 second judged run before any adoption.
 
+**E42 result (2026-11-18, `data/e42/states.npz`, `results/e42_probe.md`, `results/e42_text_control.md`).
+Rule met on paper; explained by the note's words → not adopted.** 268 calls replayed exactly.
+
+| Probe (leave one video out) | Action AUROC (41 wrong) | Food AUROC (57 wrong) |
+|---|---|---|
+| hidden states, layer 16 (**primary**) | **0.74** (0.65–0.83) | 0.72 (0.63–0.79) |
+| hidden states, layers 8 / 24 / final norm | 0.73 / 0.73 / 0.76 | 0.74 / 0.72 / 0.70 |
+| shuffled labels, mean (max of 20) | 0.54 (0.62) | 0.47 (0.55) |
+| *control, post hoc:* the line's text alone (MiniLM) | **0.75** | **0.73** |
+| *control:* the line's first word alone (one-hot) | 0.74 | 0.67 |
+| hidden L16 within "holding" (69, 6 wrong) / "cutting" (53, 12 wrong) | 0.40 / 0.52 | – |
+
+The pre-registered rule (AUROC ≥ 0.65, CI above 0.5) and the filter rule (dropping the top 20 % leaves
+9 % wrong vs 15 %, − 6 points) are both met — but a text-only control, which I added after seeing the
+result (and should have fixed beforehand), does exactly as well, and within one verb the states carry
+nothing. The probe learns *which notes are often wrong* (all 14 "Action: none" notes are judged wrong,
+cutting 23 %, stirring / pouring / taking 0 %), not whether *this* note is wrong. SAPLMA's setting
+(true / false statements of the same form) controls for this; ours did not. So the 4B does not "know"
+it misread a frame, consistent with E32b (it misreads rather than guesses). Not adopted; no blind page
+(no gain beyond a word table). Useful by-product: "Action: none" (5 % of judged notes) is always judged
+wrong — a cheap rule for K2's memory, to be tested as its own pre-registered change if wanted.
+
 ## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
 
 **Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.
