@@ -6,6 +6,7 @@ precedence edges as REQUIRES (L3, beam tracker). Input: K2 v3's calls (dev38_cle
 recipe-step calls given the right step, non-step calls given a step, plurality per step, and an
 online detector on the dev videos' real order errors and missing steps (errors.csv).
 Writes results/fusion/fu10a_k1lite.md. Usage: uv run python scripts/fusion/fu10a_k1lite.py
+FU10c: FU10_VERB=head|both takes the verb channel from E39's cross-recipe head (fu10c_k1lite_{mode}.md).
 """
 import collections
 import csv
@@ -13,6 +14,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import os
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
@@ -31,6 +34,7 @@ UTENSILS = set("""pan skillet bowl plate spatula spoon whisk fork knife board li
 cup mug glass jar bottle microwave oven towel sink tap ramekin""".split())
 BEAM, DELTA, P_START, P_END_BG, HOLD = 300, 0.02, 0.05, 0.5, (3, 4)
 COOL = 15  # calls (~60 s)
+VERB = os.environ.get("FU10_VERB", "words")  # FU10c: words | head | both
 
 # ---- K1-lite per recipe ----
 lite = {}
@@ -81,6 +85,22 @@ for v in DEV:
                       "action": _clean(tx.get("action", "")), "food": _clean(tx.get("food", "")),
                       "thing": _clean(tx.get("thing", "")), "rid": v.split("_")[0]})
 
+hpost = {}
+if VERB != "words":  # FU10c: E39 primary head's per-second family posterior
+    for v in DEV:
+        z = np.load(f"data/e39_family_post/eupe_vitb16/{v}.npz")
+        hpost[v] = (z["t"], z["P"], list(z["classes"]))
+
+
+def head_sv(c):
+    """{family: P / max over real families} at the last second <= the call, and the argmax family."""
+    t, P, cls = hpost[c["v"]]
+    p = P[max(int(np.searchsorted(t, c["t"], side="right")) - 1, 0)]
+    real = {f: p[k] for k, f in enumerate(cls) if f not in ("none", "other")}
+    m = max(real.values())
+    return {f: x / m for f, x in real.items()}, cls[int(p.argmax())]
+
+
 st = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
 for rid, L in lite.items():
     L["E"] = st.encode(L["steps"], normalize_embeddings=True)
@@ -97,11 +117,19 @@ def scores(i, level):
     if level == "L1":
         return note_e[i] @ L["E"].T
     fam = families(c["action"])
+    if VERB != "words":
+        hs, top = head_sv(c)
+        if VERB == "head":
+            fam = set()
+        if top not in ("none", "other"):
+            fam = set(fam) | {top}
     words = {stem(w) for w in re.findall(r"[a-zA-Z]+", f"{c['food']} {c['thing']}".lower())}
     out = []
     for s in L["steps"]:
         inf = L["info"][s]
-        sv = 1.0 if inf["fam"] and inf["fam"] in fam else 0.0
+        sv = 1.0 if inf["fam"] and inf["fam"] in families(c["action"]) and VERB != "head" else 0.0
+        if VERB != "words":
+            sv = max(sv, float(hs.get(inf["fam"], 0.0)))
         sf = float((L["F"][s] @ food_e[i]).max()) if L["F"][s] is not None and c["food"] not in ("", "none visible") else 0.0
         su = 1.0 if words & set(inf["tools"]) else 0.0
         out.append(sv + sf + 0.5 * su)
@@ -255,7 +283,7 @@ def main():
                 n += 1
                 ok += cls(x) == cls(c["truth"])
         out.append(f"| {k} | {ok / n:.0%} ({n} calls) |")
-    with open("results/fusion/fu10a_est.jsonl", "w") as f:
+    with open("results/fusion/fu10a_est.jsonl" if VERB == "words" else f"results/fusion/fu10c_est_{VERB}.jsonl", "w") as f:
         for i, c in enumerate(calls):
             f.write(json.dumps({k: c[k] for k in ("v", "t", "gi", "kind", "truth", "action", "food")}
                                | {lv: est[lv].get(i) for lv in est} | {"viol": viol.get(i, (0, set()))[0]}) + "\n")
@@ -312,7 +340,7 @@ def main():
             before = set(seq[:seq.index(r["step"])])
             viol_gold += not (L["req"][r["step"]] <= before)
     out.append(f"  {viol_gold} / {len(order)} (gold step order vs the task graph's edges).")
-    Path("results/fusion/fu10a_k1lite.md").write_text("\n".join(out) + "\n")
+    Path("results/fusion/fu10a_k1lite.md" if VERB == "words" else f"results/fusion/fu10c_k1lite_{VERB}.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 

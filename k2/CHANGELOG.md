@@ -23,6 +23,8 @@ decisions.
   `queue_week1.sh`); head `scripts/e39_cross_recipe_head.py` (smoke on 34 recordings: 43 % / 83 %, not a result).
 - **E39 result** (2026-11-18): cross-recipe verb head (203 recordings, 22 recipes) top-1 44 %, top-3 78 % — rule
   not met narrowly (crack 0 %); E39c not run. **FU9b** (`fu9_soft.py … e39`): not met (37 % right, 45 % false steps).
+- **FU10c** (`FU10_VERB=head|both` in `fu10a_k1lite.py`): E39's head as K1-lite's verb channel — not met
+  (L3 25 % right, 63 % false steps).
 - **E43a** streaming observer: `MlxVisionLanguage._ask_stream` (episode of 4 chat turns with frames, mlx-vlm
   prompt cache), variant `food_any_stream4`; **E39c** variant `food_any_hint39`; `scripts/queue_week2.sh`.
 - `scripts/claim_review_page.py` (blind clip page, ≤ 3 options, sources hidden); `scripts/fusion/fu9_review.py`.

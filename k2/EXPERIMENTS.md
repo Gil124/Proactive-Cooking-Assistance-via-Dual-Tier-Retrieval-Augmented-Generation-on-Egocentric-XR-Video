@@ -1822,6 +1822,24 @@ calls, 454 between steps; 933 calls on error-annotated steps excluded):
 - Next (FU10c, after E39): the cross-recipe verb head as the step sensor for all recipe steps (verb
   family per second) with K2's food / thing for the object and K1-lite for the step's (verb, nouns).
 
+**FU10c — pre-registered 2026-11-18 (after E39 / FU9b, before running).** FU10a's L2 / L3 with the verb
+channel taken from E39's primary cross-recipe head instead of K2's action words: at each K2 call, the head's
+per-second family posterior (`data/e39_family_post/eupe_vitb16/`, last second ≤ call time) gives
+sv(step) = P(step's family) / max over families ≠ none, other (in [0, 1]); "names a verb" = argmax
+family ∉ {none, other}. Variants: **head** (head only) and **both** (sv = max of words, head). Food,
+utensil, τ fit and tracker unchanged (`scripts/fusion/fu10a_k1lite.py`, `FU10_VERB=head|both`).
+*Rule:* the head *helps* K1-lite if L2 or L3 step calls right ≥ FU10a + 5 points (L2 12 %, L3 16 %)
+with non-step given a step ≤ FU10a + 5 (L2 23 %, L3 33 %). Expected: not met (E39 crack 0 %, FU9b).
+
+**FU10c result (2026-11-18, `FU10_VERB=head|both scripts/fusion/fu10a_k1lite.py`,
+`results/fusion/fu10c_k1lite_{head,both}.md`; words rerun identical to FU10a).** **Not met.**
+Head only: L2 10 % right / 20 % non-step, L3 16 % / 56 %. Both: L2 15 % / 27 %, **L3 25 %** (≥ 21 % met) but
+non-step **63 %** (≤ 38 % not met); K1-class view L3 27 % (FU10a 16 %, FU3 K1 DAG online 25 %).
+Real errors (both): order 14 / 76, missing 2 / 18, 1.39 alerts / 10 min, precision 39 %; head only
+21 / 76 and 8 / 18 but 2.70 alerts / 10 min (precision 41 %). The head's verb lifts the tracker onto
+recipe steps but also onto steps during background: a per-second verb is always some family, so it
+gives evidence even when nothing on the recipe is happening. Same lesson as FU9b.
+
 **FU10b — understanding with the recipe (GPU, local reader as E29).** The fixed reader answers the
 618 dev questions from (i) K2's log alone (K2 v3: 46 %), (ii) log + the recipe's step list, (iii) log +
 step list + ingredients / utensils. Added question type **recipe errors** (order errors and missing

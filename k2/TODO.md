@@ -24,7 +24,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **E40b** pan-region drift (open-vocabulary pan crop), judged by a within-cook trend
 - [x] **FU10a** K1-lite (dataset step list + ingredients / utensils + task graph): rules not met (16 vs 10 %);
       the lists halve false steps (41 → 23 %); only 17 / 76 real order errors break the task graph
-- [ ] **FU10b** reader with the recipe (GPU) · **FU10c** cross-recipe verb head as step sensor for all steps
+- [x] **FU10c** cross-recipe verb head as K1-lite's verb channel: not met (L3 25 % right but 63 % false steps)
+- [ ] **FU10b** reader with the recipe (GPU)
 - [ ] **E41** hand-crop verb head (crack / take / peel are the weak verbs)
 - [ ] **E43a** running (`dev43a`). Smoke: three-line format kept, "cutting" named where v3 says "holding", but
       call time grows inside an episode (2.3 → 7.5 s, median 4.5 s > 4 s rule): mlx-vlm reuses the cached prefix

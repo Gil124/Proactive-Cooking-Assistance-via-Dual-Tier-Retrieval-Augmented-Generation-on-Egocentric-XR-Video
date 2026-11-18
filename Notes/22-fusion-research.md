@@ -292,3 +292,4 @@ stays; a gated model is an option after the author's labels.
 - 2026-11-17: FU8: template wording kept (models 60 % right step); author review page.
 - 2026-11-18: FU9 / FU9c (soft per-second evidence; head is the step sensor), FU10a (K1-lite of the dataset recipe; 17 / 76 order errors break its task graph); T158–T181.
 - 2026-11-18: E39 / FU9b: a verb head trained without the egg recipes keeps most verbs (44 % top-1) but not crack or egg mixing; as FU9's step sensor it falls to 37 % (words 43 %). The light model's step evidence is recipe-specific: K1-lite text can name the steps, not train the pixels.
+- 2026-11-18: FU10c: E39's verb head as K1-lite's verb channel lifts step calls (16 → 25 %) but adds false steps (33 → 63 %): a per-second verb is never silent, so it needs a separate 'nothing on the recipe' signal.
