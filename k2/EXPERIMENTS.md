@@ -1845,6 +1845,14 @@ vision tower 244 ms per frame on the Mac (median). The "no second encoder" point
 observer's call times (≈ every 4 s after the gate); a 1 fps head needs ~3 extra tower passes per call,
 ≈ 0.7 s of the 4 s cycle — affordable, but not free. Not adopted; (2) Qwen3-VL-Embedding-2B next.
 
+**E44c (2) set-up (fixed before running).** Loaded through sentence-transformers' own modules as the
+model repo's `modules.json` lists (last-token pooling, L2 norm; the repo's `scripts/` wrapper is read, not
+run), fp16 on MPS, default image resolution (≤ 1.31 MP). Frames with the default prompt
+("Represent the user's input."); K1 phrases with the instruction "Retrieve the video frame that shows this
+cooking step." (the model card recommends a task instruction on the query side); logit scale 10 as SigLIP.
+Arms (a), (b), (b′) via `e44_retrieval.py qwen3vl_emb2b`, FU9 head via `fu9_soft.py qwen3vl_emb2b`; rules as above.
+Smoke (`data/runs/e44c2_smoke.log`, 10 frames, 640 × 360): 2048-d unit vectors, **≈ 530 ms per frame** on MPS (2.2 × the Qwen3.5 tower). Full run `queue_week5.sh`.
+
 ## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
 
 **Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.

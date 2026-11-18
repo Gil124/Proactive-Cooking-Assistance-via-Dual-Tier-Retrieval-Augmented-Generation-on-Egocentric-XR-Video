@@ -25,7 +25,7 @@ from k2_bench.models import load_model  # noqa: E402
 LABELS, STEPS, DEV = F9.LABELS, F9.STEPS, F9.DEV
 # FU2's node -> class table, read from its source (importing fu2_matching would run it)
 NODE_CLASS = ast.literal_eval(re.search(r"NODE_CLASS = (\{.*?\n\})", open("scripts/fusion/fu2_matching.py").read(), re.S).group(1))
-TEXT = ENC in ("clip_l14", "siglip2_so400m")  # encoders with a text tower; others: prototype arms only (E44c)
+TEXT = ENC in ("clip_l14", "siglip2_so400m", "qwen3vl_emb2b")  # encoders with a text tower; others: prototype arms only (E44c)
 SCALE = {"clip_l14": 100.0, "siglip2_so400m": 10.0}.get(ENC, 10.0)  # fixed logit scales (E44c: SigLIP's)
 B_Q = np.arange(0.0, 1.001, 0.05)  # `other` logit candidates: quantiles of the per-second best class logit
 
@@ -38,8 +38,14 @@ for n in graph["nodes"]:
     for p in [n["action_phrase"]] + list(n.get("variant_phrases") or []):
         phr.append(f"a photo of someone {p.replace('heat_source', 'heat source').rstrip('.')}.")
         cls.append(c)
-if TEXT:
+QUERY = "Retrieve the video frame that shows this cooking step."  # E44c (2): text-side instruction, fixed before
+if ENC == "qwen3vl_emb2b":
+    sys.path.insert(0, "scripts")
+    from e44c_qwen3vl_embed import load  # noqa: E402
+    T = load().encode(phr, prompt=QUERY, convert_to_numpy=True).astype(np.float32)
+elif TEXT:
     T = load_model(ENC, "cpu").embed_text(phr)
+if TEXT:
     T /= np.linalg.norm(T, axis=1, keepdims=True)
 gold = {v: np.array([LABELS.index(r["gold"] if r["gold"] in STEPS else "other") for r in F9.data[v][0]]) for v in DEV}
 X = {v: F9.data[v][1] for v in DEV}
