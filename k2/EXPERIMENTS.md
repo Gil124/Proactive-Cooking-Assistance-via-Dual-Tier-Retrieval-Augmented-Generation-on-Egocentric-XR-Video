@@ -1881,6 +1881,22 @@ and the word tracker disagree; the dataset's annotation as third option; built b
 `scripts/fusion/fu9_review.py qwen3vl_emb2b post:data/e44_post/qwen3vl_emb2b_b2 e44c_review`). Not adopted
 before that check.
 
+## E41 — Hand-region features for the step head (pre-registered 2026-11-18, before running)
+
+**Why.** E37 / E39: the weak step classes are hand actions (crack 0 % in E39, take, peel); a whole
+360p frame gives the hands a few dozen pixels. Egocentric action models gain from hand / object
+regions (e.g. the hand-object crops of EPIC-style models); here the cheapest Mac version.
+**Design** (`scripts/e41_hand_crops.py`). At FU9's 1 fps DINOv2-L times, two crops: (i) **lowc**, a fixed
+lower-centre box (rows 35–100 %, columns 15–85 %), no detector; (ii) **hand**, OWLv2 (base, ensemble;
+"a photo of a hand", score ≥ 0.1, top 2) union box grown 1.5× (≥ 128 px), else the lowc box. Each
+crop → DINOv2-L CLS. FU9's head (logistic, class-balanced, leave one video out) and tracker unchanged,
+on [frame, crop] (each unit-norm) and on the crop alone. Smoke (16_3, 12 frames): a hand found in 11,
+crops centred on the hands by eye, 656 ms per frame (OWLv2 + 2 DINOv2 passes) on MPS.
+**Rule (fixed before).** A crop *helps* if DAG lag 32 s (β = 1) K1-step calls right ≥ FU9 frame-only
+DINOv2 (56 %, exact count printed in the same run) + 3 points with non-K1 given a step ≤ + 3 points;
+hand is adopted over lowc only if ≥ lowc + 3. Secondary: per-second argmax on K1-step seconds.
+Cost would matter: OWLv2 alone ≈ 0.4 s per frame.
+
 ## E42 — Does the 4B "know" when its note is false? A hidden-state probe (pre-registered 2026-11-18)
 
 **Why.** E32b: the observer's token confidence does not flag false notes (Action AUROC 0.45). Probes on
