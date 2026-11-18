@@ -1927,7 +1927,10 @@ The duration check alerts sooner (median 6–9 s after the child starts, vs 12�
 precision along the same curve as the DAG detector; the primary is below E44d's own DAG online detector
 (36 % / 66 %). Reading: the misses are not the tracker passing through a deleted step cheaply — the
 parent's *evidence* is also there, because the head fires the parent's class on look-alike seconds
-(crack ↔ mix, heat ↔ cook share pan and bowl views). The limit is the per-second sensor, as T90 found for
+(crack ↔ mix, heat ↔ cook share pan and bowl views). Checked on the primary
+(`scratchpad` diagnostic, numbers here): of 46 deletions, the deleted parent still has ≥ ρ · d̄ evidence
+in 31 (median 25 evidence-seconds vs a 15 s bar), the child's class fires before the edit in 11, and the
+child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence above the bar. The limit is the per-second sensor, as T90 found for
 predicted steps; the alert rule is not the bottleneck.
 
 
