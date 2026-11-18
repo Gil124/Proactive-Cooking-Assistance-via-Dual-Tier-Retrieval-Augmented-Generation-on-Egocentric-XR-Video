@@ -1971,6 +1971,12 @@ with 15.4 % false steps. The best online figure before was DAG online at 47–50
 30 % false. A follow-up must be pre-registered on fresh terms (e.g. emissions tempered for correlation, or
 the TCN alone as the online sensor, with a false-step bound) before anything is adopted. Overfitting risk
 stays: 13 training videos, two recipes; the gain could be partly recipe-specific step timing.
+Addendum (same day): FU9's β already tempers the emissions (B = P^β). At β = 0.25 the TCN gets 54.4 % right with
+the lag-32 DAG and 44.5 % online, which is worse than at β = 1. So "tempered emissions" is already in the table and
+does not rescue the tracker. That leaves the TCN alone as an online sensor. Its numbers above were seen before
+any rule, so they cannot be confirmed on dev. The only unseen data are the test split, which is reserved for
+the final evaluation. Recorded as an exploratory finding and a candidate for the final test-set comparison
+(the author's call).
 
 ## E45 — Several encoders at once for the step head (pre-registered 2026-11-18, before running; CPU)
 
