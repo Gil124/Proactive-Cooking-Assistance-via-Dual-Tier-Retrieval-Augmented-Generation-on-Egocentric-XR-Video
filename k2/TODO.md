@@ -26,6 +26,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
       the lists halve false steps (41 → 23 %); only 17 / 76 real order errors break the task graph
 - [ ] **FU10b** reader with the recipe (GPU) · **FU10c** cross-recipe verb head as step sensor for all steps
 - [ ] **E41** hand-crop verb head (crack / take / peel are the weak verbs)
+- [ ] **E43a** running (`dev43a`). Smoke: three-line format kept, "cutting" named where v3 says "holding", but
+      call time grows inside an episode (2.3 → 7.5 s, median 4.5 s > 4 s rule): mlx-vlm reuses the cached prefix
+      only if the new suffix is text-only (`mlx_vlm/generate/dispatch.py:969`), so each turn re-prefills every
+      frame. **E43b** fix to test: append-only prefill of the new turn (image + text) onto the kept cache
+      (n_drop = 0, so the Gated DeltaNet state needs no trim) → constant cost per call
 - [ ] **E42** hidden-state probe on the 4B: does the observer "know" when a note is false? (token confidence failed)
 - [ ] **E43** streaming on the Mac: the 4B with a rolling multi-frame KV cache (sees the last few frames
       without recomputing them), or a ≤ 4B streaming video LLM with MLX weights; must fit 16 GB and the 4 s
