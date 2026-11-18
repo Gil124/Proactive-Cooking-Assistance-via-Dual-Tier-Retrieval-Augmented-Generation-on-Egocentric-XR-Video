@@ -1860,6 +1860,18 @@ steps from `errors.csv`, with decoys from other videos, as the `error` type) —
 *Rule:* the recipe *helps understanding* if (ii) or (iii) ≥ (i) + 5 overall with presence false-yes not
 worse by more than 5 points (a recipe invites "yes" to steps that did not happen) — read with E29's
 screen (≥ 8 points real).
+*Addendum (2026-11-18, before running).* Script `scripts/fusion/fu10b_reader.py`, K2 v3 log
+(`dev38_clean`, segments), local reader Qwen3.5-9B MLX 4-bit (E29), thinking off. Recipe text from
+CaptainCook4D's task graph (steps, as FU10a) and, for (iii), the ingredient and utensil nouns of those
+steps (ingredients read by hand off the step texts: the dataset ships no ingredient list; the FU10a
+noun extractor gives stems such as "mov", "serv"); the block is headed as the plan, "not evidence that a step was done". Recipe-error questions
+(frozen in `results/fusion/fu10b_recipe_questions.jsonl`): per video ≤ 6 order errors ("was X done out of
+the recipe's order?", yes) and all missing steps ("did the person skip X?", yes), each with one decoy:
+the same question about a step that another video of the recipe got wrong but this video did right (no).
+All three conditions read the same question list (618 + recipe errors) in one prompt, so the comparator
+is the rerun of (i) with that list, with K2 v3's 46 % shown beside it. Recipe errors scored
+as balanced accuracy (chance 50 %), reported apart from the 5-type understanding; rule applies to the
+5-type score as written.
 
 ## E40 — Doneness as drift since the pour (pre-registered 2026-11-17)
 
