@@ -1827,6 +1827,24 @@ blind check (`fu9_review.html` covers DINOv2).
 prototypes discriminate well (62 %), and only the trained head also models "nothing of the recipe".
 For an unseen recipe this needs example frames of its steps (E39: verbs alone do not transfer).
 
+**E44c (1) result (2026-11-18, `scripts/e44c_qwen_embed.py` → `data/emb1/qwen35_4b_vis/`, `queue_week4.sh`;
+`results/fusion/fu9_soft_qwen35_4b_vis.md`, `e44_retrieval_qwen35_4b_vis.md`, `fu9_soft_qwen35_4b_vis_qwen35_4b_vis_b2.md`).
+Not met, narrowly.** Qwen3.5 4B's own vision tower (mean-pooled merged patches, 2560-d), 1 fps, 14 dev videos:
+
+| Features, arm | per-second argmax right on K1-step seconds | DAG lag 32 s K1-step calls right (β = 1) | non-K1 given a step |
+|---|---|---|---|
+| Qwen3.5 vision, FU9 head | 51 % | **55 %** (β = 0.25: 50 %) | **7 %** (5 %) |
+| Qwen3.5 vision, (b) prototypes | 54 % | – | – |
+| Qwen3.5 vision, (b′) + `other` prototypes | 36 % | 0 % (tracker never leaves `other`) | 0 % |
+| SigLIP 2, FU9 head (reference) / rule | 53 % | 61 % / ≥ 58 % | 11 % / ≤ 14 % |
+
+Readings. (1) The observer's own encoder is 3 points short of "as good as SigLIP 2" on right calls but
+gives the fewest false steps of any tracker so far (7 %; DINOv2 8–11 %). Per-second it is level with
+SigLIP (51 vs 53 %). (2) (b′) collapses as with SigLIP / CLIP (E44b: uncalibrated cosines). (3) Cost:
+vision tower 244 ms per frame on the Mac (median). The "no second encoder" point holds only at the
+observer's call times (≈ every 4 s after the gate); a 1 fps head needs ~3 extra tower passes per call,
+≈ 0.7 s of the 4 s cycle — affordable, but not free. Not adopted; (2) Qwen3-VL-Embedding-2B next.
+
 ## E43 — Streaming on the Mac: the observer keeps a short continuous context (pre-registered 2026-11-18)
 
 **Why.** One frame shows "holding", not "chopping" (E31 / E37): K2's observer sees each frame alone.

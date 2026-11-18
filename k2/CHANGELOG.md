@@ -30,6 +30,8 @@ decisions.
 - **E44 / E44b** `scripts/fusion/e44_retrieval.py` (author's idea: K1 steps embedded offline, nearest step per frame):
   SigLIP 2 zero-shot 35 % of 7 classes, prototypes 62 %; tracked, no arm meets the rule (no calibrated "other").
   FU9 head on SigLIP 2 (reference): 61 % right, 11 % false steps. `fu9_soft.py` head `post:<dir>`. T182.
+- **E44c (1)** `scripts/e44c_qwen_embed.py`, `queue_week4.sh`: Qwen3.5 4B's own vision tower (1 fps, 244 ms/frame) +
+  FU9 head: 55 % right, 7 % false steps — rule (≥ 58 %) narrowly not met; `e44_retrieval.py` accepts encoders without a text tower.
 - **E43a result**: streaming observer not adopted (verb named 70 vs 75 %, lift +24 vs +26, 4.8 s per call).
 - **E43a** streaming observer: `MlxVisionLanguage._ask_stream` (episode of 4 chat turns with frames, mlx-vlm
   prompt cache), variant `food_any_stream4`; **E39c** variant `food_any_hint39`; `scripts/queue_week2.sh`.
