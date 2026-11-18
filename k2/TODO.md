@@ -23,9 +23,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E40** doneness as whole-frame drift: not met (drift flat inside the cook step; jumps at plating)
 - [x] **E46** causal TCN step head: not met on the tracker (57.9 vs 60.6 %), but per-second argmax 53 → 62 %;
       TCN argmax alone (online, no tracker) 62.7 % right / 15.4 % false (not pre-registered)
-- [ ] **E46c** cross-recipe check of the TCN (train 16 → test 22 and back) — pre-registered, running
-- [ ] **E46b** TCN alone as the online step sensor: exploratory on dev (62.7 % / 15.4 %); β-tempering already
-      tested (β = 0.25 worse). Confirmable only on unseen data → author: include in the final test-set comparison?
+- [x] **E46c** cross-recipe check of the TCN: not met (+ 14.2 and + 4.2 points; bar + 5 both ways) → E46b dropped
+- [x] ~~**E46b**~~ dropped by E46c's rule (TCN not a final-test candidate)
 - [x] **E45** three encoders concatenated for the step head: not met (61.2 vs 60.6 %, bar 63.6 %); false steps
       11.4 → 7.4 % (not pre-registered). Per-second linear heads plateau at 55–61 % right (E41, E44d, E45)
 - [x] **E40b** pan-region drift (OWLv2 pan crop): not met — pan SigLIP 2 within-cook ρ 0.24 vs whole frame 0.59;

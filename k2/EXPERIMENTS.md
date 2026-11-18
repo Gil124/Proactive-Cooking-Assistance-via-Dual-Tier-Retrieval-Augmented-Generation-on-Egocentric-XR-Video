@@ -1947,6 +1947,22 @@ per-second argmax on K1-step seconds, and balanced over the 7 steps.
 points on per-second argmax (K1-step seconds). If it fails, E46's within-recipe gain is read as mostly timing,
 and the TCN is not a candidate for the final test comparison (E46b).
 
+**Result (2026-11-18): rule not met by 0.8 points in one direction; the TCN is not a final-test candidate.**
+(`results/fusion/e46c_cross_recipe.md`.)
+
+| Train → test | logistic (FU9) | TCN (E46) | TCN − logistic | balanced over 7 steps (logistic / TCN) |
+|---|---|---|---|---|
+| 16 → 22 | 26.6 % (478 / 1797) | 40.8 % (734 / 1797) | **+ 14.2** | 26.1 / 34.7 % |
+| 22 → 16 | 42.4 % (1032 / 2435) | 46.6 % (1134 / 2435) | **+ 4.2** | 32.4 / 34.5 % |
+
+Reading: the TCN beats the per-second head in both directions, and by a lot when trained on scrambled eggs and tested
+on the omelet. So the gain is not *only* timing, but in the other direction it shrinks to 4 points, below the
+pre-registered 5. Both heads lose heavily across recipes (logistic 53 % within → 27 / 42 % across), so most of what
+any head learns on 14 videos is recipe-specific. By the rule, E46b (TCN in the final test comparison) is dropped.
+The general lesson stands for the thesis: per-second step sensing on CaptainCook4D egg recipes is limited by
+training data, not by encoder or crop choice (E41, E44d, E45); temporal models help, but cannot be established
+on this dev set.
+
 ## E46 — A temporal model instead of the per-second head (pre-registered 2026-11-18, before running; CPU)
 
 **Why.** E41 / E44d / E45: widening the per-second evidence plateaus at 55–61 % of step calls right. More
