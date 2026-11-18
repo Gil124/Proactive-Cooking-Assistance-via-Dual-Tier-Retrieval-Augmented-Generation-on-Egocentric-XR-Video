@@ -27,3 +27,4 @@ data/vendor/
 
 # Per-second head posteriors (re-producible from data/emb1 by scripts/e39_cross_recipe_head.py)
 data/e39_family_post/
+data/e44_post/
