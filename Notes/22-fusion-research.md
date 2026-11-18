@@ -254,6 +254,24 @@ current step, fold the camera's view into the instruction, or invent doneness ("
 cooked"). A word-level check [T150, T151] cannot see that an instruction is wrong, so the template
 stays; a gated model is an option after the author's labels.
 
+**Week plan, 2026-11-17 → 18 (author: free rein, Mac only; `k2/EXPERIMENTS.md` FU9–FU10).**
+
+- **FU9 — the step sensor is the light model, not the sentence.** A logistic head on the 1 fps
+  encoder features, decoded by the REQUIRES-DAG tracker as a hybrid HMM (scaled-likelihood
+  emissions [T157]; precedent [T167], [T168]; no 2023–26 egocentric work found using it on frozen
+  features), gets 56 % of K1-step calls right with a 32 s lag (DINOv2-L; EUPE 50 %) against 43 % from
+  K2's words (FU3b), with under half the false steps (8 vs 18 %). Order alerts still miss the rule
+  (16–34 % recall at 0.04–0.8 false alerts / 10 min): a 48–51 % per-second head is far from the 75 %
+  FU6b asks for. Same-recipe training makes this optimistic; FU9b uses a head trained on other recipes.
+- **FU9c — the two sensors do not add.** K2's labels as a second emission channel move tracking by
+  0–2 points: K2's notes answer *what / which thing*, the head answers *where in the recipe*.
+- **FU10a — K1-lite from the dataset's own recipe** (author's question): step list (L1), + ingredients /
+  utensils (L2), + task-graph order (L3). Over all 15–23 recipe steps K2's notes name the right one on
+  10 / 12 / 16 % of calls (rule +10 not met); the lists halve false steps (41 → 23 %), and on K1's own
+  classes the hand-built K1 beats the parsed K1-lite (25 vs 18 %). Only **17 / 76** real dev order
+  errors break the dataset's task graph: CaptainCook4D's order errors are departures from the written
+  sequence, which precedence edges allow (bears on question 1 and 4 below).
+
 ## 5. Open questions for the author
 
 1. **Evaluating Fusion on CaptainCook4D:** restrict to the 43 % of steps K1 covers, or also use CaptainCook4D's own task graphs as a stand-in K1 for the rest? The second is more data but no longer tests K1 itself.
@@ -272,3 +290,4 @@ stays; a gated model is an option after the author's labels.
 - 2026-11-17: FU7: K2 pauses no better than chance; suggestions visual and immediate.
 - 2026-11-17: deployment write-up in `23-deployment.md`.
 - 2026-11-17: FU8: template wording kept (models 60 % right step); author review page.
+- 2026-11-18: FU9 / FU9c (soft per-second evidence; head is the step sensor), FU10a (K1-lite of the dataset recipe; 17 / 76 order errors break its task graph); T158–T181.

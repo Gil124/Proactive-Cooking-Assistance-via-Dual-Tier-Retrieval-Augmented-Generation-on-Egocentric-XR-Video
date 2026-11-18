@@ -118,3 +118,4 @@ Outside benchmarks (`18`) are used to check that our ranking of models matches p
   as chance); K2 does not provide interruptibility. The light model's boundary score (E15) is the candidate.
 - 2026-11-17 (night): FU8: K2's food line, given to a wording model as context, pulls it off the instruction
   ("pour the yellow curry…"); Fusion's alert text uses K1's template, K2's notes only as evidence.
+- 2026-11-18: K2 reopened for the week plan (author: free rein, Mac only). FU9: the light model's per-second head is a better step sensor than the observer's notes (56 vs 43 %); E40: whole-frame drift does not see doneness; E39 (verb head without the egg recipes) and E43a (streaming observer: Qwen3.5 is a hybrid with a recurrent state, mlx-vlm caches chat turns) queued. K2 v3 unchanged until a rule is met.
