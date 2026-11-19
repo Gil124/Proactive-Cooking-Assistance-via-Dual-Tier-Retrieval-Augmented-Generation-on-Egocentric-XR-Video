@@ -6,6 +6,7 @@ Writes results/fusion/e56_matched.md and e56_gamma.json (chosen γ per head and 
 Usage: uv run python scripts/fusion/e56_matched.py
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -16,8 +17,11 @@ sys.path.insert(0, "scripts/fusion")
 import fu9_soft as F9  # noqa: E402
 
 LABELS, STEPS, DEV = F9.LABELS, F9.STEPS, F9.DEV
-GAMMAS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0)
-FP_MAX = 0.114
+B = os.environ.get("E56B") == "1"  # E56b: online tracker, wider grid, SigLIP 2's online false-step rate
+GAMMAS = (0.1, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0) if B else (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0)
+FP_MAX = 0.090 if B else 0.114
+LAG = 0 if B else F9.LAG
+STEM = "e56b_online" if B else "e56_matched"
 HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "joined features (E45)": "lovo_cat_sig_dino_qwen",
          "late fusion (E54)": "e54_late3"}
 LABS = STEPS + ["bg"]
@@ -27,7 +31,7 @@ OTHER = LABELS.index("other")
 def outcomes(P, v):
     """(K1 right, K1 n, false steps, non-K1 n) at FU2's non-error calls of v."""
     t = np.array([r["t"] for r in F9.data[v][0]])
-    S, post = F9.track(P, F9.stay_fit([u for u in DEV if u != v]), 1.0, F9.LAG)
+    S, post = F9.track(P, F9.stay_fit([u for u in DEV if u != v]), 1.0, LAG)
     marg = np.stack([post[:, [i for i, (_, c) in enumerate(S) if c == l]].sum(1) for l in LABS], 1)
     ok = n = fp = nb = 0
     for r in (x for x in F9.f3.rows if x["v"] == v and x["kind"] != "error"):
@@ -43,7 +47,7 @@ def outcomes(P, v):
 
 def main():
     F9.f3.P_START = F9.P_START_S
-    L = ["# E56 — fused heads at matched false steps (DAG lag 32 s, β = 1)", "",
+    L = [f"# {'E56b' if B else 'E56'} — fused heads at matched false steps (DAG {'online' if B else 'lag 32 s'}, β = 1)", "",
          f"`other` emission × γ, γ chosen per held-out video on the other 13 (most K1-step calls right with false steps "
          f"≤ {FP_MAX:.1%}); γ grid {GAMMAS}.", "",
          "| Head | γ = 1: right / false steps | chosen γ (median, range) | matched: K1-step calls right | matched: non-K1 given a step |",
@@ -75,10 +79,12 @@ def main():
             f"{s[0] / s[1]:.1%} / {s[2] / s[3]:.1%}" for s in (sum(O[v, g] for v in DEV) for g in GAMMAS)) + " |")
     L += ["", "Pooled curve over γ (all videos; K1-step calls right / false steps), for reading only:", "",
           "| Head | " + " | ".join(f"γ = {g}" for g in GAMMAS) + " |", "|---|" + "---|" * len(GAMMAS)] + curves
-    L += ["", "Rule (EXPERIMENTS.md E56, fixed before): adopt a fused head + γ if right ≥ 63.6 % with false steps ≤ 14.4 %; "
-          "if SigLIP 2 + γ also reaches 63.6 %, the gain is γ's."]
-    json.dump(chosen, open("results/fusion/e56_gamma.json", "w"), indent=1)  # per-video γ, for the blind page
-    Path("results/fusion/e56_matched.md").write_text("\n".join(L) + "\n")
+    L += ["", ("Rule (EXPERIMENTS.md E56b, fixed before): adopt online late fusion + γ if right ≥ 50.4 % with false steps ≤ 12.0 %; "
+           "if SigLIP 2 + γ also reaches 50.4 %, the gain is γ's.") if B else
+          ("Rule (EXPERIMENTS.md E56, fixed before): adopt a fused head + γ if right ≥ 63.6 % with false steps ≤ 14.4 %; "
+           "if SigLIP 2 + γ also reaches 63.6 %, the gain is γ's.")]
+    json.dump(chosen, open(f"results/fusion/{'e56b' if B else 'e56'}_gamma.json", "w"), indent=1)  # per-video γ, for the blind page
+    Path(f"results/fusion/{STEM}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

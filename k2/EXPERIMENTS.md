@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E56b — Matched false steps for the live (online) tracker, and a wider γ grid (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E56 is met at a 32 s lag, but the assistant speaks live. Its caveats (2) and (3): the joined head's γ sat at the
+grid's edge, and the online tracker was not measured.
+**Design.** `scripts/fusion/e56_matched.py` with `E56B=1`: FU9's DAG *online* (lag 0, β = 1), γ grid
+{0.1, 0.15, 0.25, 0.35, 0.5, 0.7, 1, 1.4, 2}, γ chosen per held-out video on the other 13 at false steps ≤ 9.0 % (SigLIP 2's
+online rate at γ = 1, FU9: 47.4 % right, 9.0 % false). Same three heads. Writes `results/fusion/e56b_online.md`.
+**Rule (fixed before).** Online late fusion + γ is adopted if K1-step calls right ≥ 50.4 % (47.4 % + 3) with non-K1 given a
+step ≤ 12.0 %. If SigLIP 2 + its own γ also reaches 50.4 %, the gain is γ's. The lag-32 grid extension is reported, not
+re-ruled: E56's verdict stands as run.
+
+
 ## E56 — Fusion compared at matched false steps (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** Every fused head so far trades the same way: E45 joined features 61.2 % / 7.4 % false steps, E54 late fusion
