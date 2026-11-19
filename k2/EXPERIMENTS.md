@@ -2103,6 +2103,10 @@ does not rescue the tracker. That leaves the TCN alone as an online sensor. Its 
 any rule, so they cannot be confirmed on dev. The only unseen data are the test split, which is reserved for
 the final evaluation. Recorded as an exploratory finding and a candidate for the final test-set comparison
 (the author's call).
+Caveat found 2026-11-19: the order / omission detection tables in E46's result files are **not valid**. FU9 builds the
+synthetic deviations by reordering the per-second posteriors, which is right for a per-second head but not for a
+temporal model, which would have seen the edited stream. They were not used by any rule; a temporal detector must be
+re-run on edited feature streams.
 
 ## E45 — Several encoders at once for the step head (pre-registered 2026-11-18, before running; CPU)
 
