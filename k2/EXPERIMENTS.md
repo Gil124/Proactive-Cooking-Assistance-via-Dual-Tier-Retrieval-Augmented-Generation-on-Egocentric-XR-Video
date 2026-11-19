@@ -1949,6 +1949,23 @@ segment-level classification and beam search are *not* part of E49 (E49b if the 
 **Rule (fixed before).** As E41: DAG lag 32 s (β = 1) K1-step calls right ≥ frame-only DINOv2-L (55.7 %, 270 / 485,
 re-printed in the same queue) + 3 points, with non-K1 given a step ≤ + 3 points. If met: blind page before any claim.
 
+**Result (2026-11-19): not met; anchored features are worse than the frame.** (`results/fusion/fu9_soft_dinov2_l14{,_cls_anc,_anc}.md`,
+`queue_week9.sh`, 86 ms per frame; 9–12 frames per video had no box patch inside DINOv2's centre crop and used all patches.)
+
+| Features | DAG lag 32 s right | non-K1 given a step | DAG online right | per-second argmax |
+|---|---|---|---|---|
+| DINOv2-L CLS (reference) | 55.7 % (270 / 485) | 10.5 % (141 / 1341) | 45.4 % | 51 % |
+| [CLS, anchored] (primary) | 47.0 % (228 / 485) | 7.5 % (101 / 1341) | 38.1 % | 47 % |
+| anchored alone | 48.7 % (236 / 485) | 11.2 % (150 / 1341) | 39.6 % | 45 % |
+
+Reading: keeping the scene context in the attention does not rescue the hand region. Anchored patches are worse than the
+crop re-embedding of E41 (55.5 % with the frame), and adding them to CLS costs 9 points. The hand box is large and moves
+with the head, so the pooled patches mix hands, bowl, pan and counter differently from second to second. VidParse's gains
+come from its segment-level parsing (boundary detection, prototype matching, beam search over the task graph) as much as
+from the features, and on EgoPER with more training videos per task. Here the 1 fps CLS stays the best DINOv2 input.
+E49b (VidParse decoding) is not run on these features. Its decoding idea, segments instead of seconds, can still be tested
+on SigLIP 2 / CLS if pre-registered separately.
+
 ## E48 — Doneness from text prompts on the pan crop (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E40 / E40b: embedding *drift* does not show the eggs setting; it measures any change. Kawaharazuka et al.

@@ -39,6 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E49** `scripts/e49_anchored.py`, `queue_week9.sh` (DINOv2 patch tokens pooled in E41's hand boxes, `data/emb1/dinov2_l14_{anc,cls_anc}`):
+  not met (47.0 vs 55.7 %).
 - **E47** `scripts/fusion/e47_pretrain_tcn.py` (TCN pretrained on other recipes' verb families): not met; `queue_week8.sh`
   (SigLIP 2 of other recordings) stopped. **E48** `scripts/e48_doneness_prompts.py` (prompt pairs on E40b's crops, T185): not met.
 - **E46c** `scripts/fusion/e46c_cross_recipe.py` (`e46_tcn.run` takes a training list): TCN beats logistic across
