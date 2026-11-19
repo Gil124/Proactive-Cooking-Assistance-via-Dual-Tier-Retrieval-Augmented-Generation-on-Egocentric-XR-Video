@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E78 — A smaller reader: the observer's own 4B model, or 2B (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** The prototype runs the 4B observer and, for questions, the 9B reader. On a 16 GB Mac (with the encoders) that
+means two language models in memory, or loading the 9B for each question. If the 4B observer can also be the reader, the
+prototype needs one model. E29 measured reader size with API models; this is the local one, on the prototype's memory.
+**Design** (`scripts/queue_week22.sh`, `E73_PAIRS=e78` in `scripts/e73_paired.py`). Same memories, new local readers:
+Qwen3.5-4B (MLX 4-bit, the observer's weights) on `e76_plain_step` and `e76_plain`; Qwen3.5-2B (4-bit) on `e76_plain_step`.
+The reader also judges `now` answers, so a smaller model would judge its own answers. The primary score is therefore
+the **objective parts only**: mean of when ±10 s, order, presence (bal.) and error events (bal.), all checked against the
+dataset's annotation by code. The 9B's objective score on `e76_plain_step` is ≈ 51 % (14, 70, 62, 59). Paired video
+bootstrap on that score (→ `results/understanding/e78_paired.md`). `now` (self-judged) is reported only.
+**Rule (fixed before).** The 4B reader is adequate for the prototype if, on `e76_plain_step`, its objective score − the
+9B's ≥ −5 points. The 2B, and the 4B on `e76_plain`, are reported against the same bar, not ruled. If the 2B fails to
+load, that is reported.
+
 ## E77 — Which K2 tracks the memory needs beside the step log (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E70 and E76 show the K1 step log adds ~10 points to K2's notes. The reverse question is still open: with the
@@ -1946,6 +1961,34 @@ memories that keep only some tracks, no VLM calls: `e77_step` (step only), `e77_
 **Rule (fixed before).** K2's notes add to the step log if `e76_plain_step` − `e77_step` > 0 with a 95 % interval (videos)
 excluding 0. Reported, not ruled: `e76_plain_step` − `e77_step_action` and − `e77_step_food_items` (which tracks matter),
 per question type.
+
+**Result (2026-11-19): met (`e76_plain_step` − `e77_step` +21.3, 95 % interval +15.8 … +27.4).** K2's notes are needed;
+the step log alone is the weakest memory measured with the 9B reader.
+(`results/understanding/e77_paired.md`, `results/runs/e77_{step,step_action,step_food_items}/understanding.Lqwen359bmlx4bit.md`,
+`data/runs/queue_week21.log`.)
+
+| Memory (14 dev videos, 618 questions) | Understanding | Now | When ±10 s | Order | Presence (bal.) | Error events (bal.) | Says unknown |
+|---|---|---|---|---|---|---|---|
+| step + food + items + action (`e76_plain_step`) | **50.4 %** | 48 % | 14 % | 70 % | 62 % | 59 % | 25 % |
+| step + food + items (`e77_step_food_items`) | 45.6 % | 43 % | 13 % | 58 % | 64 % | 50 % | 44 % |
+| step + action (`e77_step_action`) | 43.4 % | 40 % | 19 % | 54 % | 56 % | 48 % | 31 % |
+| step only (`e77_step`) | 29.1 % | 39 % | 4 % | 6 % | 54 % | 43 % | 52 % |
+| no step log (`e76_plain`, E76) | 40.4 % | 45 % | 6 % | 34 % | 61 % | 55 % | 30 % |
+
+| Paired difference (videos resampled) | difference | 95 % interval | robust |
+|---|---|---|---|
+| full − step only (primary) | +21.3 | +15.8 … +27.4 | yes |
+| full − step + action | +7.0 | +2.1 … +13.2 | yes |
+| full − step + food + items | +4.8 | −1.1 … +11.5 | no |
+
+Reading: K1's step log and K2's notes are complementary. Neither alone reaches the pair (step only 29.1 %, notes only
+40.4 %, both 50.4 %). The step log alone fails mostly by abstaining: the reader says "unknown" to 52 % of questions,
+and on order questions it answers only 13 % (6 % right, where chance is 50 %). Likely cause (not checked): the dataset's order and when
+questions name finer actions than the tracker's seven egg steps, and the step log has no words for them. Each K2 track adds something;
+dropping the action track costs more (−7.0, robust) than dropping food and items (−4.8, not robust). With the step log
+present, *when* ±10 s is best with the action track alone (19 %). Model-judged part: `now` (scored by the 9B reader
+itself); blind page `results/understanding/e77_review.html` (42 clips; step only vs full memory, and the annotation).
+Same-recipe caveat as E75.
 
 ## E76 — The observer told the tracker's step (pre-registered 2026-11-19, before running; GPU)
 

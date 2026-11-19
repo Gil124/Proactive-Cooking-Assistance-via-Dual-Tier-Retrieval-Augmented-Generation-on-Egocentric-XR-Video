@@ -2,15 +2,21 @@
 give different answers, which is right? The `now` score is judged by the local model, so this is the model-judged part of
 E70's gain. The dataset's annotation is the third option. Up to 3 clips per video (seed 0, ≥ 30 s apart), 12 s each.
 Writes results/understanding/e70_review_clips.json and e70_review.html (scripts/claim_review_page.py).
+E77 (env E77=1): the step log alone (e77_step) vs the step log + K2's notes (e76_plain_step) -> e77_review.html.
 Usage: uv run python scripts/e70_review.py
 """
 import json
+import os
 import random
 import subprocess
 import sys
 
 M, F = "qwen35_4b_mlx4", "understanding.Lqwen359bmlx4bit.json"
 RUNS = {"K2 sparse memory (E66)": "e66_trig", "K2 sparse memory + tracker steps (E70)": "e70_trig_step"}
+STEM, TAG = "e70_review", "E70"
+if os.environ.get("E77") == "1":
+    RUNS = {"tracker steps only (E77)": "e77_step", "K2 notes + tracker steps (E76 plain)": "e76_plain_step"}
+    STEM, TAG = "e77_review", "E77"
 
 
 def text(a):
@@ -44,9 +50,9 @@ def main():
             clips.append({"id": q["qid"], "video": v, "t0": max(0.0, q["t"] - 6), "t1": q["t"] + 6,
                           "question": "What is the person doing in the middle of this clip, and to which food or object?",
                           "options": [{"src": " + ".join(s), "text": t} for t, s in opts.items()]})
-    json.dump(clips, open("results/understanding/e70_review_clips.json", "w"), indent=1)
-    subprocess.run([sys.executable, "scripts/claim_review_page.py", "results/understanding/e70_review_clips.json",
-                    "results/understanding/e70_review.html", "What is happening? (E70)",
+    json.dump(clips, open(f"results/understanding/{STEM}_clips.json", "w"), indent=1)
+    subprocess.run([sys.executable, "scripts/claim_review_page.py", f"results/understanding/{STEM}_clips.json",
+                    f"results/understanding/{STEM}.html", f"What is happening? ({TAG})",
                     "Each clip is 12 s around a moment where two versions of K2's memory answer differently. Tick every "
                     "option that describes what the person does in the middle of the clip (more than one can be right)."],
                    check=True)

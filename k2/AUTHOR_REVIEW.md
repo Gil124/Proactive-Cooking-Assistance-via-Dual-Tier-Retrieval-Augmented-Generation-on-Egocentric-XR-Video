@@ -235,10 +235,12 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/fusion/e56_review.html` (32 clips) | E56: the late-fused tracker (three encoders' heads, `other` bias matched to the reference's false-step rate) names the current step better than FU9's SigLIP 2 tracker (also checks the annotation) | `e56_review.json` |
 | `results/fusion/e56b_review.html` (35 clips) | E56b: the same, for the live (online) trackers | `e56b_review.json` |
 | `results/understanding/e70_review.html` (38 clips) | E70: with the robust tracker's step log written into K2's sparse memory, the reader says better what is happening (`now`, scored by the local judge) than with the sparse memory alone (also checks the annotation) | `e70_review.json` |
+| `results/understanding/e77_review.html` (42 clips) | E77: K2's own notes beside the step log make the reader say better what is happening (`now`, scored by the local judge) than the step log alone (also checks the annotation) | `e77_review.json` |
 
-Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
+Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
 ## Change log
+- 2026-11-19: §9 blind page `e77_review.html` (E77: step log alone vs step log + K2's notes).
 - 2026-11-19: E70 blind page (`now` answers, sparse memory with vs without the tracker's step log).
 - 2026-11-19: E56b blind page (online trackers).
 - 2026-11-19: E56 blind page (late fusion at matched false steps vs SigLIP 2 tracker).

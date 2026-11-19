@@ -1,0 +1,884 @@
+[
+ {
+  "id": "16_3/now/1",
+  "video": "16_3",
+  "t0": 167.65,
+  "t1": 179.65,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting \u2014 herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1 tsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "16_3/now/9",
+  "video": "16_3",
+  "t0": 1947.35,
+  "t1": 1959.35,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "adding \u2014 spoonful of yellow powder from jar"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add 1/8 tsp of turmeric to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_3/now/10",
+  "video": "16_3",
+  "t0": 1993.0,
+  "t1": 2005.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring \u2014 the food in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add tomatoes to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/5",
+  "video": "16_40",
+  "t0": 725.92,
+  "t1": 737.92,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add chopped onions to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/6",
+  "video": "16_40",
+  "t0": 996.22,
+  "t1": 1008.22,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/10",
+  "video": "16_40",
+  "t0": 1243.0,
+  "t1": 1255.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook for 1 minute, mixing everything"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/6",
+  "video": "22_2",
+  "t0": 404.02,
+  "t1": 416.02,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "pouring oil from a bottle into a jar"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/8",
+  "video": "22_2",
+  "t0": 843.34,
+  "t1": 855.34,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/9",
+  "video": "22_2",
+  "t0": 907.94,
+  "t1": 919.94,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/1",
+  "video": "22_31",
+  "t0": 144.63,
+  "t1": 156.63,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Take a tomato"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/3",
+  "video": "22_31",
+  "t0": 217.83,
+  "t1": 229.83,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cracking \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Crack one egg in a bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/5",
+  "video": "22_31",
+  "t0": 428.29,
+  "t1": 440.29,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "peeling \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook the tomatoes cut-side down until they start to soften and colour"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/3",
+  "video": "22_37",
+  "t0": 134.43,
+  "t1": 146.43,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cut tomato into two pieces"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/4",
+  "video": "22_37",
+  "t0": 233.6,
+  "t1": 245.6,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "whisking eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook the tomatoes cut-side down until they start to soften and colour"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/6",
+  "video": "22_37",
+  "t0": 273.87,
+  "t1": 285.87,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Beat the contents of the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/0",
+  "video": "22_137",
+  "t0": 104.61,
+  "t1": 116.61,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting the herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/2",
+  "video": "22_137",
+  "t0": 293.45,
+  "t1": 305.45,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan \u2014 A"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting the herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/3",
+  "video": "22_137",
+  "t0": 349.46,
+  "t1": 361.46,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting the herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Take a tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/3",
+  "video": "16_17",
+  "t0": 390.5,
+  "t1": 402.5,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1 tsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/6",
+  "video": "16_17",
+  "t0": 755.49,
+  "t1": 767.49,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/10",
+  "video": "16_17",
+  "t0": 1294.86,
+  "t1": 1306.86,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add 1/8 tsp of turmeric to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/1",
+  "video": "16_10",
+  "t0": 226.51,
+  "t1": 238.51,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "kneading dough"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1/4 medium onion"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/2",
+  "video": "16_10",
+  "t0": 306.63,
+  "t1": 318.63,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/10",
+  "video": "16_10",
+  "t0": 957.09,
+  "t1": 969.09,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring, the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add tomatoes to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/7",
+  "video": "16_44",
+  "t0": 686.41,
+  "t1": 698.41,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook for 1 minute, mixing everything"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/9",
+  "video": "16_44",
+  "t0": 774.56,
+  "t1": 786.56,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add chopped onions to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/11",
+  "video": "16_44",
+  "t0": 1080.58,
+  "t1": 1092.58,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "holding: small black spoon, in hand"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Garnish with 1 tbsp chopped cilantro and serve"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/5",
+  "video": "22_13",
+  "t0": 259.44,
+  "t1": 271.44,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Beat the contents of the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/6",
+  "video": "22_13",
+  "t0": 325.9,
+  "t1": 337.9,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting, the tomatoes"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/8",
+  "video": "22_13",
+  "t0": 683.0,
+  "t1": 695.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring, the tomatoes in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Put tomatoes on a serving plate"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/1",
+  "video": "22_21",
+  "t0": 92.31,
+  "t1": 104.31,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting \u2014 herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/5",
+  "video": "22_21",
+  "t0": 362.52,
+  "t1": 374.52,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "heating \u2014 oil"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/7",
+  "video": "22_21",
+  "t0": 582.47,
+  "t1": 594.47,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "holding \u2014 fork"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Put tomatoes on a serving plate"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/1",
+  "video": "22_26",
+  "t0": 94.69,
+  "t1": 106.69,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Take a tomato"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/4",
+  "video": "22_26",
+  "t0": 229.42,
+  "t1": 241.42,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "opening"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Crack one egg in a bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/11",
+  "video": "22_26",
+  "t0": 555.0,
+  "t1": 567.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "putting the food on a plate / serving"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "pouring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Transfer omelette to the plate and serve with the tomatoes"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/3",
+  "video": "22_30",
+  "t0": 110.99,
+  "t1": 122.99,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/4",
+  "video": "22_30",
+  "t0": 149.52,
+  "t1": 161.52,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "cutting tomatoes"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "1/2 tsp ground black pepper to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/10",
+  "video": "22_30",
+  "t0": 430.66,
+  "t1": 442.66,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/2",
+  "video": "22_41",
+  "t0": 146.66,
+  "t1": 158.66,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "pouring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/4",
+  "video": "22_41",
+  "t0": 284.6,
+  "t1": 296.6,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add the chopped cilantro to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/7",
+  "video": "22_41",
+  "t0": 377.37,
+  "t1": 389.37,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "tracker steps only (E77)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "K2 notes + tracker steps (E76 plain)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "1/2 tsp ground black pepper to the bowl"
+   }
+  ]
+ }
+]
