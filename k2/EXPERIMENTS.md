@@ -1949,6 +1949,19 @@ sub-state exits with FU9's exit distribution. k = 1 for every step reproduces FU
 non-K1 given a step ≤ 14.4 %. Synthetic-detection numbers are reported but not read (FU9's edits are per-second
 reorderings; durations change how edits look). If met: blind page before any claim.
 
+**Result (2026-11-19): not met; durations do not matter.** (`results/fusion/fu9_soft_siglip2_so400m_erlang.md`, `data/runs/e52.log`;
+k on all dev: crack 3, mix_eggs 4, season 2, heat_fat 3, eggs_into_pan 2, cook 1, plate 1.)
+
+| Tracker (SigLIP 2 lovo head) | DAG lag 32 s right (β = 1) | non-K1 given a step | DAG online right |
+|---|---|---|---|
+| geometric durations (FU9) | 60.6 % (294 / 485) | 11.4 % (153 / 1341) | 47.4 % (230 / 485) |
+| Erlang durations (E52) | 60.8 % (295 / 485) | 11.3 % (151 / 1341) | 47.4 % (230 / 485) |
+
+Reading: one call changes. The tracker's errors are not short flickers that a duration prior would suppress. They are
+sustained stretches where the head prefers a look-alike step (FU11's finding from the alert side). With E51, this
+closes the decoder as a lever: pooling, segments and durations all leave the lag-32 tracker within a call or two
+of 60.6 %. What remains is the per-second evidence itself, and E41–E49 showed that the 13 training videos limit it.
+
 
 ## E51 — Segment-level evidence for the tracker, after VidParse's decoding (pre-registered 2026-11-19, before running; CPU)
 
