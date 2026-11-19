@@ -25,7 +25,13 @@ LAG = 0 if B else F9.LAG
 STEM = "e56b_online" if B else ("e56b_lag32_wide" if W else "e56_matched")
 HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "joined features (E45)": "lovo_cat_sig_dino_qwen",
          "late fusion (E54)": "e54_late3"}
-if os.environ.get("E58"):  # E58: earlier heads re-scored (screen)
+if os.environ.get("E58") == "2":  # E58b: retrieval heads, log γ grid
+    HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino"}
+    HEADS.update({d: d for d in ("siglip2_so400m_a", "siglip2_so400m_b", "siglip2_so400m_c", "siglip2_so400m_b2",
+                                 "clip_l14_b", "clip_l14_b2", "qwen3vl_emb2b_b", "qwen3vl_emb2b_b2")})
+    GAMMAS = tuple(float(f"{g:.3g}") for g in np.logspace(-3, 3, 25))
+    STEM = "e58b_" + STEM
+elif os.environ.get("E58"):  # E58: earlier heads re-scored (screen)
     HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino"}
     HEADS.update({d: d for d in ("lovo_dinov2_l14", "lovo_qwen3vl_emb2b", "tcn_siglip2_so400m", "tcn_cat_sig_dino_qwen",
                                  "siglip2_so400m_a", "siglip2_so400m_b", "siglip2_so400m_c", "siglip2_so400m_b2",

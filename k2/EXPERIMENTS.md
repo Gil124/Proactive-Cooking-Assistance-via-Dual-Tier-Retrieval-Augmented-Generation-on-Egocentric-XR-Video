@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E58b — Retrieval heads at matched false steps, wide γ grid (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E58 could not match the eight retrieval heads: their `other` logit is on a different scale, so they need γ far
+outside 0.1–2. Among them is the author's RAG idea (E44c: K1 steps indexed as example frames, `qwen3vl_emb2b_b`).
+**Design.** `E58=2` in `scripts/fusion/e56_matched.py`: E58's procedure on the eight retrieval heads plus the two anchors,
+γ on a log grid 10^−3 … 10^3 (25 points), chosen leave one out as before; online and lag 32.
+**Rule (fixed before).** As E58: a retrieval head becomes a candidate only if online matched K1-step calls right ≥ 56.4 %
+with false steps ≤ 12.0 %; a candidate needs its own confirmation and a blind page before any claim.
+
+
 ## E58 — Earlier heads re-scored at matched false steps (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E56 showed that a single operating point hid a large gain. Several earlier heads were judged "not met" at their own
@@ -1946,6 +1956,27 @@ time grid are matched to SigLIP 2's seconds within 0.6 s (as E45). Online (false
 **Rule (fixed before).** This is a screen of 14 heads, so the bar is high: a head becomes a candidate only if online matched
 K1-step calls right ≥ 56.4 % (E57's pair 53.4 % + 3) with false steps ≤ 12.0 %. A candidate needs its own pre-registered
 confirmation and a blind page before any claim. Verdicts of the original experiments are not rewritten, only annotated.
+
+**Result (2026-11-19): no candidate among the heads the grid could match; the retrieval heads were not matched.**
+(`results/fusion/e58_e56b_online.md`, `e58_e56b_lag32_wide.md`, `data/runs/e58.log`.)
+
+| Head (matched γ) | online right / false | lag 32 right / false |
+|---|---|---|
+| SigLIP 2 lovo (reference) | 45.6 % / 8.5 % | 57.3 % / 11.3 % |
+| late SigLIP 2 + DINOv2 (E57, anchor) | 53.4 % / 8.7 % | 64.3 % / 11.3 % |
+| DINOv2-L lovo | 44.7 % / 8.4 % | 55.5 % / 10.4 % |
+| Qwen3-VL-emb lovo | 50.3 % / 8.5 % | 62.3 % / 11.5 % |
+| TCN SigLIP 2 (E46) | 47.6 % / 8.8 % | 57.3 % / 11.0 % |
+| TCN three encoders (E46) | 50.5 % / 9.4 % | 58.4 % / 11.8 % |
+| E51 `seg` | 46.8 % / 10.4 % | 56.9 % / 11.6 % |
+| E51 `smooth5` | 45.6 % / 8.3 % | 58.8 % / 11.4 % |
+
+None reaches 56.4 % online; the verdicts of E46 and E51 stand. Qwen3-VL-emb alone is the best single head at matched rates
+(62.3 % at lag 32, vs SigLIP 2's 57.3 %), which is why it helps the three-head fusion when lagged (E57).
+The eight retrieval heads (E44 / E44c: `siglip2_so400m_{a,b,c,b2}`, `clip_l14_{b,b2}`, `qwen3vl_emb2b_{b,b2}`) sit at false-step
+rates of 1–5 % or 92–99 % at γ = 1. The 0.1–2 grid cannot bring them to 9 %, so the fallback γ = 1 was used and their rows
+are not a matched comparison. The prototype head `qwen3vl_emb2b_b`, the author's RAG idea (E44c), names 66.0 % of K1 steps
+online but calls a step on 99 % of non-K1 calls. Whether it is strong at a matched rate is open: E58b.
 
 
 ## E57 — Does a cheap pair of heads keep the fusion gain? (pre-registered 2026-11-19, before running; CPU)
