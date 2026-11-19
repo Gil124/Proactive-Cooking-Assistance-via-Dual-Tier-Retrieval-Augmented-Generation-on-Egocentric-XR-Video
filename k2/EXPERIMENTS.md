@@ -1947,6 +1947,12 @@ optimisation). Median over 9 s. Same within-cook trend measure and control (whol
 **Rule (fixed before).** Pan-crop median ρ(time, score) over [pour + 5 s, cook end] ≥ 0.5, ≥ 8 of 13 videos at ρ ≥ 0.5,
 and median ρ ≥ whole frame + 0.2. If met: a blind author page (crops ordered by score) before any claim.
 
+**Result (2026-11-19): not met.** (`results/e48_doneness_prompts.md`.) Pan crop median ρ 0.46, 6 / 13 videos ≥ 0.5,
+− 0.06 vs the whole frame (0.50, 6 / 13). Per video the sign flips (pan: − 0.89 to + 0.90), and the whole frame
+scores as "more cooked" over time as much as the pan does. The prompts pick up what changes in any kitchen
+scene over a cook, not the egg. With E40 and E40b this closes doneness from frozen encoders on this data.
+Elapsed time since the pour stays the only cue.
+
 ## E47 — Pretrain the step sensor on the other recipes (pre-registered 2026-11-19, before running)
 
 **Why.** E41 / E44d / E45 / E46c: every per-second step sensor plateaus, and E46c shows both heads lose most
@@ -1964,6 +1970,21 @@ EUPE ViT-B/16** (the only encoder embedded for the other recordings); SigLIP 2 f
 `queue_week8.sh` (≈ 21 h), for a rerun (E47b) if this helps.
 **Rule (fixed before).** Pretraining helps if pretrained ≥ scratch + 5 points (per-second argmax, K1-step seconds)
 in both directions. If met: E47b on SigLIP 2, then FU9 tracking (LOVO) before any claim / blind page.
+
+**Result (2026-11-19): not met; pretraining on 203 other-recipe recordings does not transfer.**
+(`results/fusion/e47_pretrain_tcn_eupe_vitb16.md`; pretraining loss 1.87 → 1.01 over 10 epochs.)
+
+| Train → test | TCN from scratch (EUPE) | TCN pretrained | difference |
+|---|---|---|---|
+| 16 → 22 | 32.6 % (586 / 1797) | 35.5 % (638 / 1797) | + 2.9 |
+| 22 → 16 | 43.3 % (1065 / 2461) | 42.0 % (1033 / 2461) | − 1.3 |
+
+Reading: 20 times more kitchen video, labelled with verb families, does not teach the egg steps. This matches
+E39 (a linear verb head from the same data missed, crack 0 %): what separates crack from mix or heat from cook
+in these recipes is not a verb that other recipes share. E47b is not run, and the SigLIP 2 embedding of the other
+recordings (`queue_week8.sh`) was stopped after 1 recording to free the GPU. A first run crashed on import: importing
+`e39_cross_recipe_head` pulls in `e37_verb_head`, which runs E37 at import. It was stopped before writing,
+and the import was removed (commit after 0898c37).
 
 ## E46c — Is the TCN's gain recipe timing? Cross-recipe test (pre-registered 2026-11-18, before running; CPU)
 
