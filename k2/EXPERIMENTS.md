@@ -1949,6 +1949,22 @@ runs two GPU jobs together; nothing else runs.
 observer's median call time rises ≤ 25 % over arm 1. Otherwise the prototype must lower the observer's call rate or the
 encoders' frame rate, and E61 reports by how much.
 
+**Result (2026-11-19): not met as ruled, but both still fit their budgets.** (`results/e61_share.md`, `scripts/queue_week11.sh`,
+`data/runs/e61_*.log`, runs `e61_alone` / `e61_shared`.)
+
+| Arm | observer call ms: median / p95 (57 calls) | encoder pair ms per 1 fps frame: median / p95 | frames > 1 s behind the pace |
+|---|---|---|---|
+| observer alone | 2155 / 2622 | – | – |
+| encoders alone | – | 330 / 341 | 0 % |
+| both at once | 3005 / 3742 (+39 %) | 437 / 1045 | 0 % |
+
+Reading: sharing costs the observer 39 % and gives the encoders a tail of slow frames (p95 just over a second). Both limits
+were exceeded, so the rule is not met. Two facts soften it. `k2 run` replays as fast as it can, so the observer made its
+calls back to back, a denser GPU load than live, where it calls once per 4 s. Even so, its p95 (3.7 s) stays inside the
+4 s interval and the encoders never fell a second behind. So the prototype can run both. The cost is about 0.9 s more
+latency per observer note. The tail can be removed by giving the encoders priority (skipping a frame when the previous one
+is late) rather than lowering either rate. A paced, live-timed replay would measure the real overlap; that is not run here.
+
 
 ## E60 — The whether / which split at the pair's cost (pre-registered 2026-11-19, before running; CPU)
 
