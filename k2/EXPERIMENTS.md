@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E50 — Drop "ACTION: none." from K2's memory (pre-registered 2026-11-19, before running)
+
+**Why.** E42's by-product: every "Action: none" note the local judge scored (14 of 268) was judged wrong. The person was
+doing something the 4B did not name. K2 v3's memory has 106 of 1,454 action segments with text exactly "none." (7 %).
+A reader told "none" for a span may answer "nothing" to a "what is the person doing" question, where no line would let
+it use the surrounding notes. This is a memory rule (code), not a model change, and costs nothing at run time.
+**Design** (`scripts/e50_none_filter.py`). K2 v3 `dev38_clean` memory; arms `log` (as is) and `nonone` (those segments
+removed); the frozen 618 dev questions; local reader Qwen3.5 9B MLX (E29) with its judge for `now`; both arms run fresh
+in one script (the FU10b caches mixed in recipe questions, so they are not reused).
+**Rule (fixed before).** Adopt if `nonone` understanding ≥ `log` + 3 points and `now` not worse by more than 3 points.
+E29's screen caveat applies: differences under 8 points are within the reader's noise, so adoption is provisional
+until the final evaluation. The selection is post hoc from E42's judged notes, which is why this needs its own test.
+
 ## E49 — Manipulation-anchored features, after VidParse (pre-registered 2026-11-19, before running)
 
 **Why.** VidParse [T30] (training-free online parsing; EgoPER online Acc 80.7 / F1@50 77.6 vs ProTAS 76.6 / 51.3, as
