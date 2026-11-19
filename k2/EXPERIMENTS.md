@@ -1949,6 +1949,21 @@ step ≤ 14.4 %. Caveat: the pseudo-labels come from the lag-32 tracker over the
 / end-of-session adaptation (e.g. between a cook's sessions), not the live online system; synthetic detection is not read.
 If met: blind page before any claim.
 
+**Result (2026-11-19): not met; self-training echoes the tracker.** (`results/fusion/fu9_soft_siglip2_so400m_selftrain.md`, `data/runs/e53.log`.)
+
+| Head (SigLIP 2) | DAG lag 32 s right (β = 1) | non-K1 given a step | DAG online right | per-second argmax (K1 seconds) |
+|---|---|---|---|---|
+| FU9 lovo | 60.6 % (294 / 485) | 11.4 % (153 / 1341) | 47.4 % (230 / 485) | 53 % |
+| + one self-training round | 58.4 % (283 / 485) | 11.6 % (155 / 1341) | 53.8 % (261 / 485) | 61 % |
+
+Pseudo-labels: 89–99 % of seconds pass the 0.9 threshold (the lag-32 tracker is confident almost everywhere). Their
+accuracy on step seconds ranges from 8 % (22_30) to 100 % (22_137), median about 64 %. Reading: the refit head learns the
+tracker's own reading of the video, right or wrong, so the lag-32 tracker gains nothing and double-counts its errors
+(−2.2 points). The online and argmax gains are not usable: the pseudo-labels came from the lag-32 tracker over the
+whole video, so the "online" head has seen the future. The threshold passes nearly every second, so it does not
+separate right from wrong. Without a confidence that does, self-training only amplifies the first pass. Closed at one
+round, as pre-registered.
+
 
 ## E52 — Erlang step durations in the tracker (pre-registered 2026-11-19, before running; CPU)
 
