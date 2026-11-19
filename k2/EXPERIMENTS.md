@@ -1934,6 +1934,17 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E64 — The robust tracker (three heads) live (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E63: only the three-head fusion's gain is robust, but it needs Qwen3-VL-Embedding-2B too (≈ 878 ms per frame alone,
+before the observer). E62 measured the cheap pair live. This measures the robust tracker the same way.
+**Design.** `scripts/proto_live.py` with `PROTO_HEADS=3` (adds Qwen3-VL-Embedding-2B, sentence-transformers fp16 MPS, as E44c;
+γ = E56b's online γ for `e54_late3`; offline reference `data/e44_post/e54_late3`), 16_3, first 300 s. Arms: (a) with K2's
+observer every 4 s (as E62); (b) without the observer (`PROTO_OBS=0`). Stored Qwen features come from frames up to 0.6 s
+away from the live ones (E45), so agreement may be below 100 % for that reason alone.
+**Rule (fixed before).** As E62: faithful and live if agreement ≥ 95 %, tracker p95 ≤ 1.0 s, and (arm a) observer p95 ≤ 4.0 s.
+
+
 ## E63 — How solid are the matched-false-step gains? A video bootstrap (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E56 / E56b / E57 / E59 rest on 485 K1-step calls in 14 videos, and calls within a video are not independent. A

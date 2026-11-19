@@ -32,6 +32,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
+- [ ] **E64** three-head tracker live, with / without the observer — pre-registered, running (GPU)
 - [x] **E63** video bootstrap: three heads − SigLIP 2 robust (online +8.9, +1.6 … +19.4); pair − SigLIP 2 not robust (−0.4 … +18.8); E59 − pair robust
 - [x] **E62** paced live prototype: faithful (100 % same steps as offline), not within limits (tracker p95 1.34 s, note p95 4.7 s)
 - [ ] Prototype latency: encoders every 2 s while the observer is busy, or observer every 5 s (pre-register; author: is 1.4 s acceptable?)

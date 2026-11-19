@@ -23,6 +23,7 @@ os.environ["K2_OBSERVE"] = "food_any"
 sys.argv = [sys.argv[0], "siglip2_so400m", "lovo"]
 sys.path.insert(0, "scripts/fusion")
 sys.path.insert(0, "src")
+sys.path.insert(0, "scripts")
 import fu9_soft as F9  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
@@ -30,7 +31,11 @@ from sklearn.preprocessing import StandardScaler  # noqa: E402
 LABELS, STEPS, DEV = F9.LABELS, F9.STEPS, F9.DEV
 LABS = STEPS + ["bg"]
 OTHER = LABELS.index("other")
-ENCS = ("siglip2_so400m", "dinov2_l14")
+THREE = os.environ.get("PROTO_HEADS") == "3"  # E64: + Qwen3-VL-Embedding-2B (the robust three-head fusion)
+WITH_OBS = os.environ.get("PROTO_OBS", "1") == "1"  # E64 (b): no observer
+ENCS = ("siglip2_so400m", "dinov2_l14") + (("qwen3vl_emb2b",) if THREE else ())
+FUSED = "e54_late3" if THREE else "e57_sig_dino"
+TAG = ("_3h" if THREE else "") + ("" if WITH_OBS else "_noobs")
 OUT = Path("data/e62")
 
 
@@ -81,7 +86,7 @@ class Online:
 
 def offline(g):
     """The same tracker on the stored features' fused posteriors (data/e44_post/e57_sig_dino), per stored second."""
-    z = np.load(f"data/e44_post/e57_sig_dino/{V}.npz")
+    z = np.load(f"data/e44_post/{FUSED}/{V}.npz")
     P = z["P"].copy()
     P[:, OTHER] *= g
     trk = Online(F9.stay_fit([u for u in DEV if u != V]))
@@ -95,12 +100,24 @@ def main():
     from k2_bench.models import load_model
     from k2_bench.video import sample_frames
 
-    g = json.load(open("results/fusion/e57_e56b_online_gamma.json"))["e57_sig_dino"][V]
+    g = json.load(open("results/fusion/e57_e56b_online_gamma.json"))[FUSED][V]
     heads = [head(e) for e in ENCS]
     F9.ENC = "siglip2_so400m"
-    enc = [load_model(e, "mps") for e in ENCS]
-    obs = load_model("qwen35_4b_mlx4", "mps")
-    obs.reset()
+    enc = [load_model(e, "mps") for e in ENCS if e != "qwen3vl_emb2b"]
+    if THREE:
+        from e44c_qwen3vl_embed import load as load_qwen  # sentence-transformers, as E44c's stored features
+
+        class _Q:
+            def __init__(self):
+                self.m = load_qwen()
+
+            def observe(self, f):
+                from PIL import Image
+                return type("O", (), {"emb": self.m.encode([Image.fromarray(f)], convert_to_numpy=True)[0]})()
+        enc.append(_Q())
+    obs = load_model("qwen35_4b_mlx4", "mps") if WITH_OBS else None
+    if obs:
+        obs.reset()
     frames = sample_frames(captaincook4d.video_path(V), 1.0, SECONDS)  # decoded as the loop goes, like a camera (16 GB Mac)
     first = next(frames)
     for m in enc:  # warm-up, not timed
@@ -128,7 +145,8 @@ def main():
     rows = []
     t0 = time.perf_counter()
     th = threading.Thread(target=observer, args=(t0,), daemon=True)
-    th.start()
+    if WITH_OBS:
+        th.start()
     for i, (vt, f) in enumerate(__import__("itertools").chain([first], frames)):
         wall = t0 + i
         wait = wall - time.perf_counter()
@@ -142,8 +160,9 @@ def main():
         step = trk.step(fuse(ps, g))
         rows.append({"t": vt, "step": step, "delay_s": time.perf_counter() - wall})
     stop.set()
-    th.join(timeout=30)
-    with open(OUT / f"{V}.jsonl", "w") as fh:
+    if WITH_OBS:
+        th.join(timeout=30)
+    with open(OUT / f"{V}{TAG}.jsonl", "w") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")
         for n in notes:
@@ -158,18 +177,18 @@ def score(rows, notes, g):
     near = np.abs(ot[k] - np.array([r["t"] for r in rows])).max()
     d = np.array([r["delay_s"] for r in rows])
     nd = np.array([n["delay_s"] for n in notes]) if notes else np.array([np.nan])
-    ok = same >= 0.95 and np.percentile(d, 95) <= 1.0 and np.nanpercentile(nd, 95) <= 4.0
-    L = [f"# E62 — paced live prototype on {V} (first {SECONDS:.0f} s)", "",
-         f"Encoders SigLIP 2 + DINOv2 (MPS) → lovo heads → late fusion → `other` × γ = {g} → online DAG tracker, one frame per "
-         f"wall-clock second; K2 v3's observer (Qwen3.5 4B MLX, food_any) on the latest frame every {OBS_EVERY:.0f} s.", "",
+    ok = same >= 0.95 and np.percentile(d, 95) <= 1.0 and (not WITH_OBS or np.nanpercentile(nd, 95) <= 4.0)
+    L = [f"# {'E64' if THREE or not WITH_OBS else 'E62'} — paced live prototype on {V} (first {SECONDS:.0f} s){TAG}", "",
+         f"Encoders {' + '.join(ENCS)} (MPS) → lovo heads → late fusion → `other` × γ = {g} → online DAG tracker, one frame per "
+         f"wall-clock second; " + (f"K2 v3's observer (Qwen3.5 4B MLX, food_any) on the latest frame every {OBS_EVERY:.0f} s." if WITH_OBS else "no observer."), "",
          "| Measure | Value | Rule |", "|---|---|---|",
          f"| live vs offline step, same second | {same:.1%} of {len(rows)} s (time match ≤ {near:.2f} s) | ≥ 95 % |",
          f"| tracker update after its frame: median / p95 | {np.median(d):.2f} / {np.percentile(d, 95):.2f} s | p95 ≤ 1.0 s |",
          f"| observer note after its frame: median / p95 ({len(notes)} notes) | {np.nanmedian(nd):.2f} / {np.nanpercentile(nd, 95):.2f} s | p95 ≤ 4.0 s |",
          f"| steps called (live) | {sum(r['step'] != 'bg' for r in rows)} of {len(rows)} s | – |", "",
-         f"Rule (EXPERIMENTS.md E62, fixed before): {'met' if ok else 'not met'}.", "",
+         f"Rule (EXPERIMENTS.md {'E64' if THREE or not WITH_OBS else 'E62'}, fixed before): {'met' if ok else 'not met'}.", "",
          "First observer notes (for reading):", ""] + [f"- {n['t']:.0f} s (+{n['delay_s']:.1f} s): {str(n['text'])[:120]}" for n in notes[:5]]
-    Path("results/e62_live.md").write_text("\n".join(L) + "\n")
+    Path(f"results/e62_live{TAG}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
