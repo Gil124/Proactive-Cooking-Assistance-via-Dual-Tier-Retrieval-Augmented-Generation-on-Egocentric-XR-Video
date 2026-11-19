@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E61 — Can the live pair and K2's observer share the Mac's GPU? (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E57 picked SigLIP 2 + DINOv2 for the live tracker (≈ 326 ms per 1 fps frame, timed alone). The prototype also runs
+K2 v3's observer (Qwen3.5 4B MLX, `food_any`, one call per 4 s, ≈ 2 s per call in dev38). Both on one GPU may slow each
+other. The stored timings were measured one job at a time, so they cannot answer this.
+**Design** (`scripts/e61_share.py`, video 16_3, first 300 s). Three arms run one after the other:
+(1) observer alone: `k2 run --model qwen35_4b_mlx4 --fps 4 --vlm-rate 0.25 --observe food_any --videos 16_3 --max-seconds 300`
+(run `e61_alone`); (2) encoders alone: SigLIP 2 + DINOv2 on the 1 fps frames, paced to one frame per wall-clock second (MPS);
+(3) both at once (run `e61_shared` + the paced encoders, started together). Measures: observer per-call `ms` (median, p95);
+encoders per-frame ms (median, p95) and the share of frames that start late (> 1 s behind the pace). This deliberately
+runs two GPU jobs together; nothing else runs.
+**Rule (fixed before).** The live pair and the observer can share the Mac if, in arm 3, encoder p95 ≤ 1000 ms *and* the
+observer's median call time rises ≤ 25 % over arm 1. Otherwise the prototype must lower the observer's call rate or the
+encoders' frame rate, and E61 reports by how much.
+
+
 ## E60 — The whether / which split at the pair's cost (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E59's split nearly met its bar, but it needs Qwen3-VL-emb (≈ 551 ms / s). SigLIP 2 already runs in the live pair, and
