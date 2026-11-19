@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E53 — Self-training on the test video's own frames (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E51 / E52 closed the decoder; E41–E49 point at the per-second evidence, limited by 13 training videos and
+each kitchen looking different (E46c: cross-recipe drops of 14 points). The test video's own frames are unlabelled
+but plentiful: confident tracker states can be fed back as pseudo-labels, so the head learns *this* kitchen's look of
+each step (classic self-training / transductive adaptation; no labels from the test video are used).
+**Design** (`scripts/fusion/e53_selftrain.py`, SigLIP 2, wraps FU9). Per held-out video: (1) FU9's lovo logistic head
+(unchanged); (2) DAG lag 32 s (β = 1) marginals over the 7 steps + bg; (3) seconds whose top marginal ≥ 0.9 become
+pseudo-labels (bg → `other`); (4) the head is refit on the 13 training videos + those seconds (weight 1); (5) FU9
+scores the refit head as usual. One round, fixed before; no threshold tuning.
+**Rule (fixed before).** Adopt if DAG lag 32 s (β = 1) K1-step calls right ≥ 63.6 % (60.6 % + 3) with non-K1 given a
+step ≤ 14.4 %. Caveat: the pseudo-labels come from the lag-32 tracker over the whole video, so this measures an offline
+/ end-of-session adaptation (e.g. between a cook's sessions), not the live online system; synthetic detection is not read.
+If met: blind page before any claim.
+
+
 ## E52 — Erlang step durations in the tracker (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E51: the lag-32 tracker already integrates the evidence, so gains must come from the tracker's model. Its
