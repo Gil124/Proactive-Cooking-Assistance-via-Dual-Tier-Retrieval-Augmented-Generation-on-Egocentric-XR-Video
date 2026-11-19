@@ -29,8 +29,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E49** VidParse-style anchored DINOv2 patch features: not met, worse (47.0 vs 55.7 %); E49b not run
 - [x] **E56** fusion at matched false steps: **met** — late fusion + γ 69.9 % (339 / 485) at 12.2 % false steps vs SigLIP 2 + γ 57.3 %; blind page `results/fusion/e56_review.html` awaiting the author
 - [x] **E56b** online at matched false steps: **met** — late fusion + γ 54.4 % at 8.2 % false steps vs 47.4 % (SigLIP 2 + γ 45.6 %); blind page `results/fusion/e56b_review.html`
-- [ ] **E57** cheap pair (SigLIP 2 + DINOv2, ≈ 326 ms / s) vs three heads (≈ 878 ms / s) at matched false steps — pre-registered, running (CPU)
-- [ ] Fusion candidate for K2 v4 / the prototype: late fusion of three heads + γ, pending the author's E56 / E56b pages (cost: three encoders per second; to measure)
+- [x] **E57** cheap pair at matched false steps: **met** — SigLIP 2 + DINOv2 online 53.4 % (vs three heads 54.4 %) at 326 vs 878 ms / s
+- [ ] Fusion candidate for K2 v4 / the prototype: live = late SigLIP 2 + DINOv2 + γ (E57, 326 ms / s); lagged = three heads (E56), pending the author's E56 / E56b pages
 - [x] **E55** local VLM verifies the tracker's least-sure 30 % of calls: not met (56.3 vs 60.6 %); "none" bias, step recall 33 %
 - [x] **E54** late fusion of three heads: not met (61.0 %, false steps 7.8 %); agreement AUROC 0.75 ≈ tracker marginal 0.74 (not met)
 - [x] **E53** self-training on the test video's own frames: not met (58.4 vs 60.6 %); pseudo-labels echo the tracker

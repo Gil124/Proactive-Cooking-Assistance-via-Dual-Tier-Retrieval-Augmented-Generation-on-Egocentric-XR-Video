@@ -1946,6 +1946,23 @@ late fusion of SigLIP 2 + DINOv2 (primary) and SigLIP 2 + Qwen3-VL (for reading)
 steps ≤ 12.0 % (E56b's rule) *and* within 3 points of the three-head fusion's 54.4 %. Otherwise the prototype keeps three heads
 and the observer's call rate is set by the remaining GPU time.
 
+**Result (2026-11-19): met; the cheap pair is enough live.** (`results/fusion/e57_e56b_online.md`, `e57_e56b_lag32_wide.md`,
+their `_gamma.json`, `data/runs/e57.log`.)
+
+| Late fusion, matched γ | ms / 1 fps frame (Mac, sum of medians) | online: right / false steps | lag 32 s: right / false steps |
+|---|---|---|---|
+| SigLIP 2 alone (reference, + its γ) | 240 | 45.6 % (221 / 485) / 8.5 % | 57.3 % / 11.3 % |
+| **SigLIP 2 + DINOv2 (E57, primary)** | **326** | **53.4 % (259 / 485) / 8.7 %** | 64.3 % (312 / 485) / 11.3 % |
+| SigLIP 2 + Qwen3-VL (E57) | 791 | 50.9 % (247 / 485) / 9.2 % | 63.1 % / 12.1 % |
+| all three (E56 / E56b) | 878 | 54.4 % (264 / 485) / 8.2 % | 69.9 % / 12.2 % |
+
+Live, SigLIP 2 + DINOv2 is 1.0 point below all three heads at 37 % of the encoder time. With a 32 s lag the third head is
+worth 5.6 points more. So the prototype's live tracker uses the pair, and Qwen3-VL is kept for offline / lagged use. DINOv2
+adds more than Qwen3-VL at a sixth of its cost. Timings were measured separately while the Mac ran other jobs, so they
+are indicative. There is no separate blind page: the pair's claim is the same kind as E56b's (same tracker, one head
+fewer). Its page `e56b_review.html` checks the fused online tracker. If the author's labels disagree with the annotation
+there, this result falls with it.
+
 
 ## E56b — Matched false steps for the live (online) tracker, and a wider γ grid (pre-registered 2026-11-19, before running; CPU)
 
