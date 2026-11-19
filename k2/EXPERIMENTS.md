@@ -1943,6 +1943,19 @@ outside 0.1–2. Among them is the author's RAG idea (E44c: K1 steps indexed as 
 **Rule (fixed before).** As E58: a retrieval head becomes a candidate only if online matched K1-step calls right ≥ 56.4 %
 with false steps ≤ 12.0 %; a candidate needs its own confirmation and a blind page before any claim.
 
+**Result (2026-11-19): no candidate; the retrieval heads do not separate step from non-step moments.**
+(`results/fusion/e58b_e56b_online.md`, `e58b_e56b_lag32_wide.md`, `data/runs/e58b.log`.)
+With the log grid every retrieval head could be swept across its whole range. None has a usable middle. The author's RAG
+head (E44c, `qwen3vl_emb2b_b`), online, K1-step calls right / false steps as γ rises: 66.0 / 99.0 → 64.1 / 90.4 → 54.0 / 66.8 →
+36.9 / 42.7 → 25.2 / 27.9 → 18.4 / 13.0 → 7.8 / 2.5 %. Its hits fall almost in proportion with its false alarms, so its 66 %
+came from naming a step nearly everywhere, not from recognising step moments. Chosen γ lands at 7.8 % right online. SigLIP 2
+prototypes (`siglip2_so400m_b`) behave the same (57.7 / 98.5 → 22.1 / 24.2 → 0 / 0). Which step the retrieval picks *given*
+a step moment is good (66–70 %), but whether it is a step moment comes from the `other` decision, and nearest-example
+retrieval cannot make that decision. The classifier heads (logistic on the same features) can. The anchors on the coarser
+log grid score 1–2 points below their fine-grid values (52.2 / 62.7 % for the pair), as expected.
+For the RAG idea this means retrieval is useful for *which* step, not *whether* a step is happening. A design that uses
+the classifier fusion for whether and the K1 example frames for which is a separate test, not run here.
+
 
 ## E58 — Earlier heads re-scored at matched false steps (pre-registered 2026-11-19, before running; CPU)
 

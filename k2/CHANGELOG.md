@@ -39,6 +39,7 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E58b** `E58=2` (log γ grid on the eight retrieval heads): no candidate; retrieval does not separate step moments.
 - **E58** `E58=1` in `e56_matched.py` (screen of 14 saved heads at matched false steps): no candidate; retrieval heads unmatched.
 - **E57** `E54_ENCS` / `E54_OUT` in `e54_late.py`, `E57=1` in `e56_matched.py` (pairs of heads): **met**, SigLIP 2 + DINOv2
   online 53.4 % at 326 ms / s vs three heads 54.4 % at 878 ms / s.
