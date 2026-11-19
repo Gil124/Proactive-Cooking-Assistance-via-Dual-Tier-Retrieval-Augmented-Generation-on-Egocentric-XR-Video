@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E63 — How solid are the matched-false-step gains? A video bootstrap (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E56 / E56b / E57 / E59 rest on 485 K1-step calls in 14 videos, and calls within a video are not independent. A
+video-level bootstrap gives the spread a reader should expect from a different 14 videos of the same two recipes.
+**Design** (`scripts/fusion/e63_bootstrap.py`). Per video, the matched-γ outcomes already chosen leave one out (re-computed
+exactly as `e56_matched.py`, online and lag 32): K1-step calls right, false steps. 10,000 resamples of the 14 videos with
+replacement (seed 0); for each head pair, the difference in pooled K1-step calls right. Pairs: E57 pair − SigLIP 2, three heads
+− SigLIP 2, E59 − three heads, E59 − pair. Also: in how many of the 14 videos the pair beats SigLIP 2.
+**Rule (fixed before).** A gain is *robust* if its 95 % bootstrap interval excludes 0. This does not change any adopted / not
+adopted verdict; it says how much weight each can carry in the thesis.
+
+
 ## E62 — A paced live prototype: tracker every second, observer every 4 s (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E57 picked the live tracker and E61 measured contention with replays that were not paced. The prototype must run
