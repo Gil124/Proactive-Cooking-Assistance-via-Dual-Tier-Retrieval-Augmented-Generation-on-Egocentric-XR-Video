@@ -4,8 +4,10 @@ Takes a run's memory (SRC: e66_trig or dev38_clean) and adds a track `step` = th
 (data/e44_post/e54_late3, E56b's online γ, FU9's DAG, lag 0; lovo heads, so a video's steps never saw its own labels).
 Consecutive equal seconds are merged into segments; `other` seconds are not written. The reader sees lines like
 "[01:05–01:40] STEP: cracking eggs" next to K2's notes. Writes data/runs/{OUT}/ for `k2 understand --run {OUT}`.
+E71 control (env E70_SHIFT=1): every step segment moved by half the video, wrapping round (same words, wrong times).
 Usage: uv run python scripts/e70_steps.py e66_trig e70_trig_step
 """
+import os
 import json
 import shutil
 import sys
@@ -40,6 +42,11 @@ def steps(v, g):
         end = next((j for j in range(k + 1, len(lab)) if lab[j] != x), len(lab))
         if x != "bg":
             segs.append({"t_start": float(t[k]), "t_end": float(t[end - 1] + 1.0), "text": PHRASE[x], "n": end - k})
+    if os.environ.get("E70_SHIFT") == "1":  # E71: same segments, times moved by half the video (wrapping)
+        T = float(t[-1] + 1.0)
+        segs = sorted(({**s, "t_start": (s["t_start"] + T / 2) % T,
+                        "t_end": min((s["t_start"] + T / 2) % T + s["t_end"] - s["t_start"], T)} for s in segs),
+                      key=lambda s: s["t_start"])
     return segs
 
 
@@ -57,7 +64,8 @@ def main():
         n += len(mem["tracks"]["step"])
         (out / M / f"{v}.memory.json").write_text(json.dumps(mem, indent=1))  # written after the jsonl: not rebuilt
     (out / "meta.json").write_text(json.dumps({**meta, "run_id": OUT_RUN, "e70_from": SRC_RUN,
-                                               "e70_step_track": "e54_late3 online, E56b γ"}, indent=1))
+                                               "e70_step_track": "e54_late3 online, E56b γ",
+                                               "e71_shifted": os.environ.get("E70_SHIFT") == "1"}, indent=1))
     print(f"wrote {out}: {n} step segments")
 
 

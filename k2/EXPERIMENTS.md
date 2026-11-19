@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E71 — Control: the step log with wrong times (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E70: the tracker's step log adds +9 (sparse) and +11 (dense) points to K2's memory. Is that the tracker's *timing*,
+or only the egg-step words, which a reader can use to match question phrasing whatever the times?
+**Design** (`scripts/e70_steps.py` with `E70_SHIFT=1`). The same step segments with every start moved by half the video,
+wrapping round, so the words are the same and the times are wrong. Runs `e71_dense_shift` and `e71_trig_shift`, same reader and questions.
+**Rule (fixed before).** The gain is the tracker's timing if E70's arm − its shifted control ≥ 8 points (reader noise) on
+the dense memory (56.4 % → shifted ≤ 48.4 %). The sparse arm is reported the same way. If the shifted control keeps
+most of the gain, E70 is a wording effect and is reported as such, not as fusion.
+
 ## E70 — The robust tracker's step log in K2's memory (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E66: at the 25 s budget, K2 holds 38 % understanding and *when* answers stay low (6 %), since few notes are left to
@@ -1947,6 +1957,25 @@ memory + steps, primary) and `e70_dense_step` (dev38_clean + steps, for reading:
 (chopping, adding milk, …). The track can also mislead where the tracker is wrong.
 **Rule (fixed before).** The step log restores K2's memory at the sparse budget if `e70_trig_step` understanding ≥ 46 %
 (E66 + 8, the reader noise, which equals the dense level) and `now` ≥ 36 %. Secondary: When ±10 s ≥ 10 %.
+
+**Result (2026-11-19): met (primary and secondary). The dense reading arm also rises, by 10.6 points.**
+(`results/runs/e70_{trig,dense}_step/understanding.Lqwen359bmlx4bit.md`, `data/runs/queue_week15.log`.)
+
+| Memory (9B local reader, 618 dev questions) | Understanding (95 % CI) | Now | When ±10 s | ±30 s | median error | Order | Presence (bal.) | Error events (bal.) | Says unknown |
+|---|---|---|---|---|---|---|---|---|---|
+| dev38_clean (dense notes) | 45.8 % (35–55) | 46.0 % | 18.9 % | 31.5 % | 26 s | 60.7 % | 53.6 % | 50.0 % | 32 % |
+| e66_trig (sparse notes) | 38.4 % (32–46) | 38.2 % | 6.3 % | 11.7 % | 25 s | 38.4 % | 60.0 % | 48.9 % | 36 % |
+| **e70_trig_step (sparse + tracker steps)** | **47.5 % (41–54)** | 41.9 % | 19.8 % | 30.6 % | 13 s | 55.4 % | 62.9 % | 57.4 % | 29 % |
+| e70_dense_step (dense + tracker steps, reading) | 56.4 % (52–61) | 48.8 % | 30.6 % | 52.3 % | 17 s | 75.0 % | 65.0 % | 62.8 % | 22 % |
+
+Reading: writing the tracker's dated steps into K2's memory gives back what the sparse observer loses: +9.1 points,
+with *when* and order back to the dense level. On the dense memory it adds +10.6. Every component rises, most of all timing
+(±30 s: 31 → 52 %) and order (61 → 75 %). This happens even though the track names only the 7 egg steps. Likely reasons: the dated
+egg steps anchor the notes around them, and the reader answers less often "unknown" (32 → 22 %). The dense arm was for
+reading only, so its gain is not a claim until E71's control. One check that matters: the heads are leave-one-video-out, so no
+video's steps saw its own labels. Claim → blind author page `results/understanding/e70_review.html` (38 `now` moments where
+sparse vs sparse + steps answer differently; the annotation is the third option), AUTHOR_REVIEW.md §9.
+Next: E71, the same step track with wrong times. Is the gain the steps' timing or just their words?
 
 ## E69 — E68's prototype on two more videos, 600 s (pre-registered 2026-11-19, before running; GPU)
 

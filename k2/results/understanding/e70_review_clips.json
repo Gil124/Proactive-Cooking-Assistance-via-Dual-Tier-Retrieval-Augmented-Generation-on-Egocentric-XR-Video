@@ -1,0 +1,800 @@
+[
+ {
+  "id": "16_3/now/3",
+  "video": "16_3",
+  "t0": 646.04,
+  "t1": 658.04,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting \u2014 tomato"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1/4 tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_3/now/4",
+  "video": "16_3",
+  "t0": 974.57,
+  "t1": 986.57,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding \u2014 white bowl"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting \u2014 vegetables"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_3/now/7",
+  "video": "16_3",
+  "t0": 1800.2,
+  "t1": 1812.2,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "stirring \u2014 the food in the pan"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "stirring \u2014 onions"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add chilli to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/0",
+  "video": "16_40",
+  "t0": 61.129999999999995,
+  "t1": 73.13,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding a small black object"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/2",
+  "video": "16_40",
+  "t0": 354.94,
+  "t1": 366.94,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding cilantro bunch"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1 tsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/6",
+  "video": "16_40",
+  "t0": 996.22,
+  "t1": 1008.22,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "adding salt to the liquid in the bowl"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/5",
+  "video": "22_2",
+  "t0": 274.87,
+  "t1": 286.87,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "opening"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting tomatoes"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "1/2 tsp ground black pepper to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/6",
+  "video": "22_2",
+  "t0": 404.02,
+  "t1": 416.02,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "stirring"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/8",
+  "video": "22_2",
+  "t0": 843.34,
+  "t1": 855.34,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/8",
+  "video": "22_31",
+  "t0": 577.16,
+  "t1": 589.16,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "adding herbs and powder \u2014 A"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "adding herbs \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "1/2 tsp ground black pepper to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/7",
+  "video": "22_37",
+  "t0": 339.63,
+  "t1": 351.63,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "stirring eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Scoop the tomatoes from the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/9",
+  "video": "22_37",
+  "t0": 397.67,
+  "t1": 409.67,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "pouring \u2014 paste"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "pouring paste"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/10",
+  "video": "22_37",
+  "t0": 471.45,
+  "t1": 483.45,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "stirring \u2014 eggs"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "stirring eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/1",
+  "video": "22_137",
+  "t0": 244.45,
+  "t1": 256.45,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting, the herbs, on the board"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "1/2 tsp ground black pepper to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/2",
+  "video": "22_137",
+  "t0": 293.45,
+  "t1": 305.45,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting, the herbs, on the board"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting, the wooden cutting board"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/1",
+  "video": "16_17",
+  "t0": 145.54,
+  "t1": 157.54,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding \u2014 the flatbreads"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add 1/3 tsp salt to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/2",
+  "video": "16_17",
+  "t0": 283.18,
+  "t1": 295.18,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "washing \u2014 the tomato"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1/4 tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/9",
+  "video": "16_17",
+  "t0": 1247.57,
+  "t1": 1259.57,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "stirring \u2014 the onions in the saucepan"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook for 1 minute, mixing everything"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/2",
+  "video": "16_10",
+  "t0": 306.63,
+  "t1": 318.63,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "washing"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/3",
+  "video": "16_10",
+  "t0": 366.08,
+  "t1": 378.08,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "washing"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1/4 tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/10",
+  "video": "16_10",
+  "t0": 957.09,
+  "t1": 969.09,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "stirring"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add tomatoes to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/0",
+  "video": "16_44",
+  "t0": 39.48,
+  "t1": 51.48,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding frying pan"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/4",
+  "video": "16_44",
+  "t0": 344.1,
+  "t1": 356.1,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/0",
+  "video": "22_13",
+  "t0": 23.43,
+  "t1": 35.43,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting, onions"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cutting onions"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Take a tomato"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/2",
+  "video": "22_13",
+  "t0": 111.03,
+  "t1": 123.03,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "reaching"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/6",
+  "video": "22_13",
+  "t0": 325.9,
+  "t1": 337.9,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting, the tomatoes"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/2",
+  "video": "22_21",
+  "t0": 174.71,
+  "t1": 186.71,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "taking herbs"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "taking"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Crack one egg in a bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/6",
+  "video": "22_21",
+  "t0": 582.47,
+  "t1": 594.47,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "taking"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Scoop the tomatoes from the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/9",
+  "video": "22_21",
+  "t0": 643.35,
+  "t1": 655.35,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding / then: holding: the white plate with food"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "stirring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/3",
+  "video": "22_26",
+  "t0": 163.6,
+  "t1": 175.6,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "stirring"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "whisking"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add the chopped cilantro to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/5",
+  "video": "22_26",
+  "t0": 295.23,
+  "t1": 307.23,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding pan"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "adding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/10",
+  "video": "22_26",
+  "t0": 520.53,
+  "t1": 532.53,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "cooking"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Stop stirring when it's nearly cooked to allow it to set into an omelette"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/1",
+  "video": "22_30",
+  "t0": 31.840000000000003,
+  "t1": 43.84,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cut tomato into two pieces"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/3",
+  "video": "22_30",
+  "t0": 110.99,
+  "t1": 122.99,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/6",
+  "video": "22_30",
+  "t0": 313.8,
+  "t1": 325.8,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Scoop the tomatoes from the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/0",
+  "video": "22_41",
+  "t0": 69.59,
+  "t1": 81.59,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "cutting"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/8",
+  "video": "22_41",
+  "t0": 422.28,
+  "t1": 434.28,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "holding"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "pouring"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/10",
+  "video": "22_41",
+  "t0": 492.23,
+  "t1": 504.23,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "K2 sparse memory (E66)",
+    "text": "pouring"
+   },
+   {
+    "src": "K2 sparse memory + tracker steps (E70)",
+    "text": "adding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Transfer omelette to the plate and serve with the tomatoes"
+   }
+  ]
+ }
+]
