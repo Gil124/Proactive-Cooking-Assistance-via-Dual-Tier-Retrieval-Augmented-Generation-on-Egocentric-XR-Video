@@ -5,7 +5,7 @@
  "log": "segments",
  "questions": "e379e5d2168b",
  "n_questions": 618,
- "passes": 1,
+ "passes": 2,
  "models": {
   "qwen35_4b_mlx4": {
    "n_questions": 618.0,
@@ -28,6 +28,7 @@
    "error_false_yes": 0.276595744680851,
    "understanding": 0.4583347322477757,
    "pass_understanding": [
+    0.4583347322477757,
     0.4583347322477757
    ],
    "ci95": [

@@ -1934,6 +1934,42 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E74 — The step log from the lag-32 s tracker (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E70 used the online tracker (54 % of K1-step calls right). Memory is about the past, so it can be revised: the
+lag-32 s tracker is more accurate (≈ 70 % right, E56) and costs nothing live except a 32 s delay on the log.
+**Design** (`scripts/e70_steps.py` with `E70_LAG=32`; γ from `e57_e56b_lag32_wide_gamma.json`). Otherwise as E70: runs
+`e74_trig_lag` (E66's sparse memory) and `e74_dense_lag`. There are 122 step segments vs 234 online (fewer flickers). Then E73's
+paired bootstrap on (E74 sparse − E70 sparse), (E74 dense − E70 dense) and (E74 sparse − dense), in `results/understanding/e74_paired.md`.
+**Rule (fixed before).** The lag-32 log is better if E74 sparse − E70 sparse > 0 with a 95 % interval excluding 0 (primary,
+the prototype's memory). Dense is reported the same way.
+
+## E73 — Paired video bootstrap of the memory differences (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E72: the local reader is deterministic, so the ±8 "reader noise" bars of E65–E71 come from another reader. The
+uncertainty that matters is which videos are in the set.
+**Design** (`scripts/e73_paired.py`, no new reads). For each pair of runs, the same 10,000 resamples of the 14 dev videos
+(seed 0) score both, from the cached answers, giving a 95 % interval of the difference. Pairs: E70 dense vs dense, vs E71 shifted;
+E70 sparse vs sparse, vs E71 shifted, vs dense; E66 vs E65 s25; E65 s25 vs dense.
+**Rule (fixed before).** A difference is robust if its 95 % interval excludes 0. Earlier verdicts stand as ruled; this
+says which ones the 14 videos support.
+
+**Result (2026-11-19).** (`results/understanding/e73_paired.md`.)
+
+| A − B | difference | 95 % interval (videos) | robust |
+|---|---|---|---|
+| E70 dense + steps − dense | +10.6 | +1.5 … +22.4 | yes |
+| E70 dense + steps − E71 shifted | +15.8 | +8.2 … +25.2 | yes |
+| E70 sparse + steps − E66 sparse | +9.1 | +1.7 … +17.6 | yes |
+| E70 sparse + steps − E71 sparse shifted | +4.5 | −0.7 … +8.9 | no |
+| E70 sparse + steps − dense (no steps) | +1.6 | −6.7 … +12.0 | no (≈ the dense level) |
+| E66 triggered − E65 clock (25 s) | +2.6 | −6.1 … +11.2 | no |
+| E65 clock 25 s − dense | −10.0 | −20.7 … +2.6 | no |
+
+Reading: E70's gains hold across videos, on both memories and against the dense control. The sparse memory with steps
+is indistinguishable from the dense one. Triggering the observer (E66) and the clock-25 s loss (E65) are within the
+videos' spread. What the 14 videos support is that the tracker's dated steps help K2's memory.
+
 ## E72 — A second read of E70's dense pair (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E70's dense gain (+10.6) and E71's control rest on one read each, and the reader is not repeatable (E29: ±8).
@@ -1941,6 +1977,12 @@ predicted steps; the alert rule is not the bottleneck.
 cached read, pass 2 an independent one; the single-pass files are kept as `*.pass1.{md,json}`.
 **Rule (fixed before).** E70's dense gain is replicated if the pass-2 difference (e70_dense_step − dev38_clean) ≥ +8 and the
 two-pass mean difference ≥ +8.
+
+**Result (2026-11-19): met as written (+10.6 on both passes), but uninformative.** The local reader runs at temperature 0
+(`config/understanding.yaml`), and pass 2 gave the same answers as pass 1 on every question checked (229 / 229 over 3 videos per run;
+the per-pass understanding is identical: 45.8 / 45.8 %, 56.4 / 56.4 %). E29's ±8 was the API reader's pass-to-pass noise. With this
+reader, re-reading measures nothing, and the uncertainty that matters is across videos. That is E73.
+(`results/runs/{dev38_clean,e70_dense_step}/understanding.Lqwen359bmlx4bit.md`, single-pass files `*.pass1.*`, `data/runs/queue_week17.log`.)
 
 ## E71 — Control: the step log with wrong times (pre-registered 2026-11-19, before running; GPU reader)
 

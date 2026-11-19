@@ -1,0 +1,64 @@
+"""E73: paired video bootstrap of the memory differences in E65–E71 (k2/EXPERIMENTS.md E73). No API; CPU; no new reads.
+
+The local 9B reader is deterministic (temperature 0; E72: a second pass is identical), so its noise across memories is
+the videos'. For each pair of runs, the same 10,000 resamples of the 14 dev videos (seed 0) score both runs
+(understanding.summarise on the cached per-video answers), giving a 95 % interval of the difference.
+Writes results/understanding/e73_paired.md.
+Usage: uv run python scripts/e73_paired.py   (E73_PAIRS=e74: E74's pairs -> e74_paired.md)
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, "src")
+from k2_bench.understanding import questions, summarise  # noqa: E402
+
+M, F = "qwen35_4b_mlx4", "understanding.Lqwen359bmlx4bit.json"
+PAIRS = [("e70_dense_step", "dev38_clean"), ("e70_dense_step", "e71_dense_shift"), ("e70_trig_step", "e66_trig"),
+         ("e70_trig_step", "e71_trig_shift"), ("e70_trig_step", "dev38_clean"), ("e66_trig", "e65_s25"),
+         ("e65_s25", "dev38_clean")]
+if os.environ.get("E73_PAIRS") == "e74":  # E74: lag-32 s step log vs the online one
+    PAIRS = [("e74_trig_lag", "e70_trig_step"), ("e74_dense_lag", "e70_dense_step"), ("e74_trig_lag", "dev38_clean")]
+N = 10000
+
+
+def load(run, vids):
+    return {v: json.load(open(f"data/runs/{run}/{M}/{v}.{F}")) for v in vids}
+
+
+def score(qs, res, pick):
+    rq, rr = [], {}
+    for k, v in enumerate(pick):
+        key = f"{v}#{k}"
+        rr[key] = {"answers": {f"{key}|{q}": a for q, a in res[v]["answers"].items()},
+                   "judged": {f"{key}|{q}": j for q, j in res[v]["judged"].items()}}
+        rq += [{**q, "video": key, "qid": f"{key}|{q['qid']}"} for q in qs if q["video"] == v]
+    return summarise(rq, rr)["understanding"]
+
+
+def main():
+    qs = questions("dev")
+    vids = sorted({q["video"] for q in qs})
+    runs = {r for p in PAIRS for r in p}
+    res = {r: load(r, vids) for r in runs}
+    picks = np.random.default_rng(0).choice(vids, (N, len(vids)), replace=True)
+    cache = {r: np.array([score(qs, res[r], p) for p in picks]) for r in runs}
+    full = {r: score(qs, res[r], vids) for r in runs}
+    L = ["# E73 — paired video bootstrap of the memory differences (local 9B reader, 618 dev questions)", "",
+         f"{N} resamples of the 14 dev videos (seed 0), the same draws for both runs of a pair.", "",
+         "| A − B | A | B | difference | 95 % interval | robust (excludes 0) |", "|---|---|---|---|---|---|"]
+    for a, b in PAIRS:
+        d = cache[a] - cache[b]
+        lo, hi = np.percentile(d, [2.5, 97.5])
+        L.append(f"| {a} − {b} | {full[a]:.1%} | {full[b]:.1%} | {(full[a] - full[b]) * 100:+.1f} | "
+                 f"{lo * 100:+.1f} … {hi * 100:+.1f} | {'yes' if lo > 0 or hi < 0 else 'no'} |")
+    L += ["", "Rule (EXPERIMENTS.md E73 / E74, fixed before): a difference is robust if its 95 % interval excludes 0."]
+    Path(f"results/understanding/{'e74' if os.environ.get('E73_PAIRS') == 'e74' else 'e73'}_paired.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

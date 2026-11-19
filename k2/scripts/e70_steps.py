@@ -4,6 +4,7 @@ Takes a run's memory (SRC: e66_trig or dev38_clean) and adds a track `step` = th
 (data/e44_post/e54_late3, E56b's online γ, FU9's DAG, lag 0; lovo heads, so a video's steps never saw its own labels).
 Consecutive equal seconds are merged into segments; `other` seconds are not written. The reader sees lines like
 "[01:05–01:40] STEP: cracking eggs" next to K2's notes. Writes data/runs/{OUT}/ for `k2 understand --run {OUT}`.
+E74 (env E70_LAG=32): the lag-32 s tracker (E56b's lag-32 wide-grid γ) instead: a memory may revise the past 32 s.
 E71 control (env E70_SHIFT=1): every step segment moved by half the video, wrapping round (same words, wrong times).
 Usage: uv run python scripts/e70_steps.py e66_trig e70_trig_step
 """
@@ -24,6 +25,7 @@ from k2_bench.paths import RUNS  # noqa: E402
 M = "qwen35_4b_mlx4"
 LABS = F9.STEPS + ["bg"]
 OTHER = F9.LABELS.index("other")
+LAG = int(os.environ.get("E70_LAG", "0"))  # E74
 PHRASE = {"crack": "cracking eggs", "mix_eggs": "whisking / beating the eggs", "season": "adding salt or pepper",
           "heat_fat": "heating oil or butter in the pan", "eggs_into_pan": "pouring the eggs into the pan",
           "cook": "cooking / stirring the eggs in the pan", "plate": "putting the food on a plate / serving"}  # as e56_review.py
@@ -33,7 +35,7 @@ def steps(v, g):
     z = np.load(f"data/e44_post/e54_late3/{v}.npz")
     P = z["P"].copy()
     P[:, OTHER] *= g
-    S, post = F9.track(P, F9.stay_fit([u for u in F9.DEV if u != v]), 1.0, 0)
+    S, post = F9.track(P, F9.stay_fit([u for u in F9.DEV if u != v]), 1.0, LAG)
     lab = [LABS[i] for i in np.stack([post[:, [i for i, (_, c) in enumerate(S) if c == l]].sum(1) for l in LABS], 1).argmax(1)]
     t, segs = z["t"], []
     for k, x in enumerate(lab):
@@ -52,7 +54,7 @@ def steps(v, g):
 
 def main():
     F9.f3.P_START = F9.P_START_S
-    g = json.load(open("results/fusion/e57_e56b_online_gamma.json"))["e54_late3"]
+    g = json.load(open(f"results/fusion/e57_e56b_{'lag32_wide' if LAG else 'online'}_gamma.json"))["e54_late3"]
     src, out = RUNS / SRC_RUN, RUNS / OUT_RUN
     (out / M).mkdir(parents=True, exist_ok=True)
     meta = json.loads((src / "meta.json").read_text())
@@ -64,7 +66,7 @@ def main():
         n += len(mem["tracks"]["step"])
         (out / M / f"{v}.memory.json").write_text(json.dumps(mem, indent=1))  # written after the jsonl: not rebuilt
     (out / "meta.json").write_text(json.dumps({**meta, "run_id": OUT_RUN, "e70_from": SRC_RUN,
-                                               "e70_step_track": "e54_late3 online, E56b γ",
+                                               "e70_step_track": f"e54_late3 {'lag ' + str(LAG) + ' s' if LAG else 'online'}, E56b γ",
                                                "e71_shifted": os.environ.get("E70_SHIFT") == "1"}, indent=1))
     print(f"wrote {out}: {n} step segments")
 
