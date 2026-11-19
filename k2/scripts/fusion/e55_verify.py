@@ -90,7 +90,7 @@ def main():
         if model is None:
             model, proc = load(VLM)
         for c in C[v]:
-            c["verified"] = c["conf"] < thr
+            c["verified"] = bool(c["conf"] < thr)
             c["final"] = c["est"]
             if not c["verified"]:
                 continue
