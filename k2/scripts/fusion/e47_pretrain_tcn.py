@@ -17,11 +17,15 @@ import torch.nn as nn
 sys.path.insert(0, "scripts")
 sys.path.insert(0, "scripts/fusion")
 import e46_tcn as E  # noqa: E402  (sets sys.argv for fu9_soft with argv[1] = encoder)
-from e39_cross_recipe_head import ann, DEV_PERSONS, EGGS  # noqa: E402
+import json  # noqa: E402
 from e31_recall import verb_family  # noqa: E402
 
 F9, LABELS, STEPS, DEV, ENC = E.F9, E.LABELS, E.STEPS, E.DEV, E.ENC
 PRE_EPOCHS = 10
+# as e39_cross_recipe_head (not imported: it imports e37_verb_head, which runs E37 at import)
+DEV_PERSONS = {3, 4, 6}
+EGGS = {"Scrambled Eggs", "Herb Omelet with Fried Tomatoes"}
+ann = json.loads(Path("data/datasets/captaincook4d/annotations/complete_step_annotations.json").read_text())
 
 
 def other_recordings():
