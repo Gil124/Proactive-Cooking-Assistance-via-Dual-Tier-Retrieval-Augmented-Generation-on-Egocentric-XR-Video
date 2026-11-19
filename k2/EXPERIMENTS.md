@@ -1951,6 +1951,23 @@ not re-run (one pass, no feedback).
 reported: the share of calls verified, and the VLM's vs the tracker's accuracy on the verified calls. If met: blind
 page before any claim.
 
+**Result (2026-11-19): not met; the 4B says "something else" when unsure.** (`results/fusion/e55_verify.md`, `data/e55/`,
+`data/runs/e55.log`; the first launch crashed writing its cache, a numpy-bool bug, fixed and re-run from scratch.)
+
+| Calls | K1-step calls right | non-K1 given a K1 step |
+|---|---|---|
+| tracker (FU9 reference, reproduced) | 60.6 % (294 / 485) | 11.4 % (153 / 1341) |
+| tracker + VLM verifier | 56.3 % (273 / 485) | 7.4 % (99 / 1341) |
+
+544 of 1,826 calls verified (30 %); on them the VLM changed 159 (86 fixed, 53 broken), 67 → 73 % right, but the gain is
+in background calls. On the 501 two-option questions (one step vs "something else"; the tracker's top-2 included bg),
+the VLM chose "something else" on 72 of the 107 where the step was right (step recall 33 %). On the 43 three-option
+questions it picked the right letter 31 times. This is a "none" bias, not a position bias.
+Reading: two frames give the 4B too little to confirm a step, so it defaults to "nothing". It cuts false steps by a
+third (as E45 / E54 did) but loses true ones. A verifier must see the motion (a short clip, as K2's observer's own
+calls), and the "none" option needs a prior, not equal footing. Not followed up with exemplars: with 33 % step recall,
+few-shot images would have to triple it.
+
 
 ## E54 — Late fusion of three encoders' heads, and a confidence that knows when it is wrong (pre-registered 2026-11-19, before running; CPU)
 
