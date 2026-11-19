@@ -33,9 +33,10 @@ LABS = STEPS + ["bg"]
 OTHER = LABELS.index("other")
 THREE = os.environ.get("PROTO_HEADS") == "3"  # E64: + Qwen3-VL-Embedding-2B (the robust three-head fusion)
 WITH_OBS = os.environ.get("PROTO_OBS", "1") == "1"  # E64 (b): no observer
+TRIG = float(os.environ.get("PROTO_TRIG", "0"))  # E67: observer on the tracker's step changes (≥ 3 s apart), else every TRIG s
 ENCS = ("siglip2_so400m", "dinov2_l14") + (("qwen3vl_emb2b",) if THREE else ())
 FUSED = "e54_late3" if THREE else "e57_sig_dino"
-TAG = ("_3h" if THREE else "") + ("" if WITH_OBS else "_noobs")
+TAG = ("_3h" if THREE else "") + ("" if WITH_OBS else "_noobs") + (f"_trig{TRIG:.0f}" if TRIG else "")
 OUT = Path("data/e62")
 
 
@@ -123,7 +124,19 @@ def main():
     for m in enc:  # warm-up, not timed
         m.observe(first[1])
     trk = Online(F9.stay_fit([u for u in DEV if u != V]))
-    latest, notes, stop = {}, [], threading.Event()
+    latest, notes, stop, wake = {}, [], threading.Event(), threading.Event()
+
+    def triggered():
+        """E67: one call per wake (set by the main loop at a step change or after TRIG s without a call)."""
+        while not stop.is_set():
+            if not wake.wait(0.05):
+                continue
+            wake.clear()
+            vt, wt, f = latest["t"], latest["wall"], latest["f"]
+            obs.t_now = vt
+            o = obs.observe(f)
+            notes.append({"t": vt, "delay_s": time.perf_counter() - wt, "trigger": latest.get("why"),
+                          "text": getattr(o, "text", None) or str(o)})
 
     def observer(t0):
         k = 0
@@ -144,7 +157,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     t0 = time.perf_counter()
-    th = threading.Thread(target=observer, args=(t0,), daemon=True)
+    th = threading.Thread(target=triggered if TRIG else observer, **({} if TRIG else {"args": (t0,)}), daemon=True)
+    prev, last_call = None, -1e9
     if WITH_OBS:
         th.start()
     for i, (vt, f) in enumerate(__import__("itertools").chain([first], frames)):
@@ -158,6 +172,11 @@ def main():
             ps.append(h(np.asarray(m.observe(f).emb, dtype=np.float32)))
         torch.mps.synchronize()
         step = trk.step(fuse(ps, g))
+        if TRIG and WITH_OBS and ((prev is not None and step != prev and vt - last_call >= 3.0) or vt - last_call >= TRIG):
+            latest["why"] = "change" if prev is not None and step != prev else "floor"
+            last_call = vt
+            wake.set()  # a trigger while the observer is busy is served at its next free moment, on the latest frame
+        prev = step
         rows.append({"t": vt, "step": step, "delay_s": time.perf_counter() - wall})
     stop.set()
     if WITH_OBS:
@@ -178,15 +197,17 @@ def score(rows, notes, g):
     d = np.array([r["delay_s"] for r in rows])
     nd = np.array([n["delay_s"] for n in notes]) if notes else np.array([np.nan])
     ok = same >= 0.95 and np.percentile(d, 95) <= 1.0 and (not WITH_OBS or np.nanpercentile(nd, 95) <= 4.0)
-    L = [f"# {'E64' if THREE or not WITH_OBS else 'E62'} — paced live prototype on {V} (first {SECONDS:.0f} s){TAG}", "",
+    if TRIG:  # E67's rule
+        ok = same >= 0.95 and np.percentile(d, 95) <= 2.0 and d.max() <= 10.0 and np.median(d[-60:]) <= 1.0 and np.nanpercentile(nd, 95) <= 6.0
+    L = [f"# {'E67' if TRIG else 'E64' if THREE or not WITH_OBS else 'E62'} — paced live prototype on {V} (first {SECONDS:.0f} s){TAG}", "",
          f"Encoders {' + '.join(ENCS)} (MPS) → lovo heads → late fusion → `other` × γ = {g} → online DAG tracker, one frame per "
-         f"wall-clock second; " + (f"K2 v3's observer (Qwen3.5 4B MLX, food_any) on the latest frame every {OBS_EVERY:.0f} s." if WITH_OBS else "no observer."), "",
+         f"wall-clock second; " + (f"K2 v3's observer (Qwen3.5 4B MLX, food_any) on the latest frame at each tracker step change (≥ 3 s apart) or after {TRIG:.0f} s without a call." if TRIG else f"K2 v3's observer (Qwen3.5 4B MLX, food_any) on the latest frame every {OBS_EVERY:.0f} s." if WITH_OBS else "no observer."), "",
          "| Measure | Value | Rule |", "|---|---|---|",
          f"| live vs offline step, same second | {same:.1%} of {len(rows)} s (time match ≤ {near:.2f} s) | ≥ 95 % |",
-         f"| tracker update after its frame: median / p95 | {np.median(d):.2f} / {np.percentile(d, 95):.2f} s | p95 ≤ 1.0 s |",
-         f"| observer note after its frame: median / p95 ({len(notes)} notes) | {np.nanmedian(nd):.2f} / {np.nanpercentile(nd, 95):.2f} s | p95 ≤ 4.0 s |",
+         f"| tracker update after its frame: median / p95 / max / last-60 s median | {np.median(d):.2f} / {np.percentile(d, 95):.2f} / {d.max():.2f} / {np.median(d[-60:]):.2f} s | " + ("p95 ≤ 2.0, max ≤ 10, last-60 median ≤ 1.0 s |" if TRIG else "p95 ≤ 1.0 s |"),
+         f"| observer note after its frame: median / p95 ({len(notes)} notes{', ' + str(sum(n.get('trigger') == 'change' for n in notes)) + ' at step changes' if TRIG else ''}) | {np.nanmedian(nd):.2f} / {np.nanpercentile(nd, 95):.2f} s | p95 ≤ {6.0 if TRIG else 4.0} s |",
          f"| steps called (live) | {sum(r['step'] != 'bg' for r in rows)} of {len(rows)} s | – |", "",
-         f"Rule (EXPERIMENTS.md {'E64' if THREE or not WITH_OBS else 'E62'}, fixed before): {'met' if ok else 'not met'}.", "",
+         f"Rule (EXPERIMENTS.md {'E67' if TRIG else 'E64' if THREE or not WITH_OBS else 'E62'}, fixed before): {'met' if ok else 'not met'}.", "",
          "First observer notes (for reading):", ""] + [f"- {n['t']:.0f} s (+{n['delay_s']:.1f} s): {str(n['text'])[:120]}" for n in notes[:5]]
     Path(f"results/e62_live{TAG}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

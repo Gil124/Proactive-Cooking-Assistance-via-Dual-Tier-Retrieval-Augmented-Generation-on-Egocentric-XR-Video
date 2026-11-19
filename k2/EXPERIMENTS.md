@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E67 — Robust tracker + triggered observer, live (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E66: K2's memory at the 25 s budget clears E65's bar when the observer is called at the tracker's step changes.
+E64: three heads + an observer every 4 s cannot keep up. Does the triggered schedule run live on the Mac?
+**Design.** `scripts/proto_live.py` with `PROTO_HEADS=3 PROTO_TRIG=32` on 16_3, first 300 s (as E64). The observer thread is
+woken by the main loop at each change of the online tracker's step (≥ 3 s after the last call) or after 32 s without a call.
+32 s is E66's floor for 16_3. A trigger that comes while the observer is busy is served on the latest frame when it is free.
+The tracker is expected to fall behind during each call (≈ 3 s shared) and catch up in the ≈ 0.13 s spare per second.
+**Rule (fixed before).** Live if: agreement with offline ≥ 95 %; tracker delay p95 ≤ 2.0 s, max ≤ 10 s, and median over the
+last 60 s ≤ 1.0 s (no growing backlog); observer note p95 ≤ 6.0 s after its frame. Outputs `results/e62_live_3h_trig32.md`,
+`data/e62/16_3_3h_trig32.jsonl`.
+
 ## E66 — Observer called on the tracker's step changes, at E65's 25 s budget (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E65: a note every 25 s costs K2 about 10 points of understanding, and nearly all its *when* answers. The robust tracker
@@ -1948,6 +1960,20 @@ video's call count, a cost knob and not a tuned score. Same caveat as E65: the n
 **Rule (fixed before).** E65's bar: understanding ≥ 38 % and `now` ≥ 36 %. Secondary, for the claim that triggering restores
 timing: When ±10 s ≥ 10 % (e65_s25 0 %, dense 19 %). If met, the prototype can pair the robust tracker with a triggered
 observer; it then needs a live check (as E64) before any claim about the prototype.
+
+**Result (2026-11-19): primary met by 0.4 points (understanding 38.4 %, `now` 38.2 %); secondary not met (When ±10 s 6.3 % < 10 %).**
+(`results/runs/e66_trig/understanding.Lqwen359bmlx4bit.md`, `data/runs/queue_week13.log`, `data/runs/e66_trig/meta.json`.)
+
+| Run (9B local reader, 618 dev questions) | calls | Understanding (95 % CI) | Now | When ±10 s | Order | Presence (bal.) | Error events (bal.) | Says unknown |
+|---|---|---|---|---|---|---|---|---|
+| dev38_clean (dense) | 2759 | 46 % (35–55) | 46 % | 19 % | 61 % | 54 % | 50 % | 32 % |
+| e65_s25 (clock, ≥ 25 s) | 521 | 35.8 % (31–42) | 36.3 % | 0 % | 40 % | 58 % | 45 % | 40 % |
+| **e66_trig (step changes + floor)** | 519 | **38.4 % (32–46)** | 38.2 % | 6.3 % | 38 % | 60 % | 49 % | 36 % |
+
+Reading: same budget, +2.6 points over the clock. That is inside the reader's noise (±8, E29), so it is no claimed gain and
+gets no blind page. It does clear E65's bar, which the clock did not. Triggering brings back some timing answers (0 → 6 %, 32 % right when
+answered) but not the dense run's 19 %. The long clock floors (31–88 s) leave gaps where nothing is noted. Next: E67, the live check
+the rule asks for.
 
 ## E65 — How much understanding does K2 keep with a sparse observer? (pre-registered 2026-11-19, before running; GPU reader)
 
