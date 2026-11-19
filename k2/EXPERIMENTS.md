@@ -1934,6 +1934,17 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E79 — Smaller readers judged by the 9B (pre-registered 2026-11-19, before running; GPU judge)
+
+**Why.** E78 scored the 4B and 2B readers on the objective parts only, because each reader also judges its own `now`
+answers. Here the 9B judges every reader's `now` answers, so the full understanding score is comparable.
+**Design** (`scripts/e79_rejudge.py`, `scripts/queue_week23.sh`, `E73_PAIRS=e79`). E78's cached answers are unchanged; only
+`now` is scored again by the local 9B with K2's JUDGE prompt (temperature 0). The 9B also re-judges its own answers
+(`e76_plain_step`), which must reproduce its cached scores (determinism check, reported). Paired video bootstrap on the
+full understanding score (→ `results/understanding/e79_paired.md`). Reported: agreement of each original judge with the 9B.
+**Rule (fixed before).** The 4B reader is adequate on the full score if, on `e76_plain_step`, its understanding with
+`now` judged by the 9B − the 9B reader's ≥ −5 points. The 2B and the 4B on `e76_plain` are reported against the same bar.
+
 ## E78 — A smaller reader: the observer's own 4B model, or 2B (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** The prototype runs the 4B observer and, for questions, the 9B reader. On a 16 GB Mac (with the encoders) that
@@ -1948,6 +1959,31 @@ bootstrap on that score (→ `results/understanding/e78_paired.md`). `now` (self
 **Rule (fixed before).** The 4B reader is adequate for the prototype if, on `e76_plain_step`, its objective score − the
 9B's ≥ −5 points. The 2B, and the 4B on `e76_plain`, are reported against the same bar, not ruled. If the 2B fails to
 load, that is reported.
+
+**Result (2026-11-19): met (4B − 9B on the objective parts −2.5, 95 % interval −9.3 … +4.1). The 2B is not adequate (−24.5).**
+(`results/understanding/e78_paired.md`, `results/runs/e76_plain{,_step}/understanding.Lqwen35{4bmlx4bit,2b4bit}.md`,
+`data/runs/queue_week22.log`.)
+
+| Reader on the same memory | Objective score | When ±10 s | Order | Presence (bal.) / false yes | Error events (bal.) | Says unknown | `now` (self-judged) | Understanding (self-judged) |
+|---|---|---|---|---|---|---|---|---|
+| 9B, notes + step log (`e76_plain_step`) | **51.0 %** | 14 % | 70 % | 62 % / 21 % | 59 % | 25 % | 48 % | 50 % |
+| 4B, notes + step log | **48.5 %** | 19 % | 59 % | 61 % / 37 % | 55 % | 46 % | 50 % | 49 % |
+| 2B, notes + step log | 26.5 % | 17 % | 38 % | 32 % / 90 % | 19 % | 67 % | 47 % | 31 % |
+| 9B, notes only (`e76_plain`) | 39.2 % | 6 % | 34 % | 61 % / 11 % | 55 % | 30 % | 45 % | 40 % |
+| 4B, notes only | 45.7 % | 9 % | 57 % | 66 % / 20 % | 51 % | 47 % | 49 % | 46 % |
+
+| Paired difference, objective score (videos resampled) | difference | 95 % interval | robust |
+|---|---|---|---|
+| 4B − 9B, notes + step log (primary) | −2.5 | −9.3 … +4.1 | no |
+| 2B − 9B, notes + step log | −24.5 | −32.4 … −17.2 | yes |
+| 4B − 9B, notes only | +6.5 | −1.7 … +14.1 | no |
+
+Reading: the observer's own 4B can be the prototype's reader, so the 16 GB Mac needs one language model. It is not the same
+reader, though. It dates moments better (when ±10 s 19 vs 14 %) but orders them worse (59 vs 70 %) and says "yes" more
+often to things that did not happen (false yes 37 vs 21 %). With notes only, the 4B is ahead (+6.5, not robust), mainly
+on order (57 vs 34 %). The 2B answers "yes" to 90 % of absent items and is below chance on presence and errors, so it
+is not usable. `now` here is each model judging itself, so it is not compared; E79 has the 9B judge all of them. The
+scoring is objective (code against the annotation), so no blind page is needed.
 
 ## E77 — Which K2 tracks the memory needs beside the step log (pre-registered 2026-11-19, before running; GPU reader)
 

@@ -6,7 +6,7 @@ the videos'. For each pair of runs, the same 10,000 resamples of the 14 dev vide
 Writes results/understanding/e73_paired.md.
 E78 (E73_PAIRS=e78): smaller readers on e76_plain_step ("run@slug" = that run read by another local model), scored on
 the objective parts only (when ±10 s, order, presence, error; `now` is judged by the reader itself).
-Usage: uv run python scripts/e73_paired.py   (E73_PAIRS=e74 / e76 / e77 / e78: those pairs -> {name}_paired.md)
+Usage: uv run python scripts/e73_paired.py   (E73_PAIRS=e74 / e76 / e77 / e78 / e79: those pairs -> {name}_paired.md)
 """
 import json
 import os
@@ -32,6 +32,9 @@ OBJ = os.environ.get("E73_PAIRS") == "e78"
 if OBJ:  # E78: 4B and 2B readers vs the 9B on the same memory
     PAIRS = [("e76_plain_step@qwen354bmlx4bit", "e76_plain_step"), ("e76_plain_step@qwen352b4bit", "e76_plain_step"),
              ("e76_plain@qwen354bmlx4bit", "e76_plain")]
+if os.environ.get("E73_PAIRS") == "e79":  # E79: smaller readers' `now` judged by the 9B (full score)
+    PAIRS = [("e76_plain_step@qwen354bmlx4bitj9", "e76_plain_step"), ("e76_plain_step@qwen352b4bitj9", "e76_plain_step"),
+             ("e76_plain@qwen354bmlx4bitj9", "e76_plain"), ("e76_plain_step@qwen359bmlx4bitj9", "e76_plain_step")]
 N = 10000
 
 
@@ -70,7 +73,7 @@ def main():
         lo, hi = np.percentile(d, [2.5, 97.5])
         L.append(f"| {a} − {b} | {full[a]:.1%} | {full[b]:.1%} | {(full[a] - full[b]) * 100:+.1f} | "
                  f"{lo * 100:+.1f} … {hi * 100:+.1f} | {'yes' if lo > 0 or hi < 0 else 'no'} |")
-    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76 / E77 / E78, fixed before): a difference is robust if its 95 % interval excludes 0."]
+    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76 / E77 / E78 / E79, fixed before): a difference is robust if its 95 % interval excludes 0."]
     Path(f"results/understanding/{os.environ.get('E73_PAIRS') or 'e73'}_paired.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

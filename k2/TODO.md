@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E78** smaller reader (4B, the observer's own model; 2B) on the prototype's memory, objective parts only — pre-registered, running (GPU reader)
+- [ ] **E79** the 9B judges the smaller readers' `now` answers (full understanding comparable) — pre-registered, running (GPU judge)
+- [x] **E78** smaller reader: **met** for the 4B (objective −2.5 [−9.3, +4.1]; better dating, worse order, more false yes); 2B not usable (−24.5, says yes to 90 % of absent items)
 - [x] **E77** K2's notes beside the step log: **met** (full − step only +21.3 [+15.8, +27.4]; − step + action +7.0, robust; − step + food + items +4.8, not); blind page `results/understanding/e77_review.html`
 - [x] **E76** observer told the tracker's step: not met (with step log −2.5 [−7.8, +2.3]; without +2.6, not robust); the prototype keeps the plain prompt and the separate step log
 - [x] **E75** end to end: memory from the live prototype's own output **met** (47.3 % vs simulation 50.1 %, 4 videos); live timing met on 2 / 4, missed narrowly on 2 (agreement 89.6 %, p95 1.54 s)

@@ -39,7 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
-- **E78** `queue_week22.sh`, `E73_PAIRS=e78` (objective-only score, `run@slug` for other local readers) in `scripts/e73_paired.py`: pre-registered.
+- **E79** `scripts/e79_rejudge.py`, `queue_week23.sh`, `E73_PAIRS=e79` (9B judges smaller readers' `now`): pre-registered.
+- **E78** `queue_week22.sh`, `E73_PAIRS=e78` (objective-only score, `run@slug` for other local readers) in `scripts/e73_paired.py`: met (4B).
 - **E77** `scripts/e77_tracks.py`, `queue_week21.sh`, `E73_PAIRS=e77`; blind page via `E77=1 scripts/e70_review.py` → `results/understanding/e77_review.html`: met.
 - **E76** `scripts/e76_hint.py`, `queue_week20.sh`, `E73_PAIRS=e76` (observer with the tracker's step in its prompt): not met.
 - **E75** `scripts/e75_live_memory.py`, `queue_week19.sh` (memory from the live prototype's own output): met; live timing 2 / 4.
