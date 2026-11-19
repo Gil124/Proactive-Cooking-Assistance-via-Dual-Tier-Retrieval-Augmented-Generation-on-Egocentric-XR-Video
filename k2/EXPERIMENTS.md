@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E62 — A paced live prototype: tracker every second, observer every 4 s (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E57 picked the live tracker and E61 measured contention with replays that were not paced. The prototype must run
+on the wall clock, as the glasses would: one frame per second into the encoder pair and the online tracker, and the
+observer on the latest frame every 4 s. It must give the same step calls as the offline computation, so that every dev
+number so far describes what the prototype would do.
+**Design** (`scripts/proto_live.py`, video 16_3, first 300 s). Frames at 1 fps, paced to wall-clock seconds. Per frame:
+SigLIP 2 + DINOv2 (MPS) → FU9's logistic heads trained on the other 13 dev videos → late fusion (normalised geometric
+mean) → `other` × γ (E57's online γ for 16_3) → one forward step of FU9's online DAG tracker → current step. A thread runs
+K2 v3's observer (Qwen3.5 4B MLX, `food_any`) on the latest frame every 4 s of wall clock. Log per second: the step, its
+delay after the frame's wall time, and each observer note with its delay. Reference: the offline pipeline on the stored
+features (`data/e44_post/e57_sig_dino`, same γ, same tracker) on the same seconds.
+**Rule (fixed before).** The prototype is faithful and live if (i) live and offline step calls agree on ≥ 95 % of seconds,
+(ii) the tracker's update p95 ≤ 1.0 s after its frame, and (iii) the observer's note p95 ≤ 4.0 s after its frame.
+
+
 ## E61 — Can the live pair and K2's observer share the Mac's GPU? (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E57 picked SigLIP 2 + DINOv2 for the live tracker (≈ 326 ms per 1 fps frame, timed alone). The prototype also runs

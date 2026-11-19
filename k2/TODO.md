@@ -32,7 +32,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] Prototype: paced live replay (observer at its real 4 s cadence) + frame skipping for the encoders
+- [ ] **E62** paced live prototype (pair tracker each second + observer every 4 s, 16_3 300 s) — pre-registered, running (GPU)
 - [x] **E60** whether / which split at the pair's cost: not met (K1 phrases +1.2 online, +2.9 lagged; frames +0.4 / +2.7)
 - [x] **E59** whether (pair) × which (pair · K1 example frames): not met by 0.9 (56.5 vs 57.4 % online); best so far (lag 32 70.1 % / 9.6 %) — named alternative for the final evaluation
 - [x] **E57** cheap pair at matched false steps: **met** — SigLIP 2 + DINOv2 online 53.4 % (vs three heads 54.4 %) at 326 vs 878 ms / s
