@@ -1934,6 +1934,14 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E72 — A second read of E70's dense pair (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E70's dense gain (+10.6) and E71's control rest on one read each, and the reader is not repeatable (E29: ±8).
+**Design** (`scripts/queue_week17.sh`). `k2 understand --passes 2` on `dev38_clean` and `e70_dense_step`: pass 1 is the
+cached read, pass 2 an independent one; the single-pass files are kept as `*.pass1.{md,json}`.
+**Rule (fixed before).** E70's dense gain is replicated if the pass-2 difference (e70_dense_step − dev38_clean) ≥ +8 and the
+two-pass mean difference ≥ +8.
+
 ## E71 — Control: the step log with wrong times (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E70: the tracker's step log adds +9 (sparse) and +11 (dense) points to K2's memory. Is that the tracker's *timing*,
@@ -1943,6 +1951,21 @@ wrapping round, so the words are the same and the times are wrong. Runs `e71_den
 **Rule (fixed before).** The gain is the tracker's timing if E70's arm − its shifted control ≥ 8 points (reader noise) on
 the dense memory (56.4 % → shifted ≤ 48.4 %). The sparse arm is reported the same way. If the shifted control keeps
 most of the gain, E70 is a wording effect and is reported as such, not as fusion.
+
+**Result (2026-11-19): met on the dense memory (timing); not decisive on the sparse one.**
+(`results/runs/e71_{dense,trig}_shift/understanding.Lqwen359bmlx4bit.md`, `data/runs/queue_week16.log`.)
+
+| Memory | no steps | + tracker steps (E70) | + steps at wrong times (E71) | E70 − E71 | When ±10 s (no / E70 / E71) | median when error (no / E70 / E71) |
+|---|---|---|---|---|---|---|
+| dense | 45.8 % | 56.4 % | 40.6 % | **+15.8** (≥ 8 ✓) | 18.9 / 30.6 / 15.3 % | 26 / 17 / 54 s |
+| sparse | 38.4 % | 47.5 % | 43.0 % | +4.5 (< 8) | 6.3 / 19.8 / 6.3 % | 25 / 13 / 60 s |
+
+Reading: on the dense memory, wrong times do worse than no steps at all (−5), so the gain is the tracker's timing. *When*
+answers depend on the times in both memories: with wrong times they fall back to the no-step level, and the median error
+doubles. On the sparse memory the wrongly-timed words still add +4.6, mostly order (38 → 62 %). A half-video shift keeps
+each half's internal order, so order questions within a half can still come out right. That arm cannot separate timing from
+wording. The claim stays as E70 stated it, with the timing part confirmed on the dense memory. Next: E72, a second read of
+the dense pair to measure the reader's own noise on this difference.
 
 ## E70 — The robust tracker's step log in K2's memory (pre-registered 2026-11-19, before running; GPU reader)
 

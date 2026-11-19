@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E71** control: E70's step log with times shifted by half the video (dense, sparse) — pre-registered, running (GPU)
+- [ ] **E72** second independent read of dev38_clean and e70_dense_step — pre-registered, running (GPU)
+- [x] **E71** shifted-times control: dense met (E70 − shifted +15.8; shifted below no steps), so the dense gain is timing; sparse +4.5, not decisive
 - [x] **E70** tracker step log in K2's memory: **met** — sparse 38.4 → 47.5 % (when ±10 s 6 → 20 %); dense (reading) 45.8 → 56.4 %; blind page `results/understanding/e70_review.html` awaiting the author
 - [x] **E69** E68's prototype on 22_2 and 16_40 (600 s): **met** on both (tracker p95 1.38 / 1.16 s, notes p95 4.6 / 4.8 s, agreement 94.5 / 98.5 %)
 - [x] **E68** robust tracker that drops to the pair while the observer (at step changes) runs: **met** live on 16_3 (tracker p95 1.15 s, notes p95 4.4 s, 99.3 % same as offline)

@@ -39,7 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
-- **E71** `E70_SHIFT=1` in `scripts/e70_steps.py`, `queue_week16.sh` (step track with shifted times, control): pre-registered.
+- **E72** `scripts/queue_week17.sh` (second read, `--passes 2`, of dev38_clean and e70_dense_step): pre-registered.
+- **E71** `E70_SHIFT=1` in `scripts/e70_steps.py`, `queue_week16.sh` (step track with shifted times, control): dense met (timing), sparse not decisive.
 - **E70** `scripts/e70_steps.py`, `queue_week15.sh` (tracker step track added to K2 memories e66_trig, dev38_clean): met; `scripts/e70_review.py` → blind page `results/understanding/e70_review.html`.
 - **E69** `scripts/queue_week14.sh` (E68 on 22_2, 16_40, 600 s): met on both.
 - **E68** `PROTO_DEGRADE=1` in `scripts/proto_live.py` (pair only while the observer runs): met on 16_3.
