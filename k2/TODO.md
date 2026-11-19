@@ -27,6 +27,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E47** TCN pretrained on 203 other-recipe recordings (EUPE): not met (+ 2.9 / − 1.3) → E47b not run
 - [x] **E48** doneness from raw / cooked prompts on the pan crop (T185): not met (ρ 0.46 vs whole frame 0.50)
 - [x] **E49** VidParse-style anchored DINOv2 patch features: not met, worse (47.0 vs 55.7 %); E49b not run
+- [ ] **E54** late fusion of SigLIP 2 / DINOv2 / Qwen3-VL heads + agreement as a silence signal — pre-registered, running (CPU)
 - [x] **E53** self-training on the test video's own frames: not met (58.4 vs 60.6 %); pseudo-labels echo the tracker
 - [x] **E52** Erlang step durations in the DAG tracker: not met (60.8 vs 60.6 %); the decoder is not the lever
 - [x] **E51** segment-level evidence (VidParse decoding) on SigLIP 2: not met (57.7 vs 60.6 %; smooth5 60.4 %)

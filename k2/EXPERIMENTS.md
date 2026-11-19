@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E54 — Late fusion of three encoders' heads, and a confidence that knows when it is wrong (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E45 joined SigLIP 2, DINOv2-L and Qwen3-VL-emb *features* into one head: 61.2 % with fewer false steps (7.4 %),
+not met. Separate heads, each regularised on its own 1,000-dimension input, then combined, are the other classic
+ensemble and may be less overfit with 13 training videos. E53 also showed that the tracker is ≥ 0.9 sure on ~95 % of
+seconds whether right or wrong. A proactive assistant must know when to stay silent, and disagreement between
+independent heads is a standard uncertainty signal.
+**Design** (`scripts/fusion/e54_late.py`). (1) FU9's lovo logistic head on each encoder (unchanged), posteriors saved
+to `data/e44_post/lovo_{enc}`; (2) normalised geometric mean of the three per second (Qwen / DINOv2 seconds matched to
+SigLIP 2's within 0.6 s, as E45); (3) FU9 tracker as usual (`post:data/e44_post/e54_late3`). Confidence analysis on
+the K1-step calls of the DAG lag 32 s (β = 1) tracker over the fused head: AUROC (call right vs wrong) of (a) the
+tracker's top marginal and (b) head agreement = the share of the three heads whose argmax equals the call.
+**Rules (fixed before).** (i) Adopt late fusion if DAG lag 32 s right ≥ 63.6 % (SigLIP 2 60.6 % + 3) with non-K1 given a
+step ≤ 14.4 %. (ii) Head agreement is a usable silence signal if its AUROC ≥ 0.70 *and* ≥ the top marginal's + 0.05.
+If (i) is met: blind page before any claim.
+
+
 ## E53 — Self-training on the test video's own frames (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E51 / E52 closed the decoder; E41–E49 point at the per-second evidence, limited by 13 training videos and
