@@ -31,3 +31,4 @@ data/e44_post/
 # E42 hidden states (re-producible by scripts/e42_probe_states.py)
 data/e42/
 data/e40b/
+data/e55/
