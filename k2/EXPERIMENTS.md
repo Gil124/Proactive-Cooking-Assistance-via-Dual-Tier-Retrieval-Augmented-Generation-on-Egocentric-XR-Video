@@ -1934,6 +1934,25 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E51 — Segment-level evidence for the tracker, after VidParse's decoding (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E49 closed VidParse's *features* [T30]; its other half is decoding by *segments*: cut the stream where the
+frame changes, classify each segment as a whole, then decode over the task graph. One second's posterior is noisy, and
+look-alike seconds inside a step flip the argmax. Pooling over a segment of visually stable frames should steady the
+evidence without a learned temporal model (E46's TCN overfit 13 training videos).
+**Design** (`scripts/fusion/e51_segments.py`, SigLIP 2 features, FU9's lovo logistic head unchanged). Arms, each writing
+per-second posteriors for `fu9_soft.py siglip2_so400m post:...`:
+(1) `seg` (primary): change score c_t = 1 − cos(e_t, e_{t−1}) after a 3 s median filter; boundary where c_t exceeds the
+90th percentile of the *training* videos' c (leave one video out); minimum segment 3 s, maximum 32 s (long segments
+split, so lag-32 decoding never looks further ahead than now); each second gets its segment's normalised geometric mean
+posterior.
+(2) `smooth5` (control: pooling without boundaries): centred 5 s geometric mean.
+**Rule (fixed before).** Adopt `seg` if DAG lag 32 s (β = 1) K1-step calls right ≥ SigLIP 2 lovo + 3 points (60.6 %,
+294 / 485 → ≥ 63.6 %) with non-K1 given a step ≤ 11.4 % + 3 points, *and* `seg` beats `smooth5` (otherwise any gain is
+plain smoothing). Synthetic-detection numbers are not read: edits reorder seconds after pooling (as the E46 caveat).
+If met: blind page before any claim.
+
+
 ## E50 — Drop "ACTION: none." from K2's memory (pre-registered 2026-11-19, before running)
 
 **Why.** E42's by-product: every "Action: none" note the local judge scored (14 of 268) was judged wrong. The person was
