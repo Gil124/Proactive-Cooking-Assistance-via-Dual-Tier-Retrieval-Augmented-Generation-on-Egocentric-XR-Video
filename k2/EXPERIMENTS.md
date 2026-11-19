@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E70 — The robust tracker's step log in K2's memory (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E66: at the 25 s budget, K2 holds 38 % understanding and *when* answers stay low (6 %), since few notes are left to
+date anything. The live prototype (E68, E69) already has a dated step log from the tracker every second. K1 × K2 fusion
+in the memory itself: does writing that log into K2's memory bring back what the sparse observer loses?
+**Design** (`scripts/e70_steps.py`, offline, no VLM calls). Add a `step` track to each video's memory: the online
+three-head tracker's (lag 0, E56b γ, lovo heads) K1 steps, merged into segments, `other` left out, in plain words
+("[01:05–01:40] STEP: cracking eggs"). Same local 9B reader, same 618 dev questions. Arms: `e70_trig_step` (E66's
+memory + steps, primary) and `e70_dense_step` (dev38_clean + steps, for reading: does the tracker add to the dense K2?).
+234 step segments over the 14 videos. Caveat: the steps cover only the 7 egg steps; most questions name other steps
+(chopping, adding milk, …). The track can also mislead where the tracker is wrong.
+**Rule (fixed before).** The step log restores K2's memory at the sparse budget if `e70_trig_step` understanding ≥ 46 %
+(E66 + 8, the reader noise, which equals the dense level) and `now` ≥ 36 %. Secondary: When ±10 s ≥ 10 %.
+
 ## E69 — E68's prototype on two more videos, 600 s (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E68 is met on one video for 300 s. Does it hold on another recipe and over a longer run, as the step-change rate
@@ -1943,6 +1957,17 @@ and the observer's load vary?
 `results/e69_live_{22_2,16_40}.md`, `data/e62/{v}_deg_3h_trig32.jsonl`, `data/runs/e69_{v}.log`.
 **Rule (fixed before).** E68's rule must be met on both videos: agreement ≥ 90 %, tracker p95 ≤ 1.5 s and max ≤ 5 s, note
 p95 ≤ 6.0 s.
+
+**Result (2026-11-19): met on both.** (`results/e69_live_{22_2,16_40}.md`, `data/runs/queue_week14.log`.)
+
+| Video (600 s) | live vs three-head offline | tracker delay: median / p95 / max | note delay: median / p95 | notes (at step changes) | seconds on the pair |
+|---|---|---|---|---|---|
+| 22_2 | 94.5 % | 0.87 / 1.38 / 1.76 s | 4.40 / 4.64 s | 34 (22) | 124 (21 %) |
+| 16_40 | 98.5 % | 0.87 / 1.16 / 2.88 s | 4.42 / 4.76 s | 24 (8) | 86 (14 %) |
+
+Reading: E68's design holds on three videos and two recipes, so the Mac prototype can run the robust tracker and K2's observer
+together. 22_2 changes step often (22 triggered notes in 10 min), so it spends 21 % of seconds on the pair and agreement is lowest (94.5 %).
+Timing only, so no blind page. What remains is the memory cost of the sparse observer (E65, E66), which E70 addresses.
 
 ## E68 — Drop to the cheap pair while the observer runs, live (pre-registered 2026-11-19, before running; GPU)
 

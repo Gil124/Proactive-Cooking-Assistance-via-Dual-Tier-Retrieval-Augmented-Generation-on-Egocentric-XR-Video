@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E69** E68's prototype on 22_2 and 16_40, 600 s each — pre-registered, running (GPU)
+- [ ] **E70** the robust tracker's step log written into K2's memory (sparse E66 memory; dense for reading), local reader — pre-registered, running (GPU)
+- [x] **E69** E68's prototype on 22_2 and 16_40 (600 s): **met** on both (tracker p95 1.38 / 1.16 s, notes p95 4.6 / 4.8 s, agreement 94.5 / 98.5 %)
 - [x] **E68** robust tracker that drops to the pair while the observer (at step changes) runs: **met** live on 16_3 (tracker p95 1.15 s, notes p95 4.4 s, 99.3 % same as offline)
 - [x] **E67** robust tracker + triggered observer live: not met — faithful (100 %), backlog bounded (max 6.5 s), but tracker p95 5.3 s, notes p95 7.2 s
 - [x] **E66** observer on the tracker's step changes at the 25 s budget: primary met by 0.4 (38.4 %, `now` 38.2 %); timing not restored (±10 s 6 % < 10 %)

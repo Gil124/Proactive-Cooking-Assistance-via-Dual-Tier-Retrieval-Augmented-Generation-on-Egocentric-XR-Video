@@ -39,7 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
-- **E69** `scripts/queue_week14.sh` (E68 on 22_2, 16_40, 600 s): pre-registered.
+- **E70** `scripts/e70_steps.py`, `queue_week15.sh` (tracker step track added to K2 memories e66_trig, dev38_clean): pre-registered.
+- **E69** `scripts/queue_week14.sh` (E68 on 22_2, 16_40, 600 s): met on both.
 - **E68** `PROTO_DEGRADE=1` in `scripts/proto_live.py` (pair only while the observer runs): met on 16_3.
 - **E67** `PROTO_TRIG=F` in `scripts/proto_live.py` (observer woken at tracker step changes ≥ 3 s apart, or after F s): not met (tracker p95 5.3 s, bounded).
 - **E66** `scripts/e66_triggered.py`, `queue_week13.sh` (observer called on the three-head tracker's step changes, 25 s budget): primary met by 0.4, timing not restored.
