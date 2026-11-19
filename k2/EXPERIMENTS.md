@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E59 — Whether from the classifiers, which from K1's example frames (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E58b: the author's RAG head (E44c, K1 steps indexed as example frames in Qwen3-VL-Embedding space) names the right
+step 66–70 % of the time on step moments, but cannot tell step moments from others. The classifier fusion (E57's
+SigLIP 2 + DINOv2 pair) can. Splitting the two decisions uses each where it is strong. This is the author's RAG idea in a
+role it can fill.
+**Design** (`scripts/fusion/e59_whether_which.py`). Per second: P(other) from the E57 pair (`e57_sig_dino`). The step
+distribution is the normalised geometric mean of the pair's step part and the RAG head's step part (`qwen3vl_emb2b_b`,
+matched to SigLIP 2's seconds within 0.6 s), scaled by 1 − P(other). Written to `data/e44_post/e59_ww` and scored by
+`E58=3` in `e56_matched.py`: E56b's procedure (γ grid 0.1–2, chosen leave one out), online and lag 32, with the pair and
+the three-head late fusion as anchors.
+**Rule (fixed before).** It needs Qwen3-VL-emb, so it costs what the three-head fusion costs (≈ 878 ms / s). It is adopted
+only if online matched K1-step calls right ≥ 57.4 % (three heads 54.4 % + 3) with false steps ≤ 12.0 %. If met: blind page.
+
+
 ## E58b — Retrieval heads at matched false steps, wide γ grid (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E58 could not match the eight retrieval heads: their `other` logit is on a different scale, so they need γ far
