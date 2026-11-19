@@ -1945,6 +1945,24 @@ replacement (seed 0); for each head pair, the difference in pooled K1-step calls
 **Rule (fixed before).** A gain is *robust* if its 95 % bootstrap interval excludes 0. This does not change any adopted / not
 adopted verdict; it says how much weight each can carry in the thesis.
 
+**Result (2026-11-19): the three-head gain is robust; the cheap pair's is not.** (`results/fusion/e63_bootstrap.md`; the pooled
+numbers reproduce E57 / E59 exactly.)
+
+| Difference in K1-step calls right (points) | online: pooled, 95 % interval, videos better / worse / tied | lag 32 s: pooled, 95 % interval, videos b / w / t |
+|---|---|---|
+| pair (E57) − SigLIP 2 | +7.8, −0.4 … +18.8, 7 / 3 / 4 — **not robust** | +7.0, −1.5 … +17.6, 8 / 3 / 3 — **not robust** |
+| three heads (E54) − SigLIP 2 | +8.9, +1.6 … +19.4, 7 / 3 / 4 — robust | +12.6, +5.8 … +22.5, 9 / 1 / 4 — robust |
+| E59 − three heads | +2.1, −1.6 … +5.6, 6 / 2 / 6 — not robust | +0.2, −5.4 … +5.2 — not robust |
+| E59 − pair | +3.1, +0.7 … +5.9, 8 / 1 / 5 — robust | +5.8, +1.9 … +9.9, 6 / 2 / 6 — robust |
+
+Reading: a few videos carry most of the pair's gain over SigLIP 2. With a different 14 videos it could be near zero. The
+three heads (SigLIP 2 + DINOv2 + Qwen3-VL-emb) are better than SigLIP 2 in a way that survives resampling, and E59 (same
+encoders, K1 frames for *which*) is robustly better than the pair. So the thesis can claim that fusing three encoders helps,
+at matched false steps. It should not claim that the cheap pair does. E57's verdict stands as run (its rule did not ask
+for robustness), but the prototype recommendation changes. Where the GPU budget allows, use the three heads (or E59), and
+treat the pair as the fallback when the observer must run alongside (E61 / E62). The intervals are wide because there are 14
+videos. Only the final evaluation's unseen videos can narrow them.
+
 
 ## E62 — A paced live prototype: tracker every second, observer every 4 s (pre-registered 2026-11-19, before running; GPU)
 
@@ -2146,7 +2164,7 @@ their `_gamma.json`, `data/runs/e57.log`.)
 | SigLIP 2 + Qwen3-VL (E57) | 791 | 50.9 % (247 / 485) / 9.2 % | 63.1 % / 12.1 % |
 | all three (E56 / E56b) | 878 | 54.4 % (264 / 485) / 8.2 % | 69.9 % / 12.2 % |
 
-Live, SigLIP 2 + DINOv2 is 1.0 point below all three heads at 37 % of the encoder time. With a 32 s lag the third head is
+(E63 later found the pair's gain over SigLIP 2 not robust to resampling videos; see E63.) Live, SigLIP 2 + DINOv2 is 1.0 point below all three heads at 37 % of the encoder time. With a 32 s lag the third head is
 worth 5.6 points more. So the prototype's live tracker uses the pair, and Qwen3-VL is kept for offline / lagged use. DINOv2
 adds more than Qwen3-VL at a sixth of its cost. Timings were measured separately while the Mac ran other jobs, so they
 are indicative. There is no separate blind page: the pair's claim is the same kind as E56b's (same tracker, one head

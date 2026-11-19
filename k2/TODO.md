@@ -32,13 +32,13 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E63** video bootstrap of the matched-false-step gains — pre-registered, running (CPU)
+- [x] **E63** video bootstrap: three heads − SigLIP 2 robust (online +8.9, +1.6 … +19.4); pair − SigLIP 2 not robust (−0.4 … +18.8); E59 − pair robust
 - [x] **E62** paced live prototype: faithful (100 % same steps as offline), not within limits (tracker p95 1.34 s, note p95 4.7 s)
 - [ ] Prototype latency: encoders every 2 s while the observer is busy, or observer every 5 s (pre-register; author: is 1.4 s acceptable?)
 - [x] **E60** whether / which split at the pair's cost: not met (K1 phrases +1.2 online, +2.9 lagged; frames +0.4 / +2.7)
 - [x] **E59** whether (pair) × which (pair · K1 example frames): not met by 0.9 (56.5 vs 57.4 % online); best so far (lag 32 70.1 % / 9.6 %) — named alternative for the final evaluation
 - [x] **E57** cheap pair at matched false steps: **met** — SigLIP 2 + DINOv2 online 53.4 % (vs three heads 54.4 %) at 326 vs 878 ms / s
-- [ ] Fusion candidate for K2 v4 / the prototype: live = late SigLIP 2 + DINOv2 + γ (E57, 326 ms / s); lagged = three heads (E56), pending the author's E56 / E56b pages
+- [ ] Fusion candidate for K2 v4 / the prototype: three heads (E56) or E59 where the GPU allows (gain robust, E63); the SigLIP 2 + DINOv2 pair (E57) only as the fallback beside the observer (gain not robust); pending the author's E56 / E56b pages
 - [x] **E55** local VLM verifies the tracker's least-sure 30 % of calls: not met (56.3 vs 60.6 %); "none" bias, step recall 33 %
 - [x] **E54** late fusion of three heads: not met (61.0 %, false steps 7.8 %); agreement AUROC 0.75 ≈ tracker marginal 0.74 (not met)
 - [x] **E53** self-training on the test video's own frames: not met (58.4 vs 60.6 %); pseudo-labels echo the tracker
