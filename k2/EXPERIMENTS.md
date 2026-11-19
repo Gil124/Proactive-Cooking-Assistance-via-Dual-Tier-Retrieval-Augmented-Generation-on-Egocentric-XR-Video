@@ -2095,6 +2095,20 @@ in one script (the FU10b caches mixed in recipe questions, so they are not reuse
 E29's screen caveat applies: differences under 8 points are within the reader's noise, so adoption is provisional
 until the final evaluation. The selection is post hoc from E42's judged notes, which is why this needs its own test.
 
+**Result (2026-11-19): not met; the "none" notes are worth keeping.** (`results/e50_none_filter.md`, `data/runs/e50.log`,
+reader Qwen3.5 9B MLX, 618 questions.)
+
+| Arm | understanding | now | when ≤ 10 s | order | presence | presence false-yes | error |
+|---|---|---|---|---|---|---|---|
+| log (as is) | 46 % (35–55 %) | 46 % | 19 % | 61 % | 54 % | 36 % | 50 % |
+| nonone | 48 % (41–54 %) | 36 % | 21 % | 68 % | 56 % | 27 % | 57 % |
+
+Reading: +2 overall (within E29's 8-point noise) and `now` −10, the opposite of the hypothesis. A "none." line tells the
+reader that the camera saw no action at that moment. Without it, the reader fills the gap from the nearest earlier
+action, which is often stale. Order and presence improve a little (fewer distracting lines, false-yes 36 → 27 %), but not
+enough to pay for `now`. K2 v3's memory stays as is. E42's "none is always wrong" holds for the note, not for its use
+by the reader.
+
 ## E49 — Manipulation-anchored features, after VidParse (pre-registered 2026-11-19, before running)
 
 **Why.** VidParse [T30] (training-free online parsing; EgoPER online Acc 80.7 / F1@50 77.6 vs ProTAS 76.6 / 51.3, as

@@ -32,7 +32,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E53** self-training on the test video's own frames: not met (58.4 vs 60.6 %); pseudo-labels echo the tracker
 - [x] **E52** Erlang step durations in the DAG tracker: not met (60.8 vs 60.6 %); the decoder is not the lever
 - [x] **E51** segment-level evidence (VidParse decoding) on SigLIP 2: not met (57.7 vs 60.6 %; smooth5 60.4 %)
-- [ ] **E50** memory without "ACTION: none." segments, local reader — pre-registered, running (≈ 2 h GPU)
+- [x] **E50** memory without "ACTION: none." segments: not met (+2 overall, `now` −10); memory unchanged
 - [x] ~~**E46b**~~ dropped by E46c's rule (TCN not a final-test candidate)
 - [x] **E45** three encoders concatenated for the step head: not met (61.2 vs 60.6 %, bar 63.6 %); false steps
       11.4 → 7.4 % (not pre-registered). Per-second linear heads plateau at 55–61 % right (E41, E44d, E45)
