@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E48 — Doneness from text prompts on the pan crop (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E40 / E40b: embedding *drift* does not show the eggs setting; it measures any change. Kawaharazuka et al.
+[T185] track a cooking state with a *direction*: image–text similarity to "raw" vs "cooked" prompts over time
+(egg cooking among their tasks). This asks the encoder about doneness specifically. E40b's pan-crop SigLIP 2
+embeddings are reused, so no new compute is needed. [T186] warns that doneness classifiers generalise poorly, and the
+pan's colour had no direction in E40b, so the prior is low.
+**Design** (`scripts/e48_doneness_prompts.py`). Score = mean over 3 fixed prompt pairs of cos(crop, cooked) − cos(crop, raw)
+(pairs written in the script before running; no weights fitted, unlike T185, which tunes them by black-box
+optimisation). Median over 9 s. Same within-cook trend measure and control (whole frame, same prompts) as E40b.
+**Rule (fixed before).** Pan-crop median ρ(time, score) over [pour + 5 s, cook end] ≥ 0.5, ≥ 8 of 13 videos at ρ ≥ 0.5,
+and median ρ ≥ whole frame + 0.2. If met: a blind author page (crops ordered by score) before any claim.
+
 ## E47 — Pretrain the step sensor on the other recipes (pre-registered 2026-11-19, before running)
 
 **Why.** E41 / E44d / E45 / E46c: every per-second step sensor plateaus, and E46c shows both heads lose most

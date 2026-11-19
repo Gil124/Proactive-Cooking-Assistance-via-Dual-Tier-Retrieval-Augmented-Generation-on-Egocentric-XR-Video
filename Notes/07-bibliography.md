@@ -320,6 +320,9 @@ T182. Mind the Gap (Liang, Zhang, Kwon, Yeung, Zou, NeurIPS 2022, arXiv:2203.020
 T183. Qwen3-VL-Embedding / Qwen3-VL-Reranker (Qwen team, 2026, arXiv:2601.04720; huggingface.co/qwen/qwen3-vl-embedding-8b) — *multimodal retrieval embeddings (2B: 2048-d, 8B: 4096-d) on Qwen3-VL; MLX via mlx-embeddings (github.com/Blaizzy/mlx-embeddings).* Candidate for E44c. 2026-11-18.
 
 T184. Gazing Into Missteps (Mazzamuto, Furnari, Sato, Farinella, CVPR 2025, arXiv:2406.08379) — *unsupervised mistake detection from the mismatch of predicted and measured gaze; relative gains up to +14 % EPIC-Tent, +11 % HoloAssist [abs]. Needs gaze: not used.* 2026-11-18.
+T185. Continuous object state recognition for cooking robots using pre-trained VLMs and black-box optimization (Kawaharazuka et al., RA-L 2024, arXiv:2403.08239) — *image–text similarity over time per prompt, fitted to a sigmoid; prompt weights tuned by black-box optimisation; egg cooking among the tasks. Candidate for doneness after E40 / E40b (numbers not verified).* 2026-11-19.
+T186. arXiv:2511.16965 (2025) — *reports that direct doneness classifiers generalise poorly across settings (abstract only; caution for T185-style use).* 2026-11-19.
+T187. HowToChange / VidOSC (Xue et al., CVPR 2024, arXiv:2312.11782) — *open-world object state change in video, trained on HowTo100M pseudo-labels; too costly to train here.* 2026-11-19.
 
 ## Quick lookup by system role
 
