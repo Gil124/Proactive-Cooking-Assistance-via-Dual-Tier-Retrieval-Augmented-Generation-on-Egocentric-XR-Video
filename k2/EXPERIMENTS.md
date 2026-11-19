@@ -1950,6 +1950,26 @@ tracker's top marginal and (b) head agreement = the share of the three heads who
 step ≤ 14.4 %. (ii) Head agreement is a usable silence signal if its AUROC ≥ 0.70 *and* ≥ the top marginal's + 0.05.
 If (i) is met: blind page before any claim.
 
+**Result (2026-11-19): (i) not met, (ii) not met.** (`results/fusion/fu9_soft_siglip2_so400m_e54_late3.md`,
+`results/fusion/e54_confidence.md`, `data/runs/e54.log`.)
+
+| Head | DAG lag 32 s right (β = 1) | non-K1 given a step | DAG online right | per-second argmax |
+|---|---|---|---|---|
+| SigLIP 2 lovo (reference) | 60.6 % (294 / 485) | 11.4 % (153 / 1341) | 47.4 % (230 / 485) | 53 % |
+| joined features (E45) | 61.2 % (297 / 485) | 7.4 % (99 / 1341) | – | 54 % |
+| late fusion of three heads (E54) | 61.0 % (296 / 485) | 7.8 % (104 / 1341) | 52.0 % (252 / 485) | 58 % |
+
+| Confidence on the 485 K1-step calls | AUROC right vs wrong | right among the top half |
+|---|---|---|
+| tracker top marginal | 0.74 | 77.8 % (243 calls) |
+| head agreement (3 heads) | 0.75 | 72.9 % (332 calls; agreement is discrete) |
+
+Reading: late and early fusion land in the same place: one more right call, a third fewer false steps. Three encoders
+do not add the missing step evidence. Agreement is no better than the tracker's own marginal. The useful finding is that the
+marginal *does* rank its calls (AUROC 0.74), even though 89 % of calls are ≥ 0.9. It is overconfident but ordered, which
+is why E53's fixed 0.9 threshold failed. A silence policy should rank by the marginal, not threshold it. That is the
+input for the author's false-alert budget (still open), not a claim of a gain.
+
 
 ## E53 — Self-training on the test video's own frames (pre-registered 2026-11-19, before running; CPU)
 

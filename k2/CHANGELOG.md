@@ -39,6 +39,7 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E54** `scripts/fusion/e54_late.py` (lovo heads saved to `data/e44_post/lovo_{enc}`, geometric-mean fusion, call-confidence AUROC): both rules not met.
 - **E53** `scripts/fusion/e53_selftrain.py` (one round of pseudo-labels ≥ 0.9 from the lag-32 tracker, head refit): not met (58.4 vs 60.6 %).
 - **E52** `scripts/fusion/e52_erlang.py` (wraps FU9: Erlang sub-state chains, k by method of moments ≤ 4): not met (60.8 vs 60.6 %).
 - **E51** `scripts/fusion/e51_segments.py` (segment / 5 s geometric-mean pooling of FU9's posteriors, `data/e44_post/e51_*`):
