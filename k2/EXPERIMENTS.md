@@ -1948,6 +1948,21 @@ the three-head late fusion as anchors.
 **Rule (fixed before).** It needs Qwen3-VL-emb, so it costs what the three-head fusion costs (≈ 878 ms / s). It is adopted
 only if online matched K1-step calls right ≥ 57.4 % (three heads 54.4 % + 3) with false steps ≤ 12.0 %. If met: blind page.
 
+**Result (2026-11-19): not met, by 0.9 points; the best tracker so far, not adopted.** (`results/fusion/e59_e56b_online.md`,
+`e59_e56b_lag32_wide.md`, `data/runs/e59.log`.)
+
+| Head (matched γ) | ms / s | online: right / false | lag 32 s: right / false |
+|---|---|---|---|
+| SigLIP 2 + DINOv2 (E57) | 326 | 53.4 % (259 / 485) / 8.7 % | 64.3 % (312 / 485) / 11.3 % |
+| three heads late (E54 / E56) | 878 | 54.4 % (264 / 485) / 8.2 % | 69.9 % (339 / 485) / 12.2 % |
+| **whether pair × which pair · RAG (E59)** | 878 | **56.5 % (274 / 485) / 8.4 %** | **70.1 % (340 / 485) / 9.6 %** |
+
+Reading: giving K1's example frames only the *which* decision works better than fusing the Qwen3-VL head into everything.
+At the same cost it gives +2.1 online over the three heads and the same lagged accuracy at 2.6 points fewer false steps.
+At γ = 1 it already gives 55.3 % / 7.4 % online. But the gain is below the pre-registered +3, so it stays a lead, not a
+result. A confirmation would need new data (the test split stays closed), so it goes to the final evaluation as a
+pre-named alternative beside E57's pair, not as the chosen tracker.
+
 
 ## E58b — Retrieval heads at matched false steps, wide γ grid (pre-registered 2026-11-19, before running; CPU)
 
