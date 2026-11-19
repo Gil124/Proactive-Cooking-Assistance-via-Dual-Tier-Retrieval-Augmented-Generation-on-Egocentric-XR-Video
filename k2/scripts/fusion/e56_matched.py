@@ -25,7 +25,11 @@ LAG = 0 if B else F9.LAG
 STEM = "e56b_online" if B else ("e56b_lag32_wide" if W else "e56_matched")
 HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "joined features (E45)": "lovo_cat_sig_dino_qwen",
          "late fusion (E54)": "e54_late3"}
-if os.environ.get("E58") == "3":  # E59: whether from the pair, which from pair · RAG head
+if os.environ.get("E58") == "4":  # E60: the split at the pair's cost
+    HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino",
+             "which from SigLIP 2 frame prototypes (E60)": "e60_frames", "which from K1 phrases, SigLIP 2 text (E60)": "e60_text"}
+    STEM = "e60_" + STEM
+elif os.environ.get("E58") == "3":  # E59: whether from the pair, which from pair · RAG head
     HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino",
              "late fusion, three heads (E54)": "e54_late3", "whether pair × which pair · RAG (E59)": "e59_ww"}
     STEM = "e59_" + STEM

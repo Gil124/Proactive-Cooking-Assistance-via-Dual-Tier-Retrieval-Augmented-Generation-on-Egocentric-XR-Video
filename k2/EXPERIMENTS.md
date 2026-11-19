@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E60 — The whether / which split at the pair's cost (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E59's split nearly met its bar, but it needs Qwen3-VL-emb (≈ 551 ms / s). SigLIP 2 already runs in the live pair, and
+E44 made two SigLIP 2 retrieval heads from it for free: (b) K1 example frames (class prototypes of the training videos'
+frames), and (a) K1's step *phrases* through SigLIP 2's text tower (K1 as text, zero-shot).
+**Design.** `E59_WHICH=<dir> E59_OUT=<dir>` in `scripts/fusion/e59_whether_which.py` (otherwise as E59: whether from the E57 pair,
+which = geometric mean of the pair's and the retrieval head's step parts). Primary: frames `siglip2_so400m_b` → `e60_frames`;
+second arm: phrases `siglip2_so400m_a` → `e60_text`. Scored by `E58=4` in `e56_matched.py` (E56b's procedure), online and lag 32.
+**Rule (fixed before).** Same cost as the pair (≈ 326 ms / s), so the bar is the pair's online 53.4 % + 3: adopt an arm if
+online matched K1-step calls right ≥ 56.4 % with false steps ≤ 12.0 %. If met: blind page before any claim.
+
+
 ## E59 — Whether from the classifiers, which from K1's example frames (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E58b: the author's RAG head (E44c, K1 steps indexed as example frames in Qwen3-VL-Embedding space) names the right
