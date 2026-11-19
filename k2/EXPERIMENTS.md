@@ -1948,6 +1948,28 @@ rate); γ = 1 if none qualifies.
 **Rule (fixed before).** Adopt a fused head + γ if K1-step calls right ≥ 63.6 % with non-K1 given a step ≤ 14.4 %. If
 SigLIP 2 + its own γ also reaches 63.6 %, the gain is credited to γ, not to fusion. If met: blind page before any claim.
 
+**Result (2026-11-19): met, for both fused heads; credited to fusion (SigLIP 2 + its own γ: 57.3 %).**
+(`results/fusion/e56_matched.md`, `results/fusion/e56_gamma.json`, `data/runs/e56.log`; re-run once to save the chosen γ,
+output identical.)
+
+| Head, DAG lag 32 s (β = 1) | γ = 1: right / false steps | chosen γ (median, range) | matched: K1-step calls right | matched: non-K1 given a step |
+|---|---|---|---|---|
+| SigLIP 2 lovo (reference) | 60.6 % / 11.4 % | 1.2 (0.7–2.0) | 57.3 % (278 / 485) | 11.3 % (151 / 1341) |
+| joined features (E45) | 61.2 % / 7.4 % | 0.25 (0.25–0.35) | 65.2 % (316 / 485) | 10.2 % (137 / 1341) |
+| **late fusion (E54)** | 61.0 % / 7.8 % | 0.5 (0.25–0.5) | **69.9 % (339 / 485)** | **12.2 % (164 / 1341)** |
+
+Pooled curves (all videos, for reading): at about 9.5 % false steps, late fusion gives 67.6 % (γ = 0.5) and SigLIP 2 about
+56 %. At 12.5 %, late fusion gives 71.8 % (γ = 0.35) and SigLIP 2 62.1 % (γ = 0.7). Late fusion's curve lies above SigLIP 2's
+everywhere on the grid.
+Reading: E45 and E54 were not "no better". They were *more cautious*, and the single-number rule hid it. Compared at
+the same false-step rate, three encoders' heads fused late name the current step on 9–12 more calls in 100 than SigLIP 2
+alone. The lesson for the thesis: compare trackers on their right-call / false-step curves, not at one setting each.
+**Caveats.** (1) The idea came after seeing E45 / E54 / E55 lower false steps, though the rule was fixed before this
+run. (2) The joined head's γ sits at the grid's edge (0.25), so its number may be low. (3) Online (no lag) not measured.
+(4) 14 dev videos, two recipes; the test split is untouched. (5) Objective against the annotation, hence the **blind
+page** `results/fusion/e56_review.html` (32 clips where the two trackers disagree, annotation as the third hidden
+option; `scripts/fusion/e56_review.py`), listed in AUTHOR_REVIEW §9. No claim until the author has checked it.
+
 
 ## E55 — A local VLM checks the tracker's least-sure calls (pre-registered 2026-11-19, before running; GPU, after E50)
 

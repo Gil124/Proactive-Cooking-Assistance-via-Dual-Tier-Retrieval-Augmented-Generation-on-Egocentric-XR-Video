@@ -39,6 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E56** `scripts/fusion/e56_matched.py` (`other` bias γ chosen leave one out at SigLIP 2's false-step rate), `e56_review.py`
+  (blind page `results/fusion/e56_review.html`, 32 clips): **met**, late fusion 69.9 % vs 57.3 % at matched false steps.
 - **E55** `scripts/fusion/e55_verify.py`, `queue_week10.sh` (Qwen3.5 4B multiple choice on two frames at the tracker's least-sure calls): not met (56.3 vs 60.6 %).
 - **E50** `scripts/e50_none_filter.py` (K2 v3 memory without "ACTION: none." segments, local 9B reader): not met (+2 overall, `now` −10).
 - **E54** `scripts/fusion/e54_late.py` (lovo heads saved to `data/e44_post/lovo_{enc}`, geometric-mean fusion, call-confidence AUROC): both rules not met.
