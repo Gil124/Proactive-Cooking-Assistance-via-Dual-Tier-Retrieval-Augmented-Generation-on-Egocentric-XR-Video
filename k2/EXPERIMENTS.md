@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E76 — The observer told the tracker's step (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E70 fuses K1 into K2 *after* the observer (a step log next to its notes). E37c showed that hints in the observer's
+prompt can raise "now" (+9, but from a head trained on the same recipes). Here, K1 steps go into the observer itself: does
+telling it the tracker's current step make its notes better?
+**Design** (`scripts/e76_hint.py`, `scripts/queue_week20.sh`). The observer is run for real (Qwen3.5 4B MLX, food_any) at
+E66's 519 call times (4 fps frames, the same as dev38_clean's). Arms: `plain` (unchanged prompt, a fresh control, since the
+item menu now grows from these calls only) and `hint` (one line before "Look at the image now": "A step tracker following the
+recipe thinks the person is now: {step}. It is often wrong; use it only if it fits what you see."; step = E70's online
+tracker at that second, or "none of the egg steps"). Each gets E70's step log too (`e76_{arm}_step`). Same local 9B reader.
+Paired video bootstrap in `results/understanding/e76_paired.md`. Same-recipe caveat as E75.
+**Rule (fixed before).** The hint helps if `e76_hint_step` − `e76_plain_step` > 0 with a 95 % interval (videos) excluding 0
+(primary: the prototype's memory). Reported: without the step log (`e76_hint` − `e76_plain`), and `e76_plain_step` vs
+`e70_trig_step` (fresh vs thinned notes).
+
 ## E75 — End to end: K2's memory from the live prototype's own output (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E70 simulated the prototype's memory offline (dense notes thinned by E66's schedule plus the offline online-tracker log). The
@@ -1947,6 +1962,29 @@ Same local 9B reader, on those videos' questions. Live timing per video in `resu
 the video's first second, not the dense run's gated frames.
 **Rule (fixed before).** The live memory is as good as the simulation if its understanding, pooled over the four videos, is
 ≥ offline E70 (`e70_trig_step`) on the same videos − 8 points. Each video's live timing is also reported against E68's rule.
+
+**Result (2026-11-19): met (live 47.3 % vs simulation 50.1 %, −2.8). Live timing: met on 2 of 4 videos, narrowly missed on 2.**
+(`results/understanding/e75_compare.md`, `results/e75_live_{22_30,22_41,22_37,22_26}.md`, `results/runs/e75_live/`, `data/runs/queue_week19.log`.)
+
+| Memory (22_30, 22_41, 22_37, 22_26; 197 questions) | Understanding | Now | When ±10 s | Order | Presence (bal.) | Error events (bal.) |
+|---|---|---|---|---|---|---|
+| **live prototype (E75)** | **47.3 %** | 50.0 % | 9.4 % | 53.1 % | 67.5 % | 56.5 % |
+| offline sparse + steps (E70) | 50.1 % | 48.9 % | 18.8 % | 56.2 % | 70.0 % | 56.5 % |
+| offline sparse (E66) | 41.8 % | 51.1 % | 3.1 % | 40.6 % | 57.5 % | 56.5 % |
+| offline dense (dev38_clean) | 44.1 % | 39.4 % | 28.1 % | 59.4 % | 52.5 % | 41.3 % |
+
+| Live timing (whole video) | agreement (≥ 90 %) | tracker p95 / max (≤ 1.5 / 5 s) | note p95 (≤ 6 s) | notes | E68 rule |
+|---|---|---|---|---|---|
+| 22_30 (472 s) | 89.6 % ✗ | 1.40 / 1.69 s | 4.58 s | 27 | not met (agreement) |
+| 22_41 (509 s) | 95.1 % | 1.24 / 1.75 s | 4.74 s | 25 | met |
+| 22_37 (561 s) | 98.4 % | 1.14 / 1.69 s | 4.75 s | 27 | met |
+| 22_26 (575 s) | 92.3 % | 1.54 ✗ / 1.76 s | 4.74 s | 39 | not met (p95) |
+
+Reading: the prototype's own output gives K2 a memory about as good as the simulation and above the dense K2 on these
+videos (small set; the order of runs differs from the 14-video one). *When* ±10 s is the part that drops live
+(18.8 → 9.4 %). The two timing misses are within 0.4 points and 0.04 s of the bars. Both are on videos with many step changes, where
+more seconds fall back to the pair. Caveat for E70–E75: the step heads are trained on other recordings of the *same two recipes*
+(leave one video out). A new recipe needs examples of its own, as E39 found for verbs (FU10 / K1-lite).
 
 ## E74 — The step log from the lag-32 s tracker (pre-registered 2026-11-19, before running; GPU reader)
 

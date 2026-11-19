@@ -4,7 +4,7 @@ The local 9B reader is deterministic (temperature 0; E72: a second pass is ident
 the videos'. For each pair of runs, the same 10,000 resamples of the 14 dev videos (seed 0) score both runs
 (understanding.summarise on the cached per-video answers), giving a 95 % interval of the difference.
 Writes results/understanding/e73_paired.md.
-Usage: uv run python scripts/e73_paired.py   (E73_PAIRS=e74: E74's pairs -> e74_paired.md)
+Usage: uv run python scripts/e73_paired.py   (E73_PAIRS=e74 / e76: those pairs -> e74_paired.md / e76_paired.md)
 """
 import json
 import os
@@ -22,6 +22,8 @@ PAIRS = [("e70_dense_step", "dev38_clean"), ("e70_dense_step", "e71_dense_shift"
          ("e65_s25", "dev38_clean")]
 if os.environ.get("E73_PAIRS") == "e74":  # E74: lag-32 s step log vs the online one
     PAIRS = [("e74_trig_lag", "e70_trig_step"), ("e74_dense_lag", "e70_dense_step"), ("e74_trig_lag", "dev38_clean")]
+if os.environ.get("E73_PAIRS") == "e76":  # E76: observer told the tracker's step
+    PAIRS = [("e76_hint_step", "e76_plain_step"), ("e76_plain_step", "e70_trig_step"), ("e76_hint", "e76_plain")]
 N = 10000
 
 
@@ -55,8 +57,8 @@ def main():
         lo, hi = np.percentile(d, [2.5, 97.5])
         L.append(f"| {a} − {b} | {full[a]:.1%} | {full[b]:.1%} | {(full[a] - full[b]) * 100:+.1f} | "
                  f"{lo * 100:+.1f} … {hi * 100:+.1f} | {'yes' if lo > 0 or hi < 0 else 'no'} |")
-    L += ["", "Rule (EXPERIMENTS.md E73 / E74, fixed before): a difference is robust if its 95 % interval excludes 0."]
-    Path(f"results/understanding/{'e74' if os.environ.get('E73_PAIRS') == 'e74' else 'e73'}_paired.md").write_text("\n".join(L) + "\n")
+    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76, fixed before): a difference is robust if its 95 % interval excludes 0."]
+    Path(f"results/understanding/{os.environ.get('E73_PAIRS') or 'e73'}_paired.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
