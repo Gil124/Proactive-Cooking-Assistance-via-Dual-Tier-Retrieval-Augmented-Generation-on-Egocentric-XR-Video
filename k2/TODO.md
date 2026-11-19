@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E74** step log from the lag-32 s tracker in K2's memory (sparse, dense) — pre-registered, running (GPU)
+- [ ] **E75** end to end: live prototype on 4 whole dev videos → K2 memory from its own notes + steps → local reader — pre-registered, running (GPU)
+- [x] **E74** lag-32 s step log: not met (sparse −1.6, dense −2.0, not robust); the prototype keeps the online log
 - [x] **E73** paired video bootstrap: E70's gains robust (dense +10.6 [+1.5, +22.4]; sparse +9.1 [+1.7, +17.6]; vs shifted dense +15.8); sparse + steps ≈ dense; E66 vs E65 not robust
 - [x] **E72** second read: identical (local reader at temperature 0), uninformative; noise is across videos (E73)
 - [x] **E71** shifted-times control: dense met (E70 − shifted +15.8; shifted below no steps), so the dense gain is timing; sparse +4.5, not decisive

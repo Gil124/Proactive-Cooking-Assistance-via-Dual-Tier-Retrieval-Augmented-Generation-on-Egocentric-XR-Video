@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E75 — End to end: K2's memory from the live prototype's own output (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E70 simulated the prototype's memory offline (dense notes thinned by E66's schedule plus the offline online-tracker log). The
+live prototype (E68, E69) makes its own notes on whatever frame is latest when the observer is free, and its own steps (with pair
+fallbacks). Does the memory it actually produces score as the simulation did?
+**Design** (`scripts/queue_week19.sh`, `scripts/e75_live_memory.py`). `proto_live.py` with E68's design (three heads, pair
+while the observer runs, observer at step changes or after 32 s) on the four shortest dev videos, whole: 22_30, 22_41, 22_37,
+22_26 (≈ 35 min live). Its notes go into K2 v3's memory builder, and its per-second steps become the `step` track (as E70).
+Same local 9B reader, on those videos' questions. Live timing per video in `results/e75_live_{v}.md`. Comparison in
+`results/understanding/e75_compare.md`. Caveat: four videos, one recipe family (22_*). The live observer's first frame is
+the video's first second, not the dense run's gated frames.
+**Rule (fixed before).** The live memory is as good as the simulation if its understanding, pooled over the four videos, is
+≥ offline E70 (`e70_trig_step`) on the same videos − 8 points. Each video's live timing is also reported against E68's rule.
+
 ## E74 — The step log from the lag-32 s tracker (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E70 used the online tracker (54 % of K1-step calls right). Memory is about the past, so it can be revised: the
@@ -1943,6 +1957,19 @@ lag-32 s tracker is more accurate (≈ 70 % right, E56) and costs nothing live e
 paired bootstrap on (E74 sparse − E70 sparse), (E74 dense − E70 dense) and (E74 sparse − dense), in `results/understanding/e74_paired.md`.
 **Rule (fixed before).** The lag-32 log is better if E74 sparse − E70 sparse > 0 with a 95 % interval excluding 0 (primary,
 the prototype's memory). Dense is reported the same way.
+
+**Result (2026-11-19): not met. The more accurate tracker does not give a better memory.**
+(`results/runs/e74_{trig,dense}_lag/understanding.Lqwen359bmlx4bit.md`, `results/understanding/e74_paired.md`, `data/runs/queue_week18.log`.)
+
+| Memory | online steps (E70) | lag-32 s steps (E74) | difference (95 % interval, videos) | When ±10 s (E70 / E74) | Order (E70 / E74) | Says unknown (E70 / E74) |
+|---|---|---|---|---|---|---|
+| sparse | 47.5 % | 45.9 % | −1.6 (−6.2 … +3.1) | 19.8 / 16.2 % | 55.4 / 62.5 % | 29 / 29 % |
+| dense | 56.4 % | 54.4 % | −2.0 (−4.9 … +0.4) | 30.6 / 27.9 % | 75.0 / 72.3 % | 22 / 18 % |
+
+Reading: the lag-32 log names the steps better (E56: ≈ 70 vs 54 % right) but has half as many segments (122 vs 234). The
+memory does not gain from it, and timing is slightly worse. The memory gain comes from dated anchors, not from step-name accuracy.
+The prototype keeps the online log (no 32 s wait). Next: E75, the end-to-end check, with K2's memory built from what the live
+prototype actually produced.
 
 ## E73 — Paired video bootstrap of the memory differences (pre-registered 2026-11-19, before running; CPU)
 
