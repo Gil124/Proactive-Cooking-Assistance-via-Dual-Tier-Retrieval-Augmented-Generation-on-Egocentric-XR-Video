@@ -25,6 +25,12 @@ LAG = 0 if B else F9.LAG
 STEM = "e56b_online" if B else ("e56b_lag32_wide" if W else "e56_matched")
 HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "joined features (E45)": "lovo_cat_sig_dino_qwen",
          "late fusion (E54)": "e54_late3"}
+if os.environ.get("E58"):  # E58: earlier heads re-scored (screen)
+    HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino"}
+    HEADS.update({d: d for d in ("lovo_dinov2_l14", "lovo_qwen3vl_emb2b", "tcn_siglip2_so400m", "tcn_cat_sig_dino_qwen",
+                                 "siglip2_so400m_a", "siglip2_so400m_b", "siglip2_so400m_c", "siglip2_so400m_b2",
+                                 "clip_l14_b", "clip_l14_b2", "qwen3vl_emb2b_b", "qwen3vl_emb2b_b2", "e51_seg", "e51_smooth5")})
+    STEM = "e58_" + STEM
 if os.environ.get("E57"):  # E57: cheap pairs, late fusion
     HEADS.update({"late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino", "late SigLIP 2 + Qwen3-VL (E57)": "e57_sig_qwen"})
     STEM = "e57_" + STEM
@@ -60,7 +66,11 @@ def main():
     for name, d in HEADS.items():
         O = {}
         for v in DEV:
-            P = np.load(f"data/e44_post/{d}/{v}.npz")["P"]
+            z = np.load(f"data/e44_post/{d}/{v}.npz")
+            t = np.array([r["t"] for r in F9.data[v][0]])
+            k = np.abs(z["t"][None, :] - t[:, None]).argmin(1)  # E58: heads on Qwen's time grid
+            assert np.abs(z["t"][k] - t).max() <= 0.6, (d, v)
+            P = z["P"][k]
             for g in GAMMAS:
                 Q = P.copy()
                 Q[:, OTHER] *= g

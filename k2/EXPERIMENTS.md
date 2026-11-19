@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E58 — Earlier heads re-scored at matched false steps (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E56 showed that a single operating point hid a large gain. Several earlier heads were judged "not met" at their own
+false-step rate: E44 / E44c retrieval (including the author's RAG idea, `qwen3vl_emb2b_b2`), E46 TCNs, E51 pooling, DINOv2
+alone. Re-scoring them with the same yardstick is cheap (saved posteriors) and tells whether any verdict should change.
+**Design.** `E58=1` in `scripts/fusion/e56_matched.py`: E56b's procedure (γ grid 0.1–2, chosen leave one out) on the saved
+heads `lovo_dinov2_l14`, `lovo_qwen3vl_emb2b`, `tcn_siglip2_so400m`, `tcn_cat_sig_dino_qwen`, `siglip2_so400m_{a,b,c,b2}`,
+`clip_l14_{b,b2}`, `qwen3vl_emb2b_{b,b2}`, `e51_seg`, `e51_smooth5`, with E57's pair and SigLIP 2 as anchors. Heads on Qwen's
+time grid are matched to SigLIP 2's seconds within 0.6 s (as E45). Online (false steps ≤ 9.0 %) and lag 32 (≤ 11.4 %).
+**Rule (fixed before).** This is a screen of 14 heads, so the bar is high: a head becomes a candidate only if online matched
+K1-step calls right ≥ 56.4 % (E57's pair 53.4 % + 3) with false steps ≤ 12.0 %. A candidate needs its own pre-registered
+confirmation and a blind page before any claim. Verdicts of the original experiments are not rewritten, only annotated.
+
+
 ## E57 — Does a cheap pair of heads keep the fusion gain? (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E56 / E56b's late fusion needs three encoders per second. Their stored Mac timings (median ms per 1 fps frame, from
