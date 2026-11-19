@@ -1944,6 +1944,21 @@ observer every 4 s (as E62); (b) without the observer (`PROTO_OBS=0`). Stored Qw
 away from the live ones (E45), so agreement may be below 100 % for that reason alone.
 **Rule (fixed before).** As E62: faithful and live if agreement ≥ 95 %, tracker p95 ≤ 1.0 s, and (arm a) observer p95 ≤ 4.0 s.
 
+**Result (2026-11-19): (b) met, (a) not met. The robust tracker runs live alone, not beside the observer.**
+(`results/e62_live_3h.md`, `results/e62_live_3h_noobs.md`, `data/runs/e64{a,b}.log`.)
+
+| Arm (16_3, 300 s) | live vs offline | tracker delay: median / p95 / max | observer note delay: median / p95 |
+|---|---|---|---|
+| (a) three heads + observer every 4 s | 100 % | 66.0 / 128.0 / 133.6 s (grows without bound) | 66.1 / 130.0 s (84 notes) |
+| (b) three heads, no observer | 100 % | 0.87 / 0.89 / 0.93 s | – |
+
+Reading: alone, the three encoders take ≈ 0.87 s per second, so the robust tracker keeps up. Add the 4B observer and each
+second costs ≈ 1.45 s. The backlog grows by about 0.45 s per second, so after 5 min the system is over 2 min behind. This is
+not usable. On this Mac the prototype must choose between the robust tracker (E63) and K2's observer notes (the memory /
+questions of K2 v3), or run the observer far less often. The live system with both is: cheap pair + observer (E62,
+1.4 s / 4.7 s, pair's gain not robust), or three heads with no observer. Agreement is 100 % in both arms, even with Qwen
+frames up to 0.6 s apart. A stronger machine would remove the choice; the author's mandate is Mac-only.
+
 
 ## E63 — How solid are the matched-false-step gains? A video bootstrap (pre-registered 2026-11-19, before running; CPU)
 
