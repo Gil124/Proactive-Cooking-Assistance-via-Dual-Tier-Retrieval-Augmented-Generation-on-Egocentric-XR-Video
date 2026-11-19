@@ -1934,6 +1934,17 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E68 — Drop to the cheap pair while the observer runs, live (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E67: with three heads, each triggered observer call puts the tracker about 5 s behind. Leaving out Qwen3-VL-Embedding (551 of
+878 ms) while the observer runs should free the GPU for it.
+**Design.** `scripts/proto_live.py` with `PROTO_HEADS=3 PROTO_TRIG=32 PROTO_DEGRADE=1`, 16_3, 300 s. While an observer call
+is running, the tracker's frame goes through SigLIP 2 + DINOv2 only, fused with E57's online γ for the pair. Otherwise it runs all three
+heads with E56b's γ. It is the same online DAG tracker throughout. The offline reference is still the three heads, so
+agreement can drop for that reason.
+**Rule (fixed before).** Live if: agreement with the three-head offline ≥ 90 %; tracker delay p95 ≤ 1.5 s and max ≤ 5 s;
+observer note p95 ≤ 6.0 s. Outputs `results/e62_live_deg_3h_trig32.md`, `data/e62/16_3_deg_3h_trig32.jsonl`.
+
 ## E67 — Robust tracker + triggered observer, live (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E66: K2's memory at the 25 s budget clears E65's bar when the observer is called at the tracker's step changes.
@@ -1945,6 +1956,19 @@ The tracker is expected to fall behind during each call (≈ 3 s shared) and cat
 **Rule (fixed before).** Live if: agreement with offline ≥ 95 %; tracker delay p95 ≤ 2.0 s, max ≤ 10 s, and median over the
 last 60 s ≤ 1.0 s (no growing backlog); observer note p95 ≤ 6.0 s after its frame. Outputs `results/e62_live_3h_trig32.md`,
 `data/e62/16_3_3h_trig32.jsonl`.
+
+**Result (2026-11-19): not met.** Steps are faithful and the backlog stays bounded, but the delays are over the limits.
+(`results/e62_live_3h_trig32.md`, `data/runs/e67.log`.)
+
+| Measure (16_3, 300 s) | Value | Rule |
+|---|---|---|
+| live vs offline step | 100 % | ≥ 95 % ✓ |
+| tracker delay: median / p95 / max / last-60 s median | 1.39 / 5.34 / 6.46 / 0.88 s | p95 ≤ 2.0 ✗, max ≤ 10 ✓, last-60 ≤ 1.0 ✓ |
+| observer note delay: median / p95 (13 notes, 5 at step changes) | 4.87 / 7.24 s | p95 ≤ 6.0 ✗ |
+
+Reading: no runaway, unlike E64's 133 s backlog. Each call costs the tracker about 5 s of lag, and with only about 0.13 s spare per second it
+needs about 30 s to catch up, which is about the length of the floor. With three heads, the Mac has no room for the observer. Next: E68, where the tracker
+drops to the cheap pair while the observer runs.
 
 ## E66 — Observer called on the tracker's step changes, at E65's 25 s budget (pre-registered 2026-11-19, before running; GPU reader)
 
