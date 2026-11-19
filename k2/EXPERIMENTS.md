@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E65 — How much understanding does K2 keep with a sparse observer? (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E64: beside the robust three-head tracker (≈ 0.87 s per second) only ≈ 0.13 s per second is left. An observer call
+(≈ 3 s when shared) fits about once every 25 s. Does K2's memory still answer the questions at that rate?
+**Design** (`scripts/e65_sparse.py`, offline, no VLM calls). From K2 v3's `dev38_clean` notes, keep a call only if it is ≥ N s
+after the last kept one (N = 25, primary; N = 12, for the curve), rebuild the memory with K2 v3's code (`memory.build`), and
+answer the frozen 618 dev questions with the local 9B reader (`k2 understand`, as E50). Runs `e65_s25`, `e65_s12`. Caveat: a
+real sparse run would also change the anchored prompt's item menu (built from earlier notes); thinning keeps the dense
+run's notes.
+**Rule (fixed before).** Reference `dev38_clean` with the same reader: understanding 46 %, `now` 46 % (E50's fresh read: 46 / 46).
+The 25 s observer is *not detectably worse* if understanding ≥ 38 % (−8, E29's reader noise) and `now` ≥ 36 % (−10). Otherwise
+the robust tracker costs K2's memory, and the prototype choice (E64) is a trade the author makes with these numbers.
+
+
 ## E64 — The robust tracker (three heads) live (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E63: only the three-head fusion's gain is robust, but it needs Qwen3-VL-Embedding-2B too (≈ 878 ms per frame alone,
