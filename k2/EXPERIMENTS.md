@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E69 — E68's prototype on two more videos, 600 s (pre-registered 2026-11-19, before running; GPU)
+
+**Why.** E68 is met on one video for 300 s. Does it hold on another recipe and over a longer run, as the step-change rate
+and the observer's load vary?
+**Design.** `scripts/queue_week14.sh`: `proto_live.py` with `PROTO_HEADS=3 PROTO_TRIG=32 PROTO_DEGRADE=1` on 22_2 and
+16_40, first 600 s each. The floor is fixed at 32 s for both (not E66's per-video budget). Outputs
+`results/e69_live_{22_2,16_40}.md`, `data/e62/{v}_deg_3h_trig32.jsonl`, `data/runs/e69_{v}.log`.
+**Rule (fixed before).** E68's rule must be met on both videos: agreement ≥ 90 %, tracker p95 ≤ 1.5 s and max ≤ 5 s, note
+p95 ≤ 6.0 s.
+
 ## E68 — Drop to the cheap pair while the observer runs, live (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E67: with three heads, each triggered observer call puts the tracker about 5 s behind. Leaving out Qwen3-VL-Embedding (551 of
@@ -1944,6 +1954,20 @@ heads with E56b's γ. It is the same online DAG tracker throughout. The offline 
 agreement can drop for that reason.
 **Rule (fixed before).** Live if: agreement with the three-head offline ≥ 90 %; tracker delay p95 ≤ 1.5 s and max ≤ 5 s;
 observer note p95 ≤ 6.0 s. Outputs `results/e62_live_deg_3h_trig32.md`, `data/e62/16_3_deg_3h_trig32.jsonl`.
+
+**Result (2026-11-19): met.** (`results/e62_live_deg_3h_trig32.md`, `data/runs/e68.log`.)
+
+| Measure (16_3, 300 s) | Value | Rule |
+|---|---|---|
+| live vs three-head offline step | 99.3 % | ≥ 90 % ✓ |
+| tracker delay: median / p95 / max | 0.86 / 1.15 / 1.71 s | p95 ≤ 1.5 ✓, max ≤ 5 ✓ |
+| … seconds on the pair (41 of 300): median / max | 1.11 / 1.71 s | – |
+| … seconds on three heads: median / p95 | 0.86 / 0.93 s | – |
+| observer note delay: median / p95 (13 notes, 5 at step changes) | 3.68 / 4.41 s | p95 ≤ 6.0 ✓ |
+
+Reading: on 16_3 the robust tracker and K2's observer now run together live on the Mac. About 14 % of seconds fall back to the pair,
+and the calls are nearly unchanged (99.3 %). The step quality is the offline three-head result (E56b, E63; blind page `e56b_review.html`).
+This result is timing only and objective, so it gets no new blind page. It is one video and 300 s; E69 repeats it on two more videos for 600 s each.
 
 ## E67 — Robust tracker + triggered observer, live (pre-registered 2026-11-19, before running; GPU)
 
