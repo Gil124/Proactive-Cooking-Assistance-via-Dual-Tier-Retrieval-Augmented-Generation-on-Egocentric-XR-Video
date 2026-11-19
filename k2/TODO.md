@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E76** observer told the tracker's current step (prompt hint) at E66's schedule, vs a fresh plain control — pre-registered, running (GPU)
+- [ ] **E77** which K2 tracks the memory needs beside the step log (step only / step + action / step + food + items) — pre-registered, running (GPU reader)
+- [x] **E76** observer told the tracker's step: not met (with step log −2.5 [−7.8, +2.3]; without +2.6, not robust); the prototype keeps the plain prompt and the separate step log
 - [x] **E75** end to end: memory from the live prototype's own output **met** (47.3 % vs simulation 50.1 %, 4 videos); live timing met on 2 / 4, missed narrowly on 2 (agreement 89.6 %, p95 1.54 s)
 - [x] **E74** lag-32 s step log: not met (sparse −1.6, dense −2.0, not robust); the prototype keeps the online log
 - [x] **E73** paired video bootstrap: E70's gains robust (dense +10.6 [+1.5, +22.4]; sparse +9.1 [+1.7, +17.6]; vs shifted dense +15.8); sparse + steps ≈ dense; E66 vs E65 not robust

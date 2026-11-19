@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E77 — Which K2 tracks the memory needs beside the step log (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E70 and E76 show the K1 step log adds ~10 points to K2's notes. The reverse question is still open: with the
+tracker's dated steps in hand, what do K2's own notes add, and which of its tracks carry it? If the step log alone scores
+as well, K2's observer would add nothing to the memory benchmark beyond K1. That would be a thesis-level finding either way.
+**Design** (`scripts/e77_tracks.py`, `scripts/queue_week21.sh`). From `e76_plain_step` (fresh plain notes + E70 step log),
+memories that keep only some tracks, no VLM calls: `e77_step` (step only), `e77_step_action` (step + action),
+`e77_step_food_items` (step + food + items, no action). Same local 9B reader, 618 dev questions; paired video bootstrap
+(`E73_PAIRS=e77` → `results/understanding/e77_paired.md`).
+**Rule (fixed before).** K2's notes add to the step log if `e76_plain_step` − `e77_step` > 0 with a 95 % interval (videos)
+excluding 0. Reported, not ruled: `e76_plain_step` − `e77_step_action` and − `e77_step_food_items` (which tracks matter),
+per question type.
+
 ## E76 — The observer told the tracker's step (pre-registered 2026-11-19, before running; GPU)
 
 **Why.** E70 fuses K1 into K2 *after* the observer (a step log next to its notes). E37c showed that hints in the observer's
@@ -1948,6 +1961,32 @@ Paired video bootstrap in `results/understanding/e76_paired.md`. Same-recipe cav
 **Rule (fixed before).** The hint helps if `e76_hint_step` − `e76_plain_step` > 0 with a 95 % interval (videos) excluding 0
 (primary: the prototype's memory). Reported: without the step log (`e76_hint` − `e76_plain`), and `e76_plain_step` vs
 `e70_trig_step` (fresh vs thinned notes).
+
+**Result (2026-11-19): not met (`e76_hint_step` − `e76_plain_step` −2.5, 95 % interval −7.8 … +2.3).**
+(`results/understanding/e76_paired.md`, `results/runs/e76_{plain,hint}{,_step}/understanding.Lqwen359bmlx4bit.md`,
+`data/runs/queue_week20.log`.)
+
+| Memory (14 dev videos, 618 questions) | Understanding | Now | When ±10 s | Order | Presence (bal.) | Error events (bal.) |
+|---|---|---|---|---|---|---|
+| plain observer + step log (`e76_plain_step`) | **50.4 %** | 48 % | 14 % | 70 % | 62 % | 59 % |
+| hint observer + step log (`e76_hint_step`) | 47.9 % | 49 % | 10 % | 65 % | 62 % | 53 % |
+| plain observer, no step log (`e76_plain`) | 40.4 % | 45 % | 6 % | 34 % | 61 % | 55 % |
+| hint observer, no step log (`e76_hint`) | 43.0 % | 42 % | 7 % | 43 % | 66 % | 57 % |
+| E70 thinned notes + step log (`e70_trig_step`) | 47.5 % | 42 % | 20 % | 55 % | 63 % | 57 % |
+
+| Paired difference (videos resampled) | difference | 95 % interval | robust |
+|---|---|---|---|
+| hint + steps − plain + steps (primary) | −2.5 | −7.8 … +2.3 | no |
+| hint − plain (no step log) | +2.6 | −1.4 … +6.5 | no |
+| fresh plain + steps − E70 thinned + steps | +2.9 | −1.3 … +7.4 | no |
+
+Reading: the hint does change the observer. Of 519 calls, only 79 give the same text in both arms and 257 the same action
+(objective count over the saved outputs). But the notes are not better for the memory. Without the step log the hint is
+slightly ahead (order 34 → 43 %; not because it names steps more often: ACTION lines with a step word 148 vs 144 of
+519), but once the step log sits next to the notes
+that information is already there, and the hinted notes cost *when* and order. K1 is better given to K2 as its own
+dated track (E70) than pushed into the observer's prompt. The step log again adds ~10 points to fresh notes
+(40.4 → 50.4 %), as in E70. The prototype keeps the plain prompt. Same-recipe caveat as E75.
 
 ## E75 — End to end: K2's memory from the live prototype's own output (pre-registered 2026-11-19, before running; GPU)
 
