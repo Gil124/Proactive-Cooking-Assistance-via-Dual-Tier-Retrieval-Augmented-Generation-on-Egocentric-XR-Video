@@ -1945,6 +1945,21 @@ online rate at γ = 1, FU9: 47.4 % right, 9.0 % false). Same three heads. Writes
 step ≤ 12.0 %. If SigLIP 2 + its own γ also reaches 50.4 %, the gain is γ's. The lag-32 grid extension is reported, not
 re-ruled: E56's verdict stands as run.
 
+**Result (2026-11-19): met, online too; credited to fusion (SigLIP 2 + its own γ: 45.6 %).** (`results/fusion/e56b_online.md`,
+`e56b_online_gamma.json`; lag-32 wide grid `e56b_lag32_wide.md`; `data/runs/e56b.log`.)
+
+| Head, DAG online (β = 1) | γ = 1: right / false steps | chosen γ (median, range) | matched: K1-step calls right | matched: non-K1 given a step |
+|---|---|---|---|---|
+| SigLIP 2 lovo (reference) | 47.4 % / 9.0 % | 1.4 (0.7–1.4) | 45.6 % (221 / 485) | 8.5 % (114 / 1341) |
+| joined features (E45) | 48.0 % / 6.0 % | 0.25 (0.25–0.5) | 52.0 % (252 / 485) | 8.6 % (115 / 1341) |
+| **late fusion (E54)** | 52.0 % / 6.9 % | 0.7 (0.5–0.7) | **54.4 % (264 / 485)** | **8.2 % (110 / 1341)** |
+
+Live, late fusion names the step on 54.4 % of K1-step calls against 47.4 % for FU9's SigLIP 2 tracker, with fewer false
+steps (8.2 vs 9.0 %). The pooled curves keep the same order at every γ. Lag 32 s with the wider grid: late fusion
+unchanged (69.9 %, γ 0.25–0.5, inside the old grid); joined features 65.6 % / 11.3 % (γ down to 0.15). So E56's edge
+caveat costs that head only 0.4 points. Blind page for the online claim: `results/fusion/e56b_review.html` (35 clips
+where the two *online* trackers disagree; `E56B=1 scripts/fusion/e56_review.py`), listed in AUTHOR_REVIEW §9.
+
 
 ## E56 — Fusion compared at matched false steps (pre-registered 2026-11-19, before running; CPU)
 

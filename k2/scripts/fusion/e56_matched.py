@@ -17,11 +17,12 @@ sys.path.insert(0, "scripts/fusion")
 import fu9_soft as F9  # noqa: E402
 
 LABELS, STEPS, DEV = F9.LABELS, F9.STEPS, F9.DEV
+W = os.environ.get("E56B") == "2"  # E56b, reported only: lag 32 s with the wider grid
 B = os.environ.get("E56B") == "1"  # E56b: online tracker, wider grid, SigLIP 2's online false-step rate
-GAMMAS = (0.1, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0) if B else (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0)
+GAMMAS = (0.1, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0) if B or W else (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0)
 FP_MAX = 0.090 if B else 0.114
 LAG = 0 if B else F9.LAG
-STEM = "e56b_online" if B else "e56_matched"
+STEM = "e56b_online" if B else ("e56b_lag32_wide" if W else "e56_matched")
 HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "joined features (E45)": "lovo_cat_sig_dino_qwen",
          "late fusion (E54)": "e54_late3"}
 LABS = STEPS + ["bg"]
@@ -83,7 +84,7 @@ def main():
            "if SigLIP 2 + γ also reaches 50.4 %, the gain is γ's.") if B else
           ("Rule (EXPERIMENTS.md E56, fixed before): adopt a fused head + γ if right ≥ 63.6 % with false steps ≤ 14.4 %; "
            "if SigLIP 2 + γ also reaches 63.6 %, the gain is γ's.")]
-    json.dump(chosen, open(f"results/fusion/{'e56b' if B else 'e56'}_gamma.json", "w"), indent=1)  # per-video γ, for the blind page
+    json.dump(chosen, open(f"results/fusion/{STEM}_gamma.json" if B or W else "results/fusion/e56_gamma.json", "w"), indent=1)  # per-video γ, for the blind page
     Path(f"results/fusion/{STEM}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

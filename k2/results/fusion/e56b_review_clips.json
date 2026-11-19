@@ -1,0 +1,605 @@
+[
+ {
+  "id": "16_3@164.3",
+  "video": "16_3",
+  "t0": 158.264,
+  "t1": 170.264,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "adding salt or pepper"
+   }
+  ]
+ },
+ {
+  "id": "16_3@1107.8",
+  "video": "16_3",
+  "t0": 1101.773,
+  "t1": 1113.773,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_3@2179.3",
+  "video": "16_3",
+  "t0": 2173.277,
+  "t1": 2185.277,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "putting the food on a plate / serving"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40@684.5",
+  "video": "16_40",
+  "t0": 678.517,
+  "t1": 690.517,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "pouring the eggs into the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40@1669.0",
+  "video": "16_40",
+  "t0": 1663.001,
+  "t1": 1675.001,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "putting the food on a plate / serving"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_2@177.8",
+  "video": "22_2",
+  "t0": 171.778,
+  "t1": 183.778,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "cracking eggs"
+   }
+  ]
+ },
+ {
+  "id": "22_2@296.5",
+  "video": "22_2",
+  "t0": 290.53,
+  "t1": 302.53,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_2@372.8",
+  "video": "22_2",
+  "t0": 366.772,
+  "t1": 378.772,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_31@235.0",
+  "video": "22_31",
+  "t0": 229.001,
+  "t1": 241.001,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_31@570.8",
+  "video": "22_31",
+  "t0": 564.77,
+  "t1": 576.77,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_37@405.3",
+  "video": "22_37",
+  "t0": 399.272,
+  "t1": 411.272,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "pouring the eggs into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_37@523.8",
+  "video": "22_37",
+  "t0": 517.757,
+  "t1": 529.757,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_137@270.3",
+  "video": "22_137",
+  "t0": 264.27,
+  "t1": 276.27,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_17@10.8",
+  "video": "16_17",
+  "t0": 4.776999999999999,
+  "t1": 16.777,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_17@137.3",
+  "video": "16_17",
+  "t0": 131.27,
+  "t1": 143.27,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "adding salt or pepper"
+   }
+  ]
+ },
+ {
+  "id": "16_17@987.3",
+  "video": "16_17",
+  "t0": 981.253,
+  "t1": 993.253,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_10@520.0",
+  "video": "16_10",
+  "t0": 514.019,
+  "t1": 526.019,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_10@779.5",
+  "video": "16_10",
+  "t0": 773.512,
+  "t1": 785.512,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_10@945.3",
+  "video": "16_10",
+  "t0": 939.278,
+  "t1": 951.278,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "16_44@1109.3",
+  "video": "16_44",
+  "t0": 1103.275,
+  "t1": 1115.275,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_13@309.0",
+  "video": "22_13",
+  "t0": 303.009,
+  "t1": 315.009,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_13@355.0",
+  "video": "22_13",
+  "t0": 349.021,
+  "t1": 361.021,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_13@776.3",
+  "video": "22_13",
+  "t0": 770.275,
+  "t1": 782.275,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "putting the food on a plate / serving"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "cooking / stirring the eggs in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21@319.0",
+  "video": "22_21",
+  "t0": 313.019,
+  "t1": 325.019,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21@365.5",
+  "video": "22_21",
+  "t0": 359.532,
+  "t1": 371.532,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21@401.3",
+  "video": "22_21",
+  "t0": 395.268,
+  "t1": 407.268,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_26@309.0",
+  "video": "22_26",
+  "t0": 303.009,
+  "t1": 315.009,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "whisking / beating the eggs"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_26@399.5",
+  "video": "22_26",
+  "t0": 393.532,
+  "t1": 405.532,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_26@438.8",
+  "video": "22_26",
+  "t0": 432.772,
+  "t1": 444.772,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_30@57.0",
+  "video": "22_30",
+  "t0": 51.024,
+  "t1": 63.024,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "heating oil or butter in the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_30@303.8",
+  "video": "22_30",
+  "t0": 297.77,
+  "t1": 309.77,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "adding salt or pepper"
+   }
+  ]
+ },
+ {
+  "id": "22_30@344.8",
+  "video": "22_30",
+  "t0": 338.778,
+  "t1": 350.778,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   },
+   {
+    "src": "late fusion + matched bias (E56)",
+    "text": "cracking eggs"
+   }
+  ]
+ },
+ {
+  "id": "22_41@15.5",
+  "video": "22_41",
+  "t0": 9.515,
+  "t1": 21.515,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_41@365.8",
+  "video": "22_41",
+  "t0": 359.765,
+  "t1": 371.765,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ },
+ {
+  "id": "22_41@401.8",
+  "video": "22_41",
+  "t0": 395.768,
+  "t1": 407.768,
+  "question": "Which describes what the person is doing in the middle of this clip?",
+  "options": [
+   {
+    "src": "SigLIP 2 tracker (FU9)",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "late fusion + matched bias (E56) + dataset annotation",
+    "text": "none of these egg steps (something else: chopping, tomatoes, fetching, \u2026)"
+   }
+  ]
+ }
+]
