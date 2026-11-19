@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E47 — Pretrain the step sensor on the other recipes (pre-registered 2026-11-19, before running)
+
+**Why.** E41 / E44d / E45 / E46c: every per-second step sensor plateaus, and E46c shows both heads lose most
+of their accuracy across the two egg recipes. Reading so far: limited by training data (14 dev videos), and
+every other egg recording is test. CaptainCook4D has ≈ 350 other recordings (22 recipes) whose verbs overlap
+with the egg steps (crack, mix, heat, pour, take). E39 used them for a *linear* verb head on EUPE and missed
+narrowly; the label space did not transfer (crack 0 %). Here they are used differently, as standard
+pretraining: the TCN learns kitchen activity over time on 350 videos, then learns the K1 classes on the dev
+videos (transfer from a larger related set; e.g. Ego4D pretraining for EPIC-KITCHENS, EgoVLP, arXiv:2206.01670).
+**Design** (`scripts/fusion/e47_pretrain_tcn.py`). E46's TCN body pretrained 10 epochs on non-egg recordings of
+persons outside dev (E39's primary set) with E39's per-second verb-family labels (incl. `none`), class-balanced.
+Then the output layer is replaced and all weights are trained on the egg dev videos with E46's settings (60 epochs,
+3 seeds). Control: the same TCN from scratch on the same features. Protocol: E46c's cross-recipe split. **Features
+EUPE ViT-B/16** (the only encoder embedded for the other recordings); SigLIP 2 for them started in
+`queue_week8.sh` (≈ 21 h), for a rerun (E47b) if this helps.
+**Rule (fixed before).** Pretraining helps if pretrained ≥ scratch + 5 points (per-second argmax, K1-step seconds)
+in both directions. If met: E47b on SigLIP 2, then FU9 tracking (LOVO) before any claim / blind page.
+
 ## E46c — Is the TCN's gain recipe timing? Cross-recipe test (pre-registered 2026-11-18, before running; CPU)
 
 **Why.** E46: the causal TCN lifts per-second argmax from 53 to 62 %, but with 13 training videos of two recipes

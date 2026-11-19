@@ -24,6 +24,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E46** causal TCN step head: not met on the tracker (57.9 vs 60.6 %), but per-second argmax 53 → 62 %;
       TCN argmax alone (online, no tracker) 62.7 % right / 15.4 % false (not pre-registered)
 - [x] **E46c** cross-recipe check of the TCN: not met (+ 14.2 and + 4.2 points; bar + 5 both ways) → E46b dropped
+- [ ] **E47** TCN pretrained on the ≈ 350 other-recipe recordings (EUPE), cross-recipe test — pre-registered, running
+- [ ] **E47b** (if E47 helps) same on SigLIP 2 — other-recipe SigLIP 2 embedding running (`queue_week8.sh`, ≈ 21 h)
 - [x] ~~**E46b**~~ dropped by E46c's rule (TCN not a final-test candidate)
 - [x] **E45** three encoders concatenated for the step head: not met (61.2 vs 60.6 %, bar 63.6 %); false steps
       11.4 → 7.4 % (not pre-registered). Per-second linear heads plateau at 55–61 % right (E41, E44d, E45)
