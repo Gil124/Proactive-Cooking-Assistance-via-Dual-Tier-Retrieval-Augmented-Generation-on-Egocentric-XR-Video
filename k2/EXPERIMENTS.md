@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E49 — Manipulation-anchored features, after VidParse (pre-registered 2026-11-19, before running)
+
+**Why.** VidParse [T30] (training-free online parsing; EgoPER online Acc 80.7 / F1@50 77.6 vs ProTAS 76.6 / 51.3, as
+quoted by its authors; not verified on CVF) builds its frame representation from frozen DINOv2 *patch tokens
+averaged inside the hand–object box*. Its large gain is in Edit / F1, i.e. fewer false segments, our weak metric.
+E41 tested something different: it re-embedded a crop, losing the scene context, and lost 0–6 points. Pooling the
+full frame's patch tokens inside the box keeps attention's context while focusing on the manipulation.
+**Design** (`scripts/e49_anchored.py`). One DINOv2-L pass per 1 fps frame (same preprocessing as `data/emb1/dinov2_l14`;
+smoke on 16_3: CLS identical to the stored features, cos 1.000, 82 ms per frame). Patch tokens whose centres lie in E41's
+saved OWLv2 hand box (grown 1.5×; lower-centre box when no hand) are averaged. **Primary** `dinov2_l14_cls_anc` =
+[CLS, anchored] (each unit-norm); secondary `dinov2_l14_anc` (anchored alone). FU9 head and tracker unchanged. VidParse's
+segment-level classification and beam search are *not* part of E49 (E49b if the features help).
+**Rule (fixed before).** As E41: DAG lag 32 s (β = 1) K1-step calls right ≥ frame-only DINOv2-L (55.7 %, 270 / 485,
+re-printed in the same queue) + 3 points, with non-K1 given a step ≤ + 3 points. If met: blind page before any claim.
+
 ## E48 — Doneness from text prompts on the pan crop (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E40 / E40b: embedding *drift* does not show the eggs setting; it measures any change. Kawaharazuka et al.
