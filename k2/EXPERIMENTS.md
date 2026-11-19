@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E56 — Fusion compared at matched false steps (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** Every fused head so far trades the same way: E45 joined features 61.2 % / 7.4 % false steps, E54 late fusion
+61.0 % / 7.8 %, E55's verifier 56.3 % / 7.4 %, against SigLIP 2's 60.6 % / 11.4 %. The rule compares K1-step calls at
+whatever false-step rate each head lands on. A head that is more cautious may be better at the *same* false-step rate,
+which is how detectors are compared (operating points, not single numbers). A bias on the `other` evidence moves a head
+along its curve at no cost.
+**Design** (`scripts/fusion/e56_matched.py`). Heads: SigLIP 2 lovo (reference), E45's joined [SigLIP 2, DINOv2, Qwen3-VL]
+lovo, E54's late fusion. Emission of `other` × γ, γ ∈ {0.25, 0.35, 0.5, 0.7, 1, 1.4, 2}, then FU9's DAG lag 32 s (β = 1).
+Per held-out video, γ is chosen on the other 13 videos: highest K1-step calls right with false steps ≤ 11.4 % (SigLIP 2's
+rate); γ = 1 if none qualifies.
+**Rule (fixed before).** Adopt a fused head + γ if K1-step calls right ≥ 63.6 % with non-K1 given a step ≤ 14.4 %. If
+SigLIP 2 + its own γ also reaches 63.6 %, the gain is credited to γ, not to fusion. If met: blind page before any claim.
+
+
 ## E55 — A local VLM checks the tracker's least-sure calls (pre-registered 2026-11-19, before running; GPU, after E50)
 
 **Why.** E51–E54 closed the decoder, self-training and encoder fusion. E54 found that the tracker's top marginal
