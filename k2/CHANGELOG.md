@@ -39,6 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **E66** `scripts/e66_triggered.py`, `queue_week13.sh` (observer called on the three-head tracker's step changes, 25 s budget): pre-registered.
+- **E65** `scripts/e65_sparse.py`, `queue_week12.sh` (dev38_clean thinned to ≥ 25 / 12 s between calls): not met; a note per 25 s costs 10 points, mostly timing.
 - **E64** `PROTO_HEADS=3` / `PROTO_OBS=0` in `scripts/proto_live.py`: three heads live alone met; with the observer not real time.
 - **E63** `scripts/fusion/e63_bootstrap.py` (video bootstrap of matched-false-step gains): three-head gain robust, pair gain not.
 - **E62** `scripts/proto_live.py` (paced live prototype: pair tracker each second + K2 observer every 4 s): faithful, not within the delay limits.

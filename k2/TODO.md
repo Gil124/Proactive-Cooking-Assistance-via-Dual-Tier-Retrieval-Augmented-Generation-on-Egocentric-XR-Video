@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E65** K2 memory with a sparse observer (one note per 25 s / 12 s, thinned from dev38_clean), local reader — pre-registered, running (GPU)
+- [ ] **E66** observer called on the tracker's step changes at E65's 25 s budget (519 calls), local reader — pre-registered, running (GPU)
+- [x] **E65** sparse observer: not met — one note per 25 s: understanding 36 % (bar 38), `now` 36 %, *when* ±10 s 0 % (dense 46 / 46 / 19); per 12 s 44 / 40 / 5
 - [x] **E64** three-head tracker live: alone met (p95 0.89 s, 100 % faithful); with the observer not real time (backlog 133 s after 5 min)
 - [ ] Author decision: on the Mac, robust three-head tracker *or* K2's observer notes live (or the observer far sparser); see E62 / E64
 - [x] **E63** video bootstrap: three heads − SigLIP 2 robust (online +8.9, +1.6 … +19.4); pair − SigLIP 2 not robust (−0.4 … +18.8); E59 − pair robust

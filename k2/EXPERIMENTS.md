@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E66 — Observer called on the tracker's step changes, at E65's 25 s budget (pre-registered 2026-11-19, before running; GPU reader)
+
+**Why.** E65: a note every 25 s costs K2 about 10 points of understanding, and nearly all its *when* answers. The robust tracker
+already knows *when* something changes, and calling the observer at those moments may keep the timing at the same cost.
+**Design** (`scripts/e66_triggered.py`, offline, no VLM calls). Tracker: three-head late fusion with E56b's online γ, FU9's
+online DAG tracker (lag 0, causal). From `dev38_clean`, keep a call if it is the first one at or after a change of the
+tracker's step (≥ 3 s after the last kept call), or if none was kept in the last F s (a causal clock floor). Per video,
+F is the smallest whole second that keeps the count within e65_s25's for that video. If the triggers alone exceed that
+count, the 3 s minimum gap is raised first (22_26: 10 s, 22_30: 8 s). Build check: 519 calls kept vs e65_s25's 521. Floors
+are 31–88 s. Run `e66_trig`, with the same local 9B reader on the same 618 dev questions. The budget-matching F uses each
+video's call count, a cost knob and not a tuned score. Same caveat as E65: the notes are the dense run's.
+**Rule (fixed before).** E65's bar: understanding ≥ 38 % and `now` ≥ 36 %. Secondary, for the claim that triggering restores
+timing: When ±10 s ≥ 10 % (e65_s25 0 %, dense 19 %). If met, the prototype can pair the robust tracker with a triggered
+observer; it then needs a live check (as E64) before any claim about the prototype.
+
 ## E65 — How much understanding does K2 keep with a sparse observer? (pre-registered 2026-11-19, before running; GPU reader)
 
 **Why.** E64: beside the robust three-head tracker (≈ 0.87 s per second) only ≈ 0.13 s per second is left. An observer call
@@ -1946,6 +1961,21 @@ run's notes.
 **Rule (fixed before).** Reference `dev38_clean` with the same reader: understanding 46 %, `now` 46 % (E50's fresh read: 46 / 46).
 The 25 s observer is *not detectably worse* if understanding ≥ 38 % (−8, E29's reader noise) and `now` ≥ 36 % (−10). Otherwise
 the robust tracker costs K2's memory, and the prototype choice (E64) is a trade the author makes with these numbers.
+
+**Result (2026-11-19): not met (understanding 36 % < 38 %; `now` 36 %, exactly at its bar).** A note every 25 s costs K2
+about 10 points of memory. Most of the loss is in *when* questions (±10 s: 19 % → 0 %) and order (61 % → 40 %). The 12 s curve point is within
+the reader noise of the dense run. (`results/runs/e65_s{25,12}/understanding.Lqwen359bmlx4bit.md`, `data/runs/queue_week12.log`.)
+
+| Run (9B local reader, 618 dev questions) | calls kept | Understanding (95 % CI) | Now | When ±10 s | Order | Presence (bal.) | Error events (bal.) | Says unknown |
+|---|---|---|---|---|---|---|---|---|
+| dev38_clean (dense, reference) | 2759 (100 %) | 46 % (35–55) | 46 % | 19 % | 61 % | 54 % | 50 % | 32 % |
+| e65_s12 (≥ 12 s apart) | 967 (35 %) | 44 % (38–49) | 40 % | 5 % | 54 % | 64 % | 57 % | 28 % |
+| **e65_s25 (≥ 25 s apart)** | 521 (19 %) | **36 % (31–42)** | 36 % | 0 % | 40 % | 58 % | 45 % | 40 % |
+
+Reading: with a note every 12 s, K2 loses almost nothing within the noise. Presence and error events even rise, probably
+because there are fewer false "yes" answers (36 % → 13 %); the reader noise is ±8. Timing is what goes. On this Mac, the
+robust tracker beside an observer that fits only every 25 s would cost K2 its *when* answers. Next: E66, where the
+observer is called when the tracker's step changes rather than on a clock, within the same budget.
 
 
 ## E64 — The robust tracker (three heads) live (pre-registered 2026-11-19, before running; GPU)
