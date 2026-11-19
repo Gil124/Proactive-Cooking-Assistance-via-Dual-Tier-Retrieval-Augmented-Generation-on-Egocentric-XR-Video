@@ -1945,6 +1945,20 @@ second arm: phrases `siglip2_so400m_a` → `e60_text`. Scored by `E58=4` in `e56
 **Rule (fixed before).** Same cost as the pair (≈ 326 ms / s), so the bar is the pair's online 53.4 % + 3: adopt an arm if
 online matched K1-step calls right ≥ 56.4 % with false steps ≤ 12.0 %. If met: blind page before any claim.
 
+**Result (2026-11-19): not met; small gains, K1's text as useful as its example frames.** (`results/fusion/e60_e56b_online.md`,
+`e60_e56b_lag32_wide.md`, `data/runs/e60.log`.)
+
+| Head (matched γ, ≈ 326 ms / s) | online: right / false | lag 32 s: right / false |
+|---|---|---|
+| SigLIP 2 + DINOv2 pair (E57) | 53.4 % (259 / 485) / 8.7 % | 64.3 % (312 / 485) / 11.3 % |
+| which · SigLIP 2 frame prototypes | 53.8 % (261 / 485) / 8.6 % | 67.0 % (325 / 485) / 11.3 % |
+| which · K1 phrases (SigLIP 2 text) | 54.6 % (265 / 485) / 8.2 % | 67.2 % (326 / 485) / 11.4 % |
+
+Reading: at no extra encoder cost, K1's step phrases, used only for *which*, add +1.2 online and +2.9 lagged. That is below
+the bar, so not adopted. Qwen3-VL's frame retrieval (E59) adds about twice as much at 2.7× the cost. For the thesis, K1 as
+plain text, zero-shot, is as useful to the tracker as K1 indexed as example frames in the same encoder. K1's knowledge, not
+the examples, carries the *which* signal.
+
 
 ## E59 — Whether from the classifiers, which from K1's example frames (pre-registered 2026-11-19, before running; CPU)
 

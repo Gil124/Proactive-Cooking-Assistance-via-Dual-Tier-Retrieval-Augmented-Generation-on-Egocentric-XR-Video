@@ -31,7 +31,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E56b** online at matched false steps: **met** — late fusion + γ 54.4 % at 8.2 % false steps vs 47.4 % (SigLIP 2 + γ 45.6 %); blind page `results/fusion/e56b_review.html`
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
-- [ ] **E60** whether / which split at the pair's cost (SigLIP 2 frame prototypes / K1 phrases) — pre-registered, running (CPU)
+- [x] **E60** whether / which split at the pair's cost: not met (K1 phrases +1.2 online, +2.9 lagged; frames +0.4 / +2.7)
 - [x] **E59** whether (pair) × which (pair · K1 example frames): not met by 0.9 (56.5 vs 57.4 % online); best so far (lag 32 70.1 % / 9.6 %) — named alternative for the final evaluation
 - [x] **E57** cheap pair at matched false steps: **met** — SigLIP 2 + DINOv2 online 53.4 % (vs three heads 54.4 %) at 326 vs 878 ms / s
 - [ ] Fusion candidate for K2 v4 / the prototype: live = late SigLIP 2 + DINOv2 + γ (E57, 326 ms / s); lagged = three heads (E56), pending the author's E56 / E56b pages
