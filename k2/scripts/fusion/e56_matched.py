@@ -25,6 +25,9 @@ LAG = 0 if B else F9.LAG
 STEM = "e56b_online" if B else ("e56b_lag32_wide" if W else "e56_matched")
 HEADS = {"SigLIP 2 lovo (reference)": "lovo_siglip2_so400m", "joined features (E45)": "lovo_cat_sig_dino_qwen",
          "late fusion (E54)": "e54_late3"}
+if os.environ.get("E57"):  # E57: cheap pairs, late fusion
+    HEADS.update({"late SigLIP 2 + DINOv2 (E57)": "e57_sig_dino", "late SigLIP 2 + Qwen3-VL (E57)": "e57_sig_qwen"})
+    STEM = "e57_" + STEM
 LABS = STEPS + ["bg"]
 OTHER = LABELS.index("other")
 

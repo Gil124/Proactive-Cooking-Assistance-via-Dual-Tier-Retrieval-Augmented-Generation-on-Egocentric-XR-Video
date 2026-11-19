@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E57 — Does a cheap pair of heads keep the fusion gain? (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E56 / E56b's late fusion needs three encoders per second. Their stored Mac timings (median ms per 1 fps frame, from
+`data/emb1/*/…npz` `ms`): SigLIP 2 240, DINOv2-L 86, Qwen3-VL-Embedding-2B 551, total ≈ 878 ms. That leaves little of each
+second for K2's observer VLM on the same GPU. SigLIP 2 + DINOv2 costs ≈ 326 ms.
+**Design.** `scripts/fusion/e54_late.py` with `E54_ENCS` (encoders) and `E54_OUT` (output directory), unchanged otherwise:
+late fusion of SigLIP 2 + DINOv2 (primary) and SigLIP 2 + Qwen3-VL (for reading), saved lovo heads reused. Scored by
+`e56_matched.py` with the extra heads, online (E56B=1) and lag 32 (E56B=2), γ chosen exactly as E56b.
+**Rule (fixed before).** The cheap pair is enough for the prototype if online matched K1-step calls right ≥ 50.4 % with false
+steps ≤ 12.0 % (E56b's rule) *and* within 3 points of the three-head fusion's 54.4 %. Otherwise the prototype keeps three heads
+and the observer's call rate is set by the remaining GPU time.
+
+
 ## E56b — Matched false steps for the live (online) tracker, and a wider γ grid (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E56 is met at a 32 s lag, but the assistant speaks live. Its caveats (2) and (3): the joined head's γ sat at the

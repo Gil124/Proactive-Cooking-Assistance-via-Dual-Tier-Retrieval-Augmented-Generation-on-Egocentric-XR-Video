@@ -6,6 +6,7 @@ data/e44_post/e54_late3; then AUROC (K1-step call right vs wrong) of the DAG lag
 head agreement -> results/fusion/e54_confidence.md. Score the fused head with fu9_soft.py ... post:data/e44_post/e54_late3.
 Usage: uv run python scripts/fusion/e54_late.py save siglip2_so400m | ens
 """
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 MODE = sys.argv[1]
-ENCS = ("siglip2_so400m", "dinov2_l14", "qwen3vl_emb2b")
+ENCS = tuple(os.environ.get("E54_ENCS", "siglip2_so400m,dinov2_l14,qwen3vl_emb2b").split(","))  # E57: pairs
 ENC = sys.argv[2] if MODE == "save" else ENCS[0]
 sys.argv = [sys.argv[0], ENC, "lovo"]
 sys.path.insert(0, "scripts/fusion")
@@ -31,7 +32,7 @@ def save():
 
 
 def ens():
-    out = Path("data/e44_post/e54_late3")
+    out = Path(os.environ.get("E54_OUT", "data/e44_post/e54_late3"))
     out.mkdir(parents=True, exist_ok=True)
     F9.f3.P_START = F9.P_START_S
     conf = {"tracker top marginal": [], "head agreement": []}
@@ -72,6 +73,8 @@ def ens():
         L.append(f"| {n} | {roc_auc_score(y, c):.2f} | {y[top].mean():.1%} ({top.sum()}) | {hi:.0%} |")
     L += ["", "Rule (ii) (EXPERIMENTS.md E54, fixed before): head agreement is a usable silence signal if AUROC ≥ 0.70 "
           "and ≥ the top marginal's + 0.05."]
+    if "E54_OUT" in os.environ:  # E57: fused posteriors only, E54's confidence file untouched
+        return
     Path("results/fusion/e54_confidence.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
