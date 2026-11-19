@@ -1952,6 +1952,20 @@ posterior.
 plain smoothing). Synthetic-detection numbers are not read: edits reorder seconds after pooling (as the E46 caveat).
 If met: blind page before any claim.
 
+**Result (2026-11-19): not met; pooling before the tracker does not help it.** (`results/fusion/fu9_soft_siglip2_so400m_e51_{seg,smooth5}.md`,
+`data/runs/e51.log`; 875 segments, median 13 s, 27 % at the 32 s cap.)
+
+| Evidence | DAG lag 32 s right | non-K1 given a step | DAG online right (β = 1) | per-second argmax (K1 seconds) |
+|---|---|---|---|---|
+| per second (FU9 reference) | 60.6 % (294 / 485) | 11.4 % (153 / 1341) | 47.4 % (230 / 485) | 53 % |
+| `seg` (primary) | 57.7 % (280 / 485) | 11.3 % (151 / 1341) | 50.5 % (245 / 485) | 56 % |
+| `smooth5` (control) | 60.4 % (293 / 485) | 11.2 % (150 / 1341) | 48.9 % (237 / 485) | 57 % |
+
+Reading: pooling steadies the per-second argmax (+3–4 points) and the online tracker (+3.1 for `seg`), but the lag-32
+tracker already integrates 32 s of future evidence, so pre-pooling adds nothing there and segment cuts that straddle a
+true boundary cost 3 points. The online gain is not under this rule (post hoc, within FU9's noise on 485 calls); it
+would need its own pre-registration with an online rule. Segment decoding on these features is closed.
+
 
 ## E50 — Drop "ACTION: none." from K2's memory (pre-registered 2026-11-19, before running)
 
