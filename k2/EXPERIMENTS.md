@@ -1949,6 +1949,22 @@ features (`data/e44_post/e57_sig_dino`, same γ, same tracker) on the same secon
 **Rule (fixed before).** The prototype is faithful and live if (i) live and offline step calls agree on ≥ 95 % of seconds,
 (ii) the tracker's update p95 ≤ 1.0 s after its frame, and (iii) the observer's note p95 ≤ 4.0 s after its frame.
 
+**Result (2026-11-19): faithful, but not live within the limits; not met.** (`results/e62_live.md`, `data/e62/16_3.jsonl`
+(not committed), `data/runs/e62.log`; 20 s smoke run first, nothing changed after it.)
+
+| Measure (16_3, 300 s) | Value | Rule |
+|---|---|---|
+| live vs offline step, same second | 100 % of 300 s | ≥ 95 % ✓ |
+| tracker update after its frame: median / p95 / max | 0.69 / 1.34 / 1.38 s (148 of 300 s over 1 s) | p95 ≤ 1.0 s ✗ |
+| observer note after its frame: median / p95 (74 notes) | 3.97 / 4.71 s (35 over 4 s) | p95 ≤ 4.0 s ✗ |
+
+Reading: the prototype computes exactly what the offline numbers describe, so E56–E60's dev results hold for it. On this 16 GB
+Mac with both models on one GPU, one second of tracker work takes 0.7–1.4 s. The delay does not build up (max 1.38 s), so the
+step shown is at most about 1.4 s old. The observer's note is about 4–5 s old when it arrives (gaps between notes: median 4.0,
+p95 5.0 s). Ways to get under the limits, none tested: run the encoders every 2 s when the observer is busy, give the tracker
+priority, or move the observer to 5 s. For a cooking assistant a step shown 1.4 s late is likely fine. Whether it is fine
+is a judgement for the author's study design, not a number this test can give.
+
 
 ## E61 — Can the live pair and K2's observer share the Mac's GPU? (pre-registered 2026-11-19, before running; GPU)
 
