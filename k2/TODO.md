@@ -27,6 +27,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E47** TCN pretrained on 203 other-recipe recordings (EUPE): not met (+ 2.9 / − 1.3) → E47b not run
 - [x] **E48** doneness from raw / cooked prompts on the pan crop (T185): not met (ρ 0.46 vs whole frame 0.50)
 - [x] **E49** VidParse-style anchored DINOv2 patch features: not met, worse (47.0 vs 55.7 %); E49b not run
+- [ ] **E55** local VLM (Qwen3.5 4B) verifies the tracker's least-sure 30 % of calls — pre-registered, queued after E50 (GPU)
 - [x] **E54** late fusion of three heads: not met (61.0 %, false steps 7.8 %); agreement AUROC 0.75 ≈ tracker marginal 0.74 (not met)
 - [x] **E53** self-training on the test video's own frames: not met (58.4 vs 60.6 %); pseudo-labels echo the tracker
 - [x] **E52** Erlang step durations in the DAG tracker: not met (60.8 vs 60.6 %); the decoder is not the lever

@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E55 — A local VLM checks the tracker's least-sure calls (pre-registered 2026-11-19, before running; GPU, after E50)
+
+**Why.** E51–E54 closed the decoder, self-training and encoder fusion. E54 found that the tracker's top marginal
+ranks its own calls (AUROC 0.74), even though it is overconfident. A verifier is worth asking where the tracker is
+least sure, and only there. Storks et al. [T114] have a VLM check procedure text against the frame, and K2's own
+observer (Qwen3.5 4B) is already running on the Mac, so this costs no new model.
+**Design** (`scripts/fusion/e55_verify.py`). Base: SigLIP 2 lovo head (`data/e44_post/lovo_siglip2_so400m`, E54) and
+FU9's DAG lag 32 s tracker (β = 1), all FU2 calls (K1 and non-K1; error calls excluded as FU9). Per held-out video,
+the calls whose top marginal is below the 30th percentile of the *training* videos' call marginals are verified.
+Qwen3.5 4B MLX 4-bit, thinking off, temperature 0, gets two frames (t − 2 s and t) and a multiple-choice question:
+the tracker's top-2 labels as plain step descriptions (fixed in the script), plus "something else" (top-2 includes bg
+→ "none of these steps" is option C anyway). The answer replaces the call's label (C / bg → bg). The tracker itself is
+not re-run (one pass, no feedback).
+**Rule (fixed before).** Adopt if K1-step calls right ≥ 63.6 % (60.6 % + 3) with non-K1 given a step ≤ 14.4 %. Also
+reported: the share of calls verified, and the VLM's vs the tracker's accuracy on the verified calls. If met: blind
+page before any claim.
+
+
 ## E54 — Late fusion of three encoders' heads, and a confidence that knows when it is wrong (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E45 joined SigLIP 2, DINOv2-L and Qwen3-VL-emb *features* into one head: 61.2 % with fewer false steps (7.4 %),
