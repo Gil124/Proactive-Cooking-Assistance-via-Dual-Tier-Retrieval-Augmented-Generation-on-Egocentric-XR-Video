@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E52 — Erlang step durations in the tracker (pre-registered 2026-11-19, before running; CPU)
+
+**Why.** E51: the lag-32 tracker already integrates the evidence, so gains must come from the tracker's model. Its
+step durations are geometric (one stay probability per step): the most likely duration is always 1 s, so a few
+look-alike seconds can open and close a false step cheaply. Real steps have a typical length (ProTAS [T31] and
+explicit-duration HMMs model progress / duration for this reason). An Erlang duration (a chain of k sub-states with
+one stay probability) has a mode away from 0 at the same mean, at the cost of k× states.
+**Design** (`scripts/fusion/e52_erlang.py`, wraps FU9 unchanged: SigLIP 2 lovo head, same DAG, same β, same lag).
+Per step, from the training videos' gold durations (leave one video out): k = clip(round(mean² / variance), 1, 4)
+(method of moments), sub-state stay q = 1 − k / mean, so the mean matches FU9's. Entry goes to sub-state 1; the last
+sub-state exits with FU9's exit distribution. k = 1 for every step reproduces FU9's matrix (asserted in the script).
+**Rule (fixed before).** Adopt if DAG lag 32 s (β = 1) K1-step calls right ≥ 63.6 % (FU9 SigLIP 2 60.6 % + 3) with
+non-K1 given a step ≤ 14.4 %. Synthetic-detection numbers are reported but not read (FU9's edits are per-second
+reorderings; durations change how edits look). If met: blind page before any claim.
+
+
 ## E51 — Segment-level evidence for the tracker, after VidParse's decoding (pre-registered 2026-11-19, before running; CPU)
 
 **Why.** E49 closed VidParse's *features* [T30]; its other half is decoding by *segments*: cut the stream where the

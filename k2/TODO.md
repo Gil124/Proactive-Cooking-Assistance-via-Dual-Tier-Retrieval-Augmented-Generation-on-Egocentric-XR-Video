@@ -27,6 +27,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E47** TCN pretrained on 203 other-recipe recordings (EUPE): not met (+ 2.9 / − 1.3) → E47b not run
 - [x] **E48** doneness from raw / cooked prompts on the pan crop (T185): not met (ρ 0.46 vs whole frame 0.50)
 - [x] **E49** VidParse-style anchored DINOv2 patch features: not met, worse (47.0 vs 55.7 %); E49b not run
+- [ ] **E52** Erlang step durations in the DAG tracker — pre-registered, running (CPU)
 - [x] **E51** segment-level evidence (VidParse decoding) on SigLIP 2: not met (57.7 vs 60.6 %; smooth5 60.4 %)
 - [ ] **E50** memory without "ACTION: none." segments, local reader — pre-registered, running (≈ 2 h GPU)
 - [x] ~~**E46b**~~ dropped by E46c's rule (TCN not a final-test candidate)
