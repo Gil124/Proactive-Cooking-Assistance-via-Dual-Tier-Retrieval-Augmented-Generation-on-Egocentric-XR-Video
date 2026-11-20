@@ -1,0 +1,40 @@
+{
+ "run_id": "e76_plain_step",
+ "split": "dev",
+ "reader": "local:mlx-community/Qwen3.5-4B-MLX-4bit",
+ "log": "segments",
+ "questions": "e379e5d2168b",
+ "n_questions": 618,
+ "passes": 1,
+ "models": {
+  "qwen35_4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 1.0,
+   "now": 0.021739130434782608,
+   "when_10s": 0.009009009009009009,
+   "when_30s": 0.018018018018018018,
+   "when_median_err_s": 125.62,
+   "when_onset": 0.0,
+   "order": 0.0,
+   "when_answered_rate": 0.04504504504504504,
+   "when_when_answered": 0.2,
+   "order_answered_rate": 0.0,
+   "order_when_answered": null,
+   "presence": 0.0,
+   "presence_recall": 0.0,
+   "presence_false_yes": 1.0,
+   "error": 0.0,
+   "error_recall": 0.0,
+   "error_false_yes": 1.0,
+   "understanding": 0.006149627888758323,
+   "pass_understanding": [
+    0.006149627888758323
+   ],
+   "ci95": [
+    0.0,
+    0.018448883666274972
+   ]
+  }
+ },
+ "no_words": []
+}

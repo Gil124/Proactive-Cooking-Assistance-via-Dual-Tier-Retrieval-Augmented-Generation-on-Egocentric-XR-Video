@@ -256,7 +256,9 @@ def _cfg() -> dict:
         hf = r.split(":", 1)[1]
         think = os.environ.get("K2_THINK") == "1"  # E80: thinking on, more tokens, own cache files
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
-                "think": think, "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")}
+                "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
+                "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "")}
     return cfg
 
 
@@ -342,6 +344,8 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
     tag = {"questions": _qhash(qs), "model": cfg["model"], "reasoning": cfg.get("reasoning")}
     if mode != "segments":
         tag["log"] = mode
+    if cfg.get("single"):
+        tag["single"] = True
     if pass_no > 1:  # independent re-read of the same memory (reader is not repeatable)
         tag["pass"] = pass_no
     mem_path = model_dir / f"{vid}.memory.json"
@@ -354,9 +358,18 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
            "look": lambda: look_text(model_dir, vid, mem)}[mode]()
     if log is None:
         return None
-    qtext = "\n".join(f"{q['qid']}: {q['question']}" for q in qs)
-    raw = _chat(READER.format(log=log, questions=qtext))
-    answers = {a.get("qid"): a for a in parse_json_list(raw)}
+    if cfg.get("single"):  # E81: each question asked on its own, as a live user would
+        raws = [_chat(READER.format(log=log, questions=f"{q['qid']}: {q['question']}")) for q in qs]
+        raw = "\n".join(raws)
+        answers = {}
+        for q, rq in zip(qs, raws):
+            got = parse_json_list(rq)
+            if got:
+                answers[q["qid"]] = {**got[0], "qid": q["qid"]}
+    else:
+        qtext = "\n".join(f"{q['qid']}: {q['question']}" for q in qs)
+        raw = _chat(READER.format(log=log, questions=qtext))
+        answers = {a.get("qid"): a for a in parse_json_list(raw)}
     now = [q for q in qs if q["type"] == "now"]
     judged = {}
     if now:

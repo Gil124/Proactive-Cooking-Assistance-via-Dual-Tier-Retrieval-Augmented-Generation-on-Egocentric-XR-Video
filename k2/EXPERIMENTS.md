@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E81 — One question per reader call (pre-registered 2026-11-20, before running; GPU reader)
+
+**Why.** All reader results so far ask a video's ~44 questions in one call. A live user asks one question at a time.
+Answering in a batch may help (shared reading of the log) or hurt (attention spread over many questions); the prototype
+needs the single-question number.
+**Design** (`K2_SINGLE=1` in `src/k2_bench/understanding.py`: one reader call per question with the same prompt and log,
+own cache files `.L…s`; `scripts/queue_week25.sh`). The 9B on `e76_plain_step`; `now` is judged by the 9B as before
+(batched judging, unchanged). Paired video bootstrap vs the batched 9B read (→ `results/understanding/e81_paired.md`).
+Reported: wall time per question.
+**Rule (fixed before).** Batched scores stand for the live prototype if single − batched ≥ −5 points on understanding.
+A difference whose 95 % interval excludes 0 is reported as an effect of batching either way.
+
+
+
 ## E80 — The 4B reader with thinking on (pre-registered 2026-11-20, before running; GPU reader)
 
 **Why.** The local readers run with thinking off because the 9B ran past 12k tokens with it (E29). The 4B is cheaper. If
@@ -1945,6 +1959,14 @@ thinking closes the 4B's gap (order, false yes, `now`), the prototype could use 
 **Rule (fixed before).** Thinking helps the 4B if its full score (`now` by the 9B) − the 4B without thinking (E79, 45.1 %)
 > 0 with a 95 % interval excluding 0. It is adequate for the prototype if it is also ≥ the 9B − 5 points (≥ 45.4 %).
 
+**Result (2026-11-20): not met (0.3 %; the thinking ran out of tokens).** On 13 of 14 videos the 4B was still thinking
+when it reached the 16k-token limit (no `</think>`, about 38–50k characters each), so no answers were parsed. Only 22_30
+answered (17 questions). Reading took 3 h for the 14 videos, about 13 min per video's batch of questions.
+(`results/runs/e76_plain_step/understanding.Lqwen354bmlx4bitt.md`, `results/understanding/e80{,_obj}_paired.md`,
+`data/runs/queue_week24.log`.)
+Reading: this does not test whether thinking makes the 4B's answers better. It shows that thinking over a whole video's
+log and questions does not fit the prototype's budget: it is already ~13 min per batch, longer than an answer can wait.
+The 4B keeps thinking off. Not rerun with a larger budget (it would take ~7 h and still not be usable live).
 
 ## E79 — Smaller readers judged by the 9B (pre-registered 2026-11-19, before running; GPU judge)
 

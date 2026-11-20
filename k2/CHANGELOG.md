@@ -39,7 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
-- **E80** `K2_THINK=1` in `src/k2_bench/understanding.py` (local reader thinking on, own cache), `queue_week24.sh`, `E73_PAIRS=e80`, `E73_OBJ=1`: pre-registered.
+- **E81** `K2_SINGLE=1` in `src/k2_bench/understanding.py` (one question per reader call, own cache), `queue_week25.sh`, `E73_PAIRS=e81`: pre-registered.
+- **E80** `K2_THINK=1` in `src/k2_bench/understanding.py` (local reader thinking on, own cache), `queue_week24.sh`, `E73_PAIRS=e80`, `E73_OBJ=1`: not met (out of tokens).
 - **E79** `scripts/e79_rejudge.py`, `queue_week23.sh`, `E73_PAIRS=e79`; blind page via `E79=1 scripts/e70_review.py` → `results/understanding/e79_review.html`: not met (−5.3).
 - **E78** `queue_week22.sh`, `E73_PAIRS=e78` (objective-only score, `run@slug` for other local readers) in `scripts/e73_paired.py`: met (4B).
 - **E77** `scripts/e77_tracks.py`, `queue_week21.sh`, `E73_PAIRS=e77`; blind page via `E77=1 scripts/e70_review.py` → `results/understanding/e77_review.html`: met.

@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E80** the 4B reader with thinking on (full score, `now` by the 9B) — pre-registered, running (GPU reader)
+- [ ] **E81** one question per reader call (9B) vs batched — pre-registered, running (GPU reader)
+- [x] **E80** 4B reader with thinking: not met — thinking ran past 16k tokens on 13 / 14 videos (no answers), ~13 min per batch; thinking stays off
 - [x] **E79** 9B judges every reader: 4B not met narrowly (−5.3 [−11.2, +0.4]; its `now` 50.3 % self-judged vs 31.7 % by the 9B); blind page `results/understanding/e79_review.html` decides which judge is right
 - [x] **E78** smaller reader: **met** for the 4B (objective −2.5 [−9.3, +4.1]; better dating, worse order, more false yes); 2B not usable (−24.5, says yes to 90 % of absent items)
 - [x] **E77** K2's notes beside the step log: **met** (full − step only +21.3 [+15.8, +27.4]; − step + action +7.0, robust; − step + food + items +4.8, not); blind page `results/understanding/e77_review.html`
