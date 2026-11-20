@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E84** dense memory's step-log gain, one question per call — pre-registered, running (GPU reader, ~6 h)
+- [ ] **E85** dual-tier retrieval read (step log + K2 notes retrieved per question, ~10 % of the log) vs the full log — pre-registered, running (GPU reader)
+- [x] **E84** dense memory's step-log gain, one question per call: not met (+2.1 [−0.4, +4.8]); robust parts *now* +9.0 (model-judged) and *when* +7.2 (objective). K2 v3 alone barely leaks (−0.8)
 - [x] **E83** step-log gain without the leak: not met (+2.5 [−0.8, +6.3]); only *when* ±10 s robust (+6.3). **E70 restated**: its batched +10 was mostly the leak (order +35.7)
 - [x] **E82** by-type read: not a stand-in (−3.03 vs one per call, bar 3; order falls to chance when batched together). Step-log gain by type only +1.7 (not robust) — E70's gain in doubt
 - [x] **E81** one question per call: not met (44.0 vs 50.4 %, −6.4 robust). **Batched reading leaks answers across questions** (order / error questions quote present steps with times): presence recall 46 → 9 %. Caveat on every batched score since E29

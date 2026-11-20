@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E85 — Dual-tier retrieval read: step log + retrieved K2 notes per question (pre-registered 2026-11-20, before running; GPU reader)
+
+**Why.** The reader sees the whole dense log for every question (~18 k characters, ~850 lines; 4.5 h for 618 questions
+one per call). The thesis's own idea is two-tier retrieval: the short K1 step log as the first tier, K2's notes
+retrieved for the question as the second. Less text may also help a 9B reader focus (it answers *when* only 36 % of the
+time on the full log).
+**Design** (`K2_RETRIEVE=1` with `K2_SINGLE=1` in `src/k2_bench/understanding.py`, `retrieve()`, own cache `.L…sr`;
+`scripts/queue_week29.sh`, `E73_PAIRS=e85`, `scripts/e83_types.py e85`). Per question, the reader gets every STEP line
+plus the K2 note lines (FOOD / ACTION / ITEMS) that overlap ±30 s of the times named outside quotes, or are among
+the 8 best content-word matches to each quoted step or error (all lines in time order). Lexical retrieval only, no
+model, no gold. Median retrieved text: 9.7 % of the full log (2.2 k vs 18.4 k characters). Same reader prompt, same
+9B, `now` judged by the 9B. Arms: `e70_dense_step` and `dev38_clean` (no STEP lines, so the second tier only),
+compared with E84's full-log reads.
+**Rule (fixed before).** (i) Adopt the dual-tier read if, on `e70_dense_step`, retrieved − full log > 0 with a 95 %
+interval excluding 0. (ii) If not, it is a cheaper equivalent if the interval's lower bound is above −3 points (reported
+with the time per question). Reported: `dev38_clean` retrieved − full, the step-log gain under retrieval, per type.
+
 ## E84 — The dense memory's step-log gain, one question per call (pre-registered 2026-11-20, before running; GPU reader)
 
 **Why.** E83 showed E70's sparse-memory gain was mostly the batch leak, except for *when*. E70's other arm (the dense K2
@@ -1949,6 +1966,25 @@ question, identical answers. Regression on E81's 22_30 and 16_3 reads: 86 of 86 
 `time` fields and 1 `evidence` differ: batch non-invariance of the attention kernel). Rule unchanged.
 **Rule (fixed before).** The step log helps the dense memory without the leak if one-per-call `e70_dense_step` −
 `dev38_clean` > 0 with a 95 % interval excluding 0. Per-type gains are reported; any that are robust are named.
+
+**Result (2026-11-20): not met (+2.1, 95 % interval −0.4 … +4.8). Robust per type: *now* +9.0 (+0.6 … +18.7, judged
+by the 9B) and *when* ±10 s +7.2 (+0.9 … +15.3, objective).** The leak on K2 v3's own memory is small (−0.8, not robust);
+on the memory with the step log it is −9.2.
+(`results/runs/{e70_dense_step,dev38_clean}/understanding.Lqwen359bmlx4bits.md`, `results/understanding/e84_paired.md`,
+`results/understanding/e84_types.md` (per type, 2,000 resamples), `data/runs/queue_week28.log`.)
+
+| 9B reader | Understanding | Now | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| dense + step log, one per call | 47.2 % | 43.5 % | 15.3 % | 75.9 % | 50.0 % | 51.1 % |
+| dense only (K2 v3), one per call | 45.0 % | 34.5 % | 8.1 % | 75.9 % | 53.6 % | 53.2 % |
+| difference (per type: `e84_types.md`) | +2.1 (no) | **+9.0 (yes)** | **+7.2 (yes)** | +0.0 (no) | −3.6 (no) | −2.1 (no) |
+| batched, for comparison (leaky; E70) | +10.6 (yes) | +2.8 | +11.7 | +14.3 | +11.4 | +12.8 |
+
+Reading: the same picture as E83 on the sparse memory. Without the leak, the step log helps K2 say *what* is happening
+at a given time (model-judged) and *when* a step started (objective), but not order, presence or errors, and the total
+gain is not robust. The batched +10.6 came mostly from order, presence and error questions answered with the help of the other
+questions once the step log was there (K2 v3 alone barely leaks: 45.8 batched vs 45.0 one per call). No blind page:
+the rule is not met, and the two robust parts are the ones E70's page (`e70_review.html`) already shows.
 
 
 
@@ -2345,7 +2381,7 @@ the dense pair to measure the reader's own noise on this difference.
 
 ## E70 — The robust tracker's step log in K2's memory (pre-registered 2026-11-19, before running; GPU reader)
 
-> **Restated 2026-11-20 (E81–E83):** these scores use the batched read, which leaks answers across questions. One question per call, the sparse step-log gain is +2.5 (not robust); only *when* ±10 s holds (+6.3, robust). Dense arm: E84.
+> **Restated 2026-11-20 (E81–E83):** these scores use the batched read, which leaks answers across questions. One question per call, the sparse step-log gain is +2.5 (not robust); only *when* ±10 s holds (+6.3, robust). Dense arm (E84): +2.1 (not robust); *now* +9.0 (model-judged) and *when* +7.2 hold (robust).
 
 **Why.** E66: at the 25 s budget, K2 holds 38 % understanding and *when* answers stay low (6 %), since few notes are left to
 date anything. The live prototype (E68, E69) already has a dated step log from the tracker every second. K1 × K2 fusion

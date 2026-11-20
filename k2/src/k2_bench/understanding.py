@@ -258,8 +258,9 @@ def _cfg() -> dict:
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
                 "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
                 "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
-                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else ""),
-                "bytype": os.environ.get("K2_BYTYPE") == "1"}  # E82: one call per question type (no cross-type hints)
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + ("r" if os.environ.get("K2_RETRIEVE") == "1" else ""),
+                "bytype": os.environ.get("K2_BYTYPE") == "1",  # E82: one call per question type (no cross-type hints)
+                "retrieve": os.environ.get("K2_RETRIEVE") == "1"}  # E85: per question, step log + retrieved notes only
     return cfg
 
 
@@ -279,7 +280,7 @@ def _local_chat(cfg: dict, prompt: str) -> str:
         model, proc, generate, template = _LOCAL[cfg["local"]]
         p = template(proc, model.config, prompt, num_images=0, enable_thinking=cfg.get("think", False))
         kw = {}
-        if cfg.get("single") and "QUESTIONS\n" in p:  # E84: reuse the log's prefill across one-question calls
+        if cfg.get("single") and not cfg.get("retrieve") and "QUESTIONS\n" in p:  # E84: reuse the log's prefill across one-question calls
             kw["prompt_cache_state"] = _prefix_state(model, proc, generate, p[: p.index("QUESTIONS\n") + 10])
         out = generate(model, proc, p, max_tokens=cfg["max_tokens"], temperature=0.0,
                        verbose=False, **kw)
@@ -379,6 +380,30 @@ def _qhash(qs: list[dict]) -> str:
     return hashlib.sha256(json.dumps(qs, sort_keys=True).encode()).hexdigest()[:12]
 
 
+RETRIEVE = {"window_s": 30, "top": 8}  # E85
+
+
+def retrieve(log: str, question: str) -> str:
+    """E85, dual tier: every STEP line (the K1 step log) plus the K2 notes near the question's times
+    (±30 s) or among the 8 best word matches to each quoted step. Lines stay in time order."""
+    lines = log.splitlines()
+    span = [(parse_mmss(m.group(1)), parse_mmss(m.group(2) or m.group(1)))
+            for m in re.finditer(r"\[(\d+:\d\d)(?:–(\d+:\d\d))?\]", "\n".join(lines))]
+    quoted = re.findall(r'"([^"]+)"', question) or [question]
+    times = [parse_mmss(x) for x in re.findall(r"\d+:\d\d", re.sub(r'"[^"]*"', "", question))]
+    w = RETRIEVE["window_s"]
+    keep = {i for i, l in enumerate(lines) if "] STEP:" in l}
+    lo_hi = (min(times) - w, max(times) + w) if times else None
+    if lo_hi:
+        keep |= {i for i, (a, b) in enumerate(span) if b >= lo_hi[0] and a <= lo_hi[1]}
+    for qt in quoted:
+        qw = _words(qt)
+        sc = [(len(qw & _words(l.split("] ", 1)[-1])), -i) for i, l in enumerate(lines)]
+        best = sorted((x for x in sc if x[0] > 0), reverse=True)[:RETRIEVE["top"]]
+        keep |= {-i for _, i in best}
+    return "\n".join(lines[i] for i in sorted(keep)) or "(no matching log lines)"
+
+
 def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int = 1) -> dict | None:
     """Reader + judge for one model and video; cached in {vid}.understanding.json."""
     model_dir = RUNS / run_id / mid
@@ -394,6 +419,8 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         tag["single"] = True
     if cfg.get("bytype"):
         tag["bytype"] = True
+    if cfg.get("retrieve"):
+        tag["retrieve"] = RETRIEVE
     if pass_no > 1:  # independent re-read of the same memory (reader is not repeatable)
         tag["pass"] = pass_no
     mem_path = model_dir / f"{vid}.memory.json"
@@ -409,7 +436,8 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
     if cfg.get("single") or cfg.get("bytype"):  # E81: each question on its own; E82: each type's questions together
         groups = ([[q] for q in qs] if cfg.get("single") else
                   [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
-        raws = [_chat(READER.format(log=log, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))) for g in groups]
+        logs = [retrieve(log, g[0]["question"]) if cfg.get("retrieve") else log for g in groups]
+        raws = [_chat(READER.format(log=lg, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))) for g, lg in zip(groups, logs)]
         raw = "\n".join(raws)
         answers = {}
         for g, rq in zip(groups, raws):
