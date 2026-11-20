@@ -258,7 +258,8 @@ def _cfg() -> dict:
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
                 "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
                 "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
-                + ("s" if os.environ.get("K2_SINGLE") == "1" else "")}
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else ""),
+                "bytype": os.environ.get("K2_BYTYPE") == "1"}  # E82: one call per question type (no cross-type hints)
     return cfg
 
 
@@ -346,6 +347,8 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         tag["log"] = mode
     if cfg.get("single"):
         tag["single"] = True
+    if cfg.get("bytype"):
+        tag["bytype"] = True
     if pass_no > 1:  # independent re-read of the same memory (reader is not repeatable)
         tag["pass"] = pass_no
     mem_path = model_dir / f"{vid}.memory.json"
@@ -358,14 +361,18 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
            "look": lambda: look_text(model_dir, vid, mem)}[mode]()
     if log is None:
         return None
-    if cfg.get("single"):  # E81: each question asked on its own, as a live user would
-        raws = [_chat(READER.format(log=log, questions=f"{q['qid']}: {q['question']}")) for q in qs]
+    if cfg.get("single") or cfg.get("bytype"):  # E81: each question on its own; E82: each type's questions together
+        groups = ([[q] for q in qs] if cfg.get("single") else
+                  [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
+        raws = [_chat(READER.format(log=log, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))) for g in groups]
         raw = "\n".join(raws)
         answers = {}
-        for q, rq in zip(qs, raws):
+        for g, rq in zip(groups, raws):
             got = parse_json_list(rq)
-            if got:
-                answers[q["qid"]] = {**got[0], "qid": q["qid"]}
+            if len(g) == 1 and got:
+                answers[g[0]["qid"]] = {**got[0], "qid": g[0]["qid"]}
+            elif len(g) > 1:
+                answers.update({a.get("qid"): a for a in got})
     else:
         qtext = "\n".join(f"{q['qid']}: {q['question']}" for q in qs)
         raw = _chat(READER.format(log=log, questions=qtext))

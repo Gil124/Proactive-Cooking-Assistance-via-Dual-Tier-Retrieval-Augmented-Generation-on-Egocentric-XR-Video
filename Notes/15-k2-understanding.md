@@ -85,3 +85,6 @@ Diagnostic only (reported, not used to rank models):
 - ProactEgoMem's finding (detection, not description, is the bottleneck) matches E04 (K2's
   boundaries are only modestly above chance): improving *when* K2 records is as important as
   which model describes.
+- 2026-11-20 (E81): the batched read (all of a video's questions in one call) leaks across question types: order and
+  error questions quote steps that happened, with times, which answers presence and *when*. One question per call
+  scores 6.4 points lower. Batched comparisons share the leak; E82 checks a by-type read as the fix.

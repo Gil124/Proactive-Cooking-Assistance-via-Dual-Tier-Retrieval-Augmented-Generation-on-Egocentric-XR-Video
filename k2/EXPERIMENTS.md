@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E82 — One reader call per question type: a cheap read without cross-type hints (pre-registered 2026-11-20, before running; GPU reader)
+
+**Why.** E81 found that batched reading leaks answers across question types (order and error questions quote present
+steps, with times). One question per call is leak-free but takes ~3 h per memory. If grouping questions by type (5 calls
+per video) scores like one-per-call, it can replace both. Then the main claim (E70: the step log helps K2's memory) can
+be re-checked without the leak.
+**Design** (`K2_BYTYPE=1` in `src/k2_bench/understanding.py`: one reader call per question type, same prompt, own cache
+`.L…y`; `scripts/queue_week26.sh`). The 9B on `e76_plain_step` and on `e76_plain` (no step log); `now` judged by the 9B
+(unchanged). Within a type nothing leaks: presence questions do not reveal each other, and order questions only quote
+steps that happened. Paired video bootstrap (→ `results/understanding/e82_paired.md`).
+**Rule (fixed before).** (i) By-type reading stands in for one-per-call if, on `e76_plain_step`, |by-type − single
+(E81, 44.0 %)| ≤ 3 points. (ii) The step log still helps without the leak if by-type `e76_plain_step` − `e76_plain` > 0
+with a 95 % interval excluding 0. If (i) fails, (ii) is reported but not ruled.
+
 ## E81 — One question per reader call (pre-registered 2026-11-20, before running; GPU reader)
 
 **Why.** All reader results so far ask a video's ~44 questions in one call. A live user asks one question at a time.
@@ -1945,6 +1959,25 @@ own cache files `.L…s`; `scripts/queue_week25.sh`). The 9B on `e76_plain_step`
 Reported: wall time per question.
 **Rule (fixed before).** Batched scores stand for the live prototype if single − batched ≥ −5 points on understanding.
 A difference whose 95 % interval excludes 0 is reported as an effect of batching either way.
+
+**Result (2026-11-20): not met (single − batched −6.4, 95 % interval −9.5 … −3.2, robust).** 617 of 618 answers
+parsed; 3 h for 618 questions (≈ 17 s per question, with the judge).
+(`results/runs/e76_plain_step/understanding.Lqwen359bmlx4bits.md`, `results/understanding/e81_paired.md`, `data/runs/queue_week25.log`.)
+
+| 9B reader on `e76_plain_step` | Understanding | Now | When ±10 s | Order | Presence (bal.) | recall / false yes | Error (bal.) | error recall | Says unknown |
+|---|---|---|---|---|---|---|---|---|---|
+| all of a video's questions in one call | 50.4 % | 48 % | 14 % | 70 % | 62 % | 46 % / 21 % | 59 % | 23 % | 25 % |
+| one question per call | 44.0 % | 37 % | 11 % | 71 % | 51 % | 9 % / 7 % | 50 % | 4 % | 18 % |
+
+Reading: the batch leaks answers between questions. Order and error questions quote steps that did happen, and error
+questions also give their times ("During "Heat 1 tbsp oil in a non-stick frying pan" (around 00:59–01:23), does the
+record show …"). Steps that did not happen (presence "no") are never quoted as steps in them (checked by eye on 22_30's questions). So in a batch the reader can answer presence "yes"
+and *when* from the other questions instead of the log. Asked alone, it almost always says "no" (presence recall 46 →
+9 %, error recall 23 → 4 %). Order, where both options always happened, is unchanged (70 → 71 %). This is a flaw in the
+benchmark protocol (Notes/15), present in every batched result since E29. Comparisons between memories read the same way
+share the leak, but it may favour memories that let the reader match quoted steps, such as the step log. E82 tests a
+leak-free read that is cheap enough to re-check the main claims.
+
 
 
 
