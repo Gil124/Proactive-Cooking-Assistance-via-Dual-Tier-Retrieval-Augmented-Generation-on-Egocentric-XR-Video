@@ -1941,6 +1941,12 @@ v3 memory, +10.6 batched, robust in E73) is the main memory of the thesis and ne
 **Design** (`scripts/queue_week28.sh`, `E73_PAIRS=e84`, `scripts/e83_types.py e84`). The 9B, `K2_SINGLE=1`, on
 `e70_dense_step` and `dev38_clean`; `now` judged by the 9B. Paired video bootstrap, total and per type.
 Reported: `dev38_clean` one per call vs batched (the size of the leak on K2 v3's own memory).
+*Amended before any result (2026-11-20 11:50):* the first start was stopped after 1 h with no video done (the dense log
+is ~4× the sparse one: ~64 s per question, ~24 h for both arms). One-question reads now reuse the log's prefill
+(`_prefix_state` in `src/k2_bench/understanding.py`: a snapshot of the model cache right after the log, restored for each
+question, because Qwen3.5's linear-attention caches cannot be trimmed). On 16_10's dense log: 6.7 s instead of 63.8 s per
+question, identical answers. Regression on E81's 22_30 and 16_3 reads: 86 of 86 scored answers identical (3 unscored
+`time` fields and 1 `evidence` differ: batch non-invariance of the attention kernel). Rule unchanged.
 **Rule (fixed before).** The step log helps the dense memory without the leak if one-per-call `e70_dense_step` −
 `dev38_clean` > 0 with a 95 % interval excluding 0. Per-type gains are reported; any that are robust are named.
 

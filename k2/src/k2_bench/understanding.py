@@ -278,9 +278,54 @@ def _local_chat(cfg: dict, prompt: str) -> str:
             _LOCAL[cfg["local"]] = (model, proc, generate, apply_chat_template)
         model, proc, generate, template = _LOCAL[cfg["local"]]
         p = template(proc, model.config, prompt, num_images=0, enable_thinking=cfg.get("think", False))
+        kw = {}
+        if cfg.get("single") and "QUESTIONS\n" in p:  # E84: reuse the log's prefill across one-question calls
+            kw["prompt_cache_state"] = _prefix_state(model, proc, generate, p[: p.index("QUESTIONS\n") + 10])
         out = generate(model, proc, p, max_tokens=cfg["max_tokens"], temperature=0.0,
-                       verbose=False)
+                       verbose=False, **kw)
         return getattr(out, "text", out).split("</think>")[-1]
+
+
+_PREFIX: dict = {}
+
+
+def _clone_cache(cache: list) -> list:
+    """Independent copy of an mlx cache list (arrays copied, so later in-place updates do not reach the snapshot)."""
+    import copy
+    import mlx.core as mx
+
+    def cp(x):
+        if isinstance(x, (list, tuple)):
+            return type(x)(cp(y) for y in x)
+        return mx.array(x) if isinstance(x, mx.array) else x
+    out = []
+    for c in cache:
+        n = copy.copy(c)
+        n.state = cp(c.state)
+        try:
+            n.meta_state = c.meta_state
+        except (AttributeError, ValueError):
+            pass
+        out.append(n)
+    return out
+
+
+def _prefix_state(model, proc, generate, prefix: str):
+    """E84: a PromptCacheState holding exactly the prompt up to the questions (the log), restored fresh for each call.
+
+    Qwen3.5's linear-attention caches cannot be trimmed, so mlx-vlm's own prefix reuse falls back to a cold prefill; a
+    snapshot taken right after the prefix (max_tokens=1) needs no trim. Checked on 16_10's dense log: identical answers,
+    6.7 s instead of 63.8 s per question (EXPERIMENTS.md E84)."""
+    from mlx_vlm.generate.common import PromptCacheState
+    if _PREFIX.get("text") != prefix:
+        st = PromptCacheState()
+        generate(model, proc, prefix, max_tokens=1, temperature=0.0, verbose=False, prompt_cache_state=st)
+        _PREFIX.clear()
+        n = max(int(getattr(c, "offset", 0) or 0) for c in st.cache)  # the prefix only, not the one sampled token
+        _PREFIX.update(text=prefix, cache=_clone_cache(st.cache), ids=list(st.token_ids)[:n])
+    st = PromptCacheState()
+    st.cache, st.token_ids = _clone_cache(_PREFIX["cache"]), list(_PREFIX["ids"])
+    return st
 
 
 def _chat(prompt: str) -> str:
