@@ -44,6 +44,9 @@ if os.environ.get("E73_PAIRS") == "e82":  # E82: one call per question type vs o
     PAIRS = [("e76_plain_step@qwen359bmlx4bity", "e76_plain_step@qwen359bmlx4bits"),
              ("e76_plain_step@qwen359bmlx4bity", "e76_plain_step"),
              ("e76_plain_step@qwen359bmlx4bity", "e76_plain@qwen359bmlx4bity")]
+if os.environ.get("E73_PAIRS") == "e83":  # E83: the step-log gain with one question per call (no leak)
+    PAIRS = [("e76_plain_step@qwen359bmlx4bits", "e76_plain@qwen359bmlx4bits"),
+             ("e76_plain_step", "e76_plain")]
 N = 10000
 
 
@@ -82,7 +85,7 @@ def main():
         lo, hi = np.percentile(d, [2.5, 97.5])
         L.append(f"| {a} − {b} | {full[a]:.1%} | {full[b]:.1%} | {(full[a] - full[b]) * 100:+.1f} | "
                  f"{lo * 100:+.1f} … {hi * 100:+.1f} | {'yes' if lo > 0 or hi < 0 else 'no'} |")
-    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76 / E77 / E78 / E79 / E80 / E81 / E82, fixed before): a difference is robust if its 95 % interval excludes 0."]
+    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76 / E77 / E78 / E79 / E80 / E81 / E82 / E83, fixed before): a difference is robust if its 95 % interval excludes 0."]
     Path(f"results/understanding/{os.environ.get('E73_PAIRS') or 'e73'}{'_obj' if os.environ.get('E73_OBJ') == '1' else ''}_paired.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

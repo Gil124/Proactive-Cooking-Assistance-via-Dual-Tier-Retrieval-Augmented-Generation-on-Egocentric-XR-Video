@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E82** one reader call per question type (cheap, no cross-type hints); re-check of the step-log gain — pre-registered, running (GPU reader)
+- [ ] **E83** step-log gain with one question per call (re-check of E70 without the leak) — pre-registered, running (GPU reader, ~3 h)
+- [x] **E82** by-type read: not a stand-in (−3.03 vs one per call, bar 3; order falls to chance when batched together). Step-log gain by type only +1.7 (not robust) — E70's gain in doubt
 - [x] **E81** one question per call: not met (44.0 vs 50.4 %, −6.4 robust). **Batched reading leaks answers across questions** (order / error questions quote present steps with times): presence recall 46 → 9 %. Caveat on every batched score since E29
 - [x] **E80** 4B reader with thinking: not met — thinking ran past 16k tokens on 13 / 14 videos (no answers), ~13 min per batch; thinking stays off
 - [x] **E79** 9B judges every reader: 4B not met narrowly (−5.3 [−11.2, +0.4]; its `now` 50.3 % self-judged vs 31.7 % by the 9B); blind page `results/understanding/e79_review.html` decides which judge is right

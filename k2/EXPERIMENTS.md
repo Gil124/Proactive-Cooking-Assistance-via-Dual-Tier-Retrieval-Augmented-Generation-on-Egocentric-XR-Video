@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E83 — The step-log gain with one question per call (pre-registered 2026-11-20, before running; GPU reader)
+
+**Why.** E70's main claim (the K1 step log improves K2's memory, +10 batched) may partly come from the batch leak (E81).
+By-type reading (E82) did not stand in for one-per-call. So the clean check is to read the no-step-log memory one
+question per call too.
+**Design** (`scripts/queue_week27.sh`, `E73_PAIRS=e83`). The 9B, `K2_SINGLE=1`, on `e76_plain` (K2's notes without the
+step log); compared with E81's one-per-call read of `e76_plain_step`. `now` judged by the 9B. Paired video bootstrap
+(→ `results/understanding/e83_paired.md`); per-type differences reported.
+**Rule (fixed before).** The step log helps without the leak if one-per-call `e76_plain_step` − `e76_plain` > 0 with a
+95 % interval excluding 0. If not, E70's claim is restated as "helps only through the batched protocol" (and *when*,
+if that part alone holds, is reported as such).
+
+
 ## E82 — One reader call per question type: a cheap read without cross-type hints (pre-registered 2026-11-20, before running; GPU reader)
 
 **Why.** E81 found that batched reading leaks answers across question types (order and error questions quote present
@@ -1947,6 +1960,24 @@ steps that happened. Paired video bootstrap (→ `results/understanding/e82_pair
 **Rule (fixed before).** (i) By-type reading stands in for one-per-call if, on `e76_plain_step`, |by-type − single
 (E81, 44.0 %)| ≤ 3 points. (ii) The step log still helps without the leak if by-type `e76_plain_step` − `e76_plain` > 0
 with a 95 % interval excluding 0. If (i) fails, (ii) is reported but not ruled.
+
+**Result (2026-11-20): (i) not met, by a hair (by-type − single −3.03, 95 % interval −5.9 … +0.1; bar ±3). (ii) reported
+only: the step log adds +1.7 (−1.3 … +4.7, not robust) when read by type, against +10.0 batched.**
+(`results/runs/e76_plain{,_step}/understanding.Lqwen359bmlx4bity.md`, `results/understanding/e82_paired.md`, `data/runs/queue_week26.log`.)
+
+| 9B reader | Understanding | Now | When ±10 s | Order (answered) | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| notes + step log, batched (leaky) | 50.4 % | 48.1 % | 13.5 % | 69.6 % (91 %) | 62.1 % | 58.5 % |
+| notes + step log, one per call (E81) | 44.0 % | 37.0 % | 10.8 % | 71.4 % (92 %) | 50.7 % | 50.0 % |
+| notes + step log, by type | 41.0 % | 34.5 % | 12.6 % | 50.9 % (74 %) | 57.9 % | 48.9 % |
+| notes only, batched (leaky) | 40.4 % | 45.0 % | 6.3 % | 33.9 % (49 %) | 61.4 % | 55.3 % |
+| notes only, by type | 39.3 % | 29.8 % | 6.3 % | 48.2 % (72 %) | 60.0 % | 52.1 % |
+
+Reading: by type is close to one per call in total but not per type. Order questions asked together fall to chance (51 %
+vs 71 % alone), while presence gains (58 vs 51 %). So it is not a faithful stand-in. Its step-log gain is small: the
+step log still helps *when* (6.3 → 12.6 %) but not much else. That puts E70's gain (+10, batched) in doubt. Part of it
+may have been the leak: the step log names steps the questions quote. E83 measures the gain with one question per call.
+Until then, E70–E77's batched gains are reported with this caveat.
 
 ## E81 — One question per reader call (pre-registered 2026-11-20, before running; GPU reader)
 
