@@ -3,6 +3,7 @@ give different answers, which is right? The `now` score is judged by the local m
 E70's gain. The dataset's annotation is the third option. Up to 3 clips per video (seed 0, ≥ 30 s apart), 12 s each.
 Writes results/understanding/e70_review_clips.json and e70_review.html (scripts/claim_review_page.py).
 E77 (env E77=1): the step log alone (e77_step) vs the step log + K2's notes (e76_plain_step) -> e77_review.html.
+E79 (env E79=1): the 4B reader vs the 9B reader on the same memory (e76_plain_step) -> e79_review.html ("run@slug").
 Usage: uv run python scripts/e70_review.py
 """
 import json
@@ -17,6 +18,9 @@ STEM, TAG = "e70_review", "E70"
 if os.environ.get("E77") == "1":
     RUNS = {"tracker steps only (E77)": "e77_step", "K2 notes + tracker steps (E76 plain)": "e76_plain_step"}
     STEM, TAG = "e77_review", "E77"
+if os.environ.get("E79") == "1":
+    RUNS = {"reader 9B": "e76_plain_step", "reader 4B (the observer's model)": "e76_plain_step@qwen354bmlx4bit"}
+    STEM, TAG = "e79_review", "E79"
 
 
 def text(a):
@@ -32,7 +36,9 @@ def main():
     vids = list(dict.fromkeys(q["video"] for q in qs))
     rng, clips = random.Random(0), []
     for v in vids:
-        ans = {n: json.load(open(f"data/runs/{r}/{M}/{v}.{F}"))["answers"] for n, r in RUNS.items()}
+        ans = {n: json.load(open(f"data/runs/{r.split('@')[0]}/{M}/{v}."
+                                 + (f"understanding.L{r.split('@')[1]}.json" if "@" in r else F)))["answers"]
+               for n, r in RUNS.items()}
         cand = [q for q in qs if q["video"] == v and q["type"] == "now"
                 and text(ans[list(RUNS)[0]].get(q["qid"])).lower() != text(ans[list(RUNS)[1]].get(q["qid"])).lower()]
         rng.shuffle(cand)

@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E80 — The 4B reader with thinking on (pre-registered 2026-11-20, before running; GPU reader)
+
+**Why.** The local readers run with thinking off because the 9B ran past 12k tokens with it (E29). The 4B is cheaper. If
+thinking closes the 4B's gap (order, false yes, `now`), the prototype could use one model.
+**Design** (`K2_THINK=1` in `src/k2_bench/understanding.py`: thinking on, 16k tokens, own cache files `.L…t`;
+`scripts/queue_week24.sh`). The 4B with thinking reads `e76_plain_step`; its `now` answers are judged by the 9B
+(`scripts/e79_rejudge.py`). Paired video bootstrap, full score (→ `results/understanding/e80_paired.md`) and objective parts
+(→ `e80_obj_paired.md`). Reported: answers cut off (questions without a parsed answer), time per video.
+**Rule (fixed before).** Thinking helps the 4B if its full score (`now` by the 9B) − the 4B without thinking (E79, 45.1 %)
+> 0 with a 95 % interval excluding 0. It is adequate for the prototype if it is also ≥ the 9B − 5 points (≥ 45.4 %).
+
+
 ## E79 — Smaller readers judged by the 9B (pre-registered 2026-11-19, before running; GPU judge)
 
 **Why.** E78 scored the 4B and 2B readers on the objective parts only, because each reader also judges its own `now`
@@ -1944,6 +1956,23 @@ answers. Here the 9B judges every reader's `now` answers, so the full understand
 full understanding score (→ `results/understanding/e79_paired.md`). Reported: agreement of each original judge with the 9B.
 **Rule (fixed before).** The 4B reader is adequate on the full score if, on `e76_plain_step`, its understanding with
 `now` judged by the 9B − the 9B reader's ≥ −5 points. The 2B and the 4B on `e76_plain` are reported against the same bar.
+
+**Result (2026-11-20): not met, narrowly (4B − 9B −5.3, 95 % interval −11.2 … +0.4).** The 9B judges the 4B's `now`
+answers much lower than the 4B judged them itself.
+(`results/understanding/e79_paired.md`, `data/runs/e76_plain{,_step}/qwen35_4b_mlx4/*.understanding.L*j9.json`,
+`data/runs/queue_week23.log`.)
+
+| Reader (memory) | `now`, self-judged | `now`, judged by the 9B | judges agree (of 161) | Understanding, `now` by the 9B |
+|---|---|---|---|---|
+| 9B (`e76_plain_step`) | 48.1 % | 48.1 % | 161 (determinism check passed) | **50.4 %** |
+| 4B (`e76_plain_step`) | 50.3 % | 31.7 % | 90 | **45.1 %** |
+| 2B (`e76_plain_step`) | 46.9 % | 6.8 % | 85 | 22.5 % |
+| 4B (`e76_plain`) | 48.8 % | 27.0 % | 87 | 42.0 % (9B 40.4 %, +1.6, not robust) |
+
+Reading: on the objective parts the 4B is within the bar (E78, −2.5); on the full score it misses by 0.3 points, all
+from `now`. Which judge is right is not objective: the 9B may be strict with the 4B's wording, or the 4B lenient with
+its own. Blind page `results/understanding/e79_review.html` (42 clips; the 9B's and the 4B's `now` answers and the
+annotation) lets the author decide. Until then the prototype keeps the 9B reader for questions and the 4B observer.
 
 ## E78 — A smaller reader: the observer's own 4B model, or 2B (pre-registered 2026-11-19, before running; GPU reader)
 

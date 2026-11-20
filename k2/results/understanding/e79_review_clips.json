@@ -1,0 +1,884 @@
+[
+ {
+  "id": "16_3/now/1",
+  "video": "16_3",
+  "t0": 167.65,
+  "t1": 179.65,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting \u2014 herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting green chili pepper"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1 tsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "16_3/now/8",
+  "video": "16_3",
+  "t0": 1819.21,
+  "t1": 1831.21,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "stirring the food in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add garlic to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_3/now/9",
+  "video": "16_3",
+  "t0": 1947.35,
+  "t1": 1959.35,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "adding \u2014 spoonful of yellow powder from jar"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "adding: spoonful of yellow powder from jar"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add 1/8 tsp of turmeric to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/5",
+  "video": "16_40",
+  "t0": 725.92,
+  "t1": 737.92,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, tomatoes, onions"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add chopped onions to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/9",
+  "video": "16_40",
+  "t0": 1193.75,
+  "t1": 1205.75,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "pouring"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "pouring: liquid from bottle into pan / then: pouring: milk from a bottle into a pot"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add 1 tbsp milk to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "16_40/now/10",
+  "video": "16_40",
+  "t0": 1243.0,
+  "t1": 1255.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "stirring"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook for 1 minute, mixing everything"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/0",
+  "video": "22_2",
+  "t0": 29.6,
+  "t1": 41.6,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "holding tomato"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding, tomato"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Take a tomato"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/8",
+  "video": "22_2",
+  "t0": 843.34,
+  "t1": 855.34,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cooking / stirring the eggs in the pan"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "pouring the eggs into the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_2/now/10",
+  "video": "22_2",
+  "t0": 977.99,
+  "t1": 989.99,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "stirring"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Stop stirring when it's nearly cooked to allow it to set into an omelette"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/0",
+  "video": "22_31",
+  "t0": 64.74,
+  "t1": 76.74,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "adding \u2014 A"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/10",
+  "video": "22_31",
+  "t0": 615.17,
+  "t1": 627.17,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "adding \u2014 A"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "pouring \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_31/now/11",
+  "video": "22_31",
+  "t0": 666.2,
+  "t1": 678.2,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "stirring \u2014 A"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "stirring, the vegetables in the pan \u2014 A"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/2",
+  "video": "22_37",
+  "t0": 93.25,
+  "t1": 105.25,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "heating oil or butter"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/3",
+  "video": "22_37",
+  "t0": 134.43,
+  "t1": 146.43,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cut tomato into two pieces"
+   }
+  ]
+ },
+ {
+  "id": "22_37/now/4",
+  "video": "22_37",
+  "t0": 233.6,
+  "t1": 245.6,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "whisking eggs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, the herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook the tomatoes cut-side down until they start to soften and colour"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/0",
+  "video": "22_137",
+  "t0": 104.61,
+  "t1": 116.61,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting the herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding laptop"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/2",
+  "video": "22_137",
+  "t0": 293.45,
+  "t1": 305.45,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting the herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, vegetables / then: cutting, the herbs, on the board"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 1 tbsp oil in a non-stick frying pan"
+   }
+  ]
+ },
+ {
+  "id": "22_137/now/3",
+  "video": "22_137",
+  "t0": 349.46,
+  "t1": 361.46,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting the herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, the herbs, on the cutting board"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Take a tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/2",
+  "video": "16_17",
+  "t0": 283.18,
+  "t1": 295.18,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1/4 tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/5",
+  "video": "16_17",
+  "t0": 599.04,
+  "t1": 611.04,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Peel 2 garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_17/now/6",
+  "video": "16_17",
+  "t0": 755.49,
+  "t1": 767.49,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/3",
+  "video": "16_10",
+  "t0": 366.08,
+  "t1": 378.08,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "washing"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding eggs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 1/4 tomato"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/7",
+  "video": "16_10",
+  "t0": 671.72,
+  "t1": 683.72,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add 1/3 tsp salt to the pan"
+   }
+  ]
+ },
+ {
+  "id": "16_10/now/8",
+  "video": "16_10",
+  "t0": 778.37,
+  "t1": 790.37,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "stirring, the sauce in the pan"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "stirring / then: stirring, the sauce in the pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Saute the onions on medium heat until they are soft and translucent"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/0",
+  "video": "16_44",
+  "t0": 39.48,
+  "t1": 51.48,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/4",
+  "video": "16_44",
+  "t0": 344.1,
+  "t1": 356.1,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting, the herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, tomatoes, on the board"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Mince peeled garlic cloves"
+   }
+  ]
+ },
+ {
+  "id": "16_44/now/5",
+  "video": "16_44",
+  "t0": 407.02,
+  "t1": 419.02,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cracking eggs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Crack one egg in the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/1",
+  "video": "22_13",
+  "t0": 49.11,
+  "t1": 61.11,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "heating oil or butter in the pan"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cut tomato into two pieces"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/3",
+  "video": "22_13",
+  "t0": 172.42,
+  "t1": 184.42,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "opening"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "adding, herbs, to the bowl"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add the chopped cilantro to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_13/now/7",
+  "video": "22_13",
+  "t0": 683.0,
+  "t1": 695.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "stirring, the tomatoes in the pan"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Scoop the tomatoes from the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/1",
+  "video": "22_21",
+  "t0": 92.31,
+  "t1": 104.31,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting \u2014 herbs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, herbs"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/2",
+  "video": "22_21",
+  "t0": 174.71,
+  "t1": 186.71,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "taking \u2014 vegetables"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "taking vegetables from the fridge"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Crack one egg in a bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_21/now/8",
+  "video": "22_21",
+  "t0": 610.55,
+  "t1": 622.55,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "pouring \u2014 eggs"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "pouring: blue cup, into pan"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/0",
+  "video": "22_26",
+  "t0": 56.72,
+  "t1": 68.72,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/8",
+  "video": "22_26",
+  "t0": 416.74,
+  "t1": 428.74,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "pouring"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Pour the egg mixture into the pan"
+   }
+  ]
+ },
+ {
+  "id": "22_26/now/11",
+  "video": "22_26",
+  "t0": 555.0,
+  "t1": 567.0,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "pouring"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "putting the food on a plate / serving"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Transfer omelette to the plate and serve with the tomatoes"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/3",
+  "video": "22_30",
+  "t0": 110.99,
+  "t1": 122.99,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "adding salt or pepper"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/4",
+  "video": "22_30",
+  "t0": 149.52,
+  "t1": 161.52,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting tomatoes"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "taking"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "1/2 tsp ground black pepper to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_30/now/8",
+  "video": "22_30",
+  "t0": 371.49,
+  "t1": 383.49,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "stirring the pan"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Add the chopped cilantro to the bowl"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/0",
+  "video": "22_41",
+  "t0": 69.59,
+  "t1": 81.59,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "holding"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Chop 2 tbsp cilantro"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/1",
+  "video": "22_41",
+  "t0": 125.06,
+  "t1": 137.06,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "cutting, herbs, on cutting board"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cut tomato into two pieces"
+   }
+  ]
+ },
+ {
+  "id": "22_41/now/3",
+  "video": "22_41",
+  "t0": 204.83,
+  "t1": 216.83,
+  "question": "What is the person doing in the middle of this clip, and to which food or object?",
+  "options": [
+   {
+    "src": "reader 9B",
+    "text": "cutting"
+   },
+   {
+    "src": "reader 4B (the observer's model)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "Cook the tomatoes cut-side down until they start to soften and colour"
+   }
+  ]
+ }
+]

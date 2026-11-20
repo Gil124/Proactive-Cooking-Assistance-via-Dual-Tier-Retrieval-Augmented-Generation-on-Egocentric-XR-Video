@@ -254,8 +254,9 @@ def _cfg() -> dict:
     r = os.environ.get("K2_READER", "")
     if r.startswith("local:"):
         hf = r.split(":", 1)[1]
-        return {"model": r, "local": hf, "reasoning": None, "max_tokens": 8000,
-                "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16]}
+        think = os.environ.get("K2_THINK") == "1"  # E80: thinking on, more tokens, own cache files
+        return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
+                "think": think, "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")}
     return cfg
 
 
@@ -273,7 +274,7 @@ def _local_chat(cfg: dict, prompt: str) -> str:
             _LOCAL.clear()
             _LOCAL[cfg["local"]] = (model, proc, generate, apply_chat_template)
         model, proc, generate, template = _LOCAL[cfg["local"]]
-        p = template(proc, model.config, prompt, num_images=0, enable_thinking=False)
+        p = template(proc, model.config, prompt, num_images=0, enable_thinking=cfg.get("think", False))
         out = generate(model, proc, p, max_tokens=cfg["max_tokens"], temperature=0.0,
                        verbose=False)
         return getattr(out, "text", out).split("</think>")[-1]
