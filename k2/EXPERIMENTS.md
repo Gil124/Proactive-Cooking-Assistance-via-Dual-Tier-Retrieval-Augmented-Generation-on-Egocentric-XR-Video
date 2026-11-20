@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E84 — The dense memory's step-log gain, one question per call (pre-registered 2026-11-20, before running; GPU reader)
+
+**Why.** E83 showed E70's sparse-memory gain was mostly the batch leak, except for *when*. E70's other arm (the dense K2
+v3 memory, +10.6 batched, robust in E73) is the main memory of the thesis and needs the same check.
+**Design** (`scripts/queue_week28.sh`, `E73_PAIRS=e84`, `scripts/e83_types.py e84`). The 9B, `K2_SINGLE=1`, on
+`e70_dense_step` and `dev38_clean`; `now` judged by the 9B. Paired video bootstrap, total and per type.
+Reported: `dev38_clean` one per call vs batched (the size of the leak on K2 v3's own memory).
+**Rule (fixed before).** The step log helps the dense memory without the leak if one-per-call `e70_dense_step` −
+`dev38_clean` > 0 with a 95 % interval excluding 0. Per-type gains are reported; any that are robust are named.
+
+
+
 ## E83 — The step-log gain with one question per call (pre-registered 2026-11-20, before running; GPU reader)
 
 **Why.** E70's main claim (the K1 step log improves K2's memory, +10 batched) may partly come from the batch leak (E81).
@@ -1946,6 +1958,24 @@ step log); compared with E81's one-per-call read of `e76_plain_step`. `now` judg
 95 % interval excluding 0. If not, E70's claim is restated as "helps only through the batched protocol" (and *when*,
 if that part alone holds, is reported as such).
 
+**Result (2026-11-20): not met (+2.5, 95 % interval −0.8 … +6.3). Without the batch leak, the step log helps *when* only
+(+6.3, +0.9 … +12.6, robust).**
+(`results/runs/e76_plain/understanding.Lqwen359bmlx4bits.md`, `results/understanding/e83_paired.md`,
+`results/understanding/e83_types.md` (per type, 2,000 resamples), `data/runs/queue_week27.log`.)
+
+| 9B reader, one question per call | Understanding | Now | When ±10 s | Order | Presence (bal.) / recall | Error (bal.) |
+|---|---|---|---|---|---|---|
+| notes + step log (E81) | 44.0 % | 37.0 % | 10.8 % | 71.4 % | 50.7 % / 8.6 % | 50.0 % |
+| notes only | 41.5 % | 28.9 % | 4.5 % | 67.9 % | 55.0 % / 11.4 % | 51.1 % |
+| difference (per type: `e83_types.md`) | +2.5 (no) | +8.1 (no) | **+6.3 (yes)** | +3.6 (no) | −4.3 (no) | −1.1 (no) |
+| batched, for comparison (leaky) | +10.0 (yes) | +3.1 | +7.2 | +35.7 | +0.7 | +3.2 |
+
+Reading: E70's claim is restated. On the batched protocol the step log seemed to add +10, mostly through order (+35.7).
+That was the leak: order answered from the other questions once the step log named the quoted steps. Asked alone, the
+order gain is +3.6 and the total +2.5, neither robust. What survives is timing: with the step log the reader dates a
+step within 10 s 10.8 % of the time instead of 4.5 % (robust). Both are low; dating steps is still K2's weakest skill.
+E71–E77's batched findings stand as comparisons under that protocol but not as live numbers. E84 re-checks the dense
+memory (E70's other arm).
 
 ## E82 — One reader call per question type: a cheap read without cross-type hints (pre-registered 2026-11-20, before running; GPU reader)
 
@@ -2308,6 +2338,8 @@ wording. The claim stays as E70 stated it, with the timing part confirmed on the
 the dense pair to measure the reader's own noise on this difference.
 
 ## E70 — The robust tracker's step log in K2's memory (pre-registered 2026-11-19, before running; GPU reader)
+
+> **Restated 2026-11-20 (E81–E83):** these scores use the batched read, which leaks answers across questions. One question per call, the sparse step-log gain is +2.5 (not robust); only *when* ±10 s holds (+6.3, robust). Dense arm: E84.
 
 **Why.** E66: at the 25 s budget, K2 holds 38 % understanding and *when* answers stay low (6 %), since few notes are left to
 date anything. The live prototype (E68, E69) already has a dated step log from the tracker every second. K1 × K2 fusion
