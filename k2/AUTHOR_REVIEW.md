@@ -237,10 +237,12 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e70_review.html` (38 clips) | E70: with the robust tracker's step log written into K2's sparse memory, the reader says better what is happening (`now`, scored by the local judge) than with the sparse memory alone (also checks the annotation) | `e70_review.json` |
 | `results/understanding/e77_review.html` (42 clips) | E77: K2's own notes beside the step log make the reader say better what is happening (`now`, scored by the local judge) than the step log alone (also checks the annotation) | `e77_review.json` |
 | `results/understanding/e79_review.html` (42 clips) | E79: which reader says better what is happening (`now`), the 9B or the observer's 4B, on the same memory? The 9B judge says the 9B (48 vs 32 %), the 4B judging itself says the 4B (50 %); your ticks decide (also checks the annotation) | `e79_review.json` |
+| `results/understanding/e88_review.html` (24 clips) | E88: when does a step start? The reader told never to say "unknown" dates steps within 10 s 27.9 % of the time vs 15.3 % (objective, against the annotation); your ticks check the guessed times and the annotation itself | `e88_review.json` |
 
-Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
+Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
 ## Change log
+- 2026-11-21: §9 blind page `e88_review.html` (E88: start times with vs without "never unknown", and the annotation).
 - 2026-11-20: §9 blind page `e79_review.html` (E79: 9B vs 4B reader's `now` answers; the two judges disagree).
 - 2026-11-19: §9 blind page `e77_review.html` (E77: step log alone vs step log + K2's notes).
 - 2026-11-19: E70 blind page (`now` answers, sparse memory with vs without the tracker's step log).

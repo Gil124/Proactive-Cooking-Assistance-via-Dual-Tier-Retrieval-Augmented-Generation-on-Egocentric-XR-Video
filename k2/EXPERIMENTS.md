@@ -1934,6 +1934,17 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E89 — "Never unknown" on the sparse memory (replication of E88; pre-registered 2026-11-21, before running; GPU reader)
+
+**Why.** E88's gain (+12.6 on *when*) was found on one memory. If it is a property of the reader, it should hold on K2's
+sparse memory too (E76 plain notes, read one per call in E81 / E83); and that memory gives a second look at the step
+log's *when* gain under the instruction (+6.3, borderline in E88).
+**Design** (`scripts/queue_week33.sh`). As E88: `K2_SINGLE=1 K2_WHEN=1`, the 9B, full log with the prefix cache, the 111
+*when* questions; on `e76_plain_step` and `e76_plain`; compared with their one-per-call reads (`.Lqwen359bmlx4bits`).
+**Rule (fixed before).** E88 replicates if, on `e76_plain_step`, *when* ±10 s never-unknown − may-say-unknown > 0 with
+a 95 % interval excluding 0. Reported: the `e76_plain` arm and the step-log gain on *when* under the instruction
+(named robust only if its interval excludes 0).
+
 ## E88 — Does the reader know when steps happened but decline to say? (pre-registered 2026-11-21, before any result; GPU reader)
 
 **Why.** *When* ±10 s is K2's weakest skill (15.3 % with the step log, E84), and the reader answers only 36 % of
@@ -1949,6 +1960,25 @@ the prefix cache), on `e70_dense_step` and `dev38_clean`; the same 111 *when* qu
 **Rule (fixed before).** The reader declines timing it has if, on `e70_dense_step`, *when* ±10 s with the instruction −
 E84's > 0 with a 95 % interval excluding 0; then the instruction is adopted for *when* questions. Reported: answered
 rate, ±30 s, the `dev38_clean` arm, and the step-log gain on *when* under the instruction.
+
+**Result (2026-11-21): met. *When* ±10 s 15.3 → 27.9 % (+12.6, 95 % interval +6.4 … +18.8).** The reader was
+holding timing it did not give: it now answers 66 % of *when* questions instead of 36 %, and is right on the extra ones
+as often as before (42 % of answered within 10 s, both reads). Adopted for *when* questions. Objective (against the
+annotation); blind page `results/understanding/e88_review.html` (24 clips) lets the author check the guessed times and
+the annotation.
+(`results/understanding/e88_step_types.md`, `e88_plain_types.md`, `e88_gain_types.md`, `data/runs/queue_week32.log`,
+`results/runs/{e70_dense_step,dev38_clean}/understanding.Lqwen359bmlx4bitsw.md` (other types not asked: ignore them).)
+
+| 9B, full log, one per call, 111 *when* questions | Answered | ±10 s | ±30 s | median error (answered) | right when answered |
+|---|---|---|---|---|---|
+| dense + step log, may say unknown (E84) | 36 % | 15.3 % | 24.3 % | 15 s | 42 % |
+| dense + step log, never unknown (E88) | 66 % | **27.9 %** | 45.0 % | 17 s | 42 % |
+| K2 v3 dense only, may say unknown (E84) | 22 % | 8.1 % | 17.1 % | 13 s | 38 % |
+| K2 v3 dense only, never unknown (E88) | 60 % | 21.6 % | 38.7 % | 20 s | 36 % |
+
+K2 v3 alone gains as much (+13.5, +6.3 … +20.9). Under the instruction the step log's *when* gain is +6.3 (+0.0 …
++13.5), no longer robust: much of what E83 / E84 credited to the step log was the reader daring to answer once STEP
+lines were there. E89 replicates on the sparse memory.
 
 ## E87 — Dual-tier read with the content tier by meaning (pre-registered 2026-11-21, before running; GPU reader)
 

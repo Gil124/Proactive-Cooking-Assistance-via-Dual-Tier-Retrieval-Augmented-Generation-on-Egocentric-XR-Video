@@ -1,0 +1,506 @@
+[
+ {
+  "id": "16_3/when/6",
+  "video": "16_3",
+  "t0": 2099,
+  "t1": 2139.16,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 35:05"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 35:33"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/0",
+  "video": "22_31",
+  "t0": 6.67,
+  "t1": 37,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 00:31"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:13"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/6",
+  "video": "22_31",
+  "t0": 626.78,
+  "t1": 660,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 10:54"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 10:33"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/7",
+  "video": "22_31",
+  "t0": 660,
+  "t1": 716.21,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 11:06"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:50"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/0",
+  "video": "22_37",
+  "t0": 0.0,
+  "t1": 12.41,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 00:00"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:06"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/5",
+  "video": "22_37",
+  "t0": 388.82,
+  "t1": 411,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "starts at 06:45"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 06:43"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 06:35"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/6",
+  "video": "22_37",
+  "t0": 426.24,
+  "t1": 440,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 07:14"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 07:12"
+   }
+  ]
+ },
+ {
+  "id": "16_17/when/1",
+  "video": "16_17",
+  "t0": 563.0,
+  "t1": 585,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 09:39"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 09:29"
+   }
+  ]
+ },
+ {
+  "id": "16_17/when/6",
+  "video": "16_17",
+  "t0": 1457,
+  "t1": 1491.05,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 24:23"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 24:45"
+   }
+  ]
+ },
+ {
+  "id": "16_10/when/4",
+  "video": "16_10",
+  "t0": 695.85,
+  "t1": 747,
+  "question": "When does this start: \"Add chopped onions to the pan\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 12:21"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:42"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/6",
+  "video": "16_44",
+  "t0": 783.43,
+  "t1": 819,
+  "question": "When does this start: \"Saute the onions on medium heat until they are soft and translucent\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 13:33"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 13:09"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/7",
+  "video": "16_44",
+  "t0": 900.4,
+  "t1": 931,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 15:25"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 15:06"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/5",
+  "video": "22_13",
+  "t0": 697.05,
+  "t1": 714,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "starts at 11:48"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 11:47"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:43"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/7",
+  "video": "22_13",
+  "t0": 783,
+  "t1": 805,
+  "question": "When does this start: \"Transfer omelette to the plate and serve with the tomatoes\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "starts at 13:19"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 13:09"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 13:18"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/4",
+  "video": "22_21",
+  "t0": 300,
+  "t1": 369,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "starts at 06:03"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 05:06"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 05:23"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/6",
+  "video": "22_21",
+  "t0": 615.52,
+  "t1": 634,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 10:28"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 10:22"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/1",
+  "video": "22_26",
+  "t0": 97,
+  "t1": 110.07,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 01:43"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:44"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/2",
+  "video": "22_26",
+  "t0": 155.44,
+  "t1": 171,
+  "question": "When does this start: \"Add the chopped cilantro to the bowl\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 02:45"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:41"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/6",
+  "video": "22_26",
+  "t0": 513.77,
+  "t1": 571,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 09:25"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 08:40"
+   }
+  ]
+ },
+ {
+  "id": "22_30/when/0",
+  "video": "22_30",
+  "t0": 25.38,
+  "t1": 63,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 00:57"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:31"
+   }
+  ]
+ },
+ {
+  "id": "22_30/when/4",
+  "video": "22_30",
+  "t0": 335,
+  "t1": 354.42,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 05:41"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 05:48"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/5",
+  "video": "22_41",
+  "t0": 361.66,
+  "t1": 375,
+  "question": "When does this start: \"1/2 tsp ground black pepper to the bowl\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 06:09"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 06:08"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/6",
+  "video": "22_41",
+  "t0": 431.86,
+  "t1": 461,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 07:35"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 07:18"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/7",
+  "video": "22_41",
+  "t0": 478.49,
+  "t1": 494,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader may say unknown (E84)",
+    "text": "(no answer: unknown)"
+   },
+   {
+    "src": "reader told to always give a time (E88)",
+    "text": "starts at 08:08"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 08:04"
+   }
+  ]
+ }
+]
