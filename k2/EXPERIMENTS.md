@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E93 — The live prototype on all 14 dev videos, leak-free (pre-registered 2026-11-21, before running; GPU)
+
+**Why.** E75 / E92 rest on the four shortest videos of one recipe family (22_*). The end-to-end claim (the live
+prototype's memory is as good as the simulation the thesis's numbers come from) should hold on the whole dev split,
+both recipes, and the long videos where the observer's load and step changes differ.
+**Design** (`scripts/queue_week36.sh`, `scripts/e93_compare.py`; `E75_OUT` in `scripts/e75_live_memory.py`).
+`proto_live.py` with E68's design (`PROTO_HEADS=3 PROTO_TRIG=32 PROTO_DEGRADE=1`, as E75) on the other ten dev videos,
+whole (22_31, 22_21, 22_137, 22_13, 22_2, 16_44, 16_10, 16_40, 16_17, 16_3; ≈ 3.4 h of wall clock). E68 / E69's partial
+logs of 16_3, 16_40 and 22_2 are kept in `data/e62/e68_e69_partial/`. K2's memory from the live output on all 14 (E75's
+four logs reused) → run `e93_live`; the 9B reads it as E92 (one question per call, then `when` with "never unknown").
+Compared with `e70_trig_step`, already read that way in E92. Pooled, per type, per video; paired video bootstrap
+(10,000 resamples, seed 0, as E73). Live timing per video against E68's rule, reported.
+**Rule (fixed before; E75's on 14 videos).** (i) The live memory is as good as the simulation if its pooled
+understanding is ≥ the offline arm's − 8 points. (ii) Robustly so if the 95 % interval's lower bound is ≥ −8.
+Verdict = (i); (ii) says how much weight the claim carries. Caveat: the step heads are trained on other recordings of the same
+two recipes (leave one video out), as in E70–E75.
+
 ## E92 — The live prototype's memory under the leak-free protocol (pre-registered 2026-11-21, before running; GPU reader)
 
 **Why.** E75's end-to-end result (live memory 47.3 % vs simulation 50.1 %) used the batched read, which leaks (E81).
@@ -1945,6 +1962,21 @@ K2_WHEN=1`; the `when` answers of the second read replace those of the first. Po
 questions) and per video.
 **Rule (fixed before; E75's).** The live memory is as good as the simulation if its understanding is ≥ the offline
 arm's − 8 points. Four videos, one recipe family: no bootstrap, per-video differences reported.
+
+**Result (2026-11-21): met (live 44.9 % vs simulation 46.5 %, −1.6; E75's batched read: −2.8).**
+(`results/understanding/e92_compare.md`, `scripts/e92_live_clean.py`, `data/runs/queue_week35.log`.)
+
+| Memory (22_30, 22_41, 22_37, 22_26; 197 questions) | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| **live prototype (E75)** | **44.9 %** | 31.9 % | 15.6 % | 71.9 % | 55.0 % | 50.0 % |
+| offline sparse + steps (E70) | 46.5 % | 38.3 % | 28.1 % | 65.6 % | 52.5 % | 47.8 % |
+
+Per video (live − offline): 22_30 −0.5, 22_41 +2.4, 22_37 −5.8, 22_26 −2.5.
+Reading: with the leak-free protocol, the live prototype's memory is still within 2 points of the simulation, so the
+offline E70 numbers describe what the prototype would give. As in E75, *when* is where live loses (15.6 vs 28.1 %), but this is
+only 4 of 32 questions (5 vs 9 within 10 s). Within 30 s they are equal (14 vs 14), and the median signed error is similar
+(+8.8 s vs +7.0 s; `scratchpad` diagnostic, numbers here), so there is no sign of a systematic live delay. Both arms score lower
+than in E75 because the batched read leaked (E81). Four videos of one recipe family; E93 runs all 14. Parity, not a gain: no blind page.
 
 ## E91 — Do presence and error answers hide signal? A likelihood read (pre-registered 2026-11-21, before any analysis; GPU reader)
 

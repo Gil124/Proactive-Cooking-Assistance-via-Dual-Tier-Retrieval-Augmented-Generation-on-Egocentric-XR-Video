@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E92** live prototype's memory (E75) under the leak-free protocol vs the simulation — pre-registered, running
+- [ ] **E93** live prototype on all 14 dev videos (whole), leak-free read vs the simulation, paired bootstrap — pre-registered, running
+- [x] **E92** live prototype's memory (E75) under the leak-free protocol: **met** — live 44.9 % vs simulation 46.5 % (−1.6; rule −8); *when* is the part live loses (4 of 32 questions)
 - [x] **E91** likelihood read: not met — presence has no signal in K2's memory (AUROC 0.49); error weak (0.59), no robust gain
 - [x] **E90** "never unknown" for *now*: withdrawn before any answer (only 4 % of *now* answers are "unknown")
 - [x] **E89** E88 on the sparse memory: **met** — *when* ±10 s 10.8 → 21.6 % (+10.8 [+5.4, +17.1]); step log's *when* gain under it +4.5 (not robust)

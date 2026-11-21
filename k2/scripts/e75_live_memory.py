@@ -7,6 +7,7 @@ for `k2 understand --run e75_live`; then compares with the offline simulations o
 Usage: uv run python scripts/e75_live_memory.py build V1 V2 ... | compare
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ sys.path.insert(0, "src")
 from k2_bench import memory  # noqa: E402
 from k2_bench.paths import RUNS  # noqa: E402
 
-M, OUT = "qwen35_4b_mlx4", RUNS / "e75_live"
+M, OUT = "qwen35_4b_mlx4", RUNS / os.environ.get("E75_OUT", "e75_live")  # E93: e93_live, all 14 dev videos
 PHRASE = {"crack": "cracking eggs", "mix_eggs": "whisking / beating the eggs", "season": "adding salt or pepper",
           "heat_fat": "heating oil or butter in the pan", "eggs_into_pan": "pouring the eggs into the pan",
           "cook": "cooking / stirring the eggs in the pan", "plate": "putting the food on a plate / serving"}  # as e70_steps.py
