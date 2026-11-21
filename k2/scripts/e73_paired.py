@@ -54,6 +54,9 @@ if os.environ.get("E73_PAIRS") == "e85":  # E85: dual-tier retrieval read vs the
     PAIRS = [("e70_dense_step@qwen359bmlx4bitsr", "e70_dense_step@qwen359bmlx4bits"),
              ("dev38_clean@qwen359bmlx4bitsr", "dev38_clean@qwen359bmlx4bits"),
              ("e70_dense_step@qwen359bmlx4bitsr", "dev38_clean@qwen359bmlx4bitsr")]
+if os.environ.get("E73_PAIRS") == "e86":  # E86: the 4B observer model as the dual-tier question reader
+    PAIRS = [("e70_dense_step@qwen354bmlx4bitsr", "e70_dense_step@qwen359bmlx4bitsr"),
+             ("e70_dense_step@qwen354bmlx4bitsr", "e70_dense_step@qwen359bmlx4bits")]
 N = 10000
 
 
@@ -92,7 +95,7 @@ def main():
         lo, hi = np.percentile(d, [2.5, 97.5])
         L.append(f"| {a} − {b} | {full[a]:.1%} | {full[b]:.1%} | {(full[a] - full[b]) * 100:+.1f} | "
                  f"{lo * 100:+.1f} … {hi * 100:+.1f} | {'yes' if lo > 0 or hi < 0 else 'no'} |")
-    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76 / E77 / E78 / E79 / E80 / E81 / E82 / E83 / E84 / E85, fixed before): a difference is robust if its 95 % interval excludes 0."]
+    L += ["", "Rule (EXPERIMENTS.md E73 / E74 / E76 / E77 / E78 / E79 / E80 / E81 / E82 / E83 / E84 / E85 / E86, fixed before): a difference is robust if its 95 % interval excludes 0."]
     Path(f"results/understanding/{os.environ.get('E73_PAIRS') or 'e73'}{'_obj' if os.environ.get('E73_OBJ') == '1' else ''}_paired.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

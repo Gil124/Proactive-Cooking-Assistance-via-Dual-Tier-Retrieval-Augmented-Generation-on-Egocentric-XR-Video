@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E86 — The 4B as the live question reader on the dual-tier read (pre-registered 2026-11-21, before running; GPU reader)
+
+**Why.** For live questions on the Mac, one model already resident (the observer's Qwen3.5 4B) reading ~10 % of the
+log is the practical set-up; the 9B does not fit beside the observer in 16 GB. E78 found the 4B close to the 9B on the
+full batched log (objective −2.5, not robust); this checks it on the leak-free retrieved read, with time per question.
+**Design** (`scripts/queue_week30.sh`, `E73_PAIRS=e86 E73_OBJ=1`). `K2_SINGLE=1 K2_RETRIEVE=1`, reader
+`mlx-community/Qwen3.5-4B-MLX-4bit`, on `e70_dense_step` (cache `.Lqwen354bmlx4bitsr`). Reader seconds per call are now
+saved (`reader_secs` in each result). Scored on the objective parts only (mean of when ±10 s, order, presence, error),
+since the 4B would judge its own `now` (E79).
+**Rule (fixed before).** The 4B is the live question reader if its objective score − the 9B's on the same retrieved read
+(E85) has a 95 % interval whose lower bound is above −3 points, and its median reader time per question is ≤ 3 s.
+Reported: the 4B retrieved vs the 9B full log; p95 and max seconds.
+
 ## E85 — Dual-tier retrieval read: step log + retrieved K2 notes per question (pre-registered 2026-11-20, before running; GPU reader)
 
 **Why.** The reader sees the whole dense log for every question (~18 k characters, ~850 lines; 4.5 h for 618 questions
@@ -1950,6 +1963,26 @@ compared with E84's full-log reads.
 **Rule (fixed before).** (i) Adopt the dual-tier read if, on `e70_dense_step`, retrieved − full log > 0 with a 95 %
 interval excluding 0. (ii) If not, it is a cheaper equivalent if the interval's lower bound is above −3 points (reported
 with the time per question). Reported: `dev38_clean` retrieved − full, the step-log gain under retrieval, per type.
+
+**Result (2026-11-21): (i) not met (−1.2, 95 % interval −3.6 … +1.3); (ii) not met, narrowly (lower bound −3.6 < −3).**
+Reading ~10 % of the log costs 1.2 points overall but is 2.8× faster (1 h 47 min vs ~5 h for 618 questions). On K2 v3's
+memory alone the retrieved read equals the full one (−0.0, −2.1 … +2.2). Per type, retrieval loses order (−8.9, robust)
+and gains presence (+6.4, robust).
+(`results/runs/{e70_dense_step,dev38_clean}/understanding.Lqwen359bmlx4bitsr.md`, `results/understanding/e85_paired.md`,
+`results/understanding/e85_types.md`, `data/runs/queue_week29.log`.)
+
+| 9B reader, one question per call | Understanding | Now | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| dense + step log, retrieved | 46.0 % | 41.9 % | 13.5 % | 67.0 % | 56.4 % | 51.1 % |
+| dense + step log, full log (E84) | 47.2 % | 43.5 % | 15.3 % | 75.9 % | 50.0 % | 51.1 % |
+| difference (per type: `e85_types.md`) | −1.2 (no) | −1.6 (no) | −1.8 (no) | **−8.9 (yes)** | **+6.4 (yes)** | +0.0 (no) |
+| K2 v3 alone, retrieved − full | −0.0 (no) | +11.2 | −3.6 | −8.0 | +1.4 | −1.1 |
+
+Reading: retrieval keeps the step log's timing gain (step log − none, both retrieved: *when* 4.5 → 13.5 %) and makes the
+reader say "yes" less often to steps that never happened (presence +6.4). It hurts order, probably (not checked) because the eight best word matches
+per quoted step do not always include the step's first occurrence, so the reader compares the wrong moments. Not adopted;
+the full log stays the reference read. The retrieved read is the realistic one for live questions on the Mac (prompt
+~10 %), so E86 tests the 4B there.
 
 ## E84 — The dense memory's step-log gain, one question per call (pre-registered 2026-11-20, before running; GPU reader)
 

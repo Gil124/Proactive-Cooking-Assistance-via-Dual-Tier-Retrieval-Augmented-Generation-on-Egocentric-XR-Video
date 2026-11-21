@@ -437,7 +437,11 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         groups = ([[q] for q in qs] if cfg.get("single") else
                   [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
         logs = [retrieve(log, g[0]["question"]) if cfg.get("retrieve") else log for g in groups]
-        raws = [_chat(READER.format(log=lg, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))) for g, lg in zip(groups, logs)]
+        raws, secs = [], []
+        for g, lg in zip(groups, logs):
+            t0 = time.time()
+            raws.append(_chat(READER.format(log=lg, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))))
+            secs.append(round(time.time() - t0, 2))  # E86: reader seconds per call
         raw = "\n".join(raws)
         answers = {}
         for g, rq in zip(groups, raws):
@@ -450,6 +454,7 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         qtext = "\n".join(f"{q['qid']}: {q['question']}" for q in qs)
         raw = _chat(READER.format(log=log, questions=qtext))
         answers = {a.get("qid"): a for a in parse_json_list(raw)}
+        secs = []
     now = [q for q in qs if q["type"] == "now"]
     judged = {}
     if now:
@@ -460,7 +465,7 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
     else:
         raw_j = ""
     result = {"tag": tag, "memory_mtime": mem_path.stat().st_mtime, "log": log,
-              "answers": answers, "judged": judged, "raw_reader": raw, "raw_judge": raw_j}
+              "answers": answers, "judged": judged, "raw_reader": raw, "raw_judge": raw_j, "reader_secs": secs}
     out.write_text(json.dumps(result, indent=1))
     return result
 
