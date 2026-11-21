@@ -39,7 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
-- **E87** `K2_RETRIEVE=emb` in `src/k2_bench/understanding.py` (content tier by all-MiniLM-L6-v2 similarity, `_embed`; cache `.L…sre`), `queue_week31.sh`, `E73_PAIRS=e87`: pre-registered, running.
+- **E88** `K2_WHEN=1` in `src/k2_bench/understanding.py` (`when` questions only, `WHEN_GUESS` sentence in the reader prompt; cache `.L…sw`), `queue_week32.sh`: pre-registered, running.
+- **E87** `K2_RETRIEVE=emb` in `src/k2_bench/understanding.py` (content tier by all-MiniLM-L6-v2 similarity, `_embed`; cache `.L…sre`), `queue_week31.sh`, `E73_PAIRS=e87`: not met (−2.6, robust); retrieval line closed.
 - **E86** `queue_week30.sh`, `E73_PAIRS=e86`; reader seconds per one-question call saved as `reader_secs` in each understanding result: not met (−0.9 [−4.7, +2.9]; 4.8 s per question).
 - **E85** `K2_RETRIEVE=1` in `src/k2_bench/understanding.py` (`retrieve()`: every STEP line + K2 notes near the question's times or matching its quoted steps; own cache `.L…sr`), `queue_week29.sh`, `E73_PAIRS=e85`: not met narrowly (−1.2; order −8.9, presence +6.4).
 - **E84** `queue_week28.sh`, `E73_PAIRS=e84`; prefix-cache reuse for one-question local reads (`_prefix_state`, `_clone_cache` in `src/k2_bench/understanding.py`; ~10× faster on dense logs, scored answers identical): not met (+2.1); *now* and *when* robust.

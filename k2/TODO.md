@@ -32,7 +32,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E87** dual-tier read with the content tier by meaning (MiniLM) instead of shared words — pre-registered, running
+- [ ] **E88** *when* questions with "never unknown": does the reader hold timing it does not give? — pre-registered, running
+- [x] **E87** retrieval by meaning (MiniLM): not met, worse than the full log (−2.6 [−4.7, −0.1]); retrieval line closed (E85–E87): full log stays the reference read
 - [x] **E86** the 4B as the live question reader (retrieved): not met (objective −0.9 [−4.7, +2.9], bar −3; median 4.8 s per question, bar 3 s)
 - [x] **E85** dual-tier retrieval read: not met, narrowly (−1.2 [−3.6, +1.3]; bar −3), 2.8× faster; order −8.9, presence +6.4 (both robust); K2 v3 alone equal (−0.0)
 - [x] **E84** dense memory's step-log gain, one question per call: not met (+2.1 [−0.4, +4.8]); robust parts *now* +9.0 (model-judged) and *when* +7.2 (objective). K2 v3 alone barely leaks (−0.8)

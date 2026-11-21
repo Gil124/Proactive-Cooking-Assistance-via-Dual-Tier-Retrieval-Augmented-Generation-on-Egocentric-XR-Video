@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E88 — Does the reader know when steps happened but decline to say? (pre-registered 2026-11-21, before any result; GPU reader)
+
+**Why.** *When* ±10 s is K2's weakest skill (15.3 % with the step log, E84), and the reader answers only 36 % of
+*when* questions; on those it is right 42 % of the time. An unanswered question scores 0, so if the timing is in the
+memory but the reader abstains, a "never unknown" instruction should raise the score. If it does not, the timing is not
+in the memory.
+**Design** (`K2_WHEN=1` in `src/k2_bench/understanding.py`: `when` questions only; one sentence added to the reader
+prompt, `WHEN_GUESS`: for "when did this start" questions never answer "unknown", give the start time of the best
+matching line; cache `.Lqwen359bmlx4bitsw`; `scripts/queue_week32.sh`). The 9B, one question per call, full log (with
+the prefix cache), on `e70_dense_step` and `dev38_clean`; the same 111 *when* questions as E84. Per-type bootstrap
+(`e83_types.py`, *when* row only; the other types are not asked in this run and their rows are meaningless).
+*Note:* the queue was started at 04:43, a few minutes before this entry was written; no answer had been produced.
+**Rule (fixed before).** The reader declines timing it has if, on `e70_dense_step`, *when* ±10 s with the instruction −
+E84's > 0 with a 95 % interval excluding 0; then the instruction is adopted for *when* questions. Reported: answered
+rate, ±30 s, the `dev38_clean` arm, and the step-log gain on *when* under the instruction.
+
 ## E87 — Dual-tier read with the content tier by meaning (pre-registered 2026-11-21, before running; GPU reader)
 
 **Why.** E85's retrieved read lost order questions (−8.9). Of the 14 order questions it lost against the full log
@@ -1948,6 +1964,21 @@ shared words. STEP tier and ±30 s time tier unchanged. The 9B, one question per
 **Rule (fixed before).** (i) Adopt the dual-tier read if retrieved-by-meaning − full log (E84, 47.2 %) > 0 with a
 95 % interval excluding 0. (ii) Otherwise a cheaper equivalent if the interval's lower bound is above −3. Reported:
 against E85's word retrieval, total and per type (order named).
+
+**Result (2026-11-21): not met, and worse than the full log (−2.6, 95 % interval −4.7 … −0.1, robust).** Against
+E85's word retrieval −1.4 (−3.9 … +1.3, not robust); order +3.6 (not robust), so meaning-based ranking does not fix
+order either.
+(`results/runs/e70_dense_step/understanding.Lqwen359bmlx4bitsre.md`, `results/understanding/e87_paired.md`,
+`e87_types.md`, `e87_vs_e85_types.md`, `data/runs/queue_week31.log`.)
+
+| 9B, dense + step log, one per call | Understanding | Now | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| retrieved by meaning (E87) | 44.5 % | 41.0 % | 10.8 % | 70.5 % | 51.4 % | 48.9 % |
+| retrieved by words (E85) | 46.0 % | 41.9 % | 13.5 % | 67.0 % | 56.4 % | 51.1 % |
+| full log (E84) | 47.2 % | 43.5 % | 15.3 % | 75.9 % | 50.0 % | 51.1 % |
+
+Reading: three retrieval reads (E85–E87) all fall short of the full log. I close this line: the full log, one question
+per call, stays K2's reference read; retrieval is only a speed option (2.8×, −1 to −3 points).
 
 ## E86 — The 4B as the live question reader on the dual-tier read (pre-registered 2026-11-21, before running; GPU reader)
 

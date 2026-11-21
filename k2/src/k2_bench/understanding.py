@@ -247,6 +247,11 @@ ITEMS
 Reply with a JSON list only: [{{"qid": "...", "score": 0|1|2, "why": "<a few words>"}}]"""
 
 
+WHEN_FROM = 'say "unknown" if the log does not contain the information.'
+WHEN_GUESS = (' For "when did this start" questions, never answer "unknown": give the start time of the log line '
+              'that best matches, even if unsure.')  # E88
+
+
 def _cfg() -> dict:
     """K2_READER=local:<hf id> swaps in a local MLX reader / judge (E29): no API, answers cached
     in separate files (`.L<name>` suffix), so DeepSeek's are never overwritten."""
@@ -258,10 +263,11 @@ def _cfg() -> dict:
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
                 "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
                 "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
-                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), ""),
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), "") + ("w" if os.environ.get("K2_WHEN") == "1" else ""),
                 "bytype": os.environ.get("K2_BYTYPE") == "1",  # E82: one call per question type (no cross-type hints)
                 "retrieve": os.environ.get("K2_RETRIEVE") in ("1", "emb"),
-                "emb": os.environ.get("K2_RETRIEVE") == "emb"}  # E87: content tier by MiniLM similarity  # E85: per question, step log + retrieved notes only
+                "emb": os.environ.get("K2_RETRIEVE") == "emb",
+                "when": os.environ.get("K2_WHEN") == "1"}  # E88: `when` questions only, never "unknown"  # E87: content tier by MiniLM similarity  # E85: per question, step log + retrieved notes only
     return cfg
 
 
@@ -431,6 +437,8 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
     suffix = (("" if mode == "segments" else f".{mode}") + ("" if pass_no == 1 else f".p{pass_no}")
               + cfg.get("slug", ""))
     out = model_dir / f"{vid}.understanding{suffix}.json"
+    if cfg.get("when"):
+        qs = [q for q in qs if q["type"] == "when"]
     tag = {"questions": _qhash(qs), "model": cfg["model"], "reasoning": cfg.get("reasoning")}
     if mode != "segments":
         tag["log"] = mode
@@ -456,10 +464,11 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         groups = ([[q] for q in qs] if cfg.get("single") else
                   [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
         logs = [retrieve(log, g[0]["question"], cfg.get("emb", False)) if cfg.get("retrieve") else log for g in groups]
+        head = READER.replace(WHEN_FROM, WHEN_FROM + WHEN_GUESS) if cfg.get("when") else READER
         raws, secs = [], []
         for g, lg in zip(groups, logs):
             t0 = time.time()
-            raws.append(_chat(READER.format(log=lg, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))))
+            raws.append(_chat(head.format(log=lg, questions="\n".join(f"{q['qid']}: {q['question']}" for q in g))))
             secs.append(round(time.time() - t0, 2))  # E86: reader seconds per call
         raw = "\n".join(raws)
         answers = {}
