@@ -25,7 +25,7 @@ def build(vids):
     meta = json.loads((RUNS / "dev38_clean" / "meta.json").read_text())
     (OUT / M).mkdir(parents=True, exist_ok=True)
     for v in vids:
-        lines = [json.loads(x) for x in open(f"data/e62/{v}_deg_3h_trig32.jsonl")]
+        lines = [json.loads(x) for x in open(f"data/e62/{v}{os.environ.get('E75_SRC', '_deg_3h_trig32')}.jsonl")]  # E94: replayed notes
         secs = [r for r in lines if "note" not in r]
         notes = [r["note"] for r in lines if "note" in r]
         rows = sorted([{"t": n["t"], "forwarded": True, "called": True, "obs": {"text": n["text"]}} for n in notes],

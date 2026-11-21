@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E94 — Does the live observer lose *now* because of the frame it sees? (pre-registered 2026-11-21, before running; GPU)
+
+**Why.** E93: the live memory is 7.5 points below the simulation on *now* (model-judged), although its notes are more
+frequent and fresher. The simulation's notes come from frames that passed the settle gate (K2 v3's dense run); the live
+observer sees whatever 1 fps frame is newest when it is free, often mid-motion.
+**Design** (`scripts/e94_frames.py`, `scripts/queue_week37.sh`; `E75_SRC` in `scripts/e75_live_memory.py`). On all
+14 dev videos, K2 v3's observer (4B MLX, `food_any`) is replayed, not paced, at E93's own note times and in the same order. This holds
+the schedule and the observer's sparse running context (registry, fresh per video) fixed. Arms: **raw**, the 1 fps
+frame live saw; **gate**, the latest frame at or before that time that passed the dense run's settle gate
+(`dev38_clean` `forwarded`), if within 4 s, else the raw frame. Each arm's notes plus E93's live per-second steps → K2's
+memory (`e94_raw`, `e94_gate`) → the 9B as E93 (one question per call, `when` with "never unknown"). Paired video
+bootstrap (10,000 resamples, seed 0). A smoke test on 22_30 (gate) ran first (27 notes; the frame moves back a median
+1.0 s). Its output is overwritten by the queue, and nothing was changed after it.
+**Rule (fixed before).** (i) The frame explains live's *now* loss if gate − raw on *now* is ≥ +4 points with the interval
+excluding 0. (ii) Adopt the gate's frame in the prototype if gate − raw on understanding is > 0 with the interval excluding
+0. Control, reported: raw − `e93_live` (near 0 if the replay reproduces live; the replay is unpaced and the reader judges
+*now*, so it need not be exactly 0). `now` is model-judged (the 9B); the other parts are objective.
+
 ## E93 — The live prototype on all 14 dev videos, leak-free (pre-registered 2026-11-21, before running; GPU)
 
 **Why.** E75 / E92 rest on the four shortest videos of one recipe family (22_*). The end-to-end claim (the live
@@ -1950,6 +1968,25 @@ Compared with `e70_trig_step`, already read that way in E92. Pooled, per type, p
 understanding is ≥ the offline arm's − 8 points. (ii) Robustly so if the 95 % interval's lower bound is ≥ −8.
 Verdict = (i); (ii) says how much weight the claim carries. Caveat: the step heads are trained on other recordings of the same
 two recipes (leave one video out), as in E70–E75.
+
+**Result (2026-11-21): met, robustly (live 42.3 % vs simulation 44.3 %, −1.9; 95 % interval −3.9 … −0.1). Live timing:
+all ten new videos met E68's rule (12 of 14 with E75's four).** (`results/understanding/e93_compare.md`,
+`results/e93_live_{v}.md`, `results/runs/e93_live/`, `data/runs/queue_week36.log`.)
+
+| Memory (14 dev videos, 618 questions) | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| **live prototype (E93)** | **42.3 %** | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+| offline sparse + steps (E70) | 44.3 % | 32.0 % | 21.6 % | 67.0 % | 52.9 % | 47.9 % |
+
+Per video (live − offline): from −10.0 (22_2) to +6.0 (22_13); 5 of 14 better, 9 worse.
+Reading: on the whole dev split, both recipes and the long videos (up to 41 min), the live prototype's own memory is within
+2 points of the simulation that the thesis's numbers come from. The bar (−8) is far outside the interval. The interval also
+just excludes 0, so live is slightly but consistently below the simulation. The loss is in *now* (−7.5, model-judged) and *when*
+(−6.3); order, presence and error are level. The loss is not stale notes: live has more notes than the simulation
+(648 vs 519), and at a *now* question its latest note is younger (median 11.5 vs 15.2 s; `scratchpad` diagnostic, numbers
+here). Two differences remain: the frame the live observer sees (the newest 1 fps frame, not the settle gate's), and
+the observer's own running context (registry, built from sparse live calls rather than the dense run). E94 tests the first.
+A parity result, not a gain: no blind page.
 
 ## E92 — The live prototype's memory under the leak-free protocol (pre-registered 2026-11-21, before running; GPU reader)
 
