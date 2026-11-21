@@ -258,9 +258,10 @@ def _cfg() -> dict:
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
                 "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
                 "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
-                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + ("r" if os.environ.get("K2_RETRIEVE") == "1" else ""),
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), ""),
                 "bytype": os.environ.get("K2_BYTYPE") == "1",  # E82: one call per question type (no cross-type hints)
-                "retrieve": os.environ.get("K2_RETRIEVE") == "1"}  # E85: per question, step log + retrieved notes only
+                "retrieve": os.environ.get("K2_RETRIEVE") in ("1", "emb"),
+                "emb": os.environ.get("K2_RETRIEVE") == "emb"}  # E87: content tier by MiniLM similarity  # E85: per question, step log + retrieved notes only
     return cfg
 
 
@@ -383,7 +384,19 @@ def _qhash(qs: list[dict]) -> str:
 RETRIEVE = {"window_s": 30, "top": 8}  # E85
 
 
-def retrieve(log: str, question: str) -> str:
+EMB = "sentence-transformers/all-MiniLM-L6-v2"  # E87
+_EMB: dict = {}
+
+
+def _embed(texts: list[str]):
+    """E87: MiniLM sentence embeddings on the CPU (unit length); the log's lines are cached per log."""
+    if "model" not in _EMB:
+        from sentence_transformers import SentenceTransformer
+        _EMB["model"] = SentenceTransformer(EMB, device="cpu")
+    return _EMB["model"].encode(texts, normalize_embeddings=True, batch_size=128)
+
+
+def retrieve(log: str, question: str, emb: bool = False) -> str:
     """E85, dual tier: every STEP line (the K1 step log) plus the K2 notes near the question's times
     (±30 s) or among the 8 best word matches to each quoted step. Lines stay in time order."""
     lines = log.splitlines()
@@ -396,6 +409,12 @@ def retrieve(log: str, question: str) -> str:
     lo_hi = (min(times) - w, max(times) + w) if times else None
     if lo_hi:
         keep |= {i for i, (a, b) in enumerate(span) if b >= lo_hi[0] and a <= lo_hi[1]}
+    if emb:  # E87: the content tier by meaning, not shared words ("cilantro" ~ "herbs", "chop" ~ "cutting")
+        if _EMB.get("log") != log:
+            _EMB.update(log=log, lines=_embed([l.split("] ", 1)[-1] for l in lines]))
+        for v in _embed(quoted):
+            keep |= {int(i) for i in np.argsort(-(_EMB["lines"] @ v), kind="stable")[: RETRIEVE["top"]]}
+        quoted = []
     for qt in quoted:
         qw = _words(qt)
         sc = [(len(qw & _words(l.split("] ", 1)[-1])), -i) for i, l in enumerate(lines)]
@@ -420,7 +439,7 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
     if cfg.get("bytype"):
         tag["bytype"] = True
     if cfg.get("retrieve"):
-        tag["retrieve"] = RETRIEVE
+        tag["retrieve"] = {**RETRIEVE, **({"emb": EMB} if cfg.get("emb") else {})}
     if pass_no > 1:  # independent re-read of the same memory (reader is not repeatable)
         tag["pass"] = pass_no
     mem_path = model_dir / f"{vid}.memory.json"
@@ -436,7 +455,7 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
     if cfg.get("single") or cfg.get("bytype"):  # E81: each question on its own; E82: each type's questions together
         groups = ([[q] for q in qs] if cfg.get("single") else
                   [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
-        logs = [retrieve(log, g[0]["question"]) if cfg.get("retrieve") else log for g in groups]
+        logs = [retrieve(log, g[0]["question"], cfg.get("emb", False)) if cfg.get("retrieve") else log for g in groups]
         raws, secs = [], []
         for g, lg in zip(groups, logs):
             t0 = time.time()

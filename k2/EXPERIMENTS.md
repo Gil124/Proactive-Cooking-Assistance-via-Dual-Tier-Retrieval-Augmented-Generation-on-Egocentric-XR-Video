@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E87 — Dual-tier read with the content tier by meaning (pre-registered 2026-11-21, before running; GPU reader)
+
+**Why.** E85's retrieved read lost order questions (−8.9). Of the 14 order questions it lost against the full log
+(4 won), the ones I looked at fail on vocabulary: the gold step says "cilantro" or "chop", K2's notes say "herbs" or
+"cutting", so word overlap retrieves nothing useful for that step and the reader says "unknown" or compares the wrong
+moments. A sentence embedder ranks by meaning.
+**Design** (`K2_RETRIEVE=emb` in `src/k2_bench/understanding.py`: `retrieve(..., emb=True)`, `_embed`; cache
+`.Lqwen359bmlx4bitsre`; `scripts/queue_week31.sh`, `E73_PAIRS=e87`). Same as E85 except the content tier: the 8 log
+lines most similar to each quoted step (all-MiniLM-L6-v2, CPU, cosine on unit vectors) instead of the 8 with most
+shared words. STEP tier and ±30 s time tier unchanged. The 9B, one question per call, `now` judged by the 9B, on
+`e70_dense_step`.
+**Rule (fixed before).** (i) Adopt the dual-tier read if retrieved-by-meaning − full log (E84, 47.2 %) > 0 with a
+95 % interval excluding 0. (ii) Otherwise a cheaper equivalent if the interval's lower bound is above −3. Reported:
+against E85's word retrieval, total and per type (order named).
+
 ## E86 — The 4B as the live question reader on the dual-tier read (pre-registered 2026-11-21, before running; GPU reader)
 
 **Why.** For live questions on the Mac, one model already resident (the observer's Qwen3.5 4B) reading ~10 % of the
@@ -1946,6 +1961,21 @@ since the 4B would judge its own `now` (E79).
 **Rule (fixed before).** The 4B is the live question reader if its objective score − the 9B's on the same retrieved read
 (E85) has a 95 % interval whose lower bound is above −3 points, and its median reader time per question is ≤ 3 s.
 Reported: the 4B retrieved vs the 9B full log; p95 and max seconds.
+
+**Result (2026-11-21): not met on both counts.** Objective score 4B − 9B (both retrieved) −0.9, 95 % interval −4.7 …
++2.9 (bar: lower bound above −3); median 4.79 s per question (bar ≤ 3 s), p95 8.99 s, max 85.0 s (618 calls).
+(`results/runs/e70_dense_step/understanding.Lqwen354bmlx4bitsr.md`, `results/understanding/e86_obj_paired.md`,
+`data/runs/queue_week30.log`.)
+
+| Dense + step log, retrieved, one per call | Objective | When ±10 s | Order | Presence (bal.) | Error (bal.) | Now (own judge) |
+|---|---|---|---|---|---|---|
+| 4B reader | 46.1 % | 18 % | 57 % | 55 % | 54 % | 59 % (self-judged, not comparable, E79) |
+| 9B reader (E85) | 47.0 % | 13.5 % | 67.0 % | 56.4 % | 51.1 % | 41.9 % |
+| 4B retrieved − 9B full log (E84) | −2.0 (−5.8 … +1.7) | | | | | |
+
+Reading: the 4B dates steps better and orders them worse, as in E78; the point estimate is close but the interval is
+too wide to call it equivalent, and it is slower than I hoped: ~5 s per question (why is not checked; one call took
+85 s). The 4B is not adopted as the live question reader.
 
 ## E85 — Dual-tier retrieval read: step log + retrieved K2 notes per question (pre-registered 2026-11-20, before running; GPU reader)
 
