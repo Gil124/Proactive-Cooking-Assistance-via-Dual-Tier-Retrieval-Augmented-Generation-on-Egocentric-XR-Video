@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E92 — The live prototype's memory under the leak-free protocol (pre-registered 2026-11-21, before running; GPU reader)
+
+**Why.** E75's end-to-end result (live memory 47.3 % vs simulation 50.1 %) used the batched read, which leaks (E81).
+The thesis's end-to-end number should use the protocol that now stands: one question per call, with E88's "never
+unknown" for *when*.
+**Design** (`scripts/queue_week35.sh`, `scripts/e92_live_clean.py`). The 9B reads `e75_live` (the four videos E75 ran
+live: 22_30, 22_41, 22_37, 22_26) and `e70_trig_step` (offline sparse + steps) with `K2_SINGLE=1`, then `K2_SINGLE=1
+K2_WHEN=1`; the `when` answers of the second read replace those of the first. Pooled over the four videos (197
+questions) and per video.
+**Rule (fixed before; E75's).** The live memory is as good as the simulation if its understanding is ≥ the offline
+arm's − 8 points. Four videos, one recipe family: no bootstrap, per-video differences reported.
+
 ## E91 — Do presence and error answers hide signal? A likelihood read (pre-registered 2026-11-21, before any analysis; GPU reader)
 
 **Why.** Presence ("Did the person do this?") and error ("does the record show this?") sit at chance in the leak-free
@@ -1950,6 +1962,23 @@ written while it ran, before any analysis.
 **Rule (fixed before).** (i) The memory carries presence signal if AUROC ≥ 0.65 on `e70_dense_step` with the
 interval's lower bound > 0.5. (ii) Adopt the likelihood read for presence if its LOVO balanced accuracy − E84's > 0
 with the interval excluding 0. Error questions reported the same way; `dev38_clean` reported.
+
+**Result (2026-11-21): not met. Presence carries no signal: AUROC 0.49 (0.44 … 0.55) on `e70_dense_step`.** The
+likelihood read with a held-out threshold is worse than yes/no (−5.7, robust). Error questions show a weak signal
+(AUROC 0.59, 0.54 … 0.65) that does not turn into a robust gain (+4.3, −2.0 … +10.4).
+(`results/understanding/e91_likely.md`, `scripts/e91_likely.py`, `data/runs/queue_week34.log`.)
+
+| Memory | Type | AUROC (95 %) | balanced acc., likelihood (LOVO threshold) | E84 yes/no | difference |
+|---|---|---|---|---|---|
+| dense + step log | presence | 0.49 (0.44 … 0.55) | 44.3 % | 50.0 % | −5.7 (robust) |
+| dense + step log | error | 0.59 (0.54 … 0.65) | 58.5 % | 54.3 % | +4.3 (no) |
+| K2 v3 dense only | presence | 0.52 (0.48 … 0.56) | 52.1 % | 53.6 % | −1.4 (no) |
+| K2 v3 dense only | error | 0.53 (0.48 … 0.60) | 48.9 % | 55.3 % | −6.4 (no) |
+
+Reading: whether a recipe step happened cannot be read from K2's memory, not even as a graded guess; the decoys are
+steps of other egg recipes, and K2's notes ("cutting", "stirring, the pan") do not tell them apart. This is a ceiling
+of the memory, not of the reader. *Note:* the yes/no balanced accuracy on error questions here (54.3 / 55.3 %) differs
+from E84's summary (51.1 / 53.2 %) because this script counts "unknown" as "no"; the presence figures agree.
 
 ## E90 — "Never unknown" for *now* questions (pre-registered 2026-11-21, before running; GPU reader)
 
