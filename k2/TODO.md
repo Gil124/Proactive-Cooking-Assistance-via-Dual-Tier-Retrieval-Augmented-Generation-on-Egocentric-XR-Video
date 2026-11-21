@@ -32,7 +32,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
-- [ ] **E89** "never unknown" on the sparse memory (replication of E88) — pre-registered, running
+- [ ] **E91** likelihood read for presence / error (AUROC, LOVO threshold) — pre-registered, running
+- [x] **E90** "never unknown" for *now*: withdrawn before any answer (only 4 % of *now* answers are "unknown")
+- [x] **E89** E88 on the sparse memory: **met** — *when* ±10 s 10.8 → 21.6 % (+10.8 [+5.4, +17.1]); step log's *when* gain under it +4.5 (not robust)
 - [x] **E88** *when* with "never unknown": **met** — ±10 s 15.3 → 27.9 % (+12.6 [+6.4, +18.8]), answered 36 → 66 %, same accuracy when answered; adopted for *when*. Step log's *when* gain under it +6.3 (not robust). Blind page `results/understanding/e88_review.html`
 - [x] **E87** retrieval by meaning (MiniLM): not met, worse than the full log (−2.6 [−4.7, −0.1]); retrieval line closed (E85–E87): full log stays the reference read
 - [x] **E86** the 4B as the live question reader (retrieved): not met (objective −0.9 [−4.7, +2.9], bar −3; median 4.8 s per question, bar 3 s)

@@ -1934,6 +1934,40 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E91 — Do presence and error answers hide signal? A likelihood read (pre-registered 2026-11-21, before any analysis; GPU reader)
+
+**Why.** Presence ("Did the person do this?") and error ("does the record show this?") sit at chance in the leak-free
+read (balanced 50–54 %, E84): the reader says "no" to almost everything (presence recall 10 %). Either the memory has no
+signal for them, or the yes/no threshold is wrong. A graded answer separates the two.
+**Design** (`K2_LIKELY=1` in `src/k2_bench/understanding.py`: presence and error questions only; `LIKELY` sentence and a
+`"likelihood": <0-100>` field in the reply template; cache `.Lqwen359bmlx4bitsp`; `scripts/queue_week34.sh`,
+`scripts/e91_likely.py`). The 9B, one question per call, full log, on `e70_dense_step` and `dev38_clean`. AUROC of the
+likelihood against the gold; balanced accuracy at a threshold chosen on the other 13 videos (grid 0–100 by 5); against
+E84's yes/no answers on the same questions; 2,000 video resamples.
+*Note:* a first start (07:44) wrote one video before I saw the reader ignored the sentence (no likelihood field); it was
+stopped, those files deleted, and the field added to the reply template. The run restarted at 07:49; this entry was
+written while it ran, before any analysis.
+**Rule (fixed before).** (i) The memory carries presence signal if AUROC ≥ 0.65 on `e70_dense_step` with the
+interval's lower bound > 0.5. (ii) Adopt the likelihood read for presence if its LOVO balanced accuracy − E84's > 0
+with the interval excluding 0. Error questions reported the same way; `dev38_clean` reported.
+
+## E90 — "Never unknown" for *now* questions (pre-registered 2026-11-21, before running; GPU reader)
+
+**Why.** E88 / E89 showed the reader declines *when* answers it has. On *now* questions ("At mm:ss, what is the person
+doing…?") it says "unknown" 14 % of the time with the step log, 7 % without (E84; *wrong, see below*). The same instruction may recover
+some; if the judged score does not rise, those moments are not in the memory.
+**Design** (`K2_NOW=1` in `src/k2_bench/understanding.py`: `now` questions only, `NOW_GUESS` sentence: never answer
+"unknown", describe the most likely action and food or object from the nearest lines; cache `.Lqwen359bmlx4bitsn`;
+`scripts/queue_week34.sh`). The 9B, one question per call, full log, the 161 *now* questions, judged by the 9B with the
+same judge prompt as E84; on `e70_dense_step` and `dev38_clean`.
+**Rule (fixed before).** Adopt the instruction for *now* if, on `e70_dense_step`, *now* never-unknown − E84 > 0 with a
+95 % interval excluding 0. The score is model-judged, so a gain gets a blind page before it is claimed. Reported: the
+`dev38_clean` arm, the step log's *now* gain under the instruction.
+
+**Withdrawn (2026-11-21, before any answer).** The premise was wrong: on *now* questions the reader says "unknown" only
+4 % of the time (161 questions, both memories, E84); the 14 % I quoted is over all question types. Too little room for a
+gain; stopped after a few minutes with no answer file written. Replaced by E91.
+
 ## E89 — "Never unknown" on the sparse memory (replication of E88; pre-registered 2026-11-21, before running; GPU reader)
 
 **Why.** E88's gain (+12.6 on *when*) was found on one memory. If it is a property of the reader, it should hold on K2's
@@ -1944,6 +1978,22 @@ log's *when* gain under the instruction (+6.3, borderline in E88).
 **Rule (fixed before).** E88 replicates if, on `e76_plain_step`, *when* ±10 s never-unknown − may-say-unknown > 0 with
 a 95 % interval excluding 0. Reported: the `e76_plain` arm and the step-log gain on *when* under the instruction
 (named robust only if its interval excludes 0).
+
+**Result (2026-11-21): met — E88 replicates. *When* ±10 s 10.8 → 21.6 % (+10.8, 95 % interval +5.4 … +17.1).**
+K2's notes alone 4.5 → 17.1 % (+12.6, +7.1 … +18.8). Step log's *when* gain under the instruction +4.5 (+0.0 … +9.2),
+not robust, as in E88. No new page: the claim is E88's (`e88_review.html`).
+(`results/understanding/e89_step_types.md`, `e89_plain_types.md`, `e89_gain_types.md`, `data/runs/queue_week33.log`.)
+
+| 9B, sparse memory, full log, one per call, 111 *when* | Answered | ±10 s | ±30 s | median error (answered) | right when answered |
+|---|---|---|---|---|---|
+| notes + step log, may say unknown (E81) | 26 % | 10.8 % | 17.1 % | 23 s | 41 % |
+| notes + step log, never unknown | 60 % | **21.6 %** | 37.8 % | 19 s | 36 % |
+| notes only, may say unknown (E83) | 18 % | 4.5 % | 9.0 % | 35 s | 25 % |
+| notes only, never unknown | 59 % | 17.1 % | 28.8 % | 32 s | 29 % |
+
+Reading: on both memories the reader roughly doubles its *when* score once it must answer. With the instruction, the
+step log helps dating by +4 to +6 points on both memories, never robust alone. Pooled over E88 and E89 (not
+pre-registered, for reading only) both point the same way.
 
 ## E88 — Does the reader know when steps happened but decline to say? (pre-registered 2026-11-21, before any result; GPU reader)
 

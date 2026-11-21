@@ -39,7 +39,9 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
-- **E89** `queue_week33.sh` (E88 on the sparse memory): pre-registered, running.
+- **E91** `K2_LIKELY=1` in `src/k2_bench/understanding.py` (presence / error only, `likelihood` field in the reply template; cache `.L…sp`), `scripts/e91_likely.py`, `queue_week34.sh`: pre-registered, running.
+- **E90** `K2_NOW=1` (`now` only, `NOW_GUESS`; cache `.L…sn`): withdrawn before any answer (premise wrong: 4 % unknown).
+- **E89** `queue_week33.sh` (E88 on the sparse memory): met (+10.8 on *when*).
 - **E88** `K2_WHEN=1` in `src/k2_bench/understanding.py` (`when` questions only, `WHEN_GUESS` sentence in the reader prompt; cache `.L…sw`), `queue_week32.sh`: met (+12.6 on *when*); blind page via `scripts/e88_review.py` → `results/understanding/e88_review.html`.
 - **E87** `K2_RETRIEVE=emb` in `src/k2_bench/understanding.py` (content tier by all-MiniLM-L6-v2 similarity, `_embed`; cache `.L…sre`), `queue_week31.sh`, `E73_PAIRS=e87`: not met (−2.6, robust); retrieval line closed.
 - **E86** `queue_week30.sh`, `E73_PAIRS=e86`; reader seconds per one-question call saved as `reader_secs` in each understanding result: not met (−0.9 [−4.7, +2.9]; 4.8 s per question).
