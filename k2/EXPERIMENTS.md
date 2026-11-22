@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E107 — Are the annotated errors visible to the local VLM at all? (pre-registered 2026-11-22, before running; GPU VLM)
+
+**Why.** *Error* questions sit at chance in every memory (P1; E106: 50.0 %). If the observer's VLM cannot tell an
+annotated error from another video's error of the same category even when shown the right moment, no memory or
+reader fix will help, and P1's error half is bound by the model.
+**Design** (`scripts/e107_error_look.py`, `scripts/queue_week49.sh`). The 94 dev *error* questions (47 yes: the video's
+annotated error; 47 no: another video's error of the same category, over the same step window). The 4B VLM (Qwen3.5 4B
+MLX, the observer's model, thinking off) sees 6 frames evenly spaced over the question's own stated window (1 fps grid,
+448 px wide), in time order, with the question asked of the frames instead of the record; greedy, one call per
+question. No memory. Balanced accuracy (chance 50 %), paired video bootstrap (10,000, seed 0); reported beside the 9B
+reader on `e100c_fine` and per error tag. CPU dry run: 41 windows, 6 frames each, prompts as intended. No GPU smoke test
+(busy). Chained after E105.
+**Rule (fixed before).** The errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points with the
+interval excluding 0. If not met, P1's error half is marked bound (model).
+
 ## E106 — K2 v4 candidate: *now* and *when* by rule from the fine log, the rest by the reader (pre-registered 2026-11-22, before running; CPU)
 
 **Why.** E100c (fine log in the live memory), E102 / E102b (*now* by rule) and E104's companion (*when* by rule from the
