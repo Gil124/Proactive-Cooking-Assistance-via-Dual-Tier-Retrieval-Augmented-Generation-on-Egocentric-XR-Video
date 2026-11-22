@@ -35,6 +35,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E96** V-JEPA 2.1 / C-RADIOv4 as step heads (author's reading list): V-JEPA not a candidate (33.4 % online vs SigLIP 2 47.4 %); C-RADIOv4 46.4 %, too slow to join the live tracker
 - [x] **E98** *when* ceiling: reader reaches 32 % of a loose ceiling; step-log lines near the gold start for 40.5 % of questions
 - [x] **E99** *when* from the step log by rule: not met (−6.3); 7 phases are coarser than the questions' sub-steps
+- [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B (in K2's memory) chained after E97
+- [ ] **Author:** blind check `results/understanding/e100_review.html` (E100 start times)
 - [ ] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library) — pre-registered, chained after E95
 - [ ] **E95** *now* answered from the lines at or before the asked time (reads only) — pre-registered, chained after E94
 - [ ] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times — pre-registered, running

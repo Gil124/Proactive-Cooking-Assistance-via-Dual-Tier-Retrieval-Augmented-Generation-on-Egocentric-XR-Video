@@ -1,0 +1,733 @@
+[
+ {
+  "id": "16_3/when/0",
+  "video": "16_3",
+  "t0": 0.21999999999999975,
+  "t1": 42.003,
+  "question": "When does this start: \"Chop 1 green chilli\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:33"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:36"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:06"
+   }
+  ]
+ },
+ {
+  "id": "16_3/when/1",
+  "video": "16_3",
+  "t0": 829.52,
+  "t1": 860.02,
+  "question": "When does this start: \"Add 1 tbsp milk to the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 14:14"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 13:56"
+   }
+  ]
+ },
+ {
+  "id": "16_3/when/7",
+  "video": "16_3",
+  "t0": 2313.39,
+  "t1": 2369.027,
+  "question": "When does this start: \"Garnish with 1 tbsp chopped cilantro and serve\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 39:23"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 38:39"
+   }
+  ]
+ },
+ {
+  "id": "16_40/when/0",
+  "video": "16_40",
+  "t0": 230.23,
+  "t1": 244.004,
+  "question": "When does this start: \"Chop 1 green chilli\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 03:58"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 03:56"
+   }
+  ]
+ },
+ {
+  "id": "16_40/when/2",
+  "video": "16_40",
+  "t0": 716.77,
+  "t1": 734.027,
+  "question": "When does this start: \"Add chopped onions to the pan\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 12:08"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 12:03"
+   }
+  ]
+ },
+ {
+  "id": "16_40/when/3",
+  "video": "16_40",
+  "t0": 1160.9,
+  "t1": 1177.003,
+  "question": "When does this start: \"Add 1 tbsp milk to the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 19:31"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 19:27"
+   }
+  ]
+ },
+ {
+  "id": "22_2/when/0",
+  "video": "22_2",
+  "t0": 41.014,
+  "t1": 80.33,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:47"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:14"
+   }
+  ]
+ },
+ {
+  "id": "22_2/when/1",
+  "video": "22_2",
+  "t0": 157.21,
+  "t1": 174,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 02:48"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 02:45"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:43"
+   }
+  ]
+ },
+ {
+  "id": "22_2/when/2",
+  "video": "22_2",
+  "t0": 305.69,
+  "t1": 344.004,
+  "question": "When does this start: \"Beat the contents of the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 05:35"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 05:38"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 05:12"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/0",
+  "video": "22_31",
+  "t0": 6.0120000000000005,
+  "t1": 18.67,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:12"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:13"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/1",
+  "video": "22_31",
+  "t0": 254.43,
+  "t1": 273,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 04:27"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 04:22"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:20"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/6",
+  "video": "22_31",
+  "t0": 626.78,
+  "t1": 666.026,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 10:54"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 11:00"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 10:33"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/0",
+  "video": "22_37",
+  "t0": 0.0,
+  "t1": 12.41,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:00"
+   },
+   {
+    "src": "fine step log (E100) + dataset annotation",
+    "text": "starts at 00:06"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/6",
+  "video": "22_37",
+  "t0": 410.016,
+  "t1": 444,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 07:18"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 06:56"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 07:12"
+   }
+  ]
+ },
+ {
+  "id": "22_137/when/0",
+  "video": "22_137",
+  "t0": 1.5999999999999996,
+  "t1": 72,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 01:06"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:15"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:08"
+   }
+  ]
+ },
+ {
+  "id": "16_17/when/0",
+  "video": "16_17",
+  "t0": 1.1399999999999997,
+  "t1": 17,
+  "question": "When does this start: \"Crack one egg in the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:11"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:08"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:07"
+   }
+  ]
+ },
+ {
+  "id": "16_17/when/7",
+  "video": "16_17",
+  "t0": 1624.17,
+  "t1": 1660.019,
+  "question": "When does this start: \"Garnish with 1 tbsp chopped cilantro and serve\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 27:34"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 27:10"
+   }
+  ]
+ },
+ {
+  "id": "16_10/when/0",
+  "video": "16_10",
+  "t0": 140.45,
+  "t1": 160.021,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 02:34"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:26"
+   }
+  ]
+ },
+ {
+  "id": "16_10/when/1",
+  "video": "16_10",
+  "t0": 400.15,
+  "t1": 422,
+  "question": "When does this start: \"Crack one egg in the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 06:56"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 06:50"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 06:46"
+   }
+  ]
+ },
+ {
+  "id": "16_10/when/5",
+  "video": "16_10",
+  "t0": 716.24,
+  "t1": 730.023,
+  "question": "When does this start: \"Saute the onions on medium heat until they are soft and translucent\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 12:04"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 12:02"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/0",
+  "video": "16_44",
+  "t0": 0.0,
+  "t1": 33,
+  "question": "When does this start: \"Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:27"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:07"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:03"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/1",
+  "video": "16_44",
+  "t0": 87.15,
+  "t1": 120.014,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 01:54"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:33"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/2",
+  "video": "16_44",
+  "t0": 239.6,
+  "t1": 273.0,
+  "question": "When does this start: \"Add 1/3 tsp salt to the pan\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 04:27"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:06"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/0",
+  "video": "22_13",
+  "t0": 160.033,
+  "t1": 209,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 03:23"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 02:46"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 03:12"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/2",
+  "video": "22_13",
+  "t0": 377.97,
+  "t1": 391.018,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 06:25"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 06:24"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/5",
+  "video": "22_13",
+  "t0": 697.05,
+  "t1": 714,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 11:48"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 11:44"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:43"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/0",
+  "video": "22_21",
+  "t0": 0.0,
+  "t1": 55,
+  "question": "When does this start: \"Take a tomato\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:49"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:03"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:05"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/1",
+  "video": "22_21",
+  "t0": 163.44,
+  "t1": 190.017,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 02:51"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 03:04"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:49"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/3",
+  "video": "22_21",
+  "t0": 276.21,
+  "t1": 294,
+  "question": "When does this start: \"Beat the contents of the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 04:48"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 04:43"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:42"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/1",
+  "video": "22_26",
+  "t0": 96.002,
+  "t1": 110.07,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 01:42"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:44"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/2",
+  "video": "22_26",
+  "t0": 155.44,
+  "t1": 180,
+  "question": "When does this start: \"Add the chopped cilantro to the bowl\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 02:54"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 02:44"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:41"
+   }
+  ]
+ },
+ {
+  "id": "22_30/when/1",
+  "video": "22_30",
+  "t0": 37,
+  "t1": 74.001,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:43"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 01:08"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:59"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/0",
+  "video": "22_41",
+  "t0": 0.0,
+  "t1": 28.58,
+  "question": "When does this start: \"Take a tomato\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 00:00"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:07"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:23"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/1",
+  "video": "22_41",
+  "t0": 23.94,
+  "t1": 83,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "starts at 01:17"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 00:32"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:30"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/2",
+  "video": "22_41",
+  "t0": 169.73,
+  "t1": 211.005,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?",
+  "options": [
+   {
+    "src": "reader (E88 read)",
+    "text": "(no answer)"
+   },
+   {
+    "src": "fine step log (E100)",
+    "text": "starts at 03:25"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:56"
+   }
+  ]
+ }
+]

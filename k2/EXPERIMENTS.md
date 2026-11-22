@@ -1934,6 +1934,42 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E100 — A finer step log: the recipe's own sub-steps (pre-registered 2026-11-22, before any analysis; CPU, then GPU reader)
+
+**Why.** E91 and E99: presence and *when* share one limit. The step log names 7 cooking phases, but the questions ask
+about the recipe's sub-steps ("Peel 2 garlic cloves"). K2 knows which recipe is cooked (K1), and CaptainCook4D annotates every
+recording with that recipe's sub-steps (recipe 16: 23, recipe 22: 15, each in ≥ 3 dev recordings).
+**Design** (`scripts/e100_fine_steps.py`). Per recipe, leave one video out among the dev recordings of that recipe: a logistic
+head (as FU9: standardised SigLIP 2 1 fps features, `C = 0.05`, balanced) over that recipe's sub-steps + `other`. Decoding,
+fixed now: posterior averaged over 9 s, argmax per second, runs of one label ≥ 5 s kept, same-label runs ≤ 5 s apart merged.
+Each segment's text is the sub-step's description.
+*Stage A (CPU).* *When* by rule: answer with the first fine segment whose text equals the asked step (exact text; the
+question quotes the recipe step), else the reader's answer (E88's never-unknown read on `e70_trig_step`). Compared with that
+reader, paired video bootstrap (10,000, seed 0).
+*Stage B (GPU reader, `scripts/queue_week40.sh`, chained after E97).* Memory `e100_fine` = `e70_trig_step`'s notes with
+the fine step log in place of the 7-phase one: only the step track's vocabulary changes. Read as E93 (one question per call,
+then *when* with never-unknown). Compared with `e70_trig_step`.
+**Caveat, fixed now.** Presence decoys are steps of other recipes, which a recipe-specific log rejects by knowing the recipe,
+not by seeing. Presence is reported split (yes questions / no questions) and is not used for any verdict. Heads are trained on
+other recordings of the same recipe, as all step heads so far (P5).
+**Rule (fixed before).** Stage A: the fine log dates steps if rule − reader within 10 s is ≥ +4 points with the interval
+excluding 0. Stage B: adopt the fine step log if `e100_fine` − `e70_trig_step` on the objective parts without presence
+(mean of *when* ±10 s, order, error) is > 0 with the interval excluding 0. *Now* (judged) and presence are reported.
+
+**Stage A result (2026-11-22): met (rule − reader +10.8 points within 10 s, 95 % interval +2.7 … +18.9; objective).**
+(`results/understanding/e100_stageA.md`; blind page `results/understanding/e100_review.html`, 35 clips.)
+
+| *When* answer (111 questions, `e70_trig_step`) | within 10 s of the gold start |
+|---|---|
+| reader (never unknown, E88) | 21.6 % |
+| fine step log by rule (reader where the log lacks the step: 34 of 111) | **32.4 %** |
+
+Reading: the fine head is right on 46.6 % of sub-step seconds (leave one video out within the recipe; 23 or 15 classes +
+`other`). The decoded log has the asked step for 77 of 111 questions, and dating from it beats the reader by a third. The 7-phase log
+could not do this (E99: −6.3), so the gain is the vocabulary. Caveat: the head learns from other recordings of the same
+recipe, as every step head so far (P5); on a new recipe it would need that recipe's annotated recordings. Stage B (the fine
+log inside K2's memory, read by the 9B) is chained after E97 (`scripts/queue_week40.sh`).
+
 ## E99 — *When* from the step log by rule, no reader (pre-registered 2026-11-22, before any analysis; CPU)
 
 **Why.** E98: a step-log line starts within 10 s of the gold start for 40.5 % of *when* questions on `e70_trig_step`. The
