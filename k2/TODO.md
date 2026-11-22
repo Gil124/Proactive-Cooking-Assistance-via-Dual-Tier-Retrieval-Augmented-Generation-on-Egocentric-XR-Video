@@ -38,6 +38,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B **met** (memory +9.7 [+7.1, +12.4] objective without presence; *when* 34.2 vs 21.6 %, order 80.4 vs 67.0 %); blind page `e100s_review.html`
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
+- [ ] **E104** zero-shot fine step log (step texts ↔ frames, no recordings of the recipe; P5) — pre-registered, chained after E102b
 - [ ] **E103** the fine step log's gain with the 4B reader (objective parts) — pre-registered, running
 - [x] **E102** *now* by rule from the fine step log (no reader): **met** — 62.4 vs 31.4 % (+31.1 [+22.3, +40.7], judged; exact sub-step 57.8 %, objective); blind page `results/understanding/e102_review.html`
 - [ ] **E102b** E102 re-judged by the 4B — pre-registered, chained after E103

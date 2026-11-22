@@ -38,6 +38,7 @@ stopped, not solved).
 | Observer's running context (item registry): first the dense run's (E101), then cheap extra calls between triggers if that helps | P3 | 0.05 | – | ~3.5 h, replay | not met (E101: *now* +6.8 [−2.1, +15.1], understanding −0.2) |
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.1 | – | ~1.2 h, reads only | not met on the simulation (E95) |
 | The same instruction for the live memory only | P3 / P4 | 0.05 | – | ~40 min, reads only | not met (E95b: +0.3 [−11.4, +11.4]) |
+| Zero-shot fine step log: step texts ↔ frames (no recordings of the recipe) | P5 | 0.3 | 0.15 | minutes | E104, chained after E102b |
 | The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.7 | 0.09 | ~2.5 h reads | E103, running |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b (4B judge) chained after E103 |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |

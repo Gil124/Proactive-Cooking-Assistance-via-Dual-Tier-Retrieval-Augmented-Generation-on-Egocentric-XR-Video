@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E104 — A zero-shot fine step log: no recordings of the recipe (pre-registered 2026-11-22, before running; GPU text embedding, then CPU)
+
+**Why.** The fine step log is K2's largest gain (E100c, E102), but its heads learn from other recordings of the same
+recipe (P5, bound by data). A recipe the user cooks for the first time has its step texts (K1) but no recordings. If
+frames can be matched to the step texts directly, the fine log would not need them.
+**Design** (`scripts/e104_zeroshot.py`, `scripts/queue_week47.sh`). Qwen3-VL-Embedding-2B (as E44c; default prompt) embeds
+each recipe's sub-step texts (every distinct annotated sub-step of the recipe: 23 and 15) and one `other` text ("A person
+in a kitchen, not doing any cooking step."). Per second, the cosine of the cached frame features (E44c) with the recipe's
+texts and `other`; P = softmax(100 · cosine), fixed now; decoded as E100c (trailing 9 s average, runs ≥ 5 s, merge gaps
+≤ 5 s). No training and no tuning on the dev videos. *When* by rule as E100 stage A on the live memory: the first segment of the
+asked step, else the reader's answer on `e93_live` (never-unknown read), against that reader; within 10 s; paired video
+bootstrap (10,000, seed 0). Reported: per-second accuracy, the *now* exact sub-step share, and the same numbers for
+E100c's trained log. CPU check of the evaluation with random text vectors (scratch file, deleted): it runs, with *when*
+by rule −8.1 against the reader, as chance should be. No GPU smoke test (busy). Chained after E102b.
+**Rule (fixed before).** A zero-shot log dates steps if its rule − reader within 10 s is ≥ +4 points with the interval
+excluding 0. If met, it goes into a memory (as E100c) under its own rule.
+
 ## E102b — E102's *now* gain under another judge (pre-registered 2026-11-22, before running; GPU judge)
 
 **Why.** E102's rule answers share the annotations' wording, which may favour them with the 9B judge.
