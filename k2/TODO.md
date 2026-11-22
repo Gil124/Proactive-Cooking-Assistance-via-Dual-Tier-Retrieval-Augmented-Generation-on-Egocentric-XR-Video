@@ -39,9 +39,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
 - [ ] **E104** zero-shot fine step log (step texts ↔ frames, no recordings of the recipe; P5) — pre-registered, chained after E102b
-- [ ] **E103** the fine step log's gain with the 4B reader (objective parts) — pre-registered, running
+- [ ] **E105** the live prototype's fine-log gain with the 4B reader (objective parts; P6) — pre-registered, chained after E104
+- [x] **E103** the fine step log's gain with the 4B reader (objective parts): **met** — +7.3 [+2.6, +12.2] (9B +9.7); 4B 6 points below the 9B on the fine memory
 - [x] **E102** *now* by rule from the fine step log (no reader): **met** — 62.4 vs 31.4 % (+31.1 [+22.3, +40.7], judged; exact sub-step 57.8 %, objective); blind page `results/understanding/e102_review.html`
-- [ ] **E102b** E102 re-judged by the 4B — pre-registered, chained after E103
+- [ ] **E102b** E102 re-judged by the 4B — pre-registered, running
 - [x] **E100c** fine step log in the live prototype's memory (three heads, causal decoding): **met** — +7.5 [+2.4, +12.5] objective without presence; understanding 54.6 vs 42.3 %; blind page `results/understanding/e100c_review.html`
 - [x] **E101** live observer's running context: registry seeded from the dense run: **not met** — *now* +6.8 [−2.1, +15.1] (judged), understanding −0.2 [−3.1, +2.3]; P3 marked bound
 - [x] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library): **not met** — *now* +5.6 [−0.6, +11.5] (judged), understanding +0.2 [−2.6, +3.4]

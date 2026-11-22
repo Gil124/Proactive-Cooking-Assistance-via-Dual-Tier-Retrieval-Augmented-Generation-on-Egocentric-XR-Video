@@ -39,8 +39,9 @@ stopped, not solved).
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.1 | – | ~1.2 h, reads only | not met on the simulation (E95) |
 | The same instruction for the live memory only | P3 / P4 | 0.05 | – | ~40 min, reads only | not met (E95b: +0.3 [−11.4, +11.4]) |
 | Zero-shot fine step log: step texts ↔ frames (no recordings of the recipe) | P5 | 0.3 | 0.15 | minutes | E104, chained after E102b |
-| The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.7 | 0.09 | ~2.5 h reads | E103, running |
-| *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b (4B judge) chained after E103 |
+| The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.8 | – | ~2.5 h reads | met (E103: +7.3 [+2.6, +12.2]; 4B 6 points below the 9B) |
+| The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | E105, chained after E104 |
+| *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b (4B judge) running |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
 | Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.8 | – | CPU heads + 2.5 h reads | E100 stage A met (+10.8); E100b 37.8 %; stage B met (memory +9.7 [+7.1, +12.4]) |

@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E105 — The live prototype's fine-log gain with the 4B reader (pre-registered 2026-11-22, before running; GPU reader)
+
+**Why.** E103 met: on the simulation's memories the fine log's gain holds for the 4B reader (+7.3 [+2.6, +12.2]). The
+prototype runs on the 16 GB Mac (P6); if the 4B can read the live memory too, one 4B model could observe and answer.
+**Design** (`scripts/e105_reader.py`, `scripts/queue_week48.sh`). As E103, on E100c's two live memories: the 4B reader
+(Qwen3.5-4B MLX) reads `e100c_fine` and `e93_live` (one question per call, then `when` with never-unknown); only the reader
+changes from E100c. Objective parts without presence (mean of `when` ±10 s, order, error); paired video bootstrap (10,000,
+seed 0). Reported, no rule: fine log 4B − 9B. CPU check of the scorer with the 9B caches in the 4B slot: it reproduces
+E100c (+7.5 [+2.4, +12.5]). No GPU smoke test (busy; the read path is E103's). Chained after E104.
+**Rule (fixed before).** The live prototype's fine-log gain holds for the 4B reader if its fine − 7-phase on the
+objective parts without presence is > 0 with the interval excluding 0.
+
 ## E104 — A zero-shot fine step log: no recordings of the recipe (pre-registered 2026-11-22, before running; GPU text embedding, then CPU)
 
 **Why.** The fine step log is K2's largest gain (E100c, E102), but its heads learn from other recordings of the same
@@ -1971,6 +1983,17 @@ not used. Paired video bootstrap (10,000 resamples, seed 0); the 9B's stage B nu
 E102; no smoke test (the GPU is busy, and the 4B read path is E78's).
 **Rule (fixed before).** The gain holds for the 4B reader if its fine − 7-phase on the objective parts without presence
 is > 0 with the interval excluding 0.
+
+**Result (2026-11-22, `results/understanding/e103_reader.md`): met.** Objective parts without presence, 14 dev videos:
+
+| Reader | fine (`e100_fine`) | 7-phase (`e70_trig_step`) | fine − 7-phase (95 % interval) |
+|---|---|---|---|
+| 4B | 49.2 % (when 26.1, order 70.5, error 51.1) | 42.0 % (19.8, 57.1, 48.9) | +7.3 (+2.6 … +12.2) |
+| 9B (E100 stage B) | 55.2 % (34.2, 80.4, 51.1) | 45.5 % (21.6, 67.0, 47.9) | +9.7 (+7.1 … +12.4) |
+
+The gain is not specific to the 9B; the 4B is 6 points lower on the fine memory (mostly order and *when*). All
+objective. No new blind page: the log is E100 stage B's (`e100s_review`); only the reader changed. Next: E105 (the same
+on the live memories).
 
 ## E102 — *Now* by rule from the fine step log, no reader (pre-registered 2026-11-22, before judging; GPU judge)
 
