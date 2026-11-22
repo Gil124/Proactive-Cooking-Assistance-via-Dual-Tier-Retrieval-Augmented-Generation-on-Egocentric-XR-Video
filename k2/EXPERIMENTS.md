@@ -1934,6 +1934,26 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E101 — Does the live observer lose *now* because of its running context? (pre-registered 2026-11-22, before running; GPU)
+
+**Why.** E94 ruled out the frame: live's gap to the simulation (E93: −1.9 understanding, *now* −7.5 judged) stays when
+the observer sees the settle gate's frame, and the replay reproduces live word for word. The one difference left between
+live and the simulation's notes is the observer's running context. K2 v3's observer (`food_any`) shows a numbered menu
+of known things from its registry (`anchor`); live builds it from its own sparse calls (648 over 14 videos), the dense
+run from ≈ 4× as many.
+**Design** (`scripts/e101_context.py`, `scripts/queue_week41.sh`). As E94's raw arm: the observer replayed at E93's note
+times, in order, on the 1 fps frame live saw, not paced, live per-second steps kept. **One change:** before each live
+note, every `thing` the dense run (`dev38_clean`) wrote since the previous live note is fed to `Registry.update` at its
+own time (CPU, no extra VLM calls), so the menu is the dense run's. Memory `e101_ctx` → the 9B as E93 (one question per
+call, `when` with "never unknown"). Compared with `e94_raw` (primary; identical to `e93_live`) and `e70_trig_step`;
+paired video bootstrap (10,000 resamples, seed 0). CPU check before chaining (no model): on 22_30 the seeded registry
+holds 8 items at live note 10 (91 dense updates in the video). The GPU is busy, so no GPU smoke test.
+**Rule (fixed before).** (i) The running context explains live's *now* loss if ctx − raw on *now* is ≥ +4 points with the
+interval excluding 0. (ii) It explains the understanding gap if ctx − raw on understanding is > 0 with the interval
+excluding 0. If (i) or (ii) is met, the next step is a live fix (cheap registry-only calls between triggers) under its
+own rule; if neither, P3 is marked bound (a small, robust parity gap with no single cause found). `now` is model-judged
+(the 9B); the rest is objective.
+
 ## E100b — The fine step log from three fused heads (pre-registered 2026-11-22, before any analysis; CPU)
 
 **Why.** E100's sub-step head uses SigLIP 2 alone; for the 7 phases, late fusion of three encoders is the robust tracker
@@ -2128,6 +2148,26 @@ bootstrap (10,000 resamples, seed 0). A smoke test on 22_30 (gate) ran first (27
 excluding 0. (ii) Adopt the gate's frame in the prototype if gate − raw on understanding is > 0 with the interval excluding
 0. Control, reported: raw − `e93_live` (near 0 if the replay reproduces live; the replay is unpaced and the reader judges
 *now*, so it need not be exactly 0). `now` is model-judged (the 9B); the other parts are objective.
+
+**Result (2026-11-22): not met on either part. The frame does not explain live's *now* loss: gate − raw on *now* +3.1
+(95 % interval −4.0 … +10.1; model-judged), on understanding +0.3 (−2.3 … +3.1).** (`results/understanding/e94_compare.md`,
+`results/runs/e94_raw/`, `results/runs/e94_gate/`, `data/runs/queue_week37.log`, `data/runs/e94_observe_{raw,gate}.log`.)
+
+| Memory (14 dev videos, 618 questions) | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| gate's frame (`e94_gate`) | 42.6 % | 27.6 % | 16.2 % | 67.9 % | 53.6 % | 47.9 % |
+| raw frame (`e94_raw`) | 42.3 % | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+| live prototype (`e93_live`) | 42.3 % | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+| offline sparse + steps (`e70_trig_step`) | 44.3 % | 32.0 % | 21.6 % | 67.0 % | 52.9 % | 47.9 % |
+
+Control: the replay reproduces live exactly. All 648 replayed raw notes are word for word live's (the observer decodes
+greedily), so raw − `e93_live` is 0.0 on every part. The gate's frame is a median 0.5–1.3 s earlier per video and changes
+576 of the 648 notes, yet the memory scores the same. Gate − offline: understanding −1.6 (−3.7 … +0.4), *now* −4.3
+(−14.3 … +3.3).
+Reading: live's gap to the simulation does not come from the frame the observer sees. With the frame, the schedule and the
+replay ruled out, what is left is the observer's own running context (registry, built from sparse live calls rather than
+the dense run); that is the next candidate for P3 (`PROBLEM_STATE.md`). E97 (sharpest frame) stays chained as
+pre-registered, but its prior is lower: changing nine notes in ten did not move the score. Not a gain: no blind page.
 
 ## E93 — The live prototype on all 14 dev videos, leak-free (pre-registered 2026-11-21, before running; GPU)
 

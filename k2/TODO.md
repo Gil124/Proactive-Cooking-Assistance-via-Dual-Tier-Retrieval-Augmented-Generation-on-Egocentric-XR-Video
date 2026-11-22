@@ -38,9 +38,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B (in K2's memory) chained after E97
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html` (E100 / E100b start times)
+- [ ] **E101** live observer's running context: registry seeded from the dense run, replayed at live's note times — pre-registered, chained after E100 stage B
 - [ ] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library) — pre-registered, chained after E95
-- [ ] **E95** *now* answered from the lines at or before the asked time (reads only) — pre-registered, chained after E94
-- [ ] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times — pre-registered, running
+- [ ] **E95** *now* answered from the lines at or before the asked time (reads only) — pre-registered, running
+- [x] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times: **not met** — gate − raw *now* +3.1 [−4.0, +10.1] (judged), understanding +0.3 [−2.3, +3.1]; replay reproduces live exactly (648 / 648 notes); next for P3: the observer's registry
 - [x] **E93** live prototype on all 14 dev videos: **met, robustly** — live 42.3 % vs simulation 44.3 % (−1.9 [−3.9, −0.1]; bar −8); loss in *now* (judged) and *when*; timing met on all ten new videos
 - [x] **E92** live prototype's memory (E75) under the leak-free protocol: **met** — live 44.9 % vs simulation 46.5 % (−1.6; rule −8); *when* is the part live loses (4 of 32 questions)
 - [x] **E91** likelihood read: not met — presence has no signal in K2's memory (AUROC 0.49); error weak (0.59), no robust gain
