@@ -32,6 +32,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58** earlier heads at matched false steps: no candidate (TCN, pooling, single heads); retrieval heads not matchable on the grid
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
+- [ ] **E95** *now* answered from the lines at or before the asked time (reads only) — pre-registered, chained after E94
 - [ ] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times — pre-registered, running
 - [x] **E93** live prototype on all 14 dev videos: **met, robustly** — live 42.3 % vs simulation 44.3 % (−1.9 [−3.9, −0.1]; bar −8); loss in *now* (judged) and *when*; timing met on all ten new videos
 - [x] **E92** live prototype's memory (E75) under the leak-free protocol: **met** — live 44.9 % vs simulation 46.5 % (−1.6; rule −8); *when* is the part live loses (4 of 32 questions)

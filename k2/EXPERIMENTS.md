@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E95 — *Now* answered from the lines at or before the asked time (pre-registered 2026-11-22, before running; GPU reader)
+
+**Why.** *Now* is low on every memory (24–38 %, model-judged; `PROBLEM_STATE.md` P4), and denser notes do not raise it.
+It is the top candidate in the problem state by priority (b 0.2, no attempts yet, reads only). If the notes hold the answer but the reader
+picks the wrong lines, telling it which lines to use should help.
+**Design** (`NOW_LATEST`, `K2_NOW=2` in `src/k2_bench/understanding.py`: *now* questions only; cache `.Lqwen359bmlx4bitsm`;
+`scripts/queue_week38.sh`, `scripts/e95_now.py`). The 9B, one question per call, full log, is told to first find the
+ACTION and FOOD lines whose time range contains the asked time (or else the last ones before it), and to answer with what they
+name. Only the instruction changes; the memory, questions and judge are those of the reference read (`.Lqwen359bmlx4bits`,
+E92 / E93). Memories: `e70_trig_step` (primary) and `e93_live`. Paired video bootstrap (10,000 resamples, seed 0).
+Started by `scripts/chain.sh` when E94's queue ends cleanly. No smoke test: the GPU is busy with E94, and the read path is
+E88's with one sentence changed.
+**Rule (fixed before).** Adopt the instruction for *now* if, on `e70_trig_step`, E95 − reference *now* ≥ +4 points with the
+interval excluding 0. `e93_live` reported as a replication. *Now* is scored by the 9B judge (model-judged), so a gain gets a
+blind page before it is claimed.
+
 ## E94 — Does the live observer lose *now* because of the frame it sees? (pre-registered 2026-11-21, before running; GPU)
 
 **Why.** E93: the live memory is 7.5 points below the simulation on *now* (model-judged), although its notes are more

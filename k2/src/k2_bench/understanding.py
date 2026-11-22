@@ -252,6 +252,9 @@ WHEN_GUESS = (' For "when did this start" questions, never answer "unknown": giv
               'that best matches, even if unsure.')  # E88
 NOW_GUESS = (' For "what is the person doing" questions, never answer "unknown": describe the most likely action and '
              'food or object from the log lines nearest that time, even if unsure.')  # E90
+NOW_LATEST = (' For "what is the person doing at mm:ss" questions, first find the ACTION and FOOD lines whose time range '
+              'contains that time, or else the last ones before it; answer with the action and the food or object those '
+              'lines name.')  # E95
 LIKELY = (' For yes/no questions, also add "likelihood": a number from 0 to 100, how likely it is that the true answer '
           'is yes, given the log.')  # E91
 LIKELY_FROM = '"evidence": "<the log line(s) you used, or empty>"'
@@ -268,12 +271,13 @@ def _cfg() -> dict:
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
                 "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
                 "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
-                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), "") + ("w" if os.environ.get("K2_WHEN") == "1" else "") + ("n" if os.environ.get("K2_NOW") == "1" else "") + ("p" if os.environ.get("K2_LIKELY") == "1" else ""),
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), "") + ("w" if os.environ.get("K2_WHEN") == "1" else "") + {"1": "n", "2": "m"}.get(os.environ.get("K2_NOW", ""), "") + ("p" if os.environ.get("K2_LIKELY") == "1" else ""),
                 "bytype": os.environ.get("K2_BYTYPE") == "1",  # E82: one call per question type (no cross-type hints)
                 "retrieve": os.environ.get("K2_RETRIEVE") in ("1", "emb"),
                 "emb": os.environ.get("K2_RETRIEVE") == "emb",
                 "when": os.environ.get("K2_WHEN") == "1",  # E88: `when` questions only, never "unknown"
-                "now": os.environ.get("K2_NOW") == "1",  # E90 (withdrawn): `now` questions only, never "unknown"
+                "now": os.environ.get("K2_NOW") in ("1", "2"),  # E90 (withdrawn) / E95: `now` questions only
+                "now_latest": os.environ.get("K2_NOW") == "2",  # E95: answer from the lines at or before the asked time
                 "likely": os.environ.get("K2_LIKELY") == "1"}  # E91: presence / error only, with a 0-100 likelihood  # E87: content tier by MiniLM similarity  # E85: per question, step log + retrieved notes only
     return cfg
 
@@ -475,7 +479,7 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         groups = ([[q] for q in qs] if cfg.get("single") else
                   [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
         logs = [retrieve(log, g[0]["question"], cfg.get("emb", False)) if cfg.get("retrieve") else log for g in groups]
-        head = READER.replace(WHEN_FROM, WHEN_FROM + (WHEN_GUESS if cfg.get("when") else "") + (NOW_GUESS if cfg.get("now") else "")
+        head = READER.replace(WHEN_FROM, WHEN_FROM + (WHEN_GUESS if cfg.get("when") else "") + (NOW_LATEST if cfg.get("now_latest") else NOW_GUESS if cfg.get("now") else "")
                                      + (LIKELY if cfg.get("likely") else ""))
         if cfg.get("likely"):  # E91: the field must be in the reply template, or the reader leaves it out
             head = head.replace(LIKELY_FROM, LIKELY_FROM + ', "likelihood": <0-100>')

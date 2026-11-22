@@ -1,0 +1,48 @@
+# K2 / Fusion problem state
+
+What stands between K2 and its goal (the best real-time kitchen-awareness model on the Mac), what might fix each
+problem, and the evidence. Adapted from Pro² Agent (Chen et al., arXiv 2611.25357, 2026): the problem state, not the
+code, chooses the next experiment. Updated with every result; `EXPERIMENTS.md` keeps the full records.
+
+**How the next experiment is chosen.** Each candidate fix has a belief *b* (0–1, my judgement, not measured) that it
+helps. Its priority is *b* / (*N* + 1), where *N* is the number of experiments already spent on that problem. Ties go to
+the cheaper run. After a result, *b* rises if the rule is met and falls if not. A problem that keeps failing for a
+reason outside my control (the data, the Mac, the author) is marked **bound** and leaves the queue. Every experiment
+changes one variable and holds the rest fixed (the design states both), and a smoke test runs before the queue.
+**The queue is never empty:** the next experiment is pre-registered before the running one ends, and `scripts/chain.sh`
+starts it.
+
+Status: **open** (being worked), **bound** (limited by data / hardware / author), **resolved**, **closed** (line
+stopped, not solved).
+
+## Problems
+
+| # | Problem | Evidence | Status | N |
+|---|---|---|---|---|
+| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5) | bound (memory content) | 2 |
+| P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89 | open | 3 |
+| P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones) | open | 1 (E94 running) |
+| P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read) | open | 0 |
+| P5 | Step heads are trained on the same two recipes; a new recipe needs its own examples | E39, E70–E75 caveat | bound (data: CaptainCook4D dev) | — |
+| P6 | Prototype latency on the 16 GB Mac | E62, E64, E67, E68 (design), E69, E93 (12 / 14 met) | resolved | — |
+| P7 | Reader protocol leaks across questions | E81–E84 (one question per call) | resolved | — |
+| P8 | A cheaper dual-tier read (retrieve, then read) | E85–E87 (not met; retrieval by meaning robustly worse) | closed | — |
+| P9 | Whether claimed gains are real by eye (blind pages) | e88, e77, e79, e70, e56, e56b, fu9, e44c pages | bound (author) | — |
+
+## Candidate fixes (open problems)
+
+| Fix | For | b | priority | cost | Status |
+|---|---|---|---|---|---|
+| Observer sees the settle gate's frame, not the newest raw one | P3 | 0.3 | 0.15 | ~6 h | running (E94) |
+| Observer's running context (item registry) warmed by cheap extra calls between triggers | P3 | 0.2 | 0.10 | ~6 h, live | queued after E94 if E94 (i) is not met |
+| Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.2 | 0.20 | ~2.5 h, reads only | candidate |
+| Note timestamps carry the step log's start for the matching step ("started at") | P2 | 0.15 | 0.04 | ~2.5 h | candidate |
+| Finer step vocabulary in the step log (recipe steps, not 7 phases) | P1 | 0.1 | 0.03 | high (new heads) | parked |
+
+## Lessons (engineering)
+
+- A batched read leaks answers across questions; read one question per call (E81).
+- A new field in the reader's reply needs a slot in the reply template, or the reader ignores the instruction (E91 first start).
+- Check a premise against the right subset before pre-registering (E90 withdrawn: "unknown" rate was for all types, not *now*).
+- Queues started with `&` inside a command are not tracked; check them by hand.
+- Editing a running zsh script can change what it runs; never edit a queue while it runs.

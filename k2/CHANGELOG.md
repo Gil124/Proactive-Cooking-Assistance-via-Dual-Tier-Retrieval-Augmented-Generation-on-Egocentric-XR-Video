@@ -39,6 +39,8 @@ decisions.
 - **E44d** `fu9_soft.py` head `ens:<dir>` (geometric mean of the trained head and saved posteriors): 56.9 % / 7.2 %, not met.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
+- **Routine** `PROBLEM_STATE.md` (after Pro² Agent, arXiv 2611.25357): problems, evidence, candidate fixes with belief *b* and priority *b* / (*N* + 1); `scripts/chain.sh` starts the next pre-registered queue when the running one ends cleanly (three idle gaps of 43–56 min on 2026-11-21).
+- **E95** `NOW_LATEST` / `K2_NOW=2` in `src/k2_bench/understanding.py` (cache `.L…sm`), `scripts/e95_now.py`, `queue_week38.sh`: pre-registered, chained after E94.
 - **E94** `scripts/e94_frames.py`, `queue_week37.sh`, `E75_SRC` in `scripts/e75_live_memory.py` (observer replayed at live's note times on the raw vs the settle gate's frame): pre-registered, running.
 - **E93** `queue_week36.sh`, `scripts/e93_compare.py`, `E75_OUT` in `scripts/e75_live_memory.py` (live prototype on the other ten dev videos, memory on all 14, leak-free read, paired bootstrap): met, robustly (−1.9 [−3.9, −0.1]).
 - **E92** `queue_week35.sh`, `scripts/e92_live_clean.py` (E75's live memory, one question per call + E88's *when* read): met (live 44.9 % vs 46.5 %).
