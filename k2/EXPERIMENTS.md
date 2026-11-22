@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E106 — K2 v4 candidate: *now* and *when* by rule from the fine log, the rest by the reader (pre-registered 2026-11-22, before running; CPU)
+
+**Why.** E100c (fine log in the live memory), E102 / E102b (*now* by rule) and E104's companion (*when* by rule from the
+trained log: 29.7 vs 15.3 %) each help one part. Their combination is the candidate answering for K2 v4; it needs one
+score with an interval before it replaces K2 v3's.
+**Design** (`scripts/e106_v4.py`). No new reads or judgements. On the 14 dev videos and the live memory `e100c_fine`:
+*now* = E102's rule answer with its 9B judgement; *when* = the first fine segment of the asked step (E100c's log), else
+the 9B reader's never-unknown answer; order, presence, error = the 9B reader (one question per call). Only the answering
+of *now* and *when* changes. Against the reader alone on `e100c_fine` (primary) and on `e93_live` (K2 v3 live);
+understanding (as every K2 score) and the objective parts without presence; paired video bootstrap (10,000, seed 0).
+*Now* stays model-judged; presence keeps E100c's caveat (decoys are other recipes' steps).
+**Rule (fixed before).** Adopt v4's answering as K2 v4 if v4 − reader on `e100c_fine` on understanding is > 0 with the
+interval excluding 0. K2 v4 also needs the author's blind checks (e100c_review, e102_review) before it is called the
+prototype.
+
 ## E105 — The live prototype's fine-log gain with the 4B reader (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** E103 met: on the simulation's memories the fine log's gain holds for the 4B reader (+7.3 [+2.6, +12.2]). The
@@ -1963,6 +1978,18 @@ by rule −8.1 against the reader, as chance should be. No GPU smoke test (busy)
 **Rule (fixed before).** A zero-shot log dates steps if its rule − reader within 10 s is ≥ +4 points with the interval
 excluding 0. If met, it goes into a memory (as E100c) under its own rule.
 
+**Result (2026-11-22, `results/understanding/e104_zeroshot.md`): not met.** 111 *when* questions:
+
+| Step log | per-second accuracy | has the asked step | *when* by rule ±10 s | rule − reader (95 % interval) | *now* exact |
+|---|---|---|---|---|---|
+| zero-shot (E104) | 31.3 % | 69 / 111 | 17.1 % | +1.8 (−3.7 … +7.1) | 37.3 % |
+| trained, three heads (E100c) | 51.5 % | 78 / 111 | 29.7 % | +14.4 (+8.9 … +20.7) | 57.8 % |
+| reader only (`e93_live`) | – | – | 15.3 % | – | – |
+
+Matching frames to the step texts with no training names the right sub-step for 31 % of sub-step seconds (chance about
+5 %) and 37 % of *now* times, but it does not date steps: its first segments are no better than the reader. All
+objective. P5 stays bound; the zero-shot scores are a possible prior for a recipe with no recordings (not tested).
+
 ## E102b — E102's *now* gain under another judge (pre-registered 2026-11-22, before running; GPU judge)
 
 **Why.** E102's rule answers share the annotations' wording, which may favour them with the 9B judge.
@@ -1970,6 +1997,11 @@ excluding 0. If met, it goes into a memory (as E100c) under its own rule.
 are re-judged by the 4B (Qwen3.5-4B MLX) with E102's protocol (`JUDGE`, per video, one call per answer set); only the
 judge changes. Paired video bootstrap (10,000 resamples, seed 0). Chained after E103.
 **Rule (fixed before).** The gain survives the other judge if rule − reader is ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-22, `results/understanding/e102b_judge.md`): met.** 161 *now* questions, judged by the 4B: the
+rule's answers 66.8 %, the 9B reader's on `e100c_fine` 43.5 %; rule − reader +23.3 (+13.5 … +33.6). Under the 9B judge
+it was +31.1; the gain is smaller but survives another judge. Both judges are local models (model-judged); the
+objective companion stays E102's exact sub-step 57.8 %. Blind page: E102's `e102_review` (same answers).
 
 ## E103 — Is the fine step log's gain specific to the 9B reader? (pre-registered 2026-11-22, before running; GPU reader)
 

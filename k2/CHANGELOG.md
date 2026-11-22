@@ -40,9 +40,9 @@ decisions.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
 - **Routine** `PROBLEM_STATE.md` (after Pro² Agent, arXiv 2611.25357): problems, evidence, candidate fixes with belief *b* and priority *b* / (*N* + 1); `scripts/chain.sh` starts the next pre-registered queue when the running one ends cleanly (three idle gaps of 43–56 min on 2026-11-21).
-- **E104** `scripts/e104_zeroshot.py`, `queue_week47.sh` (Qwen3-VL-Embedding text ↔ cached frame features, no training): pre-registered, chained after E102b.
-- **E102b** `scripts/e102b_judge.py`, `queue_week46.sh` (E102's answers re-judged by the 4B): pre-registered, running.
-- **E105** `scripts/e105_reader.py`, `queue_week48.sh` (4B reader on E100c's live memories): pre-registered, chained after E104.
+- **E104** `scripts/e104_zeroshot.py`, `queue_week47.sh` (Qwen3-VL-Embedding text ↔ cached frame features, no training): not met (+1.8 [−3.7, +7.1]).
+- **E102b** `scripts/e102b_judge.py`, `queue_week46.sh` (E102's answers re-judged by the 4B): met (+23.3 [+13.5, +33.6]).
+- **E105** `scripts/e105_reader.py`, `queue_week48.sh` (4B reader on E100c's live memories): pre-registered, running.
 - **E103** `scripts/e103_reader.py`, `queue_week45.sh` (4B reader on E100 stage B's memories): met (+7.3 [+2.6, +12.2]).
 - **E102** `scripts/e102_now_rule.py`, `queue_week44.sh` (*now* by rule from E100c's fine log, judged by the local 9B): met (+31.1); `scripts/e102_review.py` (blind page).
 - **E95b** `E95_RUNS` in `scripts/e95_now.py`, `queue_week42.sh` (E95's instruction on `e94_gate`): not met (+0.3); E95's live gain does not replicate.
