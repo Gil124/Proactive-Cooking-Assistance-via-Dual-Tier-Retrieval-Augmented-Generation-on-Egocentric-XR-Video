@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E100c — The fine step log in the live prototype's memory (pre-registered 2026-11-22, before running; GPU reader)
+
+**Why.** E100 stage B: the fine step log raises K2's memory by +9.7 (objective, robust), but on the simulation's notes,
+with one encoder and a centred average that uses 4 s of future frames. The live prototype runs three encoders (E68) and
+cannot see the future.
+**Design** (`E100_SRC`, `E100_OUT`, `E100_CAUSAL`, `E100_TAG` in `scripts/e100_fine_steps.py`; `scripts/queue_week43.sh`).
+Memory `e100c_fine` = `e93_live` (the live prototype's own memory, E93) with its step track replaced by the fine log from
+E100b's three fused heads (SigLIP 2, DINOv2, Qwen3-VL-Embedding), decoded with a trailing 9 s average (this second and the 8
+before it; no future frames); other decoding as E100. Only the step track changes against `e93_live`. Read as E93 (one
+question per call, then *when* with never-unknown); paired video bootstrap (10,000 resamples, seed 0). CPU dry run of
+the build (to a scratch folder, deleted): it runs, per-second accuracy before smoothing 51.5 % (E100b's), 8–69 segments per
+video. Chained after E95b.
+**Rule (fixed before).** Adopt the fine step log in the live prototype if `e100c_fine` − `e93_live` on the objective parts
+without presence (mean of *when* ±10 s, order, error) is > 0 with the interval excluding 0. Presence (split yes / no) and
+*now* (judged) reported. Caveat as E100: heads trained on other recordings of the same recipe (P5).
+
 ## E95b — The *now* instruction on another live-schedule memory (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** E95 was not met on its primary memory (simulation: −3.1), but helped the live memory by +8.4 (+2.2 … +14.9,
@@ -2020,6 +2036,26 @@ Reading: the fine head is right on 46.6 % of sub-step seconds (leave one video o
 could not do this (E99: −6.3), so the gain is the vocabulary. Caveat: the head learns from other recordings of the same
 recipe, as every step head so far (P5); on a new recipe it would need that recipe's annotated recordings. Stage B (the fine
 log inside K2's memory, read by the 9B) is chained after E97 (`scripts/queue_week40.sh`).
+
+**Stage B result (2026-11-22): met. With the fine step log in place of the 7-phase one, K2's memory scores +9.7 points
+on the objective parts without presence (95 % interval +7.1 … +12.4; objective).** (`results/understanding/e100_compare.md`,
+`results/runs/e100_fine/`, `data/runs/queue_week40.log`; blind page `results/understanding/e100s_review.html`, 37 clips.)
+
+| Memory (14 dev videos, 618 questions) | Objective w/o presence | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|---|
+| **fine step log (`e100_fine`)** | **55.2 %** | 56.4 % | 32.3 % | 34.2 % | 80.4 % | 84.3 % | 51.1 % |
+| 7-phase step log (`e70_trig_step`) | 45.5 % | 44.3 % | 32.0 % | 21.6 % | 67.0 % | 52.9 % | 47.9 % |
+
+Per part (fine − 7-phase; paired video bootstrap, 2,000 resamples, seed 0, computed after the verdict): *when* +12.6
+(+4.6 … +21.6), order +13.4 (+1.8 … +24.1), error +3.2 (−1.8 … +8.3), *now* +0.3 (−10.5 … +9.6; judged). Presence,
+split as fixed: questions whose answer is *yes* 53 / 70 vs 10 / 70; *no* 65 / 70 vs 64 / 70. The fine log mostly
+lets the reader recognise steps that did happen, but this part is still not used for a verdict (the *no* decoys are other
+recipes' steps).
+Reading: adopted for the simulation's memory. The gain comes from the parts that name recipe steps (*when*, order), as
+pre-registered; *now* and error are level. Through the reader, *when* (34.2 %) beats stage A's rule (32.4 %). Caveats as
+stage A: the head learns from other recordings of the same recipe (P5), and the decoding uses a centred 9 s average
+(4 s of future frames), which a live prototype cannot. E100c tests the live version (three heads, causal decoding,
+the live prototype's memory). The blind page shows the 9B's start times on the two memories and the annotation.
 
 ## E99 — *When* from the step log by rule, no reader (pre-registered 2026-11-22, before any analysis; CPU)
 

@@ -19,8 +19,8 @@ stopped, not solved).
 
 | # | Problem | Evidence | Status | N |
 |---|---|---|---|---|
-| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5) | bound (memory content) | 2 |
-| P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions) | open | 5 |
+| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5); E100 stage B (fine step log: presence *yes* 53 / 70 vs 10 / 70, but decoys are other recipes' steps; error +3.2, not robust) | open again (the fine log names steps) | 3 |
+| P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions); E100 (fine log: by rule 32.4 %, in the memory 34.2 %, +12.6) | open (improving) | 7 |
 | P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones); not the frame (E94: gate's frame changes 576 / 648 notes, *now* +3.1 [−4.0, +10.1]); nor the sharpest frame (E97: +5.6 [−0.6, +11.5]) | open | 3 |
 | P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read); E95 (latest-lines instruction: simulation −3.1, live +8.4) | open | 1 |
 | P5 | Step heads are trained on the same two recipes; a new recipe needs its own examples | E39, E70–E75 caveat; E96 (V-JEPA 2.1 33.4 %, C-RADIOv4 46.4 % vs SigLIP 2 47.4 % online) | bound (data: CaptainCook4D dev) | 1 |
@@ -40,7 +40,8 @@ stopped, not solved).
 | The same instruction for the live memory only | P3 / P4 | 0.4 | 0.13 | ~40 min, reads only | E95b, chained after E101 |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
-| Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.6 | – | CPU heads + 2.5 h reads | E100 stage A met (+10.8, robust); E100b three heads 37.8 % (+16.2 over the reader); stage B chained |
+| Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.8 | – | CPU heads + 2.5 h reads | E100 stage A met (+10.8); E100b 37.8 %; stage B met (memory +9.7 [+7.1, +12.4]) |
+| The fine step log in the live prototype (three heads, causal decoding) | P2 / P3 | 0.6 | 0.09 | 2.5 h reads | E100c, chained after E95b |
 
 ## Lessons (engineering)
 

@@ -35,9 +35,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E96** V-JEPA 2.1 / C-RADIOv4 as step heads (author's reading list): V-JEPA not a candidate (33.4 % online vs SigLIP 2 47.4 %); C-RADIOv4 46.4 %, too slow to join the live tracker
 - [x] **E98** *when* ceiling: reader reaches 32 % of a loose ceiling; step-log lines near the gold start for 40.5 % of questions
 - [x] **E99** *when* from the step log by rule: not met (−6.3); 7 phases are coarser than the questions' sub-steps
-- [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B (in K2's memory) chained after E97
+- [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B **met** (memory +9.7 [+7.1, +12.4] objective without presence; *when* 34.2 vs 21.6 %, order 80.4 vs 67.0 %); blind page `e100s_review.html`
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
-- [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html` (E100 / E100b start times)
+- [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html` (E100 / E100b / E100 stage B start times)
+- [ ] **E100c** fine step log in the live prototype's memory (three heads, causal decoding) — pre-registered, chained after E95b
 - [ ] **E101** live observer's running context: registry seeded from the dense run, replayed at live's note times — pre-registered, chained after E100 stage B
 - [x] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library): **not met** — *now* +5.6 [−0.6, +11.5] (judged), understanding +0.2 [−2.6, +3.4]
 - [x] **E95** *now* answered from the lines at or before the asked time: **not met** on the simulation (−3.1 [−13.3, +6.6], judged); live +8.4 [+2.2, +14.9] (not the rule's arm)

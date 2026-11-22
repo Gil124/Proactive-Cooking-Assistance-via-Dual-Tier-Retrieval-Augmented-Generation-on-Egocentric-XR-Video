@@ -26,8 +26,10 @@ from k2_bench.understanding import clean, parse_mmss, questions, summarise  # no
 
 RUNS, M = Path("data/runs"), "qwen35_4b_mlx4"
 ENCS = os.environ.get("E100_ENCS", "siglip2_so400m").split(",")  # E100b: siglip2_so400m,dinov2_l14,qwen3vl_emb2b
-TAG = "e100b" if len(ENCS) > 1 else "e100"
-SRC, OUT = RUNS / "e70_trig_step", RUNS / "e100_fine"
+TAG = os.environ.get("E100_TAG") or ("e100b" if len(ENCS) > 1 else "e100")
+# E100c: E100_SRC=e93_live E100_OUT=e100c_fine E100_CAUSAL=1 (the live memory; trailing, not centred, average)
+SRC, OUT = RUNS / os.environ.get("E100_SRC", "e70_trig_step"), RUNS / os.environ.get("E100_OUT", "e100_fine")
+CAUSAL = os.environ.get("E100_CAUSAL") == "1"
 DEV = sorted(json.loads((SRC / "meta.json").read_text())["videos"])
 SMOOTH, MIN_RUN, GAP = 9, 5, 5
 GOLD = segments.load()
@@ -45,8 +47,13 @@ def labelled(v, enc="siglip2_so400m"):
 
 
 def decode(t, P, classes):
-    k = np.ones(SMOOTH) / SMOOTH
-    Q = np.stack([np.convolve(P[:, j], k, mode="same") for j in range(P.shape[1])], 1)
+    if CAUSAL:  # E100c: mean of this second and the SMOOTH − 1 before it (no future frames)
+        c = np.cumsum(np.vstack([np.zeros((1, P.shape[1])), P]), 0)
+        lo = np.maximum(np.arange(len(P)) + 1 - SMOOTH, 0)
+        Q = (c[1:] - c[lo]) / (np.arange(len(P)) + 1 - lo)[:, None]
+    else:
+        k = np.ones(SMOOTH) / SMOOTH
+        Q = np.stack([np.convolve(P[:, j], k, mode="same") for j in range(P.shape[1])], 1)
     lab = [classes[j] for j in Q.argmax(1)]
     runs, s = [], 0
     for i in range(1, len(lab) + 1):
@@ -99,7 +106,7 @@ def build():
         mem["tracks"]["step"] = logs[v]
         (OUT / M / f"{v}.memory.json").write_text(json.dumps(mem, indent=1))
     meta = json.loads((SRC / "meta.json").read_text())
-    (OUT / "meta.json").write_text(json.dumps({**meta, "run_id": OUT.name, "e100": "e70_trig_step notes + fine (sub-step) step log"}, indent=1))
+    (OUT / "meta.json").write_text(json.dumps({**meta, "run_id": OUT.name, "e100": f"{SRC.name} notes + fine (sub-step) step log ({', '.join(ENCS)}{', causal' if CAUSAL else ''})"}, indent=1))
     w = sum(a * n for a, n in acc) / sum(n for _, n in acc)
     print(f"fine head, per-second argmax right on sub-step seconds: {w:.1%}; segments per video: "
           + ", ".join(f"{v} {len(logs[v])}" for v in DEV))
@@ -141,7 +148,8 @@ def compare():
     sys.path.insert(0, "scripts")
     from e93_compare import merged
     qs = [q for q in questions("dev") if q["video"] in DEV]
-    res = {r: {v: merged(r, v) for v in DEV} for r in ("e100_fine", "e70_trig_step")}
+    A, B = OUT.name, SRC.name
+    res = {r: {v: merged(r, v) for v in DEV} for r in (A, B)}
 
     def obj(r, pick):
         rq, rr = [], {}
@@ -153,7 +161,7 @@ def compare():
         s = summarise(rq, rr)
         return float(np.mean([s["when_10s"], s["order"], s["error"]])), s
     keys = ("understanding", "now", "when_10s", "order", "presence", "error")
-    L = ["# E100 stage B — fine step log in K2's memory vs the 7-phase one (`e70_trig_step` notes)", "",
+    L = [f"# {TAG.upper()}{' stage B' if TAG == 'e100' else ''} — fine step log in K2's memory vs the 7-phase one (`{B}` notes; {', '.join(ENCS)}{', causal' if CAUSAL else ''})", "",
          "| Memory | objective without presence | " + " | ".join(keys) + " |", "|---|---|" + "---|" * len(keys)]
     full = {}
     for r in res:
@@ -161,13 +169,13 @@ def compare():
         full[r] = o
         L.append(f"| {r} | {o:.1%} | " + " | ".join(f"{(s[k] or 0):.1%}" for k in keys) + " |")
     picks = np.random.default_rng(0).choice(DEV, (10000, len(DEV)), replace=True)
-    d = np.array([obj("e100_fine", p)[0] - obj("e70_trig_step", p)[0] for p in picks])
+    d = np.array([obj(A, p)[0] - obj(B, p)[0] for p in picks])
     lo, hi = np.percentile(d, [2.5, 97.5])
-    diff = full["e100_fine"] - full["e70_trig_step"]
+    diff = full[A] - full[B]
     L += ["", f"Fine − 7-phase, objective without presence: {diff * 100:+.1f}, 95 % interval {lo * 100:+.1f} … {hi * 100:+.1f}.",
           "Presence is not used for the verdict (decoys are other recipes' steps; a recipe-specific log rejects them by knowing the recipe).", "",
-          f"Rule (EXPERIMENTS.md E100, fixed before): stage B {'met' if diff > 0 and lo > 0 else 'not met'}."]
-    Path("results/understanding/e100_compare.md").write_text("\n".join(L) + "\n")
+          f"Rule (EXPERIMENTS.md {'E100, fixed before): stage B' if TAG == 'e100' else TAG.upper() + ', fixed before):'} {'met' if diff > 0 and lo > 0 else 'not met'}."]
+    Path(f"results/understanding/{TAG}_compare.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
