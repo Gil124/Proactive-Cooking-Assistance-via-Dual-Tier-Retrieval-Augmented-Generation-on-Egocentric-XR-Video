@@ -21,7 +21,7 @@ stopped, not solved).
 |---|---|---|---|---|
 | P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5) | bound (memory content) | 2 |
 | P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions) | open | 5 |
-| P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones); not the frame (E94: gate's frame changes 576 / 648 notes, *now* +3.1 [−4.0, +10.1]) | open | 2 |
+| P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones); not the frame (E94: gate's frame changes 576 / 648 notes, *now* +3.1 [−4.0, +10.1]); nor the sharpest frame (E97: +5.6 [−0.6, +11.5]) | open | 3 |
 | P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read); E95 (latest-lines instruction: simulation −3.1, live +8.4) | open | 1 |
 | P5 | Step heads are trained on the same two recipes; a new recipe needs its own examples | E39, E70–E75 caveat; E96 (V-JEPA 2.1 33.4 %, C-RADIOv4 46.4 % vs SigLIP 2 47.4 % online) | bound (data: CaptainCook4D dev) | 1 |
 | P6 | Prototype latency on the 16 GB Mac | E62, E64, E67, E68 (design), E69, E93 (12 / 14 met) | resolved | — |
@@ -34,7 +34,7 @@ stopped, not solved).
 | Fix | For | b | priority | cost | Status |
 |---|---|---|---|---|---|
 | Observer sees the settle gate's frame, not the newest raw one | P3 | 0.05 | – | ~6 h | not met (E94); replay reproduces live exactly |
-| Observer sees the sharpest frame of the last 4 s (variance of the Laplacian; author's library) | P3 / P4 | 0.15 | 0.05 | ~3 h | E97, chained after E95 (prior lowered by E94) |
+| Observer sees the sharpest frame of the last 4 s (variance of the Laplacian; author's library) | P3 / P4 | 0.05 | – | ~3 h | not met (E97: *now* +5.6 [−0.6, +11.5]) |
 | Observer's running context (item registry): first the dense run's (E101), then cheap extra calls between triggers if that helps | P3 | 0.3 | 0.10 | ~3.5 h, replay | E101 (diagnostic: registry seeded from the dense run), chained after E100 stage B |
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.1 | – | ~1.2 h, reads only | not met on the simulation (E95) |
 | The same instruction for the live memory only | P3 / P4 | 0.4 | 0.13 | ~40 min, reads only | E95b, chained after E101 |

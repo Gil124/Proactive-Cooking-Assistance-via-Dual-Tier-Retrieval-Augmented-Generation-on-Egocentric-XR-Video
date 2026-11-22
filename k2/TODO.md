@@ -39,7 +39,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html` (E100 / E100b start times)
 - [ ] **E101** live observer's running context: registry seeded from the dense run, replayed at live's note times — pre-registered, chained after E100 stage B
-- [ ] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library) — pre-registered, chained after E95
+- [x] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library): **not met** — *now* +5.6 [−0.6, +11.5] (judged), understanding +0.2 [−2.6, +3.4]
 - [x] **E95** *now* answered from the lines at or before the asked time: **not met** on the simulation (−3.1 [−13.3, +6.6], judged); live +8.4 [+2.2, +14.9] (not the rule's arm)
 - [ ] **E95b** the E95 instruction on `e94_gate` (live schedule) — pre-registered, chained after E101
 - [x] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times: **not met** — gate − raw *now* +3.1 [−4.0, +10.1] (judged), understanding +0.3 [−2.3, +3.1]; replay reproduces live exactly (648 / 648 notes); next for P3: the observer's registry

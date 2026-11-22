@@ -2096,6 +2096,23 @@ Started by `scripts/chain_after.sh` when E95 ends cleanly.
 (ii) Adopt it in the prototype if sharp − raw on understanding is > 0 with the interval excluding 0 (the Laplacian costs
 milliseconds on the CPU, so there is no latency bar). *Now* is model-judged; a gain gets a blind page before it is claimed.
 
+**Result (2026-11-22): not met on either part. Sharp − raw on *now* +5.6 (95 % interval −0.6 … +11.5; model-judged), on
+understanding +0.2 (−2.6 … +3.4).** (`results/understanding/e97_compare.md`, `results/runs/e97_sharp/`,
+`data/runs/queue_week39.log`.)
+
+| Memory (14 dev videos, 618 questions) | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| sharpest frame (`e97_sharp`) | 42.6 % | 30.1 % | 14.4 % | 67.9 % | 51.4 % | 48.9 % |
+| settle gate's frame (`e94_gate`) | 42.6 % | 27.6 % | 16.2 % | 67.9 % | 53.6 % | 47.9 % |
+| raw frame (`e94_raw` = `e93_live`) | 42.3 % | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+| offline sparse + steps (`e70_trig_step`) | 44.3 % | 32.0 % | 21.6 % | 67.0 % | 52.9 % | 47.9 % |
+
+The sharpest frame is a median 1.7–2.5 s before the newest one per video (it moved for 577 of 648 notes). Sharp − gate:
+understanding −0.1 (−2.6 … +2.6), *now* +2.5 (−5.6 … +10.9).
+Reading: not adopted. Both earlier frames lean the same way on *now* (gate +3.1, sharp +5.6), and neither is robust;
+understanding does not move. With E94, the frame the observer sees is ruled out as the cause of live's gap at this
+sample size. Not a gain: no blind page.
+
 ## E96 — V-JEPA 2.1 and C-RADIOv4 as step heads (pre-registered 2026-11-22, before running; CPU, cached features)
 
 **Why.** The author's 2026-11-22 reading list names V-JEPA 2.1 (best reported Ego4D short-term anticipation) as a step

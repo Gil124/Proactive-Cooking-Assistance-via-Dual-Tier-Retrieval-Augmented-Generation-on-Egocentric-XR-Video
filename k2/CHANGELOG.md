@@ -47,7 +47,7 @@ decisions.
 - **E100** `scripts/e100_fine_steps.py` (recipe sub-step heads on SigLIP 2, CPU; build / stageA / compare), `scripts/e100_review.py`, `queue_week40.sh`: stage A met (+10.8); stage B chained after E97.
 - **E98** `scripts/e98_when_ceiling.py` (CPU): *when* reader-bound by the rule, ceiling loose (notes near any time by chance).
 - **E99** `scripts/e99_when_rule.py` (CPU, MiniLM): *when* from the step log by rule, not met (−6.3).
-- **E97** arm `sharp` in `scripts/e94_frames.py`, `scripts/e97_compare.py`, `queue_week39.sh`, `scripts/chain_after.sh` (chain on a process id): pre-registered, chained after E95.
+- **E97** arm `sharp` in `scripts/e94_frames.py`, `scripts/e97_compare.py`, `queue_week39.sh`, `scripts/chain_after.sh` (chain on a process id): not met (*now* +5.6, interval includes 0).
 - **E96** `fu9_soft.py vjepa21_vitl|cradio4_so400m lovo` (cached E15e features, CPU): V-JEPA 2.1 not a candidate; C-RADIOv4 a candidate by 1 point, not run live (762 ms).
 - **Reading list** `Notes/07-bibliography.md` T188–T205: the author's 2026-11-22 list, each item marked tested / testable / out of scope.
 - **E95** `NOW_LATEST` / `K2_NOW=2` in `src/k2_bench/understanding.py` (cache `.L…sm`), `scripts/e95_now.py`, `queue_week38.sh`: not met on the simulation (−3.1); live +8.4, re-tested in E95b.
