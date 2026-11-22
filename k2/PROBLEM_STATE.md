@@ -34,6 +34,7 @@ stopped, not solved).
 | Fix | For | b | priority | cost | Status |
 |---|---|---|---|---|---|
 | Observer sees the settle gate's frame, not the newest raw one | P3 | 0.3 | 0.15 | ~6 h | running (E94) |
+| Observer sees the sharpest frame of the last 4 s (variance of the Laplacian; author's library) | P3 / P4 | 0.3 | 0.15 | ~3 h | E97, chained after E95 |
 | Observer's running context (item registry) warmed by cheap extra calls between triggers | P3 | 0.2 | 0.10 | ~6 h, live | queued after E94 if E94 (i) is not met |
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.2 | 0.20 | ~1.2 h, reads only | E95, chained after E94 |
 | Note timestamps carry the step log's start for the matching step ("started at") | P2 | 0.15 | 0.04 | ~2.5 h | candidate |
@@ -45,5 +46,6 @@ stopped, not solved).
 - A batched read leaks answers across questions; read one question per call (E81).
 - A new field in the reader's reply needs a slot in the reply template, or the reader ignores the instruction (E91 first start).
 - Check a premise against the right subset before pre-registering (E90 withdrawn: "unknown" rate was for all types, not *now*).
+- Sharper-looking frames need not give better captions: measure the downstream score, and gate frames rather than deblur (author's library; TaskGuard).
 - Queues started with `&` inside a command are not tracked; check them by hand.
 - Editing a running zsh script can change what it runs; never edit a queue while it runs.

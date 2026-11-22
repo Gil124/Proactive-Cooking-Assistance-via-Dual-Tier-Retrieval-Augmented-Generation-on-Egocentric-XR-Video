@@ -33,6 +33,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E58b** retrieval heads at matched false steps: no candidate — retrieval cannot tell step from non-step moments (RAG head 18 % right at 13 % false)
 - [x] **E61** live pair + observer on one GPU: not met as ruled (observer +39 %, encoder p95 1045 ms); both still within budget (call p95 3.7 s < 4 s; no frame > 1 s late)
 - [x] **E96** V-JEPA 2.1 / C-RADIOv4 as step heads (author's reading list): V-JEPA not a candidate (33.4 % online vs SigLIP 2 47.4 %); C-RADIOv4 46.4 %, too slow to join the live tracker
+- [ ] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library) — pre-registered, chained after E95
 - [ ] **E95** *now* answered from the lines at or before the asked time (reads only) — pre-registered, chained after E94
 - [ ] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times — pre-registered, running
 - [x] **E93** live prototype on all 14 dev videos: **met, robustly** — live 42.3 % vs simulation 44.3 % (−1.9 [−3.9, −0.1]; bar −8); loss in *now* (judged) and *when*; timing met on all ten new videos

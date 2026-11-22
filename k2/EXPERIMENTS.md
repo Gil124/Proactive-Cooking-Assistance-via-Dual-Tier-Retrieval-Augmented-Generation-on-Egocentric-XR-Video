@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E97 — The live observer on the sharpest recent frame (pre-registered 2026-11-22, before running; GPU)
+
+**Why.** The author's library (2026-11-22, "fix motion blur at capture first"): on a head-mounted camera, gate the frames
+the VLM describes by a sharpness score; variance of the Laplacian is cheap and often the biggest win. E94 tests the settle gate's
+frame; this tests sharpness itself. It is the same problem (P3 / P4 in `PROBLEM_STATE.md`) and the same replay: only the frame
+choice changes. Deblurring is not tested: the library's notes say it does not reliably help downstream (TaskGuard,
+arXiv:2609.08011) and that generative restorers invent detail.
+**Design** (`sharpest` / arm `sharp` in `scripts/e94_frames.py`, `scripts/queue_week39.sh`, `scripts/e97_compare.py`).
+As E94: K2 v3's observer replayed at E93's note times, in order, fresh registry per video, live per-second steps kept. Arm
+**sharp**: of the 4 fps frames in [t − 4 s, t] (no future frames), the one with the highest variance of the Laplacian (grey,
+full resolution). The window is E94's, so only the criterion differs from the gate arm. Memory `e97_sharp` → the 9B as E93. Compared with
+E94's `e94_raw` (primary) and `e94_gate`; paired video bootstrap (10,000 resamples, seed 0). A CPU dry run of the picker
+on 22_30 (no observer) gave a median of 2.5 s back from the newest frame (26 of 27 moved); nothing was changed after it.
+Started by `scripts/chain_after.sh` when E95 ends cleanly.
+**Rule (fixed before).** (i) Sharpness helps *now* if sharp − raw on *now* is ≥ +4 points with the interval excluding 0.
+(ii) Adopt it in the prototype if sharp − raw on understanding is > 0 with the interval excluding 0 (the Laplacian costs
+milliseconds on the CPU, so there is no latency bar). *Now* is model-judged; a gain gets a blind page before it is claimed.
+
 ## E96 — V-JEPA 2.1 and C-RADIOv4 as step heads (pre-registered 2026-11-22, before running; CPU, cached features)
 
 **Why.** The author's 2026-11-22 reading list names V-JEPA 2.1 (best reported Ego4D short-term anticipation) as a step

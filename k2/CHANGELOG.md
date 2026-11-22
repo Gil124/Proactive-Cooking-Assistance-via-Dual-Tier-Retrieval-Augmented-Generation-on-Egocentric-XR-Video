@@ -40,6 +40,7 @@ decisions.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
 - **Routine** `PROBLEM_STATE.md` (after Pro² Agent, arXiv 2611.25357): problems, evidence, candidate fixes with belief *b* and priority *b* / (*N* + 1); `scripts/chain.sh` starts the next pre-registered queue when the running one ends cleanly (three idle gaps of 43–56 min on 2026-11-21).
+- **E97** arm `sharp` in `scripts/e94_frames.py`, `scripts/e97_compare.py`, `queue_week39.sh`, `scripts/chain_after.sh` (chain on a process id): pre-registered, chained after E95.
 - **E96** `fu9_soft.py vjepa21_vitl|cradio4_so400m lovo` (cached E15e features, CPU): V-JEPA 2.1 not a candidate; C-RADIOv4 a candidate by 1 point, not run live (762 ms).
 - **Reading list** `Notes/07-bibliography.md` T188–T205: the author's 2026-11-22 list, each item marked tested / testable / out of scope.
 - **E95** `NOW_LATEST` / `K2_NOW=2` in `src/k2_bench/understanding.py` (cache `.L…sm`), `scripts/e95_now.py`, `queue_week38.sh`: pre-registered, chained after E94.

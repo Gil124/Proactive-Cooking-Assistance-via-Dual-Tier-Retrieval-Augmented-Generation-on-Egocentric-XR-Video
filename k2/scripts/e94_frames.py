@@ -35,6 +35,10 @@ def observe(arm, vids):
         lines = [json.loads(x) for x in open(f"data/e62/{v}_deg_3h_trig32.jsonl")]
         secs = [r for r in lines if "note" not in r]
         live = sorted((r["note"] for r in lines if "note" in r), key=lambda n: n["t"])
+        if arm == "sharp":  # E97
+            want, frames = sharpest(captaincook4d.video_path(v), [n["t"] for n in live], sample_frames)
+            arm_notes(obs, v, arm, secs, live, want, frames)
+            continue
         gated = np.array([r["t"] for r in map(json.loads, open(RUNS / "dev38_clean" / M / f"{v}.jsonl")) if r["forwarded"]])
         want = []
         for n in live:
@@ -60,6 +64,36 @@ def observe(arm, vids):
             fh.writelines(json.dumps({"note": n}, default=str) + "\n" for n in notes)
         moved = np.array([n["t"] - u for n, u in zip(live, want)])
         print(v, arm, len(notes), "notes; frame moved back: median", float(np.median(moved)), "s; moved", int((moved > 0).sum()), flush=True)
+
+
+def sharpest(path, times, sample_frames):
+    """E97: per note time t, the 4 fps frame in [t − WINDOW, t] with the highest variance of the Laplacian (grey)."""
+    import cv2
+
+    best, k = {}, 0
+    for ft, f in sample_frames(path, 4.0, max(times) + 1.0):
+        for j, t in enumerate(times):  # windows overlap when notes are < 4 s apart
+            if t - WINDOW - 0.13 <= ft <= t + 0.13:
+                s = cv2.Laplacian(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY), cv2.CV_64F).var()
+                if j not in best or s > best[j][0]:
+                    best[j] = (s, ft, f)
+    want = [float(best[j][1]) for j in range(len(times))]
+    return want, {float(best[j][1]): best[j][2] for j in range(len(times))}
+
+
+def arm_notes(obs, v, arm, secs, live, want, frames):
+    """Observe at each live note time on the chosen frame and write data/e62/{v}_e94{arm}.jsonl (as the gate / raw arms)."""
+    obs.reset()
+    notes = []
+    for n, use in zip(live, want):
+        obs.t_now = n["t"]
+        o = obs.observe(frames[use])
+        notes.append({"t": n["t"], "frame_t": use, "text": getattr(o, "text", None) or str(o)})
+    with open(f"data/e62/{v}_e94{arm}.jsonl", "w") as fh:
+        fh.writelines(json.dumps(r) + "\n" for r in secs)
+        fh.writelines(json.dumps({"note": n}, default=str) + "\n" for n in notes)
+    moved = np.array([n["t"] - u for n, u in zip(live, want)])
+    print(v, arm, len(notes), "notes; frame moved back: median", float(np.median(moved)), "s; moved", int((moved > 0.13).sum()), flush=True)
 
 
 def compare():

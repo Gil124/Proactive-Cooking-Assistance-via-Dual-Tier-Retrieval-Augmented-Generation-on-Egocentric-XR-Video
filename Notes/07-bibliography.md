@@ -347,6 +347,10 @@ T202. Voicebox (github.com/jamiepine/voicebox) — *local text-to-speech, eight 
 T203. EmbeddingGemma 2 (Google blog) — *text / image / video / audio in one space, on device.* Tested: E18g text-to-frame retrieval (worse). 2026-11-22.
 T204. Sword Health Phoenix (swordhealth.com/research) — *voice agent with long-term per-user memory.* A design reference for user memory (preferences, allergies, skill): deployment (`23`). 2026-11-22.
 T205. A2UI 1.0 (Google; LinkedIn post) — *open protocol for agents to draw native UI (timers, step cards, checklists).* A design reference for the prototype's display: deployment (`23`). 2026-11-22.
+T206. Author's library, "fix motion blur at capture first" (2026-11-20) — *blur ≈ apparent speed × exposure; choosing frames by variance of the Laplacian is cheap and often the biggest win; gate the frames a VLM describes on a head-mounted camera.* Tested as E97. 2026-11-22.
+T207. TaskGuard (arXiv:2609.08011) — *via the author's library: deblurring before a detector does not reliably improve the downstream result; measure the downstream score, gate per frame or crop.* Not tested (no deblurring). 2026-11-22.
+T208. Artificial Analysis Decision Index v2 — *a Decision Score that rewards calibrated confidence as well as accuracy.* Loosely related: a way to score *when* answers that carry a confidence, and a reminder to check the 9B judge's calibration. 2026-11-22.
+T209. Evolving Infra (MIT Han Lab) — *cluster system; the transferable lesson is evicting KV-cache entries by their likelihood of reuse.* Only relevant if E43's rolling KV cache of frames returns. 2026-11-22.
 
 ## Quick lookup by system role
 
