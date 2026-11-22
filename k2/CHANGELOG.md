@@ -40,6 +40,7 @@ decisions.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
 - **Routine** `PROBLEM_STATE.md` (after Pro² Agent, arXiv 2611.25357): problems, evidence, candidate fixes with belief *b* and priority *b* / (*N* + 1); `scripts/chain.sh` starts the next pre-registered queue when the running one ends cleanly (three idle gaps of 43–56 min on 2026-11-21).
+- **E103** `scripts/e103_reader.py`, `queue_week45.sh` (4B reader on E100 stage B's memories): pre-registered, chained after E102.
 - **E102** `scripts/e102_now_rule.py`, `queue_week44.sh` (*now* by rule from E100c's fine log, judged by the local 9B): pre-registered, chained after E100c.
 - **E95b** `E95_RUNS` in `scripts/e95_now.py`, `queue_week42.sh` (E95's instruction on `e94_gate`): not met (+0.3); E95's live gain does not replicate.
 - **E100c** `E100_SRC` / `E100_OUT` / `E100_CAUSAL` / `E100_TAG` in `scripts/e100_fine_steps.py` (another memory, trailing average), `queue_week43.sh`: pre-registered, chained after E95b.

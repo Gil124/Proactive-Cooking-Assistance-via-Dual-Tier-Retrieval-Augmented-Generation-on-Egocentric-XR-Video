@@ -38,6 +38,7 @@ stopped, not solved).
 | Observer's running context (item registry): first the dense run's (E101), then cheap extra calls between triggers if that helps | P3 | 0.05 | – | ~3.5 h, replay | not met (E101: *now* +6.8 [−2.1, +15.1], understanding −0.2) |
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.1 | – | ~1.2 h, reads only | not met on the simulation (E95) |
 | The same instruction for the live memory only | P3 / P4 | 0.05 | – | ~40 min, reads only | not met (E95b: +0.3 [−11.4, +11.4]) |
+| The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.7 | 0.09 | ~2.5 h reads | E103, chained after E102 |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | E102, chained after E100c (objective exact sub-step 57.8 % in the dry run) |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |

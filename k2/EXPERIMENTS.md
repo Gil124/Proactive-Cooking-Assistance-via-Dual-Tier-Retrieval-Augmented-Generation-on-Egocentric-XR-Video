@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E103 — Is the fine step log's gain specific to the 9B reader? (pre-registered 2026-11-22, before running; GPU reader)
+
+**Why.** E100 stage B: the fine step log raises K2's memory by +9.7 (objective, robust) with the 9B reader. A smaller
+reader frees memory on the 16 GB Mac (E78 / E79: the 4B is 5 points below the 9B overall). If the gain comes from the
+log's content, it should hold with another reader.
+**Design** (`scripts/queue_week45.sh`, `scripts/e103_reader.py`). The 4B reader (Qwen3.5-4B MLX) reads `e100_fine` and
+`e70_trig_step` as E93 (one question per call, then *when* with never-unknown). Only the reader changes from E100 stage B.
+Objective parts without presence (mean of *when* ±10 s, order, error), as E100's rule; the 4B's own *now* judgements are
+not used. Paired video bootstrap (10,000 resamples, seed 0); the 9B's stage B numbers reported beside it. Chained after
+E102; no smoke test (the GPU is busy, and the 4B read path is E78's).
+**Rule (fixed before).** The gain holds for the 4B reader if its fine − 7-phase on the objective parts without presence
+is > 0 with the interval excluding 0.
+
 ## E102 — *Now* by rule from the fine step log, no reader (pre-registered 2026-11-22, before judging; GPU judge)
 
 **Why.** *Now* is low on every memory (24–32 %, judged; P4), and no reading change has helped (E95, E95b). The gold
