@@ -40,9 +40,9 @@ decisions.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
 - **Routine** `PROBLEM_STATE.md` (after Pro² Agent, arXiv 2611.25357): problems, evidence, candidate fixes with belief *b* and priority *b* / (*N* + 1); `scripts/chain.sh` starts the next pre-registered queue when the running one ends cleanly (three idle gaps of 43–56 min on 2026-11-21).
-- **E95b** `E95_RUNS` in `scripts/e95_now.py`, `queue_week42.sh` (E95's instruction on `e94_gate`): pre-registered, chained after E101.
+- **E95b** `E95_RUNS` in `scripts/e95_now.py`, `queue_week42.sh` (E95's instruction on `e94_gate`): pre-registered, running.
 - **E100c** `E100_SRC` / `E100_OUT` / `E100_CAUSAL` / `E100_TAG` in `scripts/e100_fine_steps.py` (another memory, trailing average), `queue_week43.sh`: pre-registered, chained after E95b.
-- **E101** `scripts/e101_context.py`, `queue_week41.sh` (E94's raw replay with the registry brought up to the dense run's state): pre-registered, chained after E100 stage B.
+- **E101** `scripts/e101_context.py`, `queue_week41.sh` (E94's raw replay with the registry brought up to the dense run's state): not met (*now* +6.8, interval includes 0); P3 bound.
 - **E94** result: not met; P3's frame candidate closed in `PROBLEM_STATE.md`.
 - **E100b** `E100_ENCS` in `scripts/e100_fine_steps.py` and `scripts/e100_review.py` (three-head late fusion for the sub-step heads): met, 37.8 %.
 - **E100** `scripts/e100_fine_steps.py` (recipe sub-step heads on SigLIP 2, CPU; build / stageA / compare), `scripts/e100_review.py`, `queue_week40.sh`: stage A met (+10.8); stage B met (+9.7 [+7.1, +12.4]); `scripts/e100s_review.py` (blind page).

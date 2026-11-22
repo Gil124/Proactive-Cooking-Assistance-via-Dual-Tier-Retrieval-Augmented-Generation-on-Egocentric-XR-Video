@@ -1984,6 +1984,24 @@ excluding 0. If (i) or (ii) is met, the next step is a live fix (cheap registry-
 own rule; if neither, P3 is marked bound (a small, robust parity gap with no single cause found). `now` is model-judged
 (the 9B); the rest is objective.
 
+**Result (2026-11-22): not met on either part. Ctx − raw on *now* +6.8 (95 % interval −2.1 … +15.1; model-judged), on
+understanding −0.2 (−3.1 … +2.3).** (`results/understanding/e101_compare.md`, `results/runs/e101_ctx/`,
+`data/runs/queue_week41.log`, `data/runs/e101_observe.log`.)
+
+| Memory (14 dev videos, 618 questions) | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|
+| registry from the dense run (`e101_ctx`) | 42.1 % | 31.4 % | 13.5 % | 65.2 % | 51.4 % | 48.9 % |
+| own registry (`e94_raw` = `e93_live`) | 42.3 % | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+| offline sparse + steps (`e70_trig_step`) | 44.3 % | 32.0 % | 21.6 % | 67.0 % | 52.9 % | 47.9 % |
+
+88–470 dense registry updates per video were fed in. Ctx − offline: understanding −2.2 (−4.1 … −0.4), *now* −0.6
+(−7.5 … +6.1).
+Reading: as fixed, P3 is marked bound. Live's gap to the simulation (−1.9 understanding, robust but small) has no single
+cause among those tested: the frame (E94, E97) and the observer's running context (E101) each leave understanding
+unchanged. On *now*, all three changes lean the same way (+3.1, +5.6, +6.8) and none is robust; with the dense run's
+registry, live's *now* (31.4 %) is level with the simulation's (32.0 %). The understanding gap stays because *when* and
+order fall slightly. Not a gain: no blind page.
+
 ## E100b — The fine step log from three fused heads (pre-registered 2026-11-22, before any analysis; CPU)
 
 **Why.** E100's sub-step head uses SigLIP 2 alone; for the 7 phases, late fusion of three encoders is the robust tracker
