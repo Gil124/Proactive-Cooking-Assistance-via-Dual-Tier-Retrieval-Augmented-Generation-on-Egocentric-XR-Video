@@ -1,0 +1,40 @@
+{
+ "run_id": "e94_gate",
+ "split": "dev",
+ "reader": "local:mlx-community/Qwen3.5-9B-MLX-4bit",
+ "log": "segments",
+ "questions": "e379e5d2168b",
+ "n_questions": 618,
+ "passes": 1,
+ "models": {
+  "qwen35_4b_mlx4": {
+   "n_questions": 618.0,
+   "abstain_rate": 0.7734627831715211,
+   "now": 0.2795031055900621,
+   "when_10s": 0.0,
+   "when_30s": 0.0,
+   "when_median_err_s": null,
+   "when_onset": 0.0,
+   "order": 0.0,
+   "when_answered_rate": 0.0,
+   "when_when_answered": null,
+   "order_answered_rate": 0.0,
+   "order_when_answered": null,
+   "presence": 0.0,
+   "presence_recall": 0.0,
+   "presence_false_yes": 1.0,
+   "error": 0.0,
+   "error_recall": 0.0,
+   "error_false_yes": 1.0,
+   "understanding": 0.05590062111801242,
+   "pass_understanding": [
+    0.05590062111801242
+   ],
+   "ci95": [
+    0.03845679012345679,
+    0.07407463186077644
+   ]
+  }
+ },
+ "no_words": []
+}

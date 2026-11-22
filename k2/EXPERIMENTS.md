@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E102 — *Now* by rule from the fine step log, no reader (pre-registered 2026-11-22, before judging; GPU judge)
+
+**Why.** *Now* is low on every memory (24–32 %, judged; P4), and no reading change has helped (E95, E95b). The gold
+answer of a *now* question is the annotated sub-step at that time ("Chop 1 green chilli"), and the fine step log (E100)
+names exactly those sub-steps. In E100 stage B the reader did not use them for *now* (+0.3).
+**Design** (`scripts/e102_now_rule.py`, `scripts/queue_week44.sh`). The log is E100c's (three fused heads, trailing 9 s
+average; what the live prototype would have). Rule: at the asked time, the text of the fine segment containing it, else
+of the last segment that ended before it; if none, the reader's answer on `e100c_fine`. The local 9B judges the rule's
+answers per video in one call, as for the reference reads. Compared with the reader on `e100c_fine` (primary, the same
+memory) and on `e93_live`; paired video bootstrap (10,000 resamples, seed 0). **Disclosure:** a CPU dry run (no judge)
+before this was written printed the objective companion: the rule's sub-step equals the gold one for 57.8 % of the
+161 questions, with no fallbacks. The judged score, which the rule uses, is not yet known. Chained after E100c.
+**Rule (fixed before judging).** Adopt *now* by rule in K2 if rule − reader on `e100c_fine` is ≥ +4 points (judged)
+with the interval excluding 0. If met, a blind page (rule vs reader vs annotation, names hidden) before the claim.
+Caveat as E100: the heads are trained on other recordings of the same recipe (P5).
+
 ## E100c — The fine step log in the live prototype's memory (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** E100 stage B: the fine step log raises K2's memory by +9.7 (objective, robust), but on the simulation's notes,
@@ -1963,6 +1979,18 @@ no other videos, and the test split stays closed. Chained after E101; no smoke t
 **Rule (fixed before).** Adopt the instruction for the live prototype's reader if, on `e94_gate`, E95 − reference *now*
 is ≥ +4 points with the interval excluding 0. If met, a blind page of *now* answers (reference vs E95, names hidden)
 before the claim; *now* is model-judged.
+
+**Result (2026-11-22): not met. E95's +8.4 on the live memory does not replicate: on `e94_gate`, +0.3 (95 % interval
+−11.4 … +11.4; model-judged).** (`results/understanding/e95b_now.md`, `data/runs/queue_week42.log`.)
+
+| Memory (161 *now* questions) | Reference *now* | E95 *now* | Difference | 95 % interval | Unknown: ref. / E95 |
+|---|---|---|---|---|---|
+| `e94_gate` (primary) | 27.6 % | 28.0 % | +0.3 | −11.4 … +11.4 | 4 % / 1 % |
+| `e93_live` (E95, reported) | 24.5 % | 32.9 % | +8.4 | +2.2 … +14.9 | 5 % / 1 % |
+
+Reading: not adopted; the instruction line for *now* is closed. E95's gain on `e93_live` was the arm the rule did not
+pick, and it does not hold on a memory with the same schedule and mostly different notes. The intervals on *now* are
+wide (±11 points over 14 videos), so one memory's +8 can be noise.
 
 ## E101 — Does the live observer lose *now* because of its running context? (pre-registered 2026-11-22, before running; GPU)
 
