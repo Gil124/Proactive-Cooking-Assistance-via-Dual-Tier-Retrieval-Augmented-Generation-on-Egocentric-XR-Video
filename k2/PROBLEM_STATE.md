@@ -35,7 +35,7 @@ stopped, not solved).
 |---|---|---|---|---|---|
 | Observer sees the settle gate's frame, not the newest raw one | P3 | 0.05 | – | ~6 h | not met (E94); replay reproduces live exactly |
 | Observer sees the sharpest frame of the last 4 s (variance of the Laplacian; author's library) | P3 / P4 | 0.05 | – | ~3 h | not met (E97: *now* +5.6 [−0.6, +11.5]) |
-| Observer's running context (item registry): first the dense run's (E101), then cheap extra calls between triggers if that helps | P3 | 0.3 | 0.10 | ~3.5 h, replay | not met (E101: *now* +6.8 [−2.1, +15.1], understanding −0.2) |
+| Observer's running context (item registry): first the dense run's (E101), then cheap extra calls between triggers if that helps | P3 | 0.05 | – | ~3.5 h, replay | not met (E101: *now* +6.8 [−2.1, +15.1], understanding −0.2) |
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.1 | – | ~1.2 h, reads only | not met on the simulation (E95) |
 | The same instruction for the live memory only | P3 / P4 | 0.4 | 0.13 | ~40 min, reads only | E95b, running |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
