@@ -1934,6 +1934,14 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E102b — E102's *now* gain under another judge (pre-registered 2026-11-22, before running; GPU judge)
+
+**Why.** E102's rule answers share the annotations' wording, which may favour them with the 9B judge.
+**Design** (`scripts/e102b_judge.py`, `scripts/queue_week46.sh`). The rule's answers and the 9B reader's on `e100c_fine`
+are re-judged by the 4B (Qwen3.5-4B MLX) with E102's protocol (`JUDGE`, per video, one call per answer set); only the
+judge changes. Paired video bootstrap (10,000 resamples, seed 0). Chained after E103.
+**Rule (fixed before).** The gain survives the other judge if rule − reader is ≥ +4 points with the interval excluding 0.
+
 ## E103 — Is the fine step log's gain specific to the 9B reader? (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** E100 stage B: the fine step log raises K2's memory by +9.7 (objective, robust) with the 9B reader. A smaller
@@ -1963,6 +1971,24 @@ before this was written printed the objective companion: the rule's sub-step equ
 with the interval excluding 0. If met, a blind page (rule vs reader vs annotation, names hidden) before the claim.
 Caveat as E100: the heads are trained on other recordings of the same recipe (P5).
 
+**Result (2026-11-22): met. *Now* by rule from the fine log scores 62.4 % against the reader's 31.4 % on the same memory
+(+31.1, 95 % interval +22.3 … +40.7; model-judged).** (`results/understanding/e102_now_rule.md`, `data/runs/e102_now_rule.json`,
+`data/runs/queue_week44.log`; blind page `results/understanding/e102_review.html`, 42 clips.)
+
+| *Now* answer (161 questions, 14 dev videos) | *Now* (9B judge) |
+|---|---|
+| **fine step log by rule (E100c's log)** | **62.4 %** |
+| reader on `e100c_fine` | 31.4 % |
+| reader on `e93_live` (the live prototype) | 24.5 % |
+
+Objective companion (from the dry run, before judging): the rule's sub-step equals the annotated one for 57.8 %; the rule
+answered all 161 (no fallback). Rule − reader on `e93_live` +37.9 (+25.8 … +49.1).
+Reading: adopted, pending E102b. The reader has the same log in its memory and does not use it for *now*: it describes the
+notes instead. Two caveats. (1) The rule's answers are worded as the annotations are (both are the recipe's step texts),
+which may favour them with a judge; E102b re-judges with the 4B, and the exact-match share (57.8 %, objective) is a floor
+that needs no judge. (2) On the blind page the rule's wording may give its option away, so the page is only partly blind.
+Heads trained on the same recipes (P5).
+
 ## E100c — The fine step log in the live prototype's memory (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** E100 stage B: the fine step log raises K2's memory by +9.7 (objective, robust), but on the simulation's notes,
@@ -1978,6 +2004,23 @@ video. Chained after E95b.
 **Rule (fixed before).** Adopt the fine step log in the live prototype if `e100c_fine` − `e93_live` on the objective parts
 without presence (mean of *when* ±10 s, order, error) is > 0 with the interval excluding 0. Presence (split yes / no) and
 *now* (judged) reported. Caveat as E100: heads trained on other recordings of the same recipe (P5).
+
+**Result (2026-11-22): met. In the live prototype's memory, the fine step log (three heads, causal) scores +7.5 points
+on the objective parts without presence (95 % interval +2.4 … +12.5; objective).** (`results/understanding/e100c_compare.md`,
+`results/runs/e100c_fine/`, `data/runs/queue_week43.log`; blind page `results/understanding/e100c_review.html`, 33 clips.)
+
+| Memory (14 dev videos, 618 questions) | Objective w/o presence | Understanding | Now (judged) | When ±10 s | Order | Presence (bal.) | Error (bal.) |
+|---|---|---|---|---|---|---|---|
+| **live + fine step log (`e100c_fine`)** | **51.6 %** | 54.6 % | 31.4 % | 25.2 % | 79.5 % | 87.1 % | 50.0 % |
+| live prototype (`e93_live`) | 44.0 % | 42.3 % | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+
+Per part (paired video bootstrap, 2,000 resamples, seed 0, computed after the verdict): *when* +9.9 (+0.9 … +18.9),
+order +11.6 (+0.9 … +23.2), error +1.1 (−2.7 … +4.7), *now* +6.8 (−0.3 … +13.7; judged). Presence split: *yes*
+56 / 70 vs 11 / 70, *no* 66 / 70 vs 66 / 70 (not used for the verdict).
+Reading: adopted for the live prototype. Live with the fine log (54.6 % understanding) is above the simulation with
+the 7-phase log (44.3 %), so the fine log more than closes live's gap (P3). Causal decoding costs *when* against the
+centred log of stage B (25.2 vs 34.2 %, other notes), probably (not checked) because a trailing average starts each segment
+about 4 s late. The blind page shows the 9B's start times on the two live memories and the annotation.
 
 ## E95b — The *now* instruction on another live-schedule memory (pre-registered 2026-11-22, before running; GPU reader)
 

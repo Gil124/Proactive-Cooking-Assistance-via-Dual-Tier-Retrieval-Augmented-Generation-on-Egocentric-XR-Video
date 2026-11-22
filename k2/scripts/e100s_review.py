@@ -4,7 +4,8 @@ annotation is the third option. Both answers are the never-unknown read (E88). C
 questions whose times lie within 60 s; up to 3 per video (seed 0). The score is objective (against the annotation); this
 page checks the annotation and the answers by eye.
 Writes results/understanding/e100s_review_clips.json and e100s_review.html (scripts/claim_review_page.py).
-Usage: uv run python scripts/e100s_review.py
+E100c: `e100s_review.py e100c` compares e100c_fine with e93_live (the live memory) → e100c_review.
+Usage: uv run python scripts/e100s_review.py [e100c]
 """
 import json
 import random
@@ -14,7 +15,9 @@ import sys
 sys.path.insert(0, "src")
 from k2_bench.understanding import mmss, parse_mmss, questions  # noqa: E402
 
-ARMS = {"reader on the fine step log": "e100_fine", "reader on the 7-phase step log": "e70_trig_step"}
+TAG = sys.argv[1] if len(sys.argv) > 1 else "e100s"
+ARMS = ({"reader on the fine step log": "e100c_fine", "reader on the 7-phase step log": "e93_live"} if TAG == "e100c"
+        else {"reader on the fine step log": "e100_fine", "reader on the 7-phase step log": "e70_trig_step"})
 
 
 def main():
@@ -50,9 +53,9 @@ def main():
             clips.append({"id": q["qid"], "video": v, "t0": max(0.0, lo - 6), "t1": hi + 6,
                           "question": q["question"].split("?")[0].replace("When did this start", "When does this start") + "?",
                           "options": [{"src": " + ".join(s), "text": t} for t, s in opts.items()]})
-    json.dump(clips, open("results/understanding/e100s_review_clips.json", "w"), indent=1)
-    subprocess.run([sys.executable, "scripts/claim_review_page.py", "results/understanding/e100s_review_clips.json",
-                    "results/understanding/e100s_review.html", "When does the step start? (E100 stage B)",
+    json.dump(clips, open(f"results/understanding/{TAG}_review_clips.json", "w"), indent=1)
+    subprocess.run([sys.executable, "scripts/claim_review_page.py", f"results/understanding/{TAG}_review_clips.json",
+                    f"results/understanding/{TAG}_review.html", f"When does the step start? ({'E100 stage B' if TAG == 'e100s' else TAG.upper()})",
                     "Each clip covers the start times offered for one step (the video clock is shown on the player). Tick every "
                     "option whose time is within about 10 s of when the step really starts (more than one can be right)."],
                    check=True)

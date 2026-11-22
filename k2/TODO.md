@@ -37,10 +37,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E99** *when* from the step log by rule: not met (−6.3); 7 phases are coarser than the questions' sub-steps
 - [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B **met** (memory +9.7 [+7.1, +12.4] objective without presence; *when* 34.2 vs 21.6 %, order 80.4 vs 67.0 %); blind page `e100s_review.html`
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
-- [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html` (E100 / E100b / E100 stage B start times)
-- [ ] **E103** the fine step log's gain with the 4B reader (objective parts) — pre-registered, chained after E102
-- [ ] **E102** *now* by rule from the fine step log (no reader), judged by the 9B — pre-registered, chained after E100c
-- [ ] **E100c** fine step log in the live prototype's memory (three heads, causal decoding) — pre-registered, running
+- [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
+- [ ] **E103** the fine step log's gain with the 4B reader (objective parts) — pre-registered, running
+- [x] **E102** *now* by rule from the fine step log (no reader): **met** — 62.4 vs 31.4 % (+31.1 [+22.3, +40.7], judged; exact sub-step 57.8 %, objective); blind page `results/understanding/e102_review.html`
+- [ ] **E102b** E102 re-judged by the 4B — pre-registered, chained after E103
+- [x] **E100c** fine step log in the live prototype's memory (three heads, causal decoding): **met** — +7.5 [+2.4, +12.5] objective without presence; understanding 54.6 vs 42.3 %; blind page `results/understanding/e100c_review.html`
 - [x] **E101** live observer's running context: registry seeded from the dense run: **not met** — *now* +6.8 [−2.1, +15.1] (judged), understanding −0.2 [−3.1, +2.3]; P3 marked bound
 - [x] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library): **not met** — *now* +5.6 [−0.6, +11.5] (judged), understanding +0.2 [−2.6, +3.4]
 - [x] **E95** *now* answered from the lines at or before the asked time: **not met** on the simulation (−3.1 [−13.3, +6.6], judged); live +8.4 [+2.2, +14.9] (not the rule's arm)
