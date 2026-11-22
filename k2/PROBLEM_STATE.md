@@ -23,7 +23,7 @@ stopped, not solved).
 | P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89 | open | 3 |
 | P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones) | open | 1 (E94 running) |
 | P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read) | open | 0 |
-| P5 | Step heads are trained on the same two recipes; a new recipe needs its own examples | E39, E70–E75 caveat | bound (data: CaptainCook4D dev) | — |
+| P5 | Step heads are trained on the same two recipes; a new recipe needs its own examples | E39, E70–E75 caveat; E96 (V-JEPA 2.1 33.4 %, C-RADIOv4 46.4 % vs SigLIP 2 47.4 % online) | bound (data: CaptainCook4D dev) | 1 |
 | P6 | Prototype latency on the 16 GB Mac | E62, E64, E67, E68 (design), E69, E93 (12 / 14 met) | resolved | — |
 | P7 | Reader protocol leaks across questions | E81–E84 (one question per call) | resolved | — |
 | P8 | A cheaper dual-tier read (retrieve, then read) | E85–E87 (not met; retrieval by meaning robustly worse) | closed | — |
@@ -37,6 +37,7 @@ stopped, not solved).
 | Observer's running context (item registry) warmed by cheap extra calls between triggers | P3 | 0.2 | 0.10 | ~6 h, live | queued after E94 if E94 (i) is not met |
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.2 | 0.20 | ~2.5 h, reads only | candidate |
 | Note timestamps carry the step log's start for the matching step ("started at") | P2 | 0.15 | 0.04 | ~2.5 h | candidate |
+| C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
 | Finer step vocabulary in the step log (recipe steps, not 7 phases) | P1 | 0.1 | 0.03 | high (new heads) | parked |
 
 ## Lessons (engineering)

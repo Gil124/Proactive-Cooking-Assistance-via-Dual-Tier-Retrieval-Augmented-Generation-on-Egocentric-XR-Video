@@ -324,6 +324,30 @@ T185. Continuous object state recognition for cooking robots using pre-trained V
 T186. arXiv:2511.16965 (2025) — *reports that direct doneness classifiers generalise poorly across settings (abstract only; caution for T185-style use).* 2026-11-19.
 T187. HowToChange / VidOSC (Xue et al., CVPR 2024, arXiv:2312.11782) — *open-world object state change in video, trained on HowTo100M pseudo-labels; too costly to train here.* 2026-11-19.
 
+### Author's reading list (2026-11-22): status against K2 / Fusion
+
+Sources as the author sent them. Each item is marked tested, testable now (Mac, local, CaptainCook4D), or out of scope
+(API, audio, depth sensor, deployment UI) with the reason.
+
+T188. Pro² Agent (Chen et al., arXiv:2611.25357, 2026) — *the problem state, not the code, drives an R&D agent; ablation 56 → 89 % medals.* Adopted as `k2/PROBLEM_STATE.md` + `scripts/chain.sh`. 2026-11-22.
+T189. TubeletGraph / Track Any State (Sun et al., NeurIPS 2025, arXiv:2511.04678; github.com/YihongSun/TubeletGraph) — *objects tracked through transformations, with a state graph.* Already in `15` [T6]. Its graph step uses GPT-4.1 and it is not real-time: read only. 2026-11-22.
+T190. V-JEPA 2.1 (Meta FAIR, ECCV 2026, arXiv:2603.14482) — *best reported Ego4D short-term anticipation (7.71 mAP).* Tested for boundaries in E15e (F1 0.32, not better than image encoders); as a step head: E96 (cached features). 2026-11-22.
+T191. Agentic video understanding in Gemini (Google blog) — *the model chooses which parts of a long video to inspect, up to 88 % fewer tokens.* API: out of scope for runs; a design reference for after-session review. 2026-11-22.
+T192. Liquid d1-ultra (liquid.ai/blog/d1-ultra) — *decision model: yes/no, choice and score answers as probabilities in one forward pass, text + image.* API only ("available on the Liquid AI API"), no open weights stated: out of scope; the local equivalent is the likelihood read (E91). 2026-11-22.
+T193. Gemini 4 Hydrogen (LinkedIn post) — *fast, cheap reasoning model.* API: out of scope. 2026-11-22.
+T194. DAAAM (MIT, CVPR 2026; news.mit.edu 2026-06-17) — *real-time 4D scene graph from RGB-D, "where did I leave the salt?".* Already in `17`. Location questions are not in K2's question set; a Fusion / deployment idea. 2026-11-22.
+T195. Depth Anything 3 (arXiv:2511.10647) — *depth and camera pose from plain video, streaming mode; Small / Base Apache 2.0.* Testable later: depth for DAAAM-style location memory, or to replace the gate's depth signal. 2026-11-22.
+T196. Track4World (arXiv:2603.02573) — *dense 3D tracking in world coordinates, separating head from object motion.* Relevant to the gate's "settled" test on a head-mounted camera (E94's question); heavy for the Mac. 2026-11-22.
+T197. EUPE (Meta, arXiv:2603.22387) — *6–89M on-device encoders.* Tested: K2's boundary model (E15e, ViT-B), FU9 step head and E39. 2026-11-22.
+T198. C-RADIOv4 (NVIDIA, arXiv:2601.17237) — *SigLIP 2 + DINOv3 + SAM 3 in one backbone.* Tested for boundaries (E15e: best F1, 762 ms); as a step head: E96. 2026-11-22.
+T199. Haru-4B (huggingface.co/higurashi-ai/Haru-4B) — *open full-duplex speech, Apache 2.0, Portuguese.* Audio is out of scope (author, 2026-10-25): deployment only (`23`). 2026-11-22.
+T200. Rumble-2-Flash (huggingface.co/Reson8/Rumble-2-Flash) — *small open speech-to-text, 45 languages, 6.5 % WER in Portuguese.* Audio: deployment only. 2026-11-22.
+T201. MAI-Transcribe-2 (Microsoft AI) — *cloud speech-to-text, $0.10 / audio hour.* API + audio: deployment only. 2026-11-22.
+T202. Voicebox (github.com/jamiepine/voicebox) — *local text-to-speech, eight engines, REST + MCP.* Audio: deployment only. 2026-11-22.
+T203. EmbeddingGemma 2 (Google blog) — *text / image / video / audio in one space, on device.* Tested: E18g text-to-frame retrieval (worse). 2026-11-22.
+T204. Sword Health Phoenix (swordhealth.com/research) — *voice agent with long-term per-user memory.* A design reference for user memory (preferences, allergies, skill): deployment (`23`). 2026-11-22.
+T205. A2UI 1.0 (Google; LinkedIn post) — *open protocol for agents to draw native UI (timers, step cards, checklists).* A design reference for the prototype's display: deployment (`23`). 2026-11-22.
+
 ## Quick lookup by system role
 
 | If implementing… | Start with |

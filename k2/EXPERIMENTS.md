@@ -1934,6 +1934,39 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E96 — V-JEPA 2.1 and C-RADIOv4 as step heads (pre-registered 2026-11-22, before running; CPU, cached features)
+
+**Why.** The author's 2026-11-22 reading list names V-JEPA 2.1 (best reported Ego4D short-term anticipation) as a step
+backbone, and C-RADIOv4 (SigLIP 2 + DINOv3 + SAM 3 in one encoder). E15e tested both only for boundaries. Their 1 fps
+features for all 14 dev videos are already cached (`data/emb1/vjepa21_vitl`, `data/emb1/cradio4_so400m`), but neither
+has been tried as an FU9 step head. Per frame on the Mac (E15e): V-JEPA 371 ms (4-frame clips), C-RADIOv4 762 ms;
+Qwen3-VL-Embedding, the third head now, costs 551 ms.
+**Design.** `scripts/fusion/fu9_soft.py vjepa21_vitl lovo` and `... cradio4_so400m lovo`. Only the encoder changes: the same
+head, tracker and K1-step calls as the SigLIP 2 reference (`results/fusion/fu9_soft_siglip2_so400m.md`). CPU only (no GPU
+job; E94 / E95 keep the GPU).
+**Rule (fixed before).** An encoder is a fusion candidate if its DAG online (β = 1) K1-step calls right ≥ SigLIP 2's
+47.4 % − 2 points. A candidate then gets its own pre-registered stage 2: late fusion at matched false steps with the
+bootstrap, as E56 / E63. Lag 32 s and head argmax are reported.
+
+**Result (2026-11-22): V-JEPA 2.1 not a candidate; C-RADIOv4 a candidate by 1 point, not followed up live.**
+(`results/fusion/fu9_soft_{vjepa21_vitl,cradio4_so400m}.md`, `data/runs/e96_*.log`.)
+
+| Head (lovo, β = 1) | head argmax right (K1-step seconds) | DAG online: K1-step calls right / non-K1 given a step | DAG lag 32 s | Mac ms / frame (E15e) |
+|---|---|---|---|---|
+| SigLIP 2 (reference) | 53 % | 47.4 % / 9.0 % | 60.6 % / 11.4 % | 240 |
+| Qwen3-VL-Embedding 2B | 56 % | 48.7 % / 8.0 % | 57.5 % / 8.8 % | 551 |
+| DINOv2-L | – | 45.4 % / 8.4 % | 55.7 % / 10.5 % | 86 |
+| **C-RADIOv4-SO400M** | 56 % | **46.4 %** / 8.0 % | 55.3 % / 9.7 % | 762 |
+| **V-JEPA 2.1 ViT-L** | 39 % | **33.4 %** / 17.4 % | 40.8 % / 20.4 % | 371 |
+
+Reading: the video model trained to predict the future is the worst step head here, 14 points below SigLIP 2, with twice
+the false steps. This matches E15e, where it was also no better at boundaries. Its anticipation strength does not carry over to
+telling cooking steps apart from 4-frame clips at 1 fps (frozen features, a linear head; an attentive probe was not tried).
+C-RADIOv4 clears the bar (46.4 ≥ 45.4) but is below SigLIP 2 alone. At 762 ms per frame it is slower than the
+Qwen3-VL-Embedding head it could replace, and the three-head tracker already uses ≈ 0.87 s of each second (E64). On this
+Mac it cannot join the live tracker. A stage 2 (late fusion at matched false steps) would only matter offline; it is listed in
+`PROBLEM_STATE.md` at low priority rather than run. Not a gain: no blind page.
+
 ## E95 — *Now* answered from the lines at or before the asked time (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** *Now* is low on every memory (24–38 %, model-judged; `PROBLEM_STATE.md` P4), and denser notes do not raise it.
