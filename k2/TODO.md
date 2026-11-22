@@ -40,7 +40,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html` (E100 / E100b start times)
 - [ ] **E101** live observer's running context: registry seeded from the dense run, replayed at live's note times — pre-registered, chained after E100 stage B
 - [ ] **E97** live observer on the sharpest frame of the last 4 s (variance of the Laplacian; author's library) — pre-registered, chained after E95
-- [ ] **E95** *now* answered from the lines at or before the asked time (reads only) — pre-registered, running
+- [x] **E95** *now* answered from the lines at or before the asked time: **not met** on the simulation (−3.1 [−13.3, +6.6], judged); live +8.4 [+2.2, +14.9] (not the rule's arm)
+- [ ] **E95b** the E95 instruction on `e94_gate` (live schedule) — pre-registered, chained after E101
 - [x] **E94** live observer's frame: raw newest frame vs the settle gate's, replayed at live's note times: **not met** — gate − raw *now* +3.1 [−4.0, +10.1] (judged), understanding +0.3 [−2.3, +3.1]; replay reproduces live exactly (648 / 648 notes); next for P3: the observer's registry
 - [x] **E93** live prototype on all 14 dev videos: **met, robustly** — live 42.3 % vs simulation 44.3 % (−1.9 [−3.9, −0.1]; bar −8); loss in *now* (judged) and *when*; timing met on all ten new videos
 - [x] **E92** live prototype's memory (E75) under the leak-free protocol: **met** — live 44.9 % vs simulation 46.5 % (−1.6; rule −8); *when* is the part live loses (4 of 32 questions)

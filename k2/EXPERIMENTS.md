@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E95b — The *now* instruction on another live-schedule memory (pre-registered 2026-11-22, before running; GPU reader)
+
+**Why.** E95 was not met on its primary memory (simulation: −3.1), but helped the live memory by +8.4 (+2.2 … +14.9,
+model-judged). That arm was reported, not chosen, so the gain needs a replication before it is claimed.
+**Design** (`scripts/queue_week42.sh`; `E95_RUNS` in `scripts/e95_now.py`, which writes `results/understanding/e95b_now.md`).
+E95's read (`K2_SINGLE=1 K2_NOW=2`, *now* questions only) on `e94_gate`: E94's memory on live's note schedule, with
+576 of 648 notes different from `e93_live` (observer on the settle gate's frame). Only the instruction changes against
+`e94_gate`'s reference read. Paired video bootstrap (10,000 resamples, seed 0). Caveat: same schedule and
+per-second steps as `e93_live`, so this is a partial replication, not an independent sample. The dev split has
+no other videos, and the test split stays closed. Chained after E101; no smoke test (the read path is E95's, unchanged).
+**Rule (fixed before).** Adopt the instruction for the live prototype's reader if, on `e94_gate`, E95 − reference *now*
+is ≥ +4 points with the interval excluding 0. If met, a blind page of *now* answers (reference vs E95, names hidden)
+before the claim; *now* is model-judged.
+
 ## E101 — Does the live observer lose *now* because of its running context? (pre-registered 2026-11-22, before running; GPU)
 
 **Why.** E94 ruled out the frame: live's gap to the simulation (E93: −1.9 understanding, *now* −7.5 judged) stays when
@@ -2130,6 +2144,21 @@ E88's with one sentence changed.
 **Rule (fixed before).** Adopt the instruction for *now* if, on `e70_trig_step`, E95 − reference *now* ≥ +4 points with the
 interval excluding 0. `e93_live` reported as a replication. *Now* is scored by the 9B judge (model-judged), so a gain gets a
 blind page before it is claimed.
+
+**Result (2026-11-22): not met. On the simulation's memory the instruction does not help *now*: −3.1 points (95 % interval
+−13.3 … +6.6; model-judged). On the live memory it helps: +8.4 (+2.2 … +14.9).** (`results/understanding/e95_now.md`,
+`data/runs/queue_week38.log`, `data/runs/e95_{e70_trig_step,e93_live}.log`.)
+
+| Memory (161 *now* questions, 14 dev videos) | Reference *now* | E95 *now* | Difference | 95 % interval | Unknown: ref. / E95 |
+|---|---|---|---|---|---|
+| simulation (`e70_trig_step`, primary) | 32.0 % | 28.9 % | −3.1 | −13.3 … +6.6 | 3 % / 1 % |
+| live prototype (`e93_live`) | 24.5 % | 32.9 % | +8.4 | +2.2 … +14.9 | 5 % / 1 % |
+
+Reading: not adopted. With the instruction, live's *now* (32.9 %) reaches the simulation's reference (32.0 %), so it closes
+E93's *now* gap on the live memory. But that is the arm the rule did not pick, so it is a hypothesis, not a result.
+Why it would help only live is not checked; live's notes are more frequent (648 vs 519), so probably (not checked) more
+lines compete near the asked time. E95b re-tests it on a live-schedule memory it was not seen on. No gain is claimed:
+no blind page yet.
 
 ## E94 — Does the live observer lose *now* because of the frame it sees? (pre-registered 2026-11-21, before running; GPU)
 
