@@ -1,4 +1,4 @@
-# E100 stage A — *when* by rule from the fine (sub-step) step log
+# E100 stage A (siglip2_so400m) — *when* by rule from the fine (sub-step) step log
 
 111 *when* questions; the fine log has the asked step for 77. Within ±10 s of the gold start (objective).
 

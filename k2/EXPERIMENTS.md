@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E100b — The fine step log from three fused heads (pre-registered 2026-11-22, before any analysis; CPU)
+
+**Why.** E100's sub-step head uses SigLIP 2 alone; for the 7 phases, late fusion of three encoders is the robust tracker
+(E54, E63). **Design** (`E100_ENCS` in `scripts/e100_fine_steps.py`). The same per-recipe heads on SigLIP 2, DINOv2-L and
+Qwen3-VL-Embedding-2B; their posteriors are combined by normalised geometric mean on SigLIP 2's time grid (nearest
+second, ≤ 0.6 s, as E54). Decoding and stage A are unchanged; written to `results/understanding/e100b_stageA.md`. Nothing else changes, and
+stage B (chained) keeps E100's SigLIP 2 log whatever this gives.
+**Rule (fixed before).** Fusion improves the fine log if its stage-A within-10 s is ≥ E100's 32.4 % + 4 points. Reported, with the
+same bootstrap against the reader.
+
+**Result (2026-11-22): met (37.8 % vs E100's 32.4 %, +5.4; against the reader +16.2, 95 % interval +8.2 … +24.1; objective).**
+(`results/understanding/e100b_stageA.md`; blind page `results/understanding/e100b_review.html`, 37 clips.) The fused log
+has the asked step for 78 of 111 questions. The three heads are the ones the live prototype already runs (E68 design: three
+encoders when the observer is idle), so the finer log costs only three small per-recipe heads live. The difference from E100 had no
+bootstrap fixed, so it rests on the +4 bar alone. Stage B (chained) keeps E100's SigLIP 2 log as pre-registered; the fused log
+in K2's memory would be its own pre-registered run after stage B.
+
 ## E100 — A finer step log: the recipe's own sub-steps (pre-registered 2026-11-22, before any analysis; CPU, then GPU reader)
 
 **Why.** E91 and E99: presence and *when* share one limit. The step log names 7 cooking phases, but the questions ask

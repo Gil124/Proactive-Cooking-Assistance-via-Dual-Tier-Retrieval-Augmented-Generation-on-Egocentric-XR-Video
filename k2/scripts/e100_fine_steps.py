@@ -9,6 +9,7 @@ compare: stage B, e100_fine vs e70_trig_step after the reads (objective parts wi
 Usage: uv run python scripts/e100_fine_steps.py build | stageA | compare
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -23,15 +24,17 @@ sys.path.insert(0, "scripts")
 from k2_bench import segments  # noqa: E402
 from k2_bench.understanding import clean, parse_mmss, questions, summarise  # noqa: E402
 
-RUNS, M, ENC = Path("data/runs"), "qwen35_4b_mlx4", "siglip2_so400m"
+RUNS, M = Path("data/runs"), "qwen35_4b_mlx4"
+ENCS = os.environ.get("E100_ENCS", "siglip2_so400m").split(",")  # E100b: siglip2_so400m,dinov2_l14,qwen3vl_emb2b
+TAG = "e100b" if len(ENCS) > 1 else "e100"
 SRC, OUT = RUNS / "e70_trig_step", RUNS / "e100_fine"
 DEV = sorted(json.loads((SRC / "meta.json").read_text())["videos"])
 SMOOTH, MIN_RUN, GAP = 9, 5, 5
 GOLD = segments.load()
 
 
-def labelled(v):
-    z = np.load(f"data/emb1/{ENC}/{v}.npz")
+def labelled(v, enc="siglip2_so400m"):
+    z = np.load(f"data/emb1/{enc}/{v}.npz")
     t, e = z["t"], z["e"].astype(np.float32)
     e /= np.linalg.norm(e, axis=1, keepdims=True) + 1e-8
     y = []
@@ -61,19 +64,27 @@ def decode(t, P, classes):
 
 
 def fine_logs():
-    D = {v: labelled(v) for v in DEV}
+    D = {(v, e): labelled(v, e) for v in DEV for e in ENCS}
     logs, acc = {}, []
     for v in DEV:
         tr = [u for u in DEV if u != v and u.split("_")[0] == v.split("_")[0]]
-        X = np.concatenate([D[u][1] for u in tr])
-        y = np.concatenate([D[u][2] for u in tr])
-        sc = StandardScaler().fit(X)
-        clf = LogisticRegression(max_iter=500, C=0.05, class_weight="balanced").fit(sc.transform(X), y)
-        P = clf.predict_proba(sc.transform(D[v][1]))
-        cls = list(clf.classes_)
-        yt = D[v][2]
+        t0, _, yt = D[v, ENCS[0]]
+        logp, cls = [], None
+        for e in ENCS:
+            X = np.concatenate([D[u, e][1] for u in tr])
+            y = np.concatenate([D[u, e][2] for u in tr])
+            sc = StandardScaler().fit(X)
+            clf = LogisticRegression(max_iter=500, C=0.05, class_weight="balanced").fit(sc.transform(X), y)
+            assert cls is None or list(clf.classes_) == cls
+            cls = list(clf.classes_)
+            te, Xe, _ = D[v, e]
+            k = np.abs(te[None, :] - t0[:, None]).argmin(1)  # E100b: on the first encoder's grid (as E54)
+            assert np.abs(te[k] - t0).max() <= 0.6, (e, v)
+            logp.append(np.log(np.clip(clf.predict_proba(sc.transform(Xe))[k], 1e-6, 1)))
+        P = np.exp(np.mean(logp, 0))
+        P /= P.sum(1, keepdims=True)
         acc.append((np.mean(np.array(cls)[P.argmax(1)][yt != "other"] == yt[yt != "other"]), int((yt != "other").sum())))
-        logs[v] = decode(D[v][0], P, cls)
+        logs[v] = decode(t0, P, cls)
     return logs, acc
 
 
@@ -96,7 +107,7 @@ def build():
 
 
 def stage_a():
-    logs = build()
+    logs = build() if TAG == "e100" else fine_logs()[0]
     qs = [q for q in questions("dev") if q["type"] == "when"]
     vids = sorted({q["video"] for q in qs})
     ok_r, ok_u, used = [], [], 0
@@ -116,13 +127,13 @@ def stage_a():
     d = per[idx, 0].sum(1) / per[idx, 2].sum(1) - per[idx, 1].sum(1) / per[idx, 2].sum(1)
     lo, hi = np.percentile(d, [2.5, 97.5])
     diff = U.mean() - R.mean()
-    L = ["# E100 stage A — *when* by rule from the fine (sub-step) step log", "",
+    L = [f"# {TAG.upper()} stage A ({', '.join(ENCS)}) — *when* by rule from the fine (sub-step) step log", "",
          f"{len(qs)} *when* questions; the fine log has the asked step for {used}. Within ±10 s of the gold start (objective).", "",
          "| Answer | within 10 s |", "|---|---|", f"| reader (`e70_trig_step`, never unknown) | {R.mean():.1%} |",
          f"| fine log by rule (reader where absent) | {U.mean():.1%} |", "",
          f"Rule − reader {diff * 100:+.1f}, 95 % interval {lo * 100:+.1f} … {hi * 100:+.1f} (videos resampled, 10,000, seed 0).", "",
          f"Rule (EXPERIMENTS.md E100, fixed before): stage A {'met' if diff >= 0.04 and lo > 0 else 'not met'} (≥ +4 with the interval excluding 0)."]
-    Path("results/understanding/e100_stageA.md").write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/{TAG}_stageA.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

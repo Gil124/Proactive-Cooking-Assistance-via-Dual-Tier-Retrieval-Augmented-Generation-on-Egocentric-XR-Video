@@ -239,10 +239,12 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e79_review.html` (42 clips) | E79: which reader says better what is happening (`now`), the 9B or the observer's 4B, on the same memory? The 9B judge says the 9B (48 vs 32 %), the 4B judging itself says the 4B (50 %); your ticks decide (also checks the annotation) | `e79_review.json` |
 | `results/understanding/e88_review.html` (24 clips) | E88: when does a step start? The reader told never to say "unknown" dates steps within 10 s 27.9 % of the time vs 15.3 % (objective, against the annotation); your ticks check the guessed times and the annotation itself | `e88_review.json` |
 | `results/understanding/e100_review.html` (35 clips) | E100: when does a step start? Dating from a step log of the recipe's own sub-steps gets within 10 s 32.4 % of the time vs the reader's 21.6 % (objective, against the annotation); your ticks check the start times and the annotation by eye | – |
+| `results/understanding/e100b_review.html` (37 clips) | E100b: as E100, with the sub-step log from three fused encoders: within 10 s 37.8 % vs the reader's 21.6 % (objective) | – |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
 ## Change log
+- 2026-11-22: §9 blind page `e100b_review.html` (E100b: start times from the three-head fine step log vs the reader, and the annotation).
 - 2026-11-22: §9 blind page `e100_review.html` (E100: start times from the fine step log vs the reader, and the annotation).
 - 2026-11-21: §9 blind page `e88_review.html` (E88: start times with vs without "never unknown", and the annotation).
 - 2026-11-20: §9 blind page `e79_review.html` (E79: 9B vs 4B reader's `now` answers; the two judges disagree).

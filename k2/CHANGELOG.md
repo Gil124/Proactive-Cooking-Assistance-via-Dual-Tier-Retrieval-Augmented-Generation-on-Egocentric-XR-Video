@@ -40,6 +40,7 @@ decisions.
 - **E42** `scripts/e42_probe_states.py` (exact teacher-forced replay of K2 v3's calls, hidden states via mlx-vlm's
   `capture_layer_ids`), `e42_probe.py`, `e42_text_control.py`: hidden-state truth probe 0.74 AUROC = text-only 0.75; not adopted.
 - **Routine** `PROBLEM_STATE.md` (after Pro² Agent, arXiv 2611.25357): problems, evidence, candidate fixes with belief *b* and priority *b* / (*N* + 1); `scripts/chain.sh` starts the next pre-registered queue when the running one ends cleanly (three idle gaps of 43–56 min on 2026-11-21).
+- **E100b** `E100_ENCS` in `scripts/e100_fine_steps.py` and `scripts/e100_review.py` (three-head late fusion for the sub-step heads): met, 37.8 %.
 - **E100** `scripts/e100_fine_steps.py` (recipe sub-step heads on SigLIP 2, CPU; build / stageA / compare), `scripts/e100_review.py`, `queue_week40.sh`: stage A met (+10.8); stage B chained after E97.
 - **E98** `scripts/e98_when_ceiling.py` (CPU): *when* reader-bound by the rule, ceiling loose (notes near any time by chance).
 - **E99** `scripts/e99_when_rule.py` (CPU, MiniLM): *when* from the step log by rule, not met (−6.3).

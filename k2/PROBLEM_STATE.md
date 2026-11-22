@@ -39,7 +39,7 @@ stopped, not solved).
 | Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.2 | 0.20 | ~1.2 h, reads only | E95, chained after E94 |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
-| Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.6 | – | CPU heads + 2.5 h reads | E100: stage A met (+10.8 on *when*, robust); stage B chained |
+| Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.6 | – | CPU heads + 2.5 h reads | E100 stage A met (+10.8, robust); E100b three heads 37.8 % (+16.2 over the reader); stage B chained |
 
 ## Lessons (engineering)
 

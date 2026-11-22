@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, "src")
 sys.path.insert(0, "scripts")
-from e100_fine_steps import fine_logs  # noqa: E402
+from e100_fine_steps import TAG, fine_logs  # noqa: E402  (E100b: E100_ENCS=… → e100b_review)
 from k2_bench.understanding import mmss, parse_mmss, questions  # noqa: E402
 
 
@@ -29,7 +29,7 @@ def main():
             a = ans.get(q["qid"]) or {}
             tr = parse_mmss(a.get("time")) or parse_mmss(a.get("answer"))
             if segs and (tr is None or abs(segs[0]["t_start"] - tr) > 2):
-                cand.append((q, {"reader (E88 read)": tr, "fine step log (E100)": segs[0]["t_start"]}))
+                cand.append((q, {"reader (E88 read)": tr, f"fine step log ({TAG.upper()})": segs[0]["t_start"]}))
         rng.shuffle(cand)
         picked = []
         for q, tm in cand:
@@ -48,9 +48,9 @@ def main():
             clips.append({"id": q["qid"], "video": v, "t0": max(0.0, lo - 6), "t1": hi + 6,
                           "question": q["question"].split("?")[0].replace("When did this start", "When does this start") + "?",
                           "options": [{"src": " + ".join(s), "text": t} for t, s in opts.items()]})
-    json.dump(clips, open("results/understanding/e100_review_clips.json", "w"), indent=1)
-    subprocess.run([sys.executable, "scripts/claim_review_page.py", "results/understanding/e100_review_clips.json",
-                    "results/understanding/e100_review.html", "When does the step start? (E100)",
+    json.dump(clips, open(f"results/understanding/{TAG}_review_clips.json", "w"), indent=1)
+    subprocess.run([sys.executable, "scripts/claim_review_page.py", f"results/understanding/{TAG}_review_clips.json",
+                    f"results/understanding/{TAG}_review.html", f"When does the step start? ({TAG.upper()})",
                     "Each clip covers the start times offered for one step (the video clock is shown on the player). Tick every "
                     "option whose time is within about 10 s of when the step really starts (more than one can be right)."],
                    check=True)
