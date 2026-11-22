@@ -40,6 +40,7 @@ stopped, not solved).
 | The same instruction for the live memory only | P3 / P4 | 0.05 | – | ~40 min, reads only | not met (E95b: +0.3 [−11.4, +11.4]) |
 | Zero-shot fine step log: step texts ↔ frames (no recordings of the recipe) | P5 | 0.1 | – | minutes | not met (E104: *when* +1.8 [−3.7, +7.1]; 31.3 % per second) |
 | The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.8 | – | ~2.5 h reads | met (E103: +7.3 [+2.6, +12.2]; 4B 6 points below the 9B) |
+| K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | E105, running |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b met (4B judge: +23.3 [+13.5, +33.6]) |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |

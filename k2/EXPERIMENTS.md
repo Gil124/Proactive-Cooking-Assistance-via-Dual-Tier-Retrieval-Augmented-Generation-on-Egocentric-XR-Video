@@ -1949,6 +1949,21 @@ understanding (as every K2 score) and the objective parts without presence; pair
 interval excluding 0. K2 v4 also needs the author's blind checks (e100c_review, e102_review) before it is called the
 prototype.
 
+**Result (2026-11-22, `results/understanding/e106_v4.md`): met.** 618 questions, 14 dev videos:
+
+| Answers | understanding | *now* (judged) | when ±10 s | order | presence | error |
+|---|---|---|---|---|---|---|
+| v4 (rule *now* / *when*, reader rest) | 61.4 % | 62.4 % | 27.9 % | 79.5 % | 87.1 % | 50.0 % |
+| reader on `e100c_fine` | 54.6 % | 31.4 % | 25.2 % | 79.5 % | 87.1 % | 50.0 % |
+| reader on `e93_live` (K2 v3 live) | 42.3 % | 24.5 % | 15.3 % | 67.9 % | 55.0 % | 48.9 % |
+
+v4 − `e100c_fine`: understanding +6.8 (+5.1 … +8.5); objective without presence +0.9 (−0.9 … +2.4). v4 − `e93_live`:
+understanding +19.1 (+14.5 … +22.9); objective without presence +8.4 (+3.8 … +13.1). The gain over the same memory is
+almost all *now* (model-judged; E102b's 4B judge agrees); *when* by rule adds +2.7 points, not robust on its own. The
+gain over K2 v3 live is robust on the objective parts too (the fine log, E100c). By the rule, v4's answering is
+adopted as the **K2 v4 candidate**; it becomes the prototype only after the author's blind checks (`e100c_review`,
+`e102_review`, which show the same answers). No new page: the *now* answers are E102's, the rest the reader's.
+
 ## E105 — The live prototype's fine-log gain with the 4B reader (pre-registered 2026-11-22, before running; GPU reader)
 
 **Why.** E103 met: on the simulation's memories the fine log's gain holds for the 4B reader (+7.3 [+2.6, +12.2]). The
