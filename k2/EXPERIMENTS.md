@@ -1934,6 +1934,63 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E99 — *When* from the step log by rule, no reader (pre-registered 2026-11-22, before any analysis; CPU)
+
+**Why.** E98: a step-log line starts within 10 s of the gold start for 40.5 % of *when* questions on `e70_trig_step`. The
+reader gets 21.6 %. If a rule can pick the right step-log segment, *when* is answered without the reader, for free.
+**Design** (`scripts/e99_when_rule.py`). The question's quoted step text is matched to the step log's 7 phrases
+(`PHRASE` in `scripts/e75_live_memory.py`) by MiniLM cosine (`all-MiniLM-L6-v2`, as E87). Only the question text is used,
+which the reader also sees; no gold time and no training. Answer: the start of the first step-log segment with that
+phrase. If the memory has none, the reader's answer (E88's never-unknown read) is kept. Arms: **rule** (as described) and
+**hybrid** (rule only if the cosine is ≥ the median cosine over questions, else the reader); the hybrid's threshold is the
+median, fixed now. Memories: `e70_trig_step` (primary), `e93_live`, `e70_dense_step`. Paired video bootstrap (10,000
+resamples, seed 0) of within-10 s, rule − reader.
+**Rule (fixed before).** Adopt the rule arm for *when* if, on `e70_trig_step`, rule − reader within 10 s is ≥ +4 points with
+the interval excluding 0. Hybrid reported. *When* is objective (no judge), so a gain needs no model-judged caveat. It
+still gets a blind page before it is claimed.
+
+**Result (2026-11-22): not met; the reader beats the rule (rule − reader −6.3, −13.4 … +0.9).**
+(`results/understanding/e99_when_rule.md`, `scripts/e99_when_rule.py`.)
+
+| Memory (111 *when* questions, within 10 s) | reader | rule | hybrid (cosine ≥ 0.47) | rule − reader | hybrid − reader |
+|---|---|---|---|---|---|
+| sparse + steps (`e70_trig_step`) | 21.6 % | 15.3 % | 18.0 % | −6.3 (−13.4 … +0.9) | −3.6 (−8.0 … +0.9) |
+| live (`e93_live`) | 15.3 % | 16.2 % | 15.3 % | +0.9 (−6.2 … +8.3) | +0.0 (−5.4 … +5.5) |
+| dense + steps (`e70_dense_step`) | 27.9 % | 15.3 % | 20.7 % | −12.6 (−22.3 … −4.5) | −7.2 (−13.5 … −0.9) |
+
+Reading: the step log has 7 phases, but half the *when* questions ask about sub-steps it cannot name ("Peel 2 garlic
+cloves", "Cut tomato into two pieces", "Take a tomato"). The match sends them to the nearest phase, which starts elsewhere.
+Even well-matched steps ("Stir gently…", "Keep mixing…") land on "pouring the eggs" because the log has no stirring phase
+separate from cooking. The reader, which also uses the notes, does better. *When* and *presence* (E91) share one limit: the
+step vocabulary is coarser than the questions. Not a gain: no blind page.
+
+## E98 — Is *when* limited by the memory or by the reader? A ceiling (pre-registered 2026-11-22, before any analysis; CPU)
+
+**Why.** *When* is weak (15–28 % within 10 s; `PROBLEM_STATE.md` P2) after three attempts. As E91 did for presence, a
+ceiling says which side the next fix belongs on.
+**Design** (`scripts/e98_when_ceiling.py`, no reads). For each *when* question (gold start *t*), the memory "has" the answer if some log line (any track,
+as `memory_text`) starts within ±10 s of *t*; also per track (step log, notes). Chance: the share of a random time in the
+video with a line start within ±10 s. The reader's within-10 s rate is the reference read (E92 / E93 / E88). Memories:
+`e70_trig_step` (primary), `e93_live`, `e70_dense_step`, `dev38_clean`.
+**Rule (fixed before).** On `e70_trig_step`: if the reader's within-10 s rate is < 50 % of the ceiling, P2 is
+reader-bound and reading fixes get the priority. If it is ≥ 50 %, P2 is memory-bound and the fixes go to the memory (when lines
+start). Diagnostic only: nothing is adopted.
+
+**Result (2026-11-22): reader-bound by the rule (the reader reaches 32 % of the ceiling: 21.6 % of 68.5 %), but the
+ceiling is loose.** (`results/understanding/e98_when_ceiling.md`, `scripts/e98_when_ceiling.py`.)
+
+| Memory (111 *when* questions) | ceiling: any line | step log only | notes only | chance (any line) | reader within 10 s | reader / ceiling |
+|---|---|---|---|---|---|---|
+| sparse + steps (`e70_trig_step`) | 68.5 % | 40.5 % | 62.2 % | 56.0 % | 21.6 % | 32 % |
+| live (`e93_live`) | 73.9 % | 37.8 % | 73.9 % | 69.6 % | 15.3 % | 21 % |
+| dense + steps (`e70_dense_step`) | 100 % | 40.5 % | 100 % | 99.8 % | 27.9 % | 28 % |
+| dense (`dev38_clean`) | 100 % | – | 100 % | 99.8 % | 21.6 % | 22 % |
+
+Reading: "a line starts near the gold time" is close to chance for the notes, because they are dense (dense memory: 99.8 % by
+chance). So the any-line ceiling says little about whether the *right* line is there. The step log's lines name steps,
+and one starts within 10 s of the gold start for 40.5 % of questions, about twice the reader's rate. Only 1 of the reader's hits
+has no line near. The reading side is where to look next (E99).
+
 ## E97 — The live observer on the sharpest recent frame (pre-registered 2026-11-22, before running; GPU)
 
 **Why.** The author's library (2026-11-22, "fix motion blur at capture first"): on a head-mounted camera, gate the frames
