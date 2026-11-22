@@ -35,7 +35,7 @@ stopped, not solved).
 |---|---|---|---|---|---|
 | Observer sees the settle gate's frame, not the newest raw one | P3 | 0.3 | 0.15 | ~6 h | running (E94) |
 | Observer's running context (item registry) warmed by cheap extra calls between triggers | P3 | 0.2 | 0.10 | ~6 h, live | queued after E94 if E94 (i) is not met |
-| Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.2 | 0.20 | ~2.5 h, reads only | candidate |
+| Reader told to answer *now* from the latest note(s) before the asked time first | P4 | 0.2 | 0.20 | ~1.2 h, reads only | E95, chained after E94 |
 | Note timestamps carry the step log's start for the matching step ("started at") | P2 | 0.15 | 0.04 | ~2.5 h | candidate |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
 | Finer step vocabulary in the step log (recipe steps, not 7 phases) | P1 | 0.1 | 0.03 | high (new heads) | parked |
