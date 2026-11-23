@@ -1934,6 +1934,25 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E133 — *When* where the live log lacks the step: a 4B scan of the video (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** For 33 of 111 *when* questions the live log never shows the asked step, and K2 v4 falls back to the reader,
+which is within 10 s for 1 of them. E125's yes / no look recognises steps; a scan could find them.
+**Design** (`scripts/e133_when_scan.py`, `scripts/queue_week72.sh`, chained after E132). For those 33, the 4B looks at
+3 s windows every 15 s over the whole video (3 frames, E125's question). The answer is the start of the yes window
+nearest the reader's time (the reader's time if none is yes; the earliest yes if the reader gave none). Only these
+questions change. Within 10 s, in points of all 111; paired bootstrap over the scanned questions' videos (10,000,
+seed 0). CPU dry run: 1,940 looks (~45 min). Scorer checked on stubs (no yes: 1 / 33, +0.0).
+**Rule (fixed before).** The scan improves *when* if scan − reader ≥ +2 points of all 111 with the interval excluding 0.
+
+## E132 — The onset look reaching back 24 s, not 12 (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** In E125, 14 of 78 looks said yes to all four windows, so the 12 s reach may be what stops them.
+**Design** (`E125_BACK=24` in `scripts/e125_onset_look.py`, `scripts/queue_week71.sh`; outputs `…_b24`). As E125 with 8
+windows back (to s − 24) instead of 4; only the reach changes. Paired against E125's answers. Scorer checked on stubs
+(E125's answers then no: +0.0).
+**Rule (fixed before).** A longer reach helps if E132 − E125 ≥ +3 points with the interval excluding 0.
+
 ## E131 — E129 under E121's wording (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** Lesson of E119: a yes / no look's gain is tested under a second wording before it is adopted.
@@ -1943,6 +1962,9 @@ segment). Only the window's start changes. Scorer checked on stubs (E121's answe
 shows; it counts toward adoption only if E129 meets its rule.
 **Rule (fixed before).** The moved window helps under a second wording if E131 − E121 ≥ +4 points with the interval
 excluding 0. The moved window enters K2 v4 only if E129 and E131 both meet their rules.
+
+**Result (2026-11-23, `results/understanding/e131_error_onset_p3.md`): not met.** 57.4 % against E121's 56.4 % (+1.1,
+−4.0 … +7.1). With E129 not met, the moved window does not enter K2 v4. Objective.
 
 ## E130 — Is the live log's lag what the onset look corrects? The look on the centred (offline) log (pre-registered 2026-11-23, before running; GPU VLM)
 
@@ -1954,16 +1976,25 @@ questions, at most 296 looks; scorer checked on stubs (all no: 33.3 %, the centr
 **Rule (fixed before).** The lag accounts for E125's gain if the look's gain on the centred log is below +3.2 points (half of
 E125's +6.3). Not met means the look also corrects something other than the lag (e.g. heads that recognise a step late).
 
+**Result (2026-11-23, `results/understanding/e125_onset_look_c.md`): not met.** On the centred log the look moves 28 of 78
+onsets and gains +3.6 (−0.9 … +8.2): 36.9 % against the centred log's own 33.3 %. The gain is smaller than on the live
+log (+6.3) but above half of it, so the live log's lag does not account for all of E125's gain; part of it corrects
+something else (perhaps heads that recognise a step late; not tested). Objective.
+
 ## E129 — The live error look over the log's segment, its start moved back by the onset look (pre-registered 2026-11-23, before running; GPU VLM)
 
-**Why.** E125: the live log's segments start late (the trailing 9 s average); E108's error look uses the same first
-segment, so its frames may miss the step's beginning, where many annotated errors happen.
+**Why.** E125: the live log's first segments start late (the look moves them back; the trailing 9 s average is my
+guess at why, see E130); E108's error look uses the same first segment, so its frames may miss the step's beginning.
 **Design** (`scripts/e129_error_onset.py`, `scripts/queue_week68.sh`, chained after E127). For each (video, step) of the
 error questions with a log window (s, e) (28), s is moved back by E125's look (wording 1), then E108's error look (same
 prompt, 6 frames over the new window). Only the window's start changes; where the log lacks the step, the reader (as
 E108). Balanced accuracy; paired video bootstrap (10,000, seed 0) against E108. CPU dry run: 94 questions, at most 101
 onset looks. Scorer checked on stubs (E108's answers, no moves: +0.0).
 **Rule (fixed before).** The moved window helps the error look if E129 − E108 ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e129_error_onset.md`): not met.** 14 of 28 windows moved back (median 2 s);
+balanced accuracy 55.3 % against E108's 57.4 % (−2.1, −6.7 … +0.0). The error look gains nothing from the earlier start.
+Objective.
 
 ## E128 — K2 v4 with E125's onset look for *when* (rule fixed in the script before running, 2026-11-23; CPU)
 

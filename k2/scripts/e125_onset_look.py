@@ -9,7 +9,8 @@ first window is no, s (as v4). Windows before 0 s are skipped. Within 10 s; pair
 against v4's *when*. Reported, not tested: a fixed 4 s shift (seen before, E114's note). `--stub` scores all-no answers
 (must reproduce v4). Writes data/runs/e125_onset_look.json and results/understanding/e125_onset_look.md.
 E130: E125_LOG=centred: the same on E100c's three heads decoded with a centred (non-causal) 9 s average (no lag), outputs …_c.
-Usage: [E125_PROMPT=2|3] [E125_LOG=centred] uv run python scripts/e125_onset_look.py [--dry | --stub]
+E132: E125_BACK=24: windows back to s − 24 (8, not 4); paired against E125 (outputs …_b24).
+Usage: [E125_BACK=24] [E125_PROMPT=2|3] [E125_LOG=centred] uv run python scripts/e125_onset_look.py [--dry | --stub]
 """
 import json
 import os
@@ -27,11 +28,13 @@ from e107_error_look import frames  # noqa: E402
 from k2_bench.understanding import parse_mmss, questions  # noqa: E402
 
 RUNS = Path("data/runs")
-BACK = (3, 6, 9, 12)
+REACH = int(os.environ.get("E125_BACK", 12))  # E132: 24 (8 windows back, not 4)
+BACK = tuple(range(3, REACH + 1, 3))
 PW = os.environ.get("E125_PROMPT", "1")  # E126: "2", E127: "3" = other wordings; own files (suffix _p2, _p3)
 CENTRED = os.environ.get("E125_LOG") == "centred"  # E130: the same three heads, centred (non-causal) 9 s average
-SUF = ("" if PW == "1" else f"_p{PW}") + ("_c" if CENTRED else "")
-EXP = "E130" if CENTRED else {"1": "E125", "2": "E126"}.get(PW, "E127")
+SUF = ("" if PW == "1" else f"_p{PW}") + ("_c" if CENTRED else "") + (f"_b{REACH}" if REACH != 12 else "")
+EXP = "E132" if REACH != 12 else "E130" if CENTRED else {"1": "E125", "2": "E126"}.get(PW, "E127")
+E125 = RUNS / "e125_onset_look.json"
 OUT = RUNS / f"e125_onset_look{SUF}.json"
 
 
@@ -63,8 +66,12 @@ def main(dry, stub):
     if dry:
         print(next(iter(cand.values())))
         return
-    ans = {k: {"windows": c[2], "said": ["no"] * len(c[2])} for k, c in cand.items()} if stub else \
-        (json.loads(OUT.read_text()) if OUT.exists() else {})
+    old = json.loads(E125.read_text()) if REACH != 12 else {}
+    if stub and REACH != 12:  # E132's stub: E125's answers, then no
+        ans = {k: {"windows": c[2], "said": (old[k]["said"] + ["no"])[:len(c[2])]} for k, c in cand.items()}
+    else:
+        ans = {k: {"windows": c[2], "said": ["no"] * len(c[2])} for k, c in cand.items()} if stub else \
+            (json.loads(OUT.read_text()) if OUT.exists() else {})
     if not stub:
         from k2_bench.models import load_model
         m = load_model("qwen35_4b_mlx4", "mps")
@@ -86,7 +93,7 @@ def main(dry, stub):
             OUT.write_text(json.dumps(ans, indent=1))
             print(v, len(vq), "questions looked at", flush=True)
     rd = {v: merged("e100c_fine", v) for v in DEV}
-    ok = {"v4": {}, "look": {}, "shift4": {}}
+    ok = {"v4": {}, "look": {}, "shift4": {}, "e125": {}}
     moved = 0
     for q in qs:
         a = rd[q["video"]]["answers"].get(q["qid"]) or {}
@@ -100,7 +107,13 @@ def main(dry, stub):
                     break
                 tl = w[0]
             moved += tl != t4
-        for k, t in (("v4", t4), ("look", tl), ("shift4", t_sh)):
+        te = t4
+        if old and q["qid"] in old:
+            for w, said in zip(old[q["qid"]]["windows"], old[q["qid"]]["said"]):
+                if not said.lower().startswith("yes"):
+                    break
+                te = w[0]
+        for k, t in (("v4", t4), ("look", tl), ("shift4", t_sh), ("e125", te)):
             ok[k][q["qid"]] = float(t is not None and abs(t - q["t"]) <= 10)
     picks = np.random.default_rng(0).choice(DEV, (10000, len(DEV)), replace=True)
 
@@ -110,8 +123,10 @@ def main(dry, stub):
         return np.mean(list(ok[a].values())) - np.mean(list(ok[b].values())), *np.percentile(d, [2.5, 97.5])
     d, lo, hi = boot("look", "v4")
     ds, los, his = boot("shift4", "v4")
+    de, loe, hie = boot("look", "e125")
     L = ["# E125 — *when*: move the onset back with a 4B look before the log's first segment" + (" (STUB: all no)" if stub else "")
-         + ("" if PW == "1" else f" — {EXP}: wording {PW}") + (" — E130: centred (offline) log" if CENTRED else ""), "",
+         + ("" if PW == "1" else f" — {EXP}: wording {PW}") + (" — E130: centred (offline) log" if CENTRED else "")
+         + (f" — E132: back to s − {REACH}" if REACH != 12 else ""), "",
          f"{len(qs)} *when* questions, {len(DEV)} dev videos; {len(cand)} have the step in the log (looked at); {moved} onsets moved. Objective.", "",
          "| Answer | within 10 s |", "|---|---|",
          f"| onset look ({EXP}) | {np.mean(list(ok['look'].values())):.1%} |",
@@ -119,7 +134,10 @@ def main(dry, stub):
          f"| fixed 4 s shift (exploratory, chosen after looking; not tested) | {np.mean(list(ok['shift4'].values())):.1%} |", "",
          f"Look − first: {d * 100:+.1f} ({lo * 100:+.1f} … {hi * 100:+.1f}; 95 % interval, videos resampled). "
          f"Shift − first: {ds * 100:+.1f} ({los * 100:+.1f} … {his * 100:+.1f}).", "",
-         (f"Rule (EXPERIMENTS.md E130, fixed before): the live log's lag accounts for E125's gain if the look's gain on the centred log is "
+         *([f"E132 − E125 (reach {REACH} s vs 12 s): {de * 100:+.1f} ({loe * 100:+.1f} … {hie * 100:+.1f}).", ""] if REACH != 12 else []),
+         (f"Rule (EXPERIMENTS.md E132, fixed before): a longer reach helps if E132 − E125 is ≥ +3 points with the interval excluding 0: "
+          f"{'met' if de >= 0.03 and loe > 0 else 'not met'} ({de * 100:+.1f})." if REACH != 12 else
+          f"Rule (EXPERIMENTS.md E130, fixed before): the live log's lag accounts for E125's gain if the look's gain on the centred log is "
           f"below +3.2 points (half of E125's +6.3): {'met' if d < 0.032 else 'not met'} ({d * 100:+.1f})." if CENTRED else
           f"Rule (EXPERIMENTS.md {EXP}, fixed before): the look improves *when* if look − first is ≥ +4 points with the interval excluding 0: "
           f"{'met' if d >= 0.04 and lo > 0 else 'not met'}.")]
