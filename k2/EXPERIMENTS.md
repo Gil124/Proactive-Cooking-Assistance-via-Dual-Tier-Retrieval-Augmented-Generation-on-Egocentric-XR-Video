@@ -1949,8 +1949,8 @@ keeps a short reply limit with this parse.
 **Result (2026-11-23, `results/understanding/e151_salvage.md`).** Not met by the letter: 18 cut replies read; live 83.7 vs
 batch 82.9 %, +0.8 (−1.2 … +3.2). The interval passes the upper bound (+3), not the lower: no loss beyond 1.2 points.
 E146's replies (my loop) read the same way: +0.4 (−2.0 … +2.8). With this parse the live reader keeps E147's speed
-(answers 2.3 s median) without E147's loss; a short limit plus the parse is the live reader's design for K2 v4 (the
-rule's equivalence bound is missed on the side of gains).
+(answers 2.3 s median) without E147's loss. The rule is not met, so this is not adopted by it; I propose a short limit plus the parse for K2
+v4's live reader, for the author to decide (the equivalence bound is missed on the side of gains).
 
 ## FU13c / FU15c — The omission look under a third wording (pre-registered 2026-11-23, before running; GPU)
 
