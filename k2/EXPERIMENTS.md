@@ -1934,6 +1934,29 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## FU13b — FU13 under a second wording (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** Looks are wording-sensitive (E119); a look is adopted only if two of three wordings pass.
+**Design** (`scripts/fusion/fu13b_alert_look.py`, a copy of FU13's script, `scripts/queue_week87.sh`, chained after
+FU13). As FU13 with E126's wording ("Three frames from a first-person cooking video follow, oldest first. Is the person
+already working on "<step>" in them? Reply with yes or no only."). Only the wording changes.
+**Rule (fixed before).** As FU13. The look is adopted in the omission path only if FU13 and FU13b both meet it (else a
+third wording decides).
+
+## FU13 — FU12's omission alerts confirmed by a 4B look back at the video (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** FU12: on the live fine log the omission detector raises 2.90 false alerts / 10 min (oracle 0.85): most alerts
+name a parent step the log missed, not one the cook skipped. A look can check the video for the named step before
+alerting. The dev videos hold real omissions (18 annotated missing steps), so this is measured on unedited streams,
+not FU12's synthetic deletions (a look would still see a deleted step in the video).
+**Design** (`scripts/fusion/fu13_alert_look.py`, `scripts/queue_week86.sh`). FU12's detector (FU4's raw, 60 s cooldown,
+the dataset's task graph) on the 14 unedited live fine logs; each alert names the parents never seen. Truth
+(objective): an alert is true if a named parent has no gold segment starting before it. Look: per named parent, the 4B
+scans back from the alert in 3 s windows every 15 s (E133's question and frames), stopping at the first yes; the alert is
+kept if any named parent is not found. Only the look is added; alerts, cooldown and graph as FU12.
+**Rule (fixed before).** The look confirms alerts if false alerts / 10 min fall to at most half of the raw detector's and
+at least 80 % of the true alerts are kept.
+
 ## E150 — *Now* by rule, reading the fine log 4 s after the asked time (pre-registered 2026-11-23, before running; GPU judge)
 
 **Why.** P4 (*now*, N = 4). E100c's log is decoded with a trailing 9 s average (this second and the 8 before it), which
@@ -1946,6 +1969,9 @@ seed 0); objective companion: the exact sub-step share of both. The answer needs
 question; asked live, the answer would come 4 s late.
 **Rule (fixed before).** Adopt the shift if shift − E102 ≥ +4 points with the interval excluding 0, and the exact
 sub-step share is not lower.
+**Result (2026-11-23, `results/understanding/e150_now_shift.md`).** Not met, narrowly: 66.8 vs 62.4 % (9B-judged), +4.3
+(+0.0 … +9.0: the interval does not exclude 0); exact sub-step 61.5 vs 57.8 % (objective; 15 of 161 answers changed).
+Not adopted.
 
 ## E149 — The live reader with the batch read's reply limit (pre-registered 2026-11-23, before running; GPU)
 
@@ -1956,6 +1982,11 @@ read got 12–13 of those 18 right: 4.8–5.2 points, the whole gap. Not yet tes
 `…_gen_mt8000_all`). As E147 (live end-time order, 30 s appends, 14 dev videos, mlx-vlm decoding from the live cache)
 with replies up to 8,000 tokens. Only the reply limit changes. Latency as E143 (longer replies may take longer).
 **Rule (fixed before).** As E146: within ±3 points of the batch read (interval of live − batch); and E143's latency rule.
+**Result (2026-11-23, `results/understanding/e143_live_reader_gen_mt8000_all.md`).** Not met, narrowly: live 82.5 vs
+batch 82.9 %, −0.4 (−3.2 … +2.4); the interval's lower end passes −3 by 0.2. No worse: yes (upper end > 0). Agreement
+96 %. The reply limit explains almost all of E147's loss (−4.4 → −0.4). Latency rule met (appends ≤ 1.37 s; answers
+2.3 s median, 3.5 s 90th pct), but the tail is long: 4 of 252 replies ran to 1,993–8,000 tokens (55–236 s), and 2
+replies are still unparsed (one cut at 8,000 tokens, one at 595 tokens). A prototype needs a stop for runaway replies.
 
 ## E148 — How much does the end-time line order cost the live reader? (pre-registered 2026-11-23, before running; GPU)
 

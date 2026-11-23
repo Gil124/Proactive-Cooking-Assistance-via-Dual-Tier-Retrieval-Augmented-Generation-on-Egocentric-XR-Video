@@ -43,8 +43,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
-- [ ] **E150** *now* by rule at t + 4 s (the trailing average's delay; P4) — pre-registered, chained after E149
-- [ ] **E149** E147 with the batch read's reply limit (8,000 tokens, not 120) — pre-registered, running
+- [ ] **FU13b** FU13 under E126's wording — pre-registered, chained after FU13
+- [ ] **FU13** FU12's omission alerts confirmed by a 4B look back at the video (real omissions, unedited streams) — pre-registered, running
+- [x] **E150** *now* by rule at t + 4 s: **not met** — +4.3 [+0.0, +9.0] (judged); exact 61.5 vs 57.8 %
+- [x] **E149** E147 with the batch read's reply limit (8,000 tokens): **not met, narrowly** — −0.4 [−3.2, +2.4]; no worse; 4 runaway replies (55–236 s) need a stop
 - [x] **E148** the cost of the end-time order (E147 in start order): **not met** — 78.2 vs 82.9 % (−4.8 [−8.3, −1.2]): the order is not the cost
 - [x] **E147** the live reader with mlx-vlm's own decoding: **not met** — 78.6 vs 82.9 % (−4.4 [−7.5, −1.6]); 18 of 252 replies cut at 120 tokens, unparsed (5.2 points)
 - [x] **E146** the live reader on all 14 dev videos: **not met** — 78.2 vs 82.9 % (−4.8 [−7.9, −1.6]); latency holds
