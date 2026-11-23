@@ -42,9 +42,13 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
-- [ ] **E125** *when*: a 4B look moves the onset back before the log's first segment — pre-registered, chained after E124
-- [ ] **E124** E102's *now* gain under reworded judge instructions (9B) — pre-registered, chained after E123
-- [ ] **E123** the same for the 9B reader — pre-registered, running
+- [ ] **E129** the live error look over the log's segment with its start moved back by the onset look — pre-registered, chained after E127
+- [x] **E128** K2 v4 + the onset look (CPU): **met** — 64.1 % (+1.3 [+0.6, +2.0] over E110); K2 v4 candidate 64.1 %, pending the author's blind check (e125_review)
+- [x] **E127** the onset look under a third wording: **met** — 34.2 % (+6.3 [+2.8, +9.8]); three of three wordings pass
+- [x] **E126** the onset look under a second wording: **met** — 33.3 % (+5.4 [+2.7, +8.9]); with E125, two of three wordings pass
+- [x] **E125** *when*: a 4B look moves the onset back before the log's first segment: **met** — 34.2 % vs 27.9 % (+6.3 [+2.8, +9.8]); blind page e125_review
+- [x] **E124** E102's *now* gain under reworded judge instructions (9B): **met** — +32.9 [+23.5, +41.4]
+- [x] **E123** the same for the 9B reader: **met** — 64.5 vs 62.9 % (+1.6 [+0.6, +2.5])
 - [x] **E122** K2 v4's 4B reader under reworded instructions: **met** — 61.6 vs 62.7 % (−1.1 [−2.3, +0.0]); mostly order (−4.5)
 - [x] **E121** the live error look under a third wording: **met** — 56.4 % (+6.4 [+1.3, +12.0] vs reader); 2 of 3 wordings: the error look stays in K2 v4
 - [x] **E120** E107's error look (annotated window) under E119's wording: **met** — 67.0 % again (+17.0 [+9.1, +25.0])

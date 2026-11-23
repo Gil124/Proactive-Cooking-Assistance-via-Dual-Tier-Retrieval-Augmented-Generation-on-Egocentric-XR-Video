@@ -1,0 +1,704 @@
+[
+ {
+  "id": "16_3/when/0",
+  "video": "16_3",
+  "t0": 0.21999999999999975,
+  "t1": 46,
+  "question": "When does this start: \"Chop 1 green chilli\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 00:40"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 00:31"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:06"
+   }
+  ]
+ },
+ {
+  "id": "16_3/when/1",
+  "video": "16_3",
+  "t0": 829.52,
+  "t1": 867,
+  "question": "When does this start: \"Add 1 tbsp milk to the bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 14:21"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 14:09"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 13:56"
+   }
+  ]
+ },
+ {
+  "id": "16_3/when/5",
+  "video": "16_3",
+  "t0": 2014,
+  "t1": 2032,
+  "question": "When does this start: \"Cook covered for 1 minute or until the tomatoes soften\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 33:46"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 33:40"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 33:42"
+   }
+  ]
+ },
+ {
+  "id": "16_40/when/0",
+  "video": "16_40",
+  "t0": 230.23,
+  "t1": 256,
+  "question": "When does this start: \"Chop 1 green chilli\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 04:10"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 04:07"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 03:56"
+   }
+  ]
+ },
+ {
+  "id": "16_40/when/7",
+  "video": "16_40",
+  "t0": 1571.9,
+  "t1": 1621,
+  "question": "When does this start: \"Add 1/8 tsp of turmeric to the pan\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 26:55"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 26:43"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 26:18"
+   }
+  ]
+ },
+ {
+  "id": "22_2/when/1",
+  "video": "22_2",
+  "t0": 157.21,
+  "t1": 193,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 03:07"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 03:04"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:43"
+   }
+  ]
+ },
+ {
+  "id": "22_2/when/2",
+  "video": "22_2",
+  "t0": 305.69,
+  "t1": 339,
+  "question": "When does this start: \"Beat the contents of the bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 05:33"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 05:21"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 05:12"
+   }
+  ]
+ },
+ {
+  "id": "22_2/when/7",
+  "video": "22_2",
+  "t0": 854.45,
+  "t1": 871,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 14:25"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 14:22"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 14:20"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/1",
+  "video": "22_31",
+  "t0": 247,
+  "t1": 271,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 04:25"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 04:13"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:20"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/3",
+  "video": "22_31",
+  "t0": 561,
+  "t1": 585,
+  "question": "When does this start: \"1/2 tsp ground black pepper to the bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 09:39"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 09:27"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 09:33"
+   }
+  ]
+ },
+ {
+  "id": "22_31/when/6",
+  "video": "22_31",
+  "t0": 624,
+  "t1": 648,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 10:42"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 10:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 10:33"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/0",
+  "video": "22_37",
+  "t0": 0.0,
+  "t1": 12.41,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 00:04"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 00:01"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:06"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/2",
+  "video": "22_37",
+  "t0": 128,
+  "t1": 146,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 02:20"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 02:14"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:15"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/6",
+  "video": "22_37",
+  "t0": 426.24,
+  "t1": 442,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 07:16"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 07:13"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 07:12"
+   }
+  ]
+ },
+ {
+  "id": "22_137/when/2",
+  "video": "22_137",
+  "t0": 266,
+  "t1": 284,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 04:38"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 04:32"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:34"
+   }
+  ]
+ },
+ {
+  "id": "16_17/when/5",
+  "video": "16_17",
+  "t0": 1460,
+  "t1": 1478,
+  "question": "When does this start: \"Slowly pour the whisked eggs into the pan\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 24:32"
+   },
+   {
+    "src": "onset look (E125) + dataset annotation",
+    "text": "starts at 24:26"
+   }
+  ]
+ },
+ {
+  "id": "16_17/when/6",
+  "video": "16_17",
+  "t0": 1479.05,
+  "t1": 1498,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 24:52"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 24:46"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 24:45"
+   }
+  ]
+ },
+ {
+  "id": "16_10/when/0",
+  "video": "16_10",
+  "t0": 140.45,
+  "t1": 162,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 02:36"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 02:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:26"
+   }
+  ]
+ },
+ {
+  "id": "16_10/when/7",
+  "video": "16_10",
+  "t0": 1057.94,
+  "t1": 1082,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 17:56"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 17:53"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 17:44"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/1",
+  "video": "16_44",
+  "t0": 87.15,
+  "t1": 120,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 01:54"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 01:42"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:33"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/7",
+  "video": "16_44",
+  "t0": 900.4,
+  "t1": 932,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 15:26"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 15:23"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 15:06"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/1",
+  "video": "22_13",
+  "t0": 244.44,
+  "t1": 263,
+  "question": "When does this start: \"Beat the contents of the bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 04:17"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 04:14"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:10"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/2",
+  "video": "22_13",
+  "t0": 371,
+  "t1": 395,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 06:29"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 06:17"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 06:24"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/0",
+  "video": "22_21",
+  "t0": 0.0,
+  "t1": 17,
+  "question": "When does this start: \"Take a tomato\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 00:11"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 00:08"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:05"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/4",
+  "video": "22_21",
+  "t0": 316.99,
+  "t1": 332,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 05:26"
+   },
+   {
+    "src": "onset look (E125) + dataset annotation",
+    "text": "starts at 05:23"
+   }
+  ]
+ },
+ {
+  "id": "22_21/when/7",
+  "video": "22_21",
+  "t0": 685.79,
+  "t1": 703,
+  "question": "When does this start: \"Transfer omelette to the plate and serve with the tomatoes\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 11:37"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 11:34"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:32"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/0",
+  "video": "22_26",
+  "t0": 88,
+  "t1": 106,
+  "question": "When does this start: \"Take a tomato\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 01:40"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 01:34"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:36"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/1",
+  "video": "22_26",
+  "t0": 98.07,
+  "t1": 114,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 01:48"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 01:45"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 01:44"
+   }
+  ]
+ },
+ {
+  "id": "22_26/when/2",
+  "video": "22_26",
+  "t0": 155.44,
+  "t1": 181,
+  "question": "When does this start: \"Add the chopped cilantro to the bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 02:55"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 02:43"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:41"
+   }
+  ]
+ },
+ {
+  "id": "22_30/when/1",
+  "video": "22_30",
+  "t0": 51,
+  "t1": 75,
+  "question": "When does this start: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 01:09"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 00:57"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:59"
+   }
+  ]
+ },
+ {
+  "id": "22_30/when/3",
+  "video": "22_30",
+  "t0": 165,
+  "t1": 183,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 02:57"
+   },
+   {
+    "src": "onset look (E125) + dataset annotation",
+    "text": "starts at 02:51"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/2",
+  "video": "22_41",
+  "t0": 169.73,
+  "t1": 216,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 03:30"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 03:18"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 02:56"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/5",
+  "video": "22_41",
+  "t0": 361.66,
+  "t1": 395,
+  "question": "When does this start: \"1/2 tsp ground black pepper to the bowl\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 06:29"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 06:20"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 06:08"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/6",
+  "video": "22_41",
+  "t0": 431.86,
+  "t1": 460,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "first segment (K2 v4)",
+    "text": "starts at 07:34"
+   },
+   {
+    "src": "onset look (E125)",
+    "text": "starts at 07:22"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 07:18"
+   }
+  ]
+ }
+]

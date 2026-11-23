@@ -20,7 +20,7 @@ stopped, not solved).
 | # | Problem | Evidence | Status | N |
 |---|---|---|---|---|
 | P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5); E100 stage B (fine step log: presence *yes* 53 / 70 vs 10 / 70, but decoys are other recipes' steps; error +3.2, not robust); E107 (the VLM on 6 frames of the annotated window: errors 67.0 % balanced, +17.0) ; E107b (text only 51.1 %), E108 (live log's window 57.4 %, +7.4) ; E118 (unprompted: 48.5 %); E119 (E108 reworded: 47.9 %) ; E120, E121 (2 of 3 wordings pass) | open (errors visible; the live look is modest and wording-sensitive) | 10 |
-| P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions); E100 (fine log: by rule 32.4 %, in the memory 34.2 %, +12.6) | open (improving) | 8 |
+| P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions); E100 (fine log: by rule 32.4 %, in the memory 34.2 %, +12.6); E114 (+5.4, not met); E125 (onset look: live 34.2 %, +6.3), E126, E127 | open (improving) | 12 |
 | P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones); not the frame (E94: gate's frame changes 576 / 648 notes, *now* +3.1 [−4.0, +10.1]); nor the sharpest frame (E97: +5.6 [−0.6, +11.5]); nor the running context (E101: +6.8 [−2.1, +15.1]); understanding unchanged by all three ; E100c (live + fine log 54.6 % > simulation's 44.3 %: the gap is outweighed) | bound (no single cause found; outweighed by E100c) | 4 |
 | P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read); E95 (latest-lines instruction: simulation −3.1, live +8.4), E95b (live gain not replicated: +0.3); E102 (*now* by rule from the fine log: 62.4 %, judged), E102b (4B judge: +23.3, survives) | open (much improved) | 4 |
 | P5 | Step heads are trained on the same two recipes; a new recipe needs its own examples | E39, E70–E75 caveat; E96 (V-JEPA 2.1 33.4 %, C-RADIOv4 46.4 % vs SigLIP 2 47.4 % online); E104 (zero-shot from step texts: 31.3 % per second, *when* +1.8, not met) | bound (data: CaptainCook4D dev) | 2 |
@@ -44,11 +44,12 @@ stopped, not solved).
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
 | Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
-| K2 v4's reader under reworded instructions | P6 / P9 | 0.7 | – | ~2 h reads | E122 met (4B: −1.1 [−2.3, +0.0]); E123 (9B) running |
-| *Now*'s judge under reworded instructions (E102's gain) | P4 / P9 | 0.6 | – | ~15 min | E124, chained after E123 |
+| K2 v4's reader under reworded instructions | P6 / P9 | 0.8 | – | ~2 h reads | met (E122 4B: −1.1 [−2.3, +0.0]; E123 9B: +1.6 [+0.6, +2.5]) |
+| *Now*'s judge under reworded instructions (E102's gain) | P4 / P9 | 0.8 | – | ~15 min | met (E124: +32.9 [+23.5, +41.4]) |
 | The error look under a paraphrased prompt (robustness of E108) | P1 | 0.6 | – | ~10 min | not met (E119: 47.9 %); E120 met (annotated window holds), E121 met (third wording +6.4): 2 of 3 |
 | Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | not met (E118: 48.5 %, precision 14.5 %) |
-| *When*: a look backwards from the first segment's start moves the onset (the trailing average's lag) | P2 | 0.4 | 0.04 | ~15 min | E125, chained after E124 |
+| *When*: a look backwards from the first segment's start moves the onset (the trailing average's lag) | P2 | 0.7 | – | ~5 min | met (E125: +6.3 [+2.8, +9.8]; E126 +5.4, E127 +6.3: 3 of 3 wordings; E128: K2 v4 64.1 %) |
+| The error look over the log's segment with the onset moved back | P1 | 0.35 | 0.03 | ~15 min | E129, chained after E127 |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
 | Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |
 | *Now* by looking: the VLM picks the sub-step from the recipe's list | P4 | 0.3 | 0.06 | ~20 min | not met (E112: exact 12.4 vs 57.8 %) |
@@ -64,6 +65,7 @@ stopped, not solved).
 
 ## Lessons (engineering)
 
+- A chain needs a job behind every short one: E125 (5 min) ended at 12:04 with nothing after it; the GPU sat idle 40 min.
 - A small VLM's yes / no gain can be one prompt's: test a second wording before adopting a look (E119). Chain the queue's next job in the same turn as the current one — twice now a short last job left the GPU idle.
 - Chain the next job before the running one can end; a short job left last idles the GPU (E117 → 45 min).
 - A new arm needs every per-arm table entry (titles, rules); dry runs stop before scoring, so run the scorer on a stub too (E113 lost 50 min of GPU).

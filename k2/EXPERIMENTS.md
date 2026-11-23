@@ -1934,6 +1934,56 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E129 — The live error look over the log's segment, its start moved back by the onset look (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E125: the live log's segments start late (the trailing 9 s average); E108's error look uses the same first
+segment, so its frames may miss the step's beginning, where many annotated errors happen.
+**Design** (`scripts/e129_error_onset.py`, `scripts/queue_week68.sh`, chained after E127). For each (video, step) of the
+error questions with a log window (s, e) (28), s is moved back by E125's look (wording 1), then E108's error look (same
+prompt, 6 frames over the new window). Only the window's start changes; where the log lacks the step, the reader (as
+E108). Balanced accuracy; paired video bootstrap (10,000, seed 0) against E108. CPU dry run: 94 questions, at most 101
+onset looks. Scorer checked on stubs (E108's answers, no moves: +0.0).
+**Rule (fixed before).** The moved window helps the error look if E129 − E108 ≥ +4 points with the interval excluding 0.
+
+## E128 — K2 v4 with E125's onset look for *when* (rule fixed in the script before running, 2026-11-23; CPU)
+
+**Why.** E125 raises *when*; does it raise K2 v4's understanding?
+**Design** (`scripts/e128_v4_onset.py`). As E110 (v4 + the error look), with the *when* time of the 78 questions whose log
+has the step replaced by E125's onset. Only those answers change. Against E110; paired video bootstrap (10,000, seed 0).
+(The rule was written in the script's docstring and result line before it ran; this entry was written after the run,
+in the same hour.)
+**Rule (fixed before).** The onset look adds to K2 v4 if (+ onset look) − E110 on understanding > 0 with the interval
+excluding 0. It enters K2 v4 only if at least two of the three wordings (E125, E126, E127) meet E125's rule.
+
+**Result (2026-11-23, `results/understanding/e128_v4_onset.md`): met.** Understanding 64.1 % against E110's 62.9 % (+1.3,
++0.6 … +2.0); objective without presence +2.1 (+0.9 … +3.3); against K2 v3 live +21.8 (+17.1 … +25.7). Only *when*
+changes (34.2 vs 27.9 %). E126 met as well, so two of three wordings already pass: K2 v4's candidate is 64.1 %
+(9B reader; *now* 9B-judged, the rest objective), pending the author's blind check (`e125_review.html`).
+
+## E127 — The onset look under a third wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** As E121 for the error look: two of three wordings decide whether a look enters K2 v4 (lesson of E119).
+**Design** (`E125_PROMPT=3`, `scripts/queue_week67.sh`, after E126). As E125 with this wording, fixed now: "A cooking
+video, filmed from the cook's eyes: 3 of its frames are attached, in order. Has the step "<step>" begun in these
+frames? Answer only yes or no." Only the wording changes. Scorer checked on stubs (all no: 27.9 %).
+**Rule (fixed before).** As E125: look − first ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e125_onset_look_p3.md`): met.** 34.2 % within 10 s against 27.9 % (+6.3,
++2.8 … +9.8); 50 onsets moved. All three wordings pass, so the onset look enters the K2 v4 candidate (E128: 64.1 %).
+Objective.
+
+## E126 — The onset look under a second wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E119: a small VLM's yes / no gain can be one prompt's. Test a second wording before adopting E125's look.
+**Design** (`E125_PROMPT=2` in `scripts/e125_onset_look.py`, `scripts/queue_week66.sh`; own files `…_p2`). As E125 with
+this wording, fixed now: "Three frames from a first-person cooking video follow, oldest first. Is the person already
+working on "<step>" in them? Reply with yes or no only." Only the wording changes. Scorer checked on stubs (all no:
+27.9 %).
+**Rule (fixed before).** As E125: look − first ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e125_onset_look_p2.md`): met.** 33.3 % within 10 s against 27.9 % (+5.4,
++2.7 … +8.9). Objective. (The result file's table row keeps E125's label; the title and rule say E126.)
+
 ## E125 — *When*: move the step's onset back with a look before the log's first segment (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** The live fine log is decoded from a trailing 9 s average (E100c), so a step's first segment can start late.
@@ -1948,6 +1998,10 @@ Only the onset changes. Within 10 s; paired video bootstrap (10,000, seed 0) aga
 questions, at most 304 looks. Scorer checked on stubs (all no: 27.9 %, +0.0, as v4).
 **Rule (fixed before).** The look improves *when* if look − first is ≥ +4 points with the interval excluding 0.
 
+**Result (2026-11-23, `results/understanding/e125_onset_look.md`): met.** 34.2 % within 10 s against v4's 27.9 % (+6.3,
++2.8 … +9.8); 47 of 78 onsets moved. The replies were clean yes / no (160 of 169 a bare word; the rest start with one).
+The fixed 4 s shift, not tested, gives 33.3 %. Objective. Blind page `results/understanding/e125_review.html` (34 clips).
+
 ## E124 — E102's *now* gain under reworded judge instructions (pre-registered 2026-11-23, before running; GPU judge)
 
 **Why.** K2 v4's largest gain is *now* by rule (E102: +31.1), and *now* is model-judged with one wording of the judge's
@@ -1959,6 +2013,10 @@ template verbatim). The rule's answers and the 9B reader's on `e100c_fine` re-ju
 **Rule (fixed before).** As E102b: the gain survives the reworded judge if rule − reader ≥ +4 points with the interval
 excluding 0.
 
+**Result (2026-11-23, `results/understanding/e124_judge_wording.md`): met.** Under the reworded judge, *now* by rule scores
+65.8 % and the reader 32.9 % (+32.9, +23.5 … +41.4), against E102's +31.1 under the original. The gain does not rest on
+the judge's wording. Model-judged (the 9B).
+
 ## E123 — K2 v4's 9B reader under reworded instructions (pre-registered 2026-11-23, before running; GPU reader)
 
 **Why.** K2 v4's headline numbers (E106, E110) use the 9B reader; E122 checks only the 4B.
@@ -1966,6 +2024,10 @@ excluding 0.
 `e100c_fine`, own caches); K2 v4 as E110 with the reworded reader against the original. Scorer checked on stubs
 (reproduces E110's 62.9 %; +0.0). Chained after E122.
 **Rule (fixed before).** As E122: the interval of reworded − original on understanding lies within ±3 points.
+
+**Result (2026-11-23, `results/understanding/e123_reader_wording.md`): met.** With the 9B reader reworded, K2 v4 scores
+64.5 % against 62.9 % (+1.6, +0.6 … +2.5), inside ±3; the change is mostly *order* (86.6 vs 79.5 %), the opposite
+direction to the 4B's (E122). The reader alone moves +1.0 (−0.4 … +2.3). Objective except *now* (by rule, unchanged).
 
 ## E122 — K2 v4's reader under reworded instructions (pre-registered 2026-11-23, before running; GPU reader)
 

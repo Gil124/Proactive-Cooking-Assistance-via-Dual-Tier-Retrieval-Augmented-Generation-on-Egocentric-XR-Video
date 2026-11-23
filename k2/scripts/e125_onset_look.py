@@ -26,8 +26,21 @@ from e107_error_look import frames  # noqa: E402
 from k2_bench.understanding import parse_mmss, questions  # noqa: E402
 
 RUNS = Path("data/runs")
-OUT = RUNS / "e125_onset_look.json"
 BACK = (3, 6, 9, 12)
+PW = os.environ.get("E125_PROMPT", "1")  # E126: "2", E127: "3" = other wordings; own files (suffix _p2, _p3)
+SUF = "" if PW == "1" else f"_p{PW}"
+OUT = RUNS / f"e125_onset_look{SUF}.json"
+
+
+def ask(step):
+    if PW == "3":  # E127
+        return (f"A cooking video, filmed from the cook's eyes: 3 of its frames are attached, in order. Has the step "
+                f"\"{step}\" begun in these frames? Answer only yes or no.")
+    if PW == "2":
+        return (f"Three frames from a first-person cooking video follow, oldest first. Is the person already working on "
+                f"\"{step}\" in them? Reply with yes or no only.")
+    return (f"These 3 frames, in time order, are from an egocentric cooking video. "
+            f"Do these frames show the person doing this step: \"{step}\"? Answer yes or no.")
 
 
 def main(dry, stub):
@@ -58,9 +71,7 @@ def main(dry, stub):
                 step, s, ws = cand[q["qid"]]
                 said = []
                 for w in ws:  # backwards; stop at the first no (later windows cannot extend the run)
-                    p = m._template(m.processor, m.config, f"These 3 frames, in time order, are from an egocentric cooking video. "
-                                    f"Do these frames show the person doing this step: \"{step}\"? Answer yes or no.",
-                                    num_images=3, enable_thinking=False)
+                    p = m._template(m.processor, m.config, ask(step), num_images=3, enable_thinking=False)
                     out = m._generate(m.model, m.processor, p, image=fr[w], max_tokens=8, temperature=0.0, verbose=False)
                     said.append(str(getattr(out, "text", out)).split("</think>")[-1].strip())
                     if not said[-1].lower().startswith("yes"):
@@ -93,7 +104,8 @@ def main(dry, stub):
         return np.mean(list(ok[a].values())) - np.mean(list(ok[b].values())), *np.percentile(d, [2.5, 97.5])
     d, lo, hi = boot("look", "v4")
     ds, los, his = boot("shift4", "v4")
-    L = ["# E125 — *when*: move the onset back with a 4B look before the log's first segment" + (" (STUB: all no)" if stub else ""), "",
+    L = ["# E125 — *when*: move the onset back with a 4B look before the log's first segment" + (" (STUB: all no)" if stub else "")
+         + ("" if PW == "1" else f" — {'E126' if PW == '2' else 'E127'}: wording {PW}"), "",
          f"{len(qs)} *when* questions, {len(DEV)} dev videos; {len(cand)} have the step in the log (looked at); {moved} onsets moved. Objective.", "",
          "| Answer | within 10 s |", "|---|---|",
          f"| onset look (E125) | {np.mean(list(ok['look'].values())):.1%} |",
@@ -101,9 +113,9 @@ def main(dry, stub):
          f"| fixed 4 s shift (exploratory, chosen after looking; not tested) | {np.mean(list(ok['shift4'].values())):.1%} |", "",
          f"Look − first: {d * 100:+.1f} ({lo * 100:+.1f} … {hi * 100:+.1f}; 95 % interval, videos resampled). "
          f"Shift − first: {ds * 100:+.1f} ({los * 100:+.1f} … {his * 100:+.1f}).", "",
-         f"Rule (EXPERIMENTS.md E125, fixed before): the look improves *when* if look − first is ≥ +4 points with the interval excluding 0: "
+         f"Rule (EXPERIMENTS.md { {'1': 'E125', '2': 'E126'}.get(PW, 'E127') }, fixed before): the look improves *when* if look − first is ≥ +4 points with the interval excluding 0: "
          f"{'met' if d >= 0.04 and lo > 0 else 'not met'}."]
-    (Path("results/understanding/e125_onset_look_stub.md") if stub else Path("results/understanding/e125_onset_look.md")).write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/e125_onset_look{SUF}{'_stub' if stub else ''}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
