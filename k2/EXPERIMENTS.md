@@ -1934,6 +1934,38 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E122 — K2 v4's reader under reworded instructions (pre-registered 2026-11-23, before running; GPU reader)
+
+**Why.** E119: the error look's gain vanished under a paraphrase. The reader's numbers (E105, E116) rest on one wording
+of its instructions too.
+**Design** (`K2_PARA=1` in `src/k2_bench/understanding.py`, `READER_PARA`; `scripts/e122_reader_wording.py`,
+`scripts/queue_week62.sh`). The 4B reader reads `e100c_fine` as E105 (one question per call, then `when` never-unknown)
+with the instructions' first two paragraphs reworded (fixed now; the never-unknown hook sentence, the LOG / QUESTIONS
+layout and the reply template verbatim; own cache files, suffix `q`). Only the wording changes. K2 v4 on one model
+(E116) with the reworded reader against the original; the reader alone reported. Paired video bootstrap (10,000,
+seed 0). Scorer checked on stubs (original in both slots: +0.0). The flag is off by default; nothing else changes.
+Chained after E121.
+**Rule (fixed before).** K2 v4 is robust to the reader's wording if the interval of reworded − original on understanding
+lies within ±3 points.
+
+## E121 — The live error look under a third wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E108 (+7.4) and E119 (−2.1) disagree; a third wording shows whether either is the outlier.
+**Design** (`E107_PROMPT=3` with `E107_ARM=log`, `scripts/queue_week61.sh`, after E120). As E108 with this wording,
+fixed now: "A question about a cooking video; 6 of its frames are attached, in order. While the person was doing
+"<step>", did this happen: "<description>"? Answer only yes or no." Only the wording changes.
+**Rule (fixed before).** As E119: E121 − reader ≥ +5 points with the interval excluding 0. The live error look stays in
+K2 v4 only if E121 meets it (two of three wordings).
+
+## E120 — The annotated-window error look under E119's wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E119 shows E108's live gain does not survive a paraphrase. If E107's (annotated window, +17.0) does, the
+errors are visible and the live look is what is fragile; if not, E107 too was the wording.
+**Design** (`E107_PROMPT=2`, look arm, `scripts/queue_week61.sh`). As E107 (stated window, 6 frames) with E119's
+paraphrase; only the wording changes. E107 − E120 reported. Scorer checked on stub answers (E107's own: +0.0).
+**Rule (fixed before).** The errors stay visible under another wording if E120's balanced accuracy − 50 % is ≥ +5 points
+with the interval excluding 0.
+
 ## E119 — The error look under another wording (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** K2 v4 adopted E108's error look (E110). A 4B's yes / no can depend on the prompt's wording; the gain should
@@ -1945,6 +1977,11 @@ Paired video bootstrap (10,000, seed 0) against the reader; E119 − E108 report
 E108's prompt unchanged. Chained after E118.
 **Rule (fixed before).** The error look holds under another wording if E119 − reader is ≥ +5 points with the interval
 excluding 0.
+
+**Result (2026-11-23, `results/understanding/e107_error_look_log_p2.md`): not met.** Under the paraphrase the live error
+look scores 47.9 % balanced (−2.1 against the reader, −8.2 … +3.6; −9.6 against E108, −19.5 … +0.0). E108's gain does
+not survive another wording. **Consequence:** E110's addition of the error look to K2 v4 is suspended; the K2 v4
+candidate is E106's (61.4 %) unless E121 (a third wording) meets E108's rule. E120 asks the same of E107. Objective.
 
 ## E118 — Unprompted error detection: a look at each finished step (pre-registered 2026-11-23, before running; GPU VLM)
 
@@ -1958,6 +1995,11 @@ recall; paired video bootstrap (10,000, seed 0). CPU dry run: 413 items; the sco
 −5.0 (chance), so it works end to end (lesson from E113).
 **Rule (fixed before).** A look at each finished step detects errors if balanced accuracy − 50 % is ≥ +5 points with the
 interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e118_detect.md`): not met.** 413 finished steps, 63 with an annotated error:
+balanced accuracy 48.5 % (−1.5, −9.4 … +10.6); the 4B said yes to 55 %, precision 14.5 % (33 / 227), recall 52.4 %.
+Asked only whether the step went wrong, the 4B cannot tell; unprompted error detection is not in reach of this
+look. Objective.
 
 ## E117 — E113 replicated with another reference video (pre-registered 2026-11-23, before running; GPU VLM)
 

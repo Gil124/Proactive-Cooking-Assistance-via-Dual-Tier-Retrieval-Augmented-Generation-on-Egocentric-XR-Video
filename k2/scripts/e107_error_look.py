@@ -39,13 +39,14 @@ from k2_bench.video import sample_frames  # noqa: E402
 K, WIDTH = int(os.environ.get("E107_K", 6)), 448  # E111: E107_K=12
 RUNS = Path("data/runs")
 ARM = os.environ.get("E107_ARM", "look")
-P2 = os.environ.get("E107_PROMPT") == "2"  # E119: a paraphrased prompt (log arm)
+PW = os.environ.get("E107_PROMPT", "1")  # E119 / E120: "2", E121: "3" (paraphrased prompts)
+P2 = PW != "1"
 REFN = int(os.environ.get("E107_REFN", 0))  # E117: 1 = the second eligible reference video (the first if only one)
 TOK = int(os.environ.get("E107_TOK", 16))  # E109b: E107_TOK=64; the first yes / no word of the reply is the answer
 VLM = os.environ.get("E107_VLM")  # E109: another MLX VLM (hf id) in place of the observer's 4B
-SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "") + (f"_k{K}" if K != 6 else "") + (f"_t{TOK}" if TOK != 16 else "") + (f"{REFN + 1}" if REFN else "") + ("_p2" if P2 else "")
+SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "") + (f"_k{K}" if K != 6 else "") + (f"_t{TOK}" if TOK != 16 else "") + (f"{REFN + 1}" if REFN else "") + (f"_p{PW}" if P2 else "")
 OUT = RUNS / f"e107_error_look{SUF}.json"
-TAG = "E119" if P2 else ("E117" if REFN else "E113") if ARM == "ref" else "E109b" if TOK != 16 else "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
+TAG = ("E120" if ARM == "look" else "E121" if PW == "3" else "E119") if P2 else ("E117" if REFN else "E113") if ARM == "ref" else "E109b" if TOK != 16 else "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
 
 
 def step_of(q):
@@ -114,6 +115,9 @@ def prompt(q, k):
     if P2:
         step = re.search(r'During "(.+?)"', q["question"])[1]
         desc = re.search(r'show this: "(.+)"\?', q["question"])[1]
+        if PW == "3":
+            return (f"A question about a cooking video; {k} of its frames are attached, in order. While the person was doing "
+                    f"\"{step}\", did this happen: \"{desc}\"? Answer only yes or no.")
         return (f"Look at these {k} frames from a first-person cooking video, in time order. The step being done is "
                 f"\"{step}\". Is this visible in them: \"{desc}\"? Reply yes or no.")
     if ARM in ("log", "ref"):
@@ -197,7 +201,7 @@ def main(dry):
     (cl, ch), (rl, rh) = np.percentile(dc, [2.5, 97.5]), np.percentile(dr, [2.5, 97.5])
     yes = np.mean([str(ans[q["qid"]]["answer"]).lower().startswith("yes") for q in qs if not ans[q["qid"]].get("fallback")])
     ref = {}
-    if ARM != "look" and (RUNS / "e107_error_look.json").exists():  # paired with E107's answers
+    if (ARM != "look" or P2) and (RUNS / "e107_error_look.json").exists():  # paired with E107's answers
         e = json.loads((RUNS / "e107_error_look.json").read_text())
         ref = {q["qid"]: score_one(q, e[q["qid"]], None) for q in qs}
     tags = sorted({q["tag"] for q in qs})
@@ -213,7 +217,7 @@ def main(dry):
     L += [f"| {t} | {sum(q['tag'] == t for q in qs)} | {np.mean([look[q['qid']] for q in qs if q['tag'] == t]):.1%} |" for t in tags]
     L += ["", f"VLM − chance: {(b_l - 0.5) * 100:+.1f} ({cl * 100:+.1f} … {ch * 100:+.1f}); VLM − reader: {(b_l - b_r) * 100:+.1f} "
           f"({rl * 100:+.1f} … {rh * 100:+.1f}); 95 % intervals, videos resampled."]
-    if VLM or K != 6 or ARM == "ref" or P2:  # E109 / E111 / E113: paired with E108 (the 4B on the same windows)
+    if VLM or K != 6 or ARM == "ref" or (P2 and ARM != "look"):  # E109 / E111 / E113: paired with E108 (the 4B on the same windows)
         e8 = json.loads((RUNS / "e107_error_look_log.json").read_text())
         four = {q["qid"]: read[q["qid"]] if e8[q["qid"]].get("fallback") else score_one(q, e8[q["qid"]], None) for q in qs}
         dn = np.array([bal(qs, look, p) - bal(qs, four, p) for p in picks])
@@ -223,11 +227,15 @@ def main(dry):
         de = np.array([bal(qs, ref, p) - bal(qs, look, p) for p in picks])
         b_e, (el, eh) = bal(qs, ref, vids), np.percentile(de, [2.5, 97.5])
         L += [f"E107 (frames of the stated window) − {TAG}: {(b_e - b_l) * 100:+.1f} ({el * 100:+.1f} … {eh * 100:+.1f}); E107 {b_e:.1%}."]
-    if ARM == "look":
+    if ARM == "look" and not P2:
         L += ["", f"Rule (EXPERIMENTS.md E107, fixed before): the errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points "
               f"with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'}."]
+    elif P2 and ARM == "look":
+        L += ["", f"Rule (EXPERIMENTS.md E120, fixed before): the errors stay visible under another wording if E120's balanced accuracy − 50 % "
+              f"is ≥ +5 points with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'} ({(b_l - 0.5) * 100:+.1f}, "
+              f"{cl * 100:+.1f} … {ch * 100:+.1f})."]
     elif P2:
-        L += ["", f"Rule (EXPERIMENTS.md E119, fixed before): the error look holds under another wording if E119 − reader is ≥ +5 points with "
+        L += ["", f"Rule (EXPERIMENTS.md {TAG}, fixed before): the error look holds under another wording if E119 − reader is ≥ +5 points with "
               f"the interval excluding 0: {'met' if b_l - b_r >= 0.05 and rl > 0 else 'not met'} ({(b_l - b_r) * 100:+.1f}, {rl * 100:+.1f} … {rh * 100:+.1f})."]
     elif ARM == "ref":
         L += ["", f"Rule (EXPERIMENTS.md {TAG}, fixed before): a reference of the step done correctly helps if {TAG} − E108 is ≥ +5 points "

@@ -42,8 +42,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
-- [ ] **E119** E108's error look with a paraphrased prompt — pre-registered, chained after E118
-- [ ] **E118** unprompted error detection: a 4B look at each finished step of the live fine log — pre-registered, running
+- [ ] **E122** K2 v4's 4B reader under reworded instructions (robustness) — pre-registered, chained after E121
+- [ ] **E121** the live error look under a third wording — pre-registered, queued after E120
+- [ ] **E120** E107's error look (annotated window) under E119's wording — pre-registered, running
+- [x] **E119** E108's error look with a paraphrased prompt: **not met** — 47.9 % (−2.1 vs reader); E110's error look suspended from K2 v4
+- [x] **E118** unprompted error detection: a 4B look at each finished step of the live fine log: **not met** — 48.5 % balanced, precision 14.5 %
 - [x] **E117** E113 replicated with the second reference video: **not met** — +6.4 again [−2.8, +16.7]; reference not adopted
 - [x] **E114** *when*: choose among the fine log's segments of the step with a 4B look: **not met** — 33.3 vs 27.9 % (+5.4 [+0.0, +10.9])
 - [x] **E113** error look with 3 reference frames of the step done correctly (another dev video): **not met** — 63.8 vs 57.4 % (+6.4 [−1.6, +16.4])

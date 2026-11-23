@@ -234,6 +234,16 @@ Reply with a JSON list only, one object per question, in the same order:
 [{{"qid": "...", "answer": "<short answer>", "choice": "<A|B|yes|no|unknown or empty>", \
 "time": "<mm:ss or empty>", "evidence": "<the log line(s) you used, or empty>"}}]"""
 
+# E122: the reader's instructions reworded (K2_PARA=1); WHEN_FROM, the LOG / QUESTIONS layout and the reply template kept verbatim
+READER_PARA = """Below is a log with time stamps, produced by an automatic observer that watches a person cook \
+through a camera. You only have this log; the video is not available to you. Each line covers the time range in \
+brackets: FOOD lines say what food is in view, ACTION lines what the hands are doing, and ITEMS lines (when present) \
+list the things in use and their state.
+
+Use the log alone to answer each question, not what a recipe usually involves. Treat the log as a complete record: \
+for a yes/no question ("did the person do...", "does the record show..."), answer "no" if nothing in the log points \
+to it. For any other question, """ + READER[READER.index('say "unknown" if the log'):]
+
 JUDGE = """Score how well each ANSWER describes what is happening, against the GOLD \
 description written by a human annotator of a cooking video.
 
@@ -271,7 +281,8 @@ def _cfg() -> dict:
         return {"model": r, "local": hf, "reasoning": "think" if think else None, "max_tokens": 16000 if think else 8000,
                 "think": think, "single": os.environ.get("K2_SINGLE") == "1",  # E81: one question per reader call
                 "slug": ".L" + re.sub(r"[^a-z0-9]+", "", hf.split("/")[-1].lower())[:16] + ("t" if think else "")
-                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), "") + ("w" if os.environ.get("K2_WHEN") == "1" else "") + {"1": "n", "2": "m"}.get(os.environ.get("K2_NOW", ""), "") + ("p" if os.environ.get("K2_LIKELY") == "1" else ""),
+                + ("s" if os.environ.get("K2_SINGLE") == "1" else "") + ("y" if os.environ.get("K2_BYTYPE") == "1" else "") + {"1": "r", "emb": "re"}.get(os.environ.get("K2_RETRIEVE", ""), "") + ("w" if os.environ.get("K2_WHEN") == "1" else "") + {"1": "n", "2": "m"}.get(os.environ.get("K2_NOW", ""), "") + ("p" if os.environ.get("K2_LIKELY") == "1" else "") + ("q" if os.environ.get("K2_PARA") == "1" else ""),
+                "para": os.environ.get("K2_PARA") == "1",  # E122: reworded reader instructions
                 "bytype": os.environ.get("K2_BYTYPE") == "1",  # E82: one call per question type (no cross-type hints)
                 "retrieve": os.environ.get("K2_RETRIEVE") in ("1", "emb"),
                 "emb": os.environ.get("K2_RETRIEVE") == "emb",
@@ -479,7 +490,7 @@ def answer_video(run_id: str, mid: str, vid: str, qs: list[dict], pass_no: int =
         groups = ([[q] for q in qs] if cfg.get("single") else
                   [[q for q in qs if q["type"] == t] for t in dict.fromkeys(q["type"] for q in qs)])
         logs = [retrieve(log, g[0]["question"], cfg.get("emb", False)) if cfg.get("retrieve") else log for g in groups]
-        head = READER.replace(WHEN_FROM, WHEN_FROM + (WHEN_GUESS if cfg.get("when") else "") + (NOW_LATEST if cfg.get("now_latest") else NOW_GUESS if cfg.get("now") else "")
+        head = (READER_PARA if cfg.get("para") else READER).replace(WHEN_FROM, WHEN_FROM + (WHEN_GUESS if cfg.get("when") else "") + (NOW_LATEST if cfg.get("now_latest") else NOW_GUESS if cfg.get("now") else "")
                                      + (LIKELY if cfg.get("likely") else ""))
         if cfg.get("likely"):  # E91: the field must be in the reply template, or the reader leaves it out
             head = head.replace(LIKELY_FROM, LIKELY_FROM + ', "likelihood": <0-100>')
