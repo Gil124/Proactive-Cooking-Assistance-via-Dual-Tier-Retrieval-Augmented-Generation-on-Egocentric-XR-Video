@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E152 — *When* from the step's longest segment, not its first (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P2 (*when*). In E128, of the 78 *when* answers whose log has the step, 37 are within 10 s, but 20 are more than
+2 min too early: the step's first segment is a short early false detection, and for 21 questions a later segment of
+the step starts within 15 s of the gold time (CPU check on E128's answers, this heartbeat). The step's longest segment
+should be its main occurrence more often than its first one.
+**Design** (`E125_SEG=longest` in `scripts/e125_onset_look.py`, `scripts/queue_week91.sh`; outputs `…_long`). As E125
+(wording 1, windows back to s − 12, the first no stops the run), with s the start of the step's longest segment (ties:
+the first) instead of its first. Only the segment choice changes; E125's replies are reused where s is the same.
+Paired video bootstrap (10,000, seed 0) against E125 (K2 v4's *when*).
+**Rule (fixed before).** The longest segment improves *when* if E152 − E125 is ≥ +4 points (of the 111) with the
+interval excluding 0. If met, two more wordings decide adoption (as E126 / E127).
+**Disclosed before the run:** the stub test (no yes anywhere) printed the longest segment without the look: 29.7 % within
+10 s (first segment 27.9 %), and its exploratory 4 s shift 37.8 %. Neither is part of the rule.
+
 ## E151 — The live reader's cut replies read for their choice (pre-registered 2026-11-23, before running; CPU)
 
 **Why.** E149: with an 8,000-token limit the live reader is level with the batch read (−0.4), but 4 of 252 replies run

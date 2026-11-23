@@ -51,6 +51,7 @@ stopped, not solved).
 | Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | not met (E118: 48.5 %, precision 14.5 %) |
 | *When*: a look backwards from the first segment's start moves the onset (the trailing average's lag) | P2 | 0.7 | – | ~5 min | met (E125: +6.3 [+2.8, +9.8]; E126 +5.4, E127 +6.3: 3 of 3 wordings; E128: K2 v4 64.1 %) |
 | Mechanism check: the onset look on the centred (offline, no-lag) log | P2 | – | – | ~5 min | not met (E130: +3.6 on the offline log; the lag is part of the reason only) |
+| *When* from the step's longest segment (20 of 78 answers > 2 min early from a short first segment) | P2 | 0.4 | 0.03 | ~10 min | pre-registered (E152), running |
 | The onset look reaching back 24 s | P2 | – | – | ~6 min | not met (E132: −3.6) |
 | *When* where the log lacks the step: a 4B scan of the video (33 of 111; reader 1 / 33) | P2 | 0.5 | – | ~45 min | met (E133: +3.6 [+0.9, +6.3]; E136: K2 v4 64.9 %); not adopted: E134, E135 not met (+2.7 each; 1 of 3 wordings); ~80 s of looks per question |
 | The error look over all of the step's segments (50 of 66 steps are split) | P1 | – | – | ~5 min | not met (E140: −1.1) |

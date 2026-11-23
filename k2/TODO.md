@@ -44,6 +44,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
 - [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
+- [ ] **E152** *when* from the step's longest segment, not its first (with E125's onset look) — pre-registered, running
 - [x] **E151** the live reader's cut replies read for their choice (CPU): **not met by the letter** — +0.8 [−1.2, +3.2] (bound passed on the gain side); short limit + parse proposed for the live reader (author's call)
 - [x] **FU13c / FU15c** the omission look under a third wording: **not met** — 66 % / 69 % of true alerts kept; the look is not adopted
 - [x] **FU15 / FU15b** the omission look without the 12 s before the alert: **not met** — FU15b 78 %, FU15 69 %
