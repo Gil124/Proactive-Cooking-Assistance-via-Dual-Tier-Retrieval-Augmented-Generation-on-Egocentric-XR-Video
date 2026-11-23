@@ -40,6 +40,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html`, `e107_review.html`, `e108_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
 - [x] **E104** zero-shot fine step log (step texts ↔ frames, no recordings of the recipe; P5): **not met** — *when* by rule +1.8 [−3.7, +7.1]; per-second 31.3 %, *now* exact 37.3 % (trained 51.5 / 57.8 %)
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
+- [ ] **E116** K2 v4 on one model (4B reader too; CPU) — pre-registered, running
+- [ ] **E115** latency of K2 v4's looks on the Mac — pre-registered, chained after E114
 - [ ] **E114** *when*: choose among the fine log's segments of the step with a 4B look — pre-registered, running
 - [x] **E113** error look with 3 reference frames of the step done correctly (another dev video): **not met** — 63.8 vs 57.4 % (+6.4 [−1.6, +16.4])
 - [x] **E112** *now* by looking (4B picks the sub-step from the recipe's list): **not met** — exact 12.4 vs 57.8 % (−45.3); "none" 64 %

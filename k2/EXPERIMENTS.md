@@ -1934,6 +1934,27 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E116 — K2 v4 on one model: the 4B also reads (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** E105: the 4B reads the live fine memory as well as the 9B on the objective parts. If K2 v4 (E110) holds with
+the 4B as reader, the prototype needs one model on the 16 GB Mac (P6).
+**Design** (`scripts/e116_one_model.py`). E110's K2 v4 against the same with the 4B reader's answers (E105's caches on
+`e100c_fine`) for order, presence, the *when* fallback and the *error* fallback; *now* by rule keeps its 9B
+judgements (the judge is the evaluation). Only the reader changes. Understanding and the objective parts without
+presence; paired video bootstrap (10,000, seed 0).
+**Rule (fixed before).** K2 v4 can run on one model if the interval's lower end of 4B − 9B on understanding is above −3
+points (a non-inferiority margin, fixed now).
+
+## E115 — Latency of K2 v4's looks on the 16 GB Mac (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** K2 v4 adds VLM looks at question time (the error look, E108; the *when* look, E114 if met). A look has to be
+fast enough to answer a question while cooking.
+**Design** (`scripts/e115_latency.py`, `scripts/queue_week57.sh`). The 4B answers 20 error looks (E108's prompts, 6
+frames of the live log's segment) and 20 *when* looks (E114's prompt, 3 frames), one at a time; the first of each
+kind is dropped as a warm-up; frame decoding excluded (the live loop keeps frames). Median and 90th percentile wall
+time per call; mlx peak memory (the 4B only). Chained after E114.
+**Rule (fixed before).** The error look fits answering a question if its median is ≤ 10 s.
+
 ## E114 — *When*: choose among the fine log's segments of the step with a look (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** K2 v4 dates a step by the first segment of it in the live fine log (E106: 27.9 % within 10 s). For 49 of the
