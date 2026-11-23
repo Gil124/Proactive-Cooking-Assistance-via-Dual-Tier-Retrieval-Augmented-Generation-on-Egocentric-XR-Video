@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E117 — E113 replicated with another reference video (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E113's reference raised the error look by +6.4 with an interval including 0; the reference video was the
+first eligible one by id. A second reference sample tests whether the gain is the idea or that sample.
+**Design** (`E107_REFN=1` with `E107_ARM=ref`, `scripts/queue_week58.sh`). As E113, with the second eligible reference
+video for each step (the first if there is only one); only the reference sample changes. Paired bootstrap of E117 −
+E108. Chained after E115.
+**Rule (fixed before).** As E113: a reference helps if E117 − E108 is ≥ +5 points with the interval excluding 0. The
+reference is adopted only if both E113's and E117's estimates are ≥ +5 and E117's interval excludes 0.
+
 ## E116 — K2 v4 on one model: the 4B also reads (pre-registered 2026-11-23, before running; CPU)
 
 **Why.** E105: the 4B reads the live fine memory as well as the 9B on the objective parts. If K2 v4 (E110) holds with
@@ -1975,6 +1985,10 @@ if none, the first segment. All other questions as v4 (first segment, else the 9
 (Seen in the same CPU check, not tested: shifting the first segment's start back 4 s, for the trailing average's lag,
 would put 36 instead of 30 of the 78 within 10 s; exploratory, chosen after looking, so not a result.)
 **Rule (fixed before).** The look improves *when* if look − first is ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e114_when_look.md`): not met.** Within 10 s: 33.3 % against v4's 27.9 %
+(+5.4, +0.0 … +10.9); 12 questions changed. The estimate passes +4 but the interval's lower end is 0, so the rule's
+"excluding 0" fails. The baseline reproduces E106's 27.9 %. Objective.
 
 ## E113 — The error look with a reference of the step done correctly (pre-registered 2026-11-23, before running; GPU VLM)
 

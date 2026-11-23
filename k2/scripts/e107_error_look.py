@@ -39,11 +39,12 @@ from k2_bench.video import sample_frames  # noqa: E402
 K, WIDTH = int(os.environ.get("E107_K", 6)), 448  # E111: E107_K=12
 RUNS = Path("data/runs")
 ARM = os.environ.get("E107_ARM", "look")
+REFN = int(os.environ.get("E107_REFN", 0))  # E117: 1 = the second eligible reference video (the first if only one)
 TOK = int(os.environ.get("E107_TOK", 16))  # E109b: E107_TOK=64; the first yes / no word of the reply is the answer
 VLM = os.environ.get("E107_VLM")  # E109: another MLX VLM (hf id) in place of the observer's 4B
-SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "") + (f"_k{K}" if K != 6 else "") + (f"_t{TOK}" if TOK != 16 else "")
+SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "") + (f"_k{K}" if K != 6 else "") + (f"_t{TOK}" if TOK != 16 else "") + (f"{REFN + 1}" if REFN else "")
 OUT = RUNS / f"e107_error_look{SUF}.json"
-TAG = "E113" if ARM == "ref" else "E109b" if TOK != 16 else "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
+TAG = ("E117" if REFN else "E113") if ARM == "ref" else "E109b" if TOK != 16 else "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
 
 
 def step_of(q):
@@ -75,8 +76,8 @@ def references():
                     continue
                 g = [g for g in GOLD[o] if clean(g["source_label"]) == st]
                 if g:
-                    out[v, st] = (o, (int(g[0]["t_start"]), int(g[0]["t_end"])))
-                    break
+                    out.setdefault((v, st), []).append((o, (int(g[0]["t_start"]), int(g[0]["t_end"]))))
+    out = {k: c[min(REFN, len(c) - 1)] for k, c in out.items()}
     return out
 
 
@@ -220,7 +221,7 @@ def main(dry):
         L += ["", f"Rule (EXPERIMENTS.md E107, fixed before): the errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points "
               f"with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'}."]
     elif ARM == "ref":
-        L += ["", f"Rule (EXPERIMENTS.md E113, fixed before): a reference of the step done correctly helps if E113 − E108 is ≥ +5 points "
+        L += ["", f"Rule (EXPERIMENTS.md {TAG}, fixed before): a reference of the step done correctly helps if {TAG} − E108 is ≥ +5 points "
               f"with the interval excluding 0: {'met' if b_9 - b_l4 >= 0.05 and nl > 0 else 'not met'} ({(b_9 - b_l4) * 100:+.1f}, {nl * 100:+.1f} … {nh * 100:+.1f})."]
     elif TOK != 16:
         L += ["", f"Rule (EXPERIMENTS.md E109b, fixed before): the 9B looks better than the 4B if E109b − E108 is ≥ +5 points with the "
