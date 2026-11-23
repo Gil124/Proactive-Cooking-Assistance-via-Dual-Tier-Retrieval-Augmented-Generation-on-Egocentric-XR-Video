@@ -1934,6 +1934,46 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E142 — The *now* check under a second wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Design** (`E141_PROMPT=2` in `scripts/e141_now_verify.py`, `scripts/queue_week77.sh`, chained after E141; outputs
+`…_p2`). As E141 with E126's wording. Only the wording changes. Scorer checked on stubs (all yes: 62.4 %). Counts toward
+adoption only if E141 meets its rule. **Rule (fixed before).** As E141.
+
+## E141 — *Now* by rule, checked by a 4B look (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** *Now* by rule (E102: 62.4 %, judged) is K2 v4's largest gain; where the log's sub-step at t is wrong, the 4B's
+yes / no look (good at recognising steps, E125) might catch it.
+**Design** (`scripts/e141_now_verify.py`, `scripts/queue_week76.sh`). For the 161 *now* questions (all answered by the
+rule), the 4B looks at frames t − 2, t − 1, t with E125's question about the rule's sub-step; if no, the answer is the
+9B reader's on `e100c_fine` (its judgement from that read), else the rule's (E102's judgement). No new judging; 9B-
+judged. Only the answers the look rejects change. Paired video bootstrap (10,000, seed 0) against E102. Scorer checked
+on stubs (all yes: 62.4 %, +0.0). The reader is much weaker (31.4 %), so a swap pays only where the look's no is right.
+**Rule (fixed before).** The check helps *now* if checked − rule ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e141_now_verify.md`): not met.** The look said no to 38 of 161; swapping in
+the reader there gives 59.6 % against the rule's 62.4 % (−2.8, −6.9 … +1.3; 9B-judged). The look's no is not precise
+enough to beat the rule with a reader this much weaker. E142 runs as registered but cannot lead to adoption.
+
+## FU12 — FU4's omission detector on K2 v4's live fine step log (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** FU4 (2026-11-17) found the order / omission path not viable with K2 v3's labels (best: recall 42 % at 33 %
+precision); only perfect labels passed. K2 v4's live fine log names the recipe's own sub-steps (E100c) and is much
+stronger than those labels. The author asked (2026-11-23) about Fusion; this is the most direct retry.
+**Design** (`scripts/fusion/fu12_fine_alerts.py`). The live fine log per dev video; the dataset's task graph for each
+recipe (as FU10a; parents = edges into a step). Deletions as FU4's: every segment of a step with a later task-graph
+child removed, one per stream; event = the child's first segment. No retiming (the gap stays). Detector: FU4's raw (a
+step starts with a parent never seen; 60 s cooldown). Measures as FU4. The gold segments are the oracle.
+**Rule (fixed before; FU4's).** The omission path is viable on the fine log if the live stream has recall ≥ 50 % within
+60 s at ≤ 1 false alert / 10 min and precision ≥ 70 %.
+
+**Result (2026-11-23, `results/fusion/fu12_fine_alerts.md`): not met.** On the live fine log the detector finds 93 % of
+the 83 deletions within 60 s, but raises 2.90 false alerts / 10 min on the unedited streams and only 15 % of its alerts
+on edited streams are near the event. The oracle (gold segments) reaches 95 % recall at 0.85 false alerts / 10 min and
+52 % precision: even a perfect log alerts on real dev videos, which contain the dataset's own order deviations and
+steps done outside the graph's order (not separated here). Recall is no longer the limit (FU4: 42 %); false alerts
+are, because the live log mislabels and splits steps. Objective.
+
 ## E140 — The live error look over all of the step's segments, not only the first (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** The error look gets 67.0 % over the annotated window (E107) but 57.4 % over the log's first segment (E108); moving
@@ -1945,6 +1985,9 @@ frames and answers. Same prompt as E108. Only the frames' times change. Balanced
 (10,000, seed 0) against E108. CPU dry run: 50 questions change (some spans are wide, e.g. 11 segments over 0–950 s).
 Scorer checked on stubs (E108's answers: +0.0).
 **Rule (fixed before).** All segments help the error look if E140 − E108 ≥ +4 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e140_error_allsegs.md`): not met.** 56.4 % against E108's 57.4 % (−1.1,
+−5.2 … +4.4). Spreading the frames over all the step's segments does not help. Objective.
 
 ## E139 — K2 v4 with the error look as the vote of three wordings (pre-registered 2026-11-23, before running; CPU)
 
@@ -2005,6 +2048,10 @@ as the video arrives (one look per step not yet in the log, every 15 s), which i
 
 **Design** (`E133_PROMPT=3`, `scripts/queue_week74.sh`, chained after E134). As E133 with E127's wording. Only the
 wording changes. **Rule (fixed before).** As E133.
+
+**Result (2026-11-23, `results/understanding/e133_when_scan_p3.md`): not met.** 4 of 33 against the reader's 1 (+2.7,
++0.0 … +7.2), as E134. One wording of three meets E133's rule, so the scan does not enter K2 v4 (E136's 64.9 % is not
+adopted); K2 v4 stays at E128's 64.1 %. Objective.
 
 ## E134 — E133's scan under a second wording (pre-registered 2026-11-23, before running; GPU VLM)
 
