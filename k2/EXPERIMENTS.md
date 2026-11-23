@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E140 — The live error look over all of the step's segments, not only the first (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** The error look gets 67.0 % over the annotated window (E107) but 57.4 % over the log's first segment (E108); moving
+that segment's start did not help (E129). For 50 of the 66 looked-at questions the log splits the step into 2+ segments,
+so the first one may be the wrong part.
+**Design** (`scripts/e140_error_allsegs.py`, `scripts/queue_week75.sh`, chained after E135). The 6 frames are spread
+evenly over the union of all the step's segments (their seconds joined; gaps skipped); one-segment steps keep E108's
+frames and answers. Same prompt as E108. Only the frames' times change. Balanced accuracy; paired video bootstrap
+(10,000, seed 0) against E108. CPU dry run: 50 questions change (some spans are wide, e.g. 11 segments over 0–950 s).
+Scorer checked on stubs (E108's answers: +0.0).
+**Rule (fixed before).** All segments help the error look if E140 − E108 ≥ +4 points with the interval excluding 0.
+
 ## E139 — K2 v4 with the error look as the vote of three wordings (pre-registered 2026-11-23, before running; CPU)
 
 **Why.** E138 met; does the vote raise K2 v4's understanding over E128 (E108's single wording)?
