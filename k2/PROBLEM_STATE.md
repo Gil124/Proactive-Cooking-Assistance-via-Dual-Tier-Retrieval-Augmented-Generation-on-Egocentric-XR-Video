@@ -19,7 +19,7 @@ stopped, not solved).
 
 | # | Problem | Evidence | Status | N |
 |---|---|---|---|---|
-| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5); E100 stage B (fine step log: presence *yes* 53 / 70 vs 10 / 70, but decoys are other recipes' steps; error +3.2, not robust) | open again (the fine log names steps) | 3 |
+| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5); E100 stage B (fine step log: presence *yes* 53 / 70 vs 10 / 70, but decoys are other recipes' steps; error +3.2, not robust); E107 (the VLM on 6 frames of the annotated window: errors 67.0 % balanced, +17.0) | open (errors visible to the VLM; E107b / E108 check) | 4 |
 | P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions); E100 (fine log: by rule 32.4 %, in the memory 34.2 %, +12.6) | open (improving) | 7 |
 | P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones); not the frame (E94: gate's frame changes 576 / 648 notes, *now* +3.1 [−4.0, +10.1]); nor the sharpest frame (E97: +5.6 [−0.6, +11.5]); nor the running context (E101: +6.8 [−2.1, +15.1]); understanding unchanged by all three ; E100c (live + fine log 54.6 % > simulation's 44.3 %: the gap is outweighed) | bound (no single cause found; outweighed by E100c) | 4 |
 | P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read); E95 (latest-lines instruction: simulation −3.1, live +8.4), E95b (live gain not replicated: +0.3); E102 (*now* by rule from the fine log: 62.4 %, judged), E102b (4B judge: +23.3, survives) | open (much improved) | 4 |
@@ -41,8 +41,8 @@ stopped, not solved).
 | Zero-shot fine step log: step texts ↔ frames (no recordings of the recipe) | P5 | 0.1 | – | minutes | not met (E104: *when* +1.8 [−3.7, +7.1]; 31.3 % per second) |
 | The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.8 | – | ~2.5 h reads | met (E103: +7.3 [+2.6, +12.2]; 4B 6 points below the 9B) |
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
-| Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | E107, chained after E105 |
-| The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | E105, running |
+| Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b (text only) running, E108 (live log's window) queued |
+| The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | met (E105: +7.8 [+3.0, +12.5]; 4B = 9B on the fine memory) |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b met (4B judge: +23.3 [+13.5, +33.6]) |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |

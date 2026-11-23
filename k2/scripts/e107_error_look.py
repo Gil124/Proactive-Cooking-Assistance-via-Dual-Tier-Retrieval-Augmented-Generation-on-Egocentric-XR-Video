@@ -7,8 +7,16 @@ order, with the question asked of the frames instead of the record. No memory, n
 look at the right moment can tell. Greedy, one call per question. Scored as the benchmark (`score_one`; balanced
 accuracy, chance 50 %); paired video bootstrap (10,000 resamples, seed 0), against chance and against the 9B reader on
 `e100c_fine`. Writes data/runs/e107_error_look.json and results/understanding/e107_error_look.md.
+E107_ARM (later arms; only that one thing changes):
+  look (E107, default): as above.
+  text (E107b): no frames; the same question asked of the description alone ("did this happen", no frames sentence).
+  log  (E108):  frames from the live fine step log instead of the stated window: 6 frames evenly spaced over the first
+                segment of the asked step in the log (as *when* by rule; E100c's log); the stated window is removed
+                from the question; if the log lacks the step, the 9B reader's answer on `e100c_fine`.
+Writes data/runs/e107_error_look.json and results/understanding/e107_error_look.md (look); …_{arm} for the others.
 Usage: uv run python scripts/e107_error_look.py [--dry]   (--dry: frames and prompts only, no model)
 """
+import os
 import json
 import re
 import sys
@@ -25,10 +33,32 @@ from k2_bench.video import sample_frames  # noqa: E402
 
 K, WIDTH = 6, 448
 RUNS = Path("data/runs")
-OUT = RUNS / "e107_error_look.json"
+ARM = os.environ.get("E107_ARM", "look")
+SUF = "" if ARM == "look" else f"_{ARM}"
+OUT = RUNS / f"e107_error_look{SUF}.json"
+TAG = {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
 
 
-def window(q):
+def step_of(q):
+    return re.search(r'During "(.+?)" \(around', q["question"])[1]
+
+
+def log_windows():
+    os.environ.update(E100_ENCS="siglip2_so400m,dinov2_l14,qwen3vl_emb2b", E100_CAUSAL="1", E100_TAG="e100c",
+                      E100_SRC="e93_live", E100_OUT="e100c_fine")
+    from e100_fine_steps import fine_logs
+    logs, _ = fine_logs()
+    out = {}
+    for v, segs in logs.items():
+        for st in {s["text"] for s in segs}:
+            mine = [s for s in segs if s["text"] == st]
+            out[v, st] = (int(mine[0]["t_start"]), int(np.ceil(mine[0]["t_end"])))
+    return out
+
+
+def window(q, lw=None):
+    if ARM == "log":
+        return lw.get((q["video"], step_of(q)))
     a, b = re.search(r"\(around (\d+:\d{2})–(\d+:\d{2})\)", q["question"]).groups()
     return parse_mmss(a), parse_mmss(b)
 
@@ -48,6 +78,10 @@ def frames(v, wins):
 
 
 def prompt(q, k):
+    if ARM == "text":
+        return "From the description alone: " + q["question"].replace("does the record show this", "did this happen")
+    if ARM == "log":
+        q = {**q, "question": re.sub(r" \(around [^)]*\)", "", q["question"])}
     return (f"These {k} frames, in time order, are from an egocentric cooking video. "
             + q["question"].replace("does the record show this", "do these frames show this"))
 
@@ -65,12 +99,14 @@ def main(dry):
     from e93_compare import merged
     vids = sorted(json.loads((RUNS / "e93_live" / "meta.json").read_text())["videos"])
     qs = [q for q in questions("dev") if q["type"] == "error" and q["video"] in vids]
-    print(len(qs), "error questions,", len({window(q) for q in qs}), "windows", flush=True)
+    lw = log_windows() if ARM == "log" else None
+    print(TAG, len(qs), "error questions,", len({window(q, lw) for q in qs} - {None}), "windows", flush=True)
     if dry:
         v = qs[0]["video"]
-        fr = frames(v, {window(q) for q in qs if q["video"] == v})
+        fr = frames(v, {window(q, lw) for q in qs if q["video"] == v} - {None})
         for q in qs[:2]:
-            print(window(q), len(fr[window(q)]), fr[window(q)][0].size, "|", prompt(q, K))
+            w = window(q, lw)
+            print(w, w and len(fr[w]), "|", prompt(q, K))
         return
     from k2_bench.models import load_model
     m = load_model("qwen35_4b_mlx4", "mps")
@@ -79,35 +115,58 @@ def main(dry):
         vq = [q for q in qs if q["video"] == v and q["qid"] not in ans]
         if not vq:
             continue
-        fr = frames(v, {window(q) for q in vq})
+        fr = frames(v, {window(q, lw) for q in vq} - {None}) if ARM != "text" else {}
         for q in vq:
-            ims = fr[window(q)]
+            w = window(q, lw)
+            if ARM == "log" and w is None:
+                ans[q["qid"]] = {"answer": None, "fallback": True}
+                continue
+            ims = fr.get(w, [])
             p = m._template(m.processor, m.config, prompt(q, len(ims)), num_images=len(ims), enable_thinking=False)
             out = m._generate(m.model, m.processor, p, image=ims, max_tokens=16, temperature=0.0, verbose=False)
             ans[q["qid"]] = {"answer": str(getattr(out, "text", out)).split("</think>")[-1].strip()}
         OUT.write_text(json.dumps(ans, indent=1))
         print(v, len(vq), "answered", flush=True)
-    look = {q["qid"]: score_one(q, ans[q["qid"]], None) for q in qs}
     rd = {v: merged("e100c_fine", v) for v in vids}
     read = {q["qid"]: score_one(q, rd[q["video"]]["answers"].get(q["qid"]), None) for q in qs}
+    look = {q["qid"]: read[q["qid"]] if ans[q["qid"]].get("fallback") else score_one(q, ans[q["qid"]], None) for q in qs}
+    fell = sum(bool(ans[q["qid"]].get("fallback")) for q in qs)
     picks = np.random.default_rng(0).choice(vids, (10000, len(vids)), replace=True)
     dc = np.array([bal(qs, look, p) - 0.5 for p in picks])
     dr = np.array([bal(qs, look, p) - bal(qs, read, p) for p in picks])
     b_l, b_r = bal(qs, look, vids), bal(qs, read, vids)
     (cl, ch), (rl, rh) = np.percentile(dc, [2.5, 97.5]), np.percentile(dr, [2.5, 97.5])
-    yes = np.mean([str(ans[q["qid"]]["answer"]).lower().startswith("yes") for q in qs])
+    yes = np.mean([str(ans[q["qid"]]["answer"]).lower().startswith("yes") for q in qs if not ans[q["qid"]].get("fallback")])
+    ref = {}
+    if ARM != "look" and (RUNS / "e107_error_look.json").exists():  # paired with E107's answers
+        e = json.loads((RUNS / "e107_error_look.json").read_text())
+        ref = {q["qid"]: score_one(q, e[q["qid"]], None) for q in qs}
     tags = sorted({q["tag"] for q in qs})
-    L = ["# E107 — the annotated errors, looked at directly: 4B VLM on 6 frames of the question's window", "",
+    title = {"look": "the annotated errors, looked at directly: 4B VLM on 6 frames of the question's window",
+             "text": "text-only control: the 4B asked the same error questions with no frames",
+             "log": "errors looked at where the live fine step log puts the step (no annotated window)"}[ARM]
+    L = [f"# {TAG} — {title}", "",
          f"{len(qs)} *error* questions, {len(vids)} dev videos (gold yes = the video's annotated error, no = another video's error of the same "
-         f"category, same window). Objective. The VLM answered yes to {yes:.0%}.", "",
-         "| Answers | balanced accuracy |", "|---|---|", f"| 4B VLM, 6 frames of the window (E107) | {b_l:.1%} |",
+         f"category, same window). Objective. The VLM answered yes to {yes:.0%}" + (f"; the log lacked the step for {fell} (the reader's answer)" if ARM == "log" else "") + ".", "",
+         "| Answers | balanced accuracy |", "|---|---|", f"| 4B VLM, {TAG} | {b_l:.1%} |",
          f"| 9B reader on `e100c_fine` (memory) | {b_r:.1%} |", "", "| Tag | n | VLM accuracy |", "|---|---|---|"]
     L += [f"| {t} | {sum(q['tag'] == t for q in qs)} | {np.mean([look[q['qid']] for q in qs if q['tag'] == t]):.1%} |" for t in tags]
     L += ["", f"VLM − chance: {(b_l - 0.5) * 100:+.1f} ({cl * 100:+.1f} … {ch * 100:+.1f}); VLM − reader: {(b_l - b_r) * 100:+.1f} "
-          f"({rl * 100:+.1f} … {rh * 100:+.1f}); 95 % intervals, videos resampled.", "",
-          f"Rule (EXPERIMENTS.md E107, fixed before): the errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points "
-          f"with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'}."]
-    Path("results/understanding/e107_error_look.md").write_text("\n".join(L) + "\n")
+          f"({rl * 100:+.1f} … {rh * 100:+.1f}); 95 % intervals, videos resampled."]
+    if ref:
+        de = np.array([bal(qs, ref, p) - bal(qs, look, p) for p in picks])
+        b_e, (el, eh) = bal(qs, ref, vids), np.percentile(de, [2.5, 97.5])
+        L += [f"E107 (frames of the stated window) − {TAG}: {(b_e - b_l) * 100:+.1f} ({el * 100:+.1f} … {eh * 100:+.1f}); E107 {b_e:.1%}."]
+    if ARM == "look":
+        L += ["", f"Rule (EXPERIMENTS.md E107, fixed before): the errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points "
+              f"with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'}."]
+    elif ARM == "text":
+        L += ["", f"Rule (EXPERIMENTS.md E107b, fixed before): E107's score comes from the frames if E107 − text-only is ≥ +5 points with the "
+              f"interval excluding 0: {'met' if b_e - b_l >= 0.05 and el > 0 else 'not met'}."]
+    else:
+        L += ["", f"Rule (EXPERIMENTS.md E108, fixed before): the live log's windows let the VLM answer errors if {TAG} − reader is ≥ +5 points "
+              f"with the interval excluding 0: {'met' if b_l - b_r >= 0.05 and rl > 0 else 'not met'}."]
+    Path(f"results/understanding/e107_error_look{SUF}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

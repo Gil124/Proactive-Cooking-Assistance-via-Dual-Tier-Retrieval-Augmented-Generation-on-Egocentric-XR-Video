@@ -243,11 +243,13 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e100s_review.html` (37 clips) | E100 stage B: the 9B reading K2's memory with the fine step log vs the 7-phase one: when does the step start? Within 10 s 34.2 % vs 21.6 % (objective) | – |
 | `results/understanding/e100c_review.html` (33 clips) | E100c: the 9B reading the live prototype's memory with the fine step log vs without: when does the step start? Within 10 s 25.2 % vs 15.3 % (objective) | – |
 | `results/understanding/e102_review.html` (42 clips) | E102: what is the person doing at this time? The fine step log's sub-step vs the reader's answer vs the annotation; 62.4 % vs 31.4 % (judged by the 9B). The rule's wording matches the annotations', so its option may be recognisable | – |
+| `results/understanding/e107_review.html` (26 pairs) | E107: over an error question's annotated window, which description does the clip show: this video's annotated error or another video's error of the same kind? The 4B VLM scored 67.0 % balanced; its answers are in `e107_review_clips.json`, not on the page | – |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
 ## Change log
 - 2026-11-22: §9 blind pages `e100c_review.html` (E100c: start times on the live memory with vs without the fine log) and `e102_review.html` (E102: *now* by rule vs reader vs annotation).
+- 2026-11-23: §9 blind page `e107_review.html` (E107: annotated error vs another video's error over the step's window).
 - 2026-11-22: §9 blind page `e100s_review.html` (E100 stage B: the 9B's start times on the fine vs the 7-phase memory, and the annotation).
 - 2026-11-22: §9 blind page `e100b_review.html` (E100b: start times from the three-head fine step log vs the reader, and the annotation).
 - 2026-11-22: §9 blind page `e100_review.html` (E100: start times from the fine step log vs the reader, and the annotation).

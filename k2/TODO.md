@@ -37,11 +37,13 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E99** *when* from the step log by rule: not met (−6.3); 7 phases are coarser than the questions' sub-steps
 - [ ] **E100** fine (sub-step) step log: stage A **met** (*when* by rule 32.4 vs 21.6 %, +10.8 [+2.7, +18.9]); blind page `results/understanding/e100_review.html`; stage B **met** (memory +9.7 [+7.1, +12.4] objective without presence; *when* 34.2 vs 21.6 %, order 80.4 vs 67.0 %); blind page `e100s_review.html`
 - [x] **E100b** fine step log from three fused heads: **met** — 37.8 % within 10 s (+5.4 over E100; +16.2 [+8.2, +24.1] over the reader); blind page `results/understanding/e100b_review.html`
-- [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
+- [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html`, `e107_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
 - [x] **E104** zero-shot fine step log (step texts ↔ frames, no recordings of the recipe; P5): **not met** — *when* by rule +1.8 [−3.7, +7.1]; per-second 31.3 %, *now* exact 37.3 % (trained 51.5 / 57.8 %)
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
-- [ ] **E107** annotated errors looked at directly (4B VLM, 6 frames of the question's window; P1) — pre-registered, chained after E105
-- [ ] **E105** the live prototype's fine-log gain with the 4B reader (objective parts; P6) — pre-registered, running
+- [ ] **E108** errors looked at over the live fine log's first segment of the step (no annotated window) — pre-registered, queued after E107b
+- [ ] **E107b** E107's text-only control (no frames) — pre-registered, running
+- [x] **E107** annotated errors looked at directly (4B VLM, 6 frames of the question's window; P1): **met** — balanced 67.0 % (+17.0 [+11.3, +23.9]); reader 50.0 %; blind page `results/understanding/e107_review.html`; pending E107b / E108
+- [x] **E105** the live prototype's fine-log gain with the 4B reader (objective parts; P6): **met** — +7.8 [+3.0, +12.5]; 4B = 9B on the fine memory (−0.0 [−3.8, +3.6])
 - [x] **E103** the fine step log's gain with the 4B reader (objective parts): **met** — +7.3 [+2.6, +12.2] (9B +9.7); 4B 6 points below the 9B on the fine memory
 - [x] **E102** *now* by rule from the fine step log (no reader): **met** — 62.4 vs 31.4 % (+31.1 [+22.3, +40.7], judged; exact sub-step 57.8 %, objective); blind page `results/understanding/e102_review.html`
 - [x] **E102b** E102 re-judged by the 4B: **met** — 66.8 vs 43.5 % (+23.3 [+13.5, +33.6], judged)

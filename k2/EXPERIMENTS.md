@@ -1934,6 +1934,28 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E108 — Errors looked at where the live fine log puts the step (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E107 shows the VLM the annotated window, which a live system does not have. The live fine log (E100c) finds
+the asked step for 66 of the 94 error questions.
+**Design** (`E107_ARM=log` in `scripts/e107_error_look.py`, `scripts/queue_week50.sh`). As E107, but the 6 frames are
+evenly spaced over the first segment of the asked step in E100c's log (as *when* by rule), and the stated window is
+removed from the question; if the log lacks the step, the 9B reader's answer on `e100c_fine`. Against that reader;
+paired video bootstrap (10,000, seed 0); E107 − E108 reported. CPU dry run: 28 windows, prompts as intended (a first
+draft spanned first start to last end, 0–951 s for a recurring step; changed to the first segment before any run).
+**Rule (fixed before).** The live log's windows let the VLM answer errors if E108 − reader is ≥ +5 points with the
+interval excluding 0. If met, it is a candidate error check for K2 v4, under its own rule.
+
+## E107b — Text-only control for E107 (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** The *no* descriptions come from other videos and may not fit the step (e.g. a measurement in the wrong unit),
+so E107's 67 % might come from the text, not the frames.
+**Design** (`E107_ARM=text`, `scripts/queue_week50.sh`). The same 94 questions to the same 4B, no frames, asked "From the
+description alone: … did this happen"; only the frames are removed (and the wording that refers to them). Paired video
+bootstrap (10,000, seed 0) of E107 − text-only. CPU dry run: prompts as intended. Runs first in queue 50, then E108.
+**Rule (fixed before).** E107's score comes from the frames if E107 − text-only is ≥ +5 points with the interval excluding
+0. If not met, E107's result is recorded as the text's, not the frames'.
+
 ## E107 — Are the annotated errors visible to the local VLM at all? (pre-registered 2026-11-22, before running; GPU VLM)
 
 **Why.** *Error* questions sit at chance in every memory (P1; E106: 50.0 %). If the observer's VLM cannot tell an
@@ -1948,6 +1970,13 @@ reader on `e100c_fine` and per error tag. CPU dry run: 41 windows, 6 frames each
 (busy). Chained after E105.
 **Rule (fixed before).** The errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points with the
 interval excluding 0. If not met, P1's error half is marked bound (model).
+
+**Result (2026-11-23, `results/understanding/e107_error_look.md`): met.** 94 questions: balanced accuracy 67.0 %
+(chance 50 %; +17.0, +11.3 … +23.9); the 9B reader on `e100c_fine` 50.0 %. The VLM answered yes to 35 %. By tag:
+preparation 71.4 % (42), technique 72.7 % (22), measurement 63.6 % (22), temperature 2 / 4, timing 1 / 4. Objective.
+Two caveats, both pre-registered next: the *no* descriptions may not fit the step (E107b, text only), and the window
+is the annotation's (E108, the live log's window). Blind page `results/understanding/e107_review.html` (26 pairs:
+which description does the clip show?; the VLM's answers are in the clips file, not on the page).
 
 ## E106 — K2 v4 candidate: *now* and *when* by rule from the fine log, the rest by the reader (pre-registered 2026-11-22, before running; CPU)
 
@@ -1990,6 +2019,12 @@ seed 0). Reported, no rule: fine log 4B − 9B. CPU check of the scorer with the
 E100c (+7.5 [+2.4, +12.5]). No GPU smoke test (busy; the read path is E103's). Chained after E104.
 **Rule (fixed before).** The live prototype's fine-log gain holds for the 4B reader if its fine − 7-phase on the
 objective parts without presence is > 0 with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e105_reader.md`): met.** Objective parts without presence, 14 dev videos:
+4B on `e100c_fine` 51.5 % (when 27.9, order 77.7, error 48.9), on `e93_live` 43.7 % (18.0, 65.2, 47.9): fine − 7-phase
++7.8 (+3.0 … +12.5); 9B +7.5 (+2.4 … +12.5). On the live fine memory the 4B equals the 9B (−0.0, −3.8 … +3.6). All
+objective. So one 4B model could observe and answer on the live memory with no loss on these parts (the 4B's *now*
+was not scored here; E102 answers *now* by rule anyway). No new page: the log is E100c's (`e100c_review`).
 
 ## E104 — A zero-shot fine step log: no recordings of the recipe (pre-registered 2026-11-22, before running; GPU text embedding, then CPU)
 
