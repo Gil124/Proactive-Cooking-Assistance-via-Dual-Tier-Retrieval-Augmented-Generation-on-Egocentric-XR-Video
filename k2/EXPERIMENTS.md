@@ -1934,11 +1934,78 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E146 — The live reader on all 14 dev videos: does it answer as well as the batch read? (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** E143–E145 differ from the batch read by 3–6 answers of 54 each, within noise on three videos; the live reader's
+accuracy needs the whole dev set.
+**Design** (`scripts/e143_live_reader.py all`, `scripts/queue_week81.sh`; outputs `…_all`). E143's live mode (appends
+every 30 s in end-time order, answers from the cache) on the 14 dev videos' *order* and *presence* questions. Paired
+video bootstrap (10,000, seed 0) of live − batch accuracy (the batch read `.Lqwen354bmlx4bits`). Latency as E143.
+**Rule (fixed before).** The live reader answers as well as the batch read if the interval of live − batch lies within
+±3 points (as E122); reported too: whether it is no worse (the interval's upper end > 0).
+
+## E145 — Does the decoding loop reproduce the batch read on the batch prompt's own tokens? (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** E144: fed in one piece, start-time order, the loop scores 74.1 % against the batch read's 85.2 %. The loop
+tokenises the head, the log and the question apart; the batch read tokenises the whole prompt at once.
+**Design** (`E143_MODE=once_ids` in `scripts/e143_live_reader.py`, `scripts/queue_week80.sh`). The batch read's exact
+prompt (start-time order, the question included) tokenised once, fed through the same loop (prefill, greedy decoding).
+Only the tokenisation changes. Reported: accuracy and agreement with the batch read.
+**Rule (fixed before).** The joins' tokenisation explains E144's gap if `once_ids` is within 3 points of 85.2 %;
+otherwise the loop itself differs from mlx-vlm's generate (decoding, not tokenisation).
+
+**Result (2026-11-23, `results/understanding/e143_live_reader_once_ids.md`): not met.** On the batch prompt's own tokens
+the loop scores 79.6 % (94 % agreement) against 85.2 %: 3 answers of 54 still differ with identical input, so the loop's
+chunked prefill (512 tokens) and greedy decoding change some answers by themselves; by the rule the gap is the loop's
+decoding, not only the tokenisation. (Its latency rows are not E143's: a cold full prefill per question.) Objective.
+
+## E144 — E143's accuracy loss: the line order or the joins? (pre-registered 2026-11-23, written while the job loaded the model, before any output; GPU)
+
+**Why.** E143 met its latency rule, but on its 54 questions the live reader scores 74.1 % against the batch read's
+85.2 % (83 % agreement). Two things differ: the lines are in end-time order, and the log is tokenised in 30 s pieces.
+**Design** (`E143_MODE` in `scripts/e143_live_reader.py`, `scripts/queue_week79.sh`). The same decoding loop with the
+whole log fed in one piece: arm `once_end` (end-time order, as live), arm `once_start` (the batch read's start-time
+order; checks the loop against the batch read). Only the feeding / order changes. (The queue was started a minute
+before this entry was written; no output had been produced.)
+**Rule (fixed before).** The order explains the loss if `once_end` is within 3 points of E143's 74.1 % and `once_start`
+within 3 points of 85.2 %; the joins explain it if `once_end` is within 3 points of 85.2 %. Otherwise unexplained.
+
+**Result (2026-11-23, `results/understanding/e143_live_reader_once_end.md`, `…_once_start.md`): unexplained, by the rule.**
+`once_end` 68.5 % (78 % agreement), `once_start` 74.1 % (89 % agreement), against the batch read's 85.2 %. Even in
+start-time order and in one piece, my decoding loop loses 11 points, so part of E143's loss is in how the loop
+tokenises and feeds the prompt (head, log and question tokenised apart), not the line order; the end-time order costs a
+further 5.6 points. Small: 54 questions (6 answers per 11 points). Objective.
+
+## E143 — A live reader for K2 v4: the log prefilled as it grows (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** K2 v4's reader answers from the whole log; in the cached reads the first call of each video re-reads the log
+(17–243 s), and mlx-vlm's prompt reuse re-reads it again when the log grows (checked: extending 2,006 → 3,950 tokens took
+9.3 s, the same as a cold read). Live, the log must be read as it grows. Feeding only the new lines' tokens to the
+language model on top of its cache works (probe: 1,944 tokens in 4.6 s). E115 timed the looks; this times the reader.
+**Design** (`scripts/e143_live_reader.py`, `scripts/queue_week78.sh`). The 4B (K2 v4 on one model) and the log text of
+`e100c_fine`'s 4B read, for the three longest dev logs (16_3, 16_40, 16_17; 41, 28, 29 min). Lines are appended once
+their segment closes (end-time order), every 30 s of video, by incremental prefill; at the end each *order* and
+*presence* question (18 per video) is answered from a copy of the cache (question prefill + greedy decoding ≤ 120
+tokens). Timed per append and per answer; mlx peak memory. Agreement and accuracy against the batch read reported, not
+tested (line order and tokenisation at the joins differ). Smoke test on 16_10 (not in the set): appends ≤ 0.51 s,
+answers median 2.4 s, 3.5 GB, the same 18 choices as the batch read.
+**Rule (fixed before).** The live reader keeps up and answers in time if the 90th percentile of the 30 s appends is
+≤ 30 s and the median answer is ≤ 10 s.
+
+**Result (2026-11-23, `results/understanding/e143_live_reader.md`): met.** 188 appends: median 0.25 s, 90th percentile
+0.49 s, max 0.96 s (each 30 s of video absorbed in under a second); answers median 2.9 s, 90th percentile 4.0 s; 3.8 GB.
+But accuracy falls: 74.1 % against the batch read's 85.2 % on the same 54 questions (83 % agreement). E144 asks why.
+Objective.
+
 ## E142 — The *now* check under a second wording (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Design** (`E141_PROMPT=2` in `scripts/e141_now_verify.py`, `scripts/queue_week77.sh`, chained after E141; outputs
 `…_p2`). As E141 with E126's wording. Only the wording changes. Scorer checked on stubs (all yes: 62.4 %). Counts toward
 adoption only if E141 meets its rule. **Rule (fixed before).** As E141.
+
+**Result (2026-11-23, `results/understanding/e141_now_verify_p2.md`): not met.** Under this wording the look rejects 66 of
+161 rule answers and *now* falls to 50.9 % (−11.5, −17.4 … −6.0); as registered, it could not lead to adoption (E141 not
+met). Model-judged.
 
 ## E141 — *Now* by rule, checked by a 4B look (pre-registered 2026-11-23, before running; GPU VLM)
 

@@ -43,6 +43,7 @@ stopped, not solved).
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
+| A live reader: the growing log prefilled incrementally, questions from the cache | P6 | 0.7 | – | ~10 min | met on latency (E143: appends ≤ 0.96 s per 30 s, answers 2.9 s, 3.8 GB); accuracy 74.1 vs 85.2 % (E144, E145: the loop's decoding and the order, 3–6 answers of 54 each); E146 (14 videos) running |
 | Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
 | K2 v4's reader under reworded instructions | P6 / P9 | 0.8 | – | ~2 h reads | met (E122 4B: −1.1 [−2.3, +0.0]; E123 9B: +1.6 [+0.6, +2.5]) |
 | *Now*'s judge under reworded instructions (E102's gain) | P4 / P9 | 0.8 | – | ~15 min | met (E124: +32.9 [+23.5, +41.4]) |
@@ -53,7 +54,7 @@ stopped, not solved).
 | The onset look reaching back 24 s | P2 | – | – | ~6 min | not met (E132: −3.6) |
 | *When* where the log lacks the step: a 4B scan of the video (33 of 111; reader 1 / 33) | P2 | 0.5 | – | ~45 min | met (E133: +3.6 [+0.9, +6.3]; E136: K2 v4 64.9 %); not adopted: E134, E135 not met (+2.7 each; 1 of 3 wordings); ~80 s of looks per question |
 | The error look over all of the step's segments (50 of 66 steps are split) | P1 | – | – | ~5 min | not met (E140: −1.1) |
-| *Now* by rule checked by a 4B look (reader where it says no) | P4 | – | – | ~5 min | not met (E141: −2.8, judged) |
+| *Now* by rule checked by a 4B look (reader where it says no) | P4 | – | – | ~5 min | not met (E141: −2.8; E142: −11.5; judged) |
 | Fusion: FU4's omission detector on the live fine log (dataset task graph) | Fusion | 0.3 | – | CPU | not met (FU12: recall 93 %, 2.90 false alerts / 10 min, precision 15 %) |
 | The error look as the majority of its three wordings | P1 | 0.6 | – | CPU | met (E138: +9.6 [+2.9, +17.6]); E139 not met in K2 v4 (+0.4) |
 | *Order* by rule from the fine log (earlier first segment) | P2 | – | – | CPU | not met (E137: −1.8) |

@@ -43,7 +43,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
-- [ ] **E142** the *now* check under a second wording — running (cannot lead to adoption: E141 not met)
+- [ ] **E146** the live reader on all 14 dev videos (accuracy vs the batch read, ±3) — pre-registered, running
+- [x] **E145** the decoding loop on the batch prompt's own tokens: **not met** — 79.6 % (94 % agreement): the loop's decoding changes some answers
+- [x] **E144** E143's accuracy loss, order or joins? **unexplained** — once_end 68.5 %, once_start 74.1 % vs batch 85.2 %: the loop itself loses 11 points
+- [x] **E143** a live reader for K2 v4 (incremental prefill, 4B): **met** on latency — appends ≤ 0.96 s per 30 s, answers median 2.9 s, 3.8 GB; but accuracy 74.1 vs 85.2 % (54 questions)
+- [x] **E142** the *now* check under a second wording: **not met** — −11.5
 - [x] **E141** *now* by rule checked by a 4B look: **not met** — 59.6 vs 62.4 % (−2.8)
 - [x] **FU12** FU4's omission detector on the live fine log (CPU): **not met** — recall 93 % but 2.90 false alerts / 10 min, precision 15 % (oracle 0.85 / 52 %)
 - [x] **E140** the live error look over all of the step's segments: **not met** — −1.1
