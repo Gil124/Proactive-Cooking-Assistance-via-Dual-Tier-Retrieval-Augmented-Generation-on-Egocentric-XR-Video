@@ -1945,6 +1945,11 @@ presence; paired video bootstrap (10,000, seed 0).
 **Rule (fixed before).** K2 v4 can run on one model if the interval's lower end of 4B − 9B on understanding is above −3
 points (a non-inferiority margin, fixed now).
 
+**Result (2026-11-23, `results/understanding/e116_one_model.md`): met.** One model (4B): understanding 62.7 % against
+62.9 % with the 9B reader (−0.2, −2.1 … +1.6); objective without presence −0.3 (−3.5 … +2.4); order 77.7 vs 79.5 %,
+*when* 28.8 vs 27.9 %. K2 v4 can run on the observer's 4B alone, with the same score within the margin. *Now* stays
+9B-judged. No blind page (no gain is claimed; only the reader changes).
+
 ## E115 — Latency of K2 v4's looks on the 16 GB Mac (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** K2 v4 adds VLM looks at question time (the error look, E108; the *when* look, E114 if met). A look has to be
