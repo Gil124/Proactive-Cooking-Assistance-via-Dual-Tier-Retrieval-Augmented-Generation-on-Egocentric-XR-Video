@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## FU14 — FU13 with two yes windows needed to drop an alert (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** FU13 (not met): the look removes 32 of 33 false alerts (1.43 → 0.04 / 10 min, precision 95 %) but also 11 of
+32 true ones (66 % kept, rule 80 %): a single yes window, possibly a wrong one, drops an alert. A single look is noisy
+(E119); asking for two yes windows trades some false alerts for true ones.
+**Design** (`scripts/fusion/fu14_alert_look2.py`, a copy of FU13's script, `scripts/queue_week88.sh`, chained after
+FU13b). As FU13 (its wording, windows and alerts), but the scan stops at the second yes, and a parent counts as found
+only with two yes windows. FU13's replies are reused; only the scans that stopped at a first yes continue. Only the
+number of yes windows changes (1 → 2, fixed, not tuned).
+**Rule (fixed before).** As FU13: false alerts / 10 min at most half of the raw detector's and ≥ 80 % of the true alerts
+kept.
+
 ## FU13b — FU13 under a second wording (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** Looks are wording-sensitive (E119); a look is adopted only if two of three wordings pass.
@@ -1956,6 +1968,10 @@ scans back from the alert in 3 s windows every 15 s (E133's question and frames)
 kept if any named parent is not found. Only the look is added; alerts, cooldown and graph as FU12.
 **Rule (fixed before).** The look confirms alerts if false alerts / 10 min fall to at most half of the raw detector's and
 at least 80 % of the true alerts are kept.
+**Result (2026-11-23, `results/fusion/fu13_alert_look.md`).** Not met. Of 65 raw alerts (32 true, 1.43 false / 10 min,
+precision 49 %), the look keeps 22: 21 true, 1 false (0.04 false / 10 min, precision 95 %). False alerts fall far below
+half, but only 21 of 32 true alerts are kept (66 %, rule 80 %): a yes window drops 11 alerts whose step had not been
+done. Objective (truth from the gold segments). FU14 asks for two yes windows.
 
 ## E150 — *Now* by rule, reading the fine log 4 s after the asked time (pre-registered 2026-11-23, before running; GPU judge)
 

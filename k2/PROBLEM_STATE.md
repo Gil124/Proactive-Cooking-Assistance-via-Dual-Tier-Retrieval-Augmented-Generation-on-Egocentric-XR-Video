@@ -56,7 +56,7 @@ stopped, not solved).
 | The error look over all of the step's segments (50 of 66 steps are split) | P1 | – | – | ~5 min | not met (E140: −1.1) |
 | *Now* by rule checked by a 4B look (reader where it says no) | P4 | – | – | ~5 min | not met (E141: −2.8; E142: −11.5; judged) |
 | Fusion: FU4's omission detector on the live fine log (dataset task graph) | Fusion | 0.3 | – | CPU | not met (FU12: recall 93 %, 2.90 false alerts / 10 min, precision 15 %) |
-| Fusion: FU12's alerts confirmed by a 4B look back at the video (real omissions) | Fusion | 0.4 | – | ~1 h | FU13 running, FU13b (second wording) chained |
+| Fusion: FU12's alerts confirmed by a 4B look back at the video (real omissions) | Fusion | 0.4 | – | ~1 h | not met (FU13: false 1.43 → 0.04 / 10 min, true kept 66 %); FU13b running, FU14 (two yes windows) chained |
 | The error look as the majority of its three wordings | P1 | 0.6 | – | CPU | met (E138: +9.6 [+2.9, +17.6]); E139 not met in K2 v4 (+0.4) |
 | *Order* by rule from the fine log (earlier first segment) | P2 | – | – | CPU | not met (E137: −1.8) |
 | The error look over the log's segment with the onset moved back | P1 | 0.1 | – | ~15 min | not met (E129: −2.1; E131: +1.1) |
