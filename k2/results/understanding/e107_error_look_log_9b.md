@@ -4,7 +4,7 @@
 
 | Answers | balanced accuracy |
 |---|---|
-| 4B VLM, E109 | 42.6% |
+| 9B VLM, E109 | 42.6% |
 | 9B reader on `e100c_fine` (memory) | 50.0% |
 
 | Tag | n | VLM accuracy |

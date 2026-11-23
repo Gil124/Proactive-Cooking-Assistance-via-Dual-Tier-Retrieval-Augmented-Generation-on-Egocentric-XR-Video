@@ -1934,6 +1934,14 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E109b — The 9B as the error-looking VLM, with room to answer (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E109 cut 30 of the 9B's 66 replies before a yes / no (16 tokens).
+**Design** (`E107_TOK=64` with E109's settings, `scripts/queue_week53.sh`). As E109, with a 64-token reply; the answer is
+the first whole word yes / no in the reply (the raw reply kept). Only the reply length and this reading change; the
+4B's E108 answers already start with yes / no. Paired video bootstrap of E109b − E108. Chained after E111.
+**Rule (fixed before).** The 9B looks better than the 4B if E109b − E108 is ≥ +5 points with the interval excluding 0.
+
 ## E111 — More frames for the error look (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E108 spreads 6 frames over the log's segment, which can run for minutes; an error may fall between frames.
@@ -1966,6 +1974,12 @@ windows from the live fine log, same prompts, same fallback); only the VLM chang
 Paired video bootstrap (10,000, seed 0) of E109 − E108. CPU dry run: same windows and prompts as E108. GPU smoke test:
 the run itself (a load failure ends it at once).
 **Rule (fixed before).** The 9B looks better than the 4B if E109 − E108 is ≥ +5 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e107_error_look_log_9b.md`): not met, and not a test of the 9B's eyes.**
+Balanced 42.6 % against E108's 57.4 % (−14.9, −24.0 … −3.7). The 9B starts its reply with an explanation ("Based on the
+frames, …"): 30 of its 66 looks were cut by the 16-token cap before any yes / no and scored as wrong (as the benchmark
+scores unknown). The result measures the reply format; E109b repeats it with a longer reply. (The table's row label
+said "4B" for the 9B; fixed in the script for later runs.)
 
 ## E108 — Errors looked at where the live fine log puts the step (pre-registered 2026-11-23, before running; GPU VLM)
 
