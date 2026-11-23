@@ -235,7 +235,7 @@ def main(dry):
               f"is ≥ +5 points with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'} ({(b_l - 0.5) * 100:+.1f}, "
               f"{cl * 100:+.1f} … {ch * 100:+.1f})."]
     elif P2:
-        L += ["", f"Rule (EXPERIMENTS.md {TAG}, fixed before): the error look holds under another wording if E119 − reader is ≥ +5 points with "
+        L += ["", f"Rule (EXPERIMENTS.md {TAG}, fixed before): the error look holds under another wording if {TAG} − reader is ≥ +5 points with "
               f"the interval excluding 0: {'met' if b_l - b_r >= 0.05 and rl > 0 else 'not met'} ({(b_l - b_r) * 100:+.1f}, {rl * 100:+.1f} … {rh * 100:+.1f})."]
     elif ARM == "ref":
         L += ["", f"Rule (EXPERIMENTS.md {TAG}, fixed before): a reference of the step done correctly helps if {TAG} − E108 is ≥ +5 points "

@@ -19,7 +19,7 @@ stopped, not solved).
 
 | # | Problem | Evidence | Status | N |
 |---|---|---|---|---|
-| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5); E100 stage B (fine step log: presence *yes* 53 / 70 vs 10 / 70, but decoys are other recipes' steps; error +3.2, not robust); E107 (the VLM on 6 frames of the annotated window: errors 67.0 % balanced, +17.0) ; E107b (text only 51.1 %), E108 (live log's window 57.4 %, +7.4) ; E118 (unprompted: 48.5 %); E119 (E108 reworded: 47.9 %) | open (the look's gain may be wording) | 8 |
+| P1 | *Presence* and *error* questions sit at chance (balanced 50–55 %) | E84; E91 (presence AUROC 0.49: notes never name recipe steps); E76 (observer told the step: −2.5); E100 stage B (fine step log: presence *yes* 53 / 70 vs 10 / 70, but decoys are other recipes' steps; error +3.2, not robust); E107 (the VLM on 6 frames of the annotated window: errors 67.0 % balanced, +17.0) ; E107b (text only 51.1 %), E108 (live log's window 57.4 %, +7.4) ; E118 (unprompted: 48.5 %); E119 (E108 reworded: 47.9 %) ; E120, E121 (2 of 3 wordings pass) | open (errors visible; the live look is modest and wording-sensitive) | 10 |
 | P2 | *When* dating is weak (15–28 % within 10 s) | E66, E70, E74 (lag-32 log: no gain), E88 (never unknown: +12.6, adopted), E89; E98 (reader 32 % of a loose ceiling), E99 (step log by rule −6.3: 7 phases coarser than the questions); E100 (fine log: by rule 32.4 %, in the memory 34.2 %, +12.6) | open (improving) | 8 |
 | P3 | Live memory slightly below the simulation (−1.9, robust), on *now* (−7.5, judged) and *when* (−6.3) | E92, E93; not stale notes (live has more, fresher ones); not the frame (E94: gate's frame changes 576 / 648 notes, *now* +3.1 [−4.0, +10.1]); nor the sharpest frame (E97: +5.6 [−0.6, +11.5]); nor the running context (E101: +6.8 [−2.1, +15.1]); understanding unchanged by all three ; E100c (live + fine log 54.6 % > simulation's 44.3 %: the gap is outweighed) | bound (no single cause found; outweighed by E100c) | 4 |
 | P4 | *Now* is low everywhere (24–38 %, model-judged) | E65, E66, E93; denser notes do not raise it (E75: dense 39 % vs sparse 51 %, batched read); E95 (latest-lines instruction: simulation −3.1, live +8.4), E95b (live gain not replicated: +0.3); E102 (*now* by rule from the fine log: 62.4 %, judged), E102b (4B judge: +23.3, survives) | open (much improved) | 4 |
@@ -44,14 +44,14 @@ stopped, not solved).
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
 | Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
-| K2 v4's reader under reworded instructions | P6 / P9 | 0.6 | – | ~2 h reads | E122, chained after E121 |
-| The error look under a paraphrased prompt (robustness of E108) | P1 | 0.6 | – | ~10 min | not met (E119: 47.9 %; the gain was the wording); E120 / E121 check |
+| K2 v4's reader under reworded instructions | P6 / P9 | 0.6 | – | ~2 h reads | E122, running; E123 (9B) chained |
+| The error look under a paraphrased prompt (robustness of E108) | P1 | 0.6 | – | ~10 min | not met (E119: 47.9 %); E120 met (annotated window holds), E121 met (third wording +6.4): 2 of 3 |
 | Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | not met (E118: 48.5 %, precision 14.5 %) |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
 | Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |
 | *Now* by looking: the VLM picks the sub-step from the recipe's list | P4 | 0.3 | 0.06 | ~20 min | not met (E112: exact 12.4 vs 57.8 %) |
 | More frames for the error look (12, not 6) | P1 | 0.3 | 0.04 | ~30 min | not met (E111: −2.1) |
-| K2 v4 + the error look | P1 | 0.7 | – | CPU | met (E110: +1.5 [+0.6, +2.4]); suspended after E119 (wording) |
+| K2 v4 + the error look | P1 | 0.7 | – | CPU | met (E110: +1.5 [+0.6, +2.4]); kept after E119–E121 (2 of 3 wordings) |
 | The 9B as the error-looking VLM (same windows) | P1 | 0.3 | 0.04 | ~30 min | not met (E109: −14.9, replies cut at 16 tokens); E109b not met (still no answer for 28 / 66); closed |
 | The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | met (E105: +7.8 [+3.0, +12.5]; 4B = 9B on the fine memory) |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b met (4B judge: +23.3 [+13.5, +33.6]) |

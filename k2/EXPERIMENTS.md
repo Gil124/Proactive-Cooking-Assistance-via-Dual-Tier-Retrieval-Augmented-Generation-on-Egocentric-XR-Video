@@ -1934,6 +1934,14 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E123 — K2 v4's 9B reader under reworded instructions (pre-registered 2026-11-23, before running; GPU reader)
+
+**Why.** K2 v4's headline numbers (E106, E110) use the 9B reader; E122 checks only the 4B.
+**Design** (`scripts/e123_reader_wording.py`, `scripts/queue_week63.sh`). As E122 with the 9B reader (K2_PARA=1 on
+`e100c_fine`, own caches); K2 v4 as E110 with the reworded reader against the original. Scorer checked on stubs
+(reproduces E110's 62.9 %; +0.0). Chained after E122.
+**Rule (fixed before).** As E122: the interval of reworded − original on understanding lies within ±3 points.
+
 ## E122 — K2 v4's reader under reworded instructions (pre-registered 2026-11-23, before running; GPU reader)
 
 **Why.** E119: the error look's gain vanished under a paraphrase. The reader's numbers (E105, E116) rest on one wording
@@ -1957,6 +1965,12 @@ fixed now: "A question about a cooking video; 6 of its frames are attached, in o
 **Rule (fixed before).** As E119: E121 − reader ≥ +5 points with the interval excluding 0. The live error look stays in
 K2 v4 only if E121 meets it (two of three wordings).
 
+**Result (2026-11-23, `results/understanding/e107_error_look_log_p3.md`): met.** Under a third wording the live error look
+scores 56.4 % (+6.4 against the reader, +1.3 … +12.0; −1.1 against E108, −5.4 … +4.2). Two of three wordings meet E108's
+rule, so by this experiment's rule the live error look stays in K2 v4: E110's 62.9 % stands, with the caveat that one
+wording (E119) loses the gain. Objective. (The result file's rule line first said "E119 − reader"; a label bug,
+corrected to E121.)
+
 ## E120 — The annotated-window error look under E119's wording (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E119 shows E108's live gain does not survive a paraphrase. If E107's (annotated window, +17.0) does, the
@@ -1965,6 +1979,10 @@ errors are visible and the live look is what is fragile; if not, E107 too was th
 paraphrase; only the wording changes. E107 − E120 reported. Scorer checked on stub answers (E107's own: +0.0).
 **Rule (fixed before).** The errors stay visible under another wording if E120's balanced accuracy − 50 % is ≥ +5 points
 with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e107_error_look_p2.md`): met.** Under E119's paraphrase the look at the
+annotated window scores 67.0 % again (+17.0, +9.1 … +25.0; E107 − E120 +0.0, −7.4 … +9.6). The errors are visible to the
+4B whatever the wording; what is fragile is the look at the live log's window. Objective.
 
 ## E119 — The error look under another wording (pre-registered 2026-11-23, before running; GPU VLM)
 
@@ -1982,6 +2000,7 @@ excluding 0.
 look scores 47.9 % balanced (−2.1 against the reader, −8.2 … +3.6; −9.6 against E108, −19.5 … +0.0). E108's gain does
 not survive another wording. **Consequence:** E110's addition of the error look to K2 v4 is suspended; the K2 v4
 candidate is E106's (61.4 %) unless E121 (a third wording) meets E108's rule. E120 asks the same of E107. Objective.
+(Update: E121 met, so the suspension is lifted; see E121.)
 
 ## E118 — Unprompted error detection: a look at each finished step (pre-registered 2026-11-23, before running; GPU VLM)
 
