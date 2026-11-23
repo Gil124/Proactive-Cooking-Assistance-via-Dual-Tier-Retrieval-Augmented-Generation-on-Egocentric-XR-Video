@@ -10,6 +10,8 @@ accuracy, chance 50 %); paired video bootstrap (10,000 resamples, seed 0), again
 E107_ARM (later arms; only that one thing changes):
   look (E107, default): as above.
   text (E107b): no frames; the same question asked of the description alone ("did this happen", no frames sentence).
+  ref  (E113): as log, plus 3 reference frames first: the same step in another dev video of the recipe with no
+                annotated error in that step (its annotated segment; the first such video by id); prompt says which is which.
   E107_K=12 (E111): 12 frames instead of 6 (outputs …_k12).
   E107_TOK=64 (E109b): longer replies; the first yes / no word is the answer (outputs …_t64).
   E107_VLM=<hf id> (E109): that MLX VLM instead of the 4B, with any arm (outputs …_9b).
@@ -41,7 +43,7 @@ TOK = int(os.environ.get("E107_TOK", 16))  # E109b: E107_TOK=64; the first yes /
 VLM = os.environ.get("E107_VLM")  # E109: another MLX VLM (hf id) in place of the observer's 4B
 SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "") + (f"_k{K}" if K != 6 else "") + (f"_t{TOK}" if TOK != 16 else "")
 OUT = RUNS / f"e107_error_look{SUF}.json"
-TAG = "E109b" if TOK != 16 else "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
+TAG = "E113" if ARM == "ref" else "E109b" if TOK != 16 else "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
 
 
 def step_of(q):
@@ -61,8 +63,25 @@ def log_windows():
     return out
 
 
+def references():
+    """E113: (video, step) → (other video, its annotated segment of the step) with no annotated error in that step."""
+    from e100_fine_steps import DEV, GOLD
+    from k2_bench.understanding import _errors, clean
+    errs, out = _errors(), {}
+    for v in DEV:
+        for st in {clean(g["source_label"]) for g in GOLD[v]}:
+            for o in DEV:
+                if o == v or o.split("_")[0] != v.split("_")[0] or any(clean(e["step"]) == st for e in errs.get(o, [])):
+                    continue
+                g = [g for g in GOLD[o] if clean(g["source_label"]) == st]
+                if g:
+                    out[v, st] = (o, (int(g[0]["t_start"]), int(g[0]["t_end"])))
+                    break
+    return out
+
+
 def window(q, lw=None):
-    if ARM == "log":
+    if ARM in ("log", "ref"):
         return lw.get((q["video"], step_of(q)))
     a, b = re.search(r"\(around (\d+:\d{2})–(\d+:\d{2})\)", q["question"]).groups()
     return parse_mmss(a), parse_mmss(b)
@@ -85,7 +104,12 @@ def frames(v, wins):
 def prompt(q, k):
     if ARM == "text":
         return "From the description alone: " + q["question"].replace("does the record show this", "did this happen")
-    if ARM == "log":
+    if ARM == "ref" and k > K:
+        q = {**q, "question": re.sub(r" \(around [^)]*\)", "", q["question"])}
+        return ("The first 3 frames show this step done correctly by another person, as a reference. The next "
+                f"{k - 3} frames, in time order, are from the egocentric cooking video in question. "
+                + q["question"].replace("does the record show this", f"do the last {k - 3} frames show this"))
+    if ARM in ("log", "ref"):
         q = {**q, "question": re.sub(r" \(around [^)]*\)", "", q["question"])}
     return (f"These {k} frames, in time order, are from an egocentric cooking video. "
             + q["question"].replace("does the record show this", "do these frames show this"))
@@ -104,14 +128,17 @@ def main(dry):
     from e93_compare import merged
     vids = sorted(json.loads((RUNS / "e93_live" / "meta.json").read_text())["videos"])
     qs = [q for q in questions("dev") if q["type"] == "error" and q["video"] in vids]
-    lw = log_windows() if ARM == "log" else None
+    lw = log_windows() if ARM in ("log", "ref") else None
+    refs = references() if ARM == "ref" else {}
     print(TAG, len(qs), "error questions,", len({window(q, lw) for q in qs} - {None}), "windows", flush=True)
     if dry:
         v = qs[0]["video"]
         fr = frames(v, {window(q, lw) for q in qs if q["video"] == v} - {None})
         for q in qs[:2]:
             w = window(q, lw)
-            print(w, w and len(fr[w]), "|", prompt(q, K))
+            print(w, w and len(fr[w]), refs.get((v, step_of(q))), "|", prompt(q, K + 3 * bool(refs.get((v, step_of(q))))))
+        if ARM == "ref":
+            print(sum(bool(refs.get((q["video"], step_of(q)))) for q in qs if window(q, lw)), "of", sum(bool(window(q, lw)) for q in qs), "looks have a reference")
         return
     from k2_bench.models import load_model
     if VLM:
@@ -128,12 +155,23 @@ def main(dry):
         if not vq:
             continue
         fr = frames(v, {window(q, lw) for q in vq} - {None}) if ARM != "text" else {}
+        rf = {}
+        for q in vq:
+            ref = refs.get((v, step_of(q)))
+            if ref and window(q, lw) and ref not in rf:
+                w = ref[1]
+                rf[ref] = [im for im in frames(ref[0], {w})[w]][1::2][:3]  # 3 of 6 evenly spaced
         for q in vq:
             w = window(q, lw)
-            if ARM == "log" and w is None:
+            if ARM in ("log", "ref") and w is None:
                 ans[q["qid"]] = {"answer": None, "fallback": True}
                 continue
             ims = fr.get(w, [])
+            if ARM == "ref":
+                ref = refs.get((v, step_of(q)))
+                ims = (rf[ref] if ref else []) + ims
+                if not ref:  # no reference video: as E108
+                    ims = fr.get(w, [])
             p = m._template(m.processor, m.config, prompt(q, len(ims)), num_images=len(ims), enable_thinking=False)
             out = m._generate(m.model, m.processor, p, image=ims, max_tokens=TOK, temperature=0.0, verbose=False)
             raw = str(getattr(out, "text", out)).split("</think>")[-1].strip()
@@ -167,8 +205,8 @@ def main(dry):
     L += [f"| {t} | {sum(q['tag'] == t for q in qs)} | {np.mean([look[q['qid']] for q in qs if q['tag'] == t]):.1%} |" for t in tags]
     L += ["", f"VLM − chance: {(b_l - 0.5) * 100:+.1f} ({cl * 100:+.1f} … {ch * 100:+.1f}); VLM − reader: {(b_l - b_r) * 100:+.1f} "
           f"({rl * 100:+.1f} … {rh * 100:+.1f}); 95 % intervals, videos resampled."]
-    if VLM or K != 6:  # E109 / E111: paired with E108 (the 4B on the same windows)
-        e8 = json.loads((RUNS / f"e107_error_look_{ARM}.json").read_text())
+    if VLM or K != 6 or ARM == "ref":  # E109 / E111 / E113: paired with E108 (the 4B on the same windows)
+        e8 = json.loads((RUNS / "e107_error_look_log.json").read_text())
         four = {q["qid"]: read[q["qid"]] if e8[q["qid"]].get("fallback") else score_one(q, e8[q["qid"]], None) for q in qs}
         dn = np.array([bal(qs, look, p) - bal(qs, four, p) for p in picks])
         b_9, b_l4, (nl, nh) = b_l, bal(qs, four, vids), np.percentile(dn, [2.5, 97.5])
@@ -180,6 +218,9 @@ def main(dry):
     if ARM == "look":
         L += ["", f"Rule (EXPERIMENTS.md E107, fixed before): the errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points "
               f"with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'}."]
+    elif ARM == "ref":
+        L += ["", f"Rule (EXPERIMENTS.md E113, fixed before): a reference of the step done correctly helps if E113 − E108 is ≥ +5 points "
+              f"with the interval excluding 0: {'met' if b_9 - b_l4 >= 0.05 and nl > 0 else 'not met'} ({(b_9 - b_l4) * 100:+.1f}, {nl * 100:+.1f} … {nh * 100:+.1f})."]
     elif TOK != 16:
         L += ["", f"Rule (EXPERIMENTS.md E109b, fixed before): the 9B looks better than the 4B if E109b − E108 is ≥ +5 points with the "
               f"interval excluding 0: {'met' if b_9 - b_l4 >= 0.05 and nl > 0 else 'not met'} ({(b_9 - b_l4) * 100:+.1f}, {nl * 100:+.1f} … {nh * 100:+.1f})."]

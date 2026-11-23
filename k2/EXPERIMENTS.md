@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E113 — The error look with a reference of the step done correctly (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E108's look judges an error from the video alone. Mistake detection often compares with a correct execution
+(procedural mistake detection on CaptainCook4D and EgoPER compares each step with how it is normally done); a reference
+might help the 4B see what differs.
+**Design** (`E107_ARM=ref` in `scripts/e107_error_look.py`, `scripts/queue_week55.sh`). As E108 (the 4B; the same 6
+frames of the live log's first segment of the asked step; the same fallback), plus 3 reference frames first: the same
+step in another dev video of the same recipe with no annotated error in that step (its annotated segment; the first
+such video by id; 3 of 6 evenly spaced frames); the prompt says the first 3 are a correct reference and asks about the
+last 6. Only the reference is added. Paired video bootstrap (10,000, seed 0) of E113 − E108. CPU dry run: every one of
+the 66 looks has a reference; prompts as intended; E108's prompt unchanged. GPU smoke test: the run itself.
+**Rule (fixed before).** A reference helps if E113 − E108 is ≥ +5 points with the interval excluding 0.
+
 ## E112 — *Now* by looking: the VLM picks the sub-step from the recipe's list (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** Looking beats the memory for errors (E107, E108). *Now* by rule from the fine log names the exact sub-step 57.8 %
@@ -1947,6 +1960,10 @@ E109b.
 **Rule (fixed before).** Looking beats the log for *now* if look − rule on the exact share is ≥ +4 points with the
 interval excluding 0.
 
+**Result (2026-11-23, `results/understanding/e112_now_look.md`): not met.** The 4B names the exact sub-step for 12.4 %
+of *now* times against the fine log's 57.8 % (−45.3, −53.5 … −37.1); it chose "none of these" for 64 %. Picking from a
+list of 15–23 sub-steps with 4 frames is far weaker than the trained heads' log. Objective.
+
 ## E109b — The 9B as the error-looking VLM, with room to answer (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E109 cut 30 of the 9B's 66 replies before a yes / no (16 tokens).
@@ -1955,6 +1972,11 @@ the first whole word yes / no in the reply (the raw reply kept). Only the reply 
 4B's E108 answers already start with yes / no. Paired video bootstrap of E109b − E108. Chained after E111.
 **Rule (fixed before).** The 9B looks better than the 4B if E109b − E108 is ≥ +5 points with the interval excluding 0.
 
+**Result (2026-11-23, `results/understanding/e107_error_look_log_9b_t64.md`): not met.** Balanced 42.6 % again (−14.9,
+−24.0 … −3.7 against E108). With 64 tokens the 9B still describes the frames frame by frame for 28 of its 66 looks
+and never says yes or no; with images it does not follow this answer format. The line is closed: the 4B is the
+error looker. Objective.
+
 ## E111 — More frames for the error look (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E108 spreads 6 frames over the log's segment, which can run for minutes; an error may fall between frames.
@@ -1962,6 +1984,9 @@ the first whole word yes / no in the reply (the raw reply kept). Only the reply 
 fallback); only the number of frames changes, 6 → 12. Paired video bootstrap (10,000, seed 0) of E111 − E108. CPU dry
 run: 12 frames per window. Chained after E109.
 **Rule (fixed before).** More frames help if E111 − E108 is ≥ +5 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e107_error_look_log_k12.md`): not met.** 12 frames: balanced 55.3 % against
+E108's 57.4 % with 6 (−2.1, −7.3 … +2.8). More frames of the same window do not help. Objective.
 
 ## E110 — K2 v4 candidate plus the error check by looking (pre-registered 2026-11-23, before running; CPU)
 
