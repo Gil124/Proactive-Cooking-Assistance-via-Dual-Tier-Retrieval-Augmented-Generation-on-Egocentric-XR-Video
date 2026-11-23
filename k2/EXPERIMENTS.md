@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E131 — E129 under E121's wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** Lesson of E119: a yes / no look's gain is tested under a second wording before it is adopted.
+**Design** (`scripts/e131_error_onset_p3.py`, `scripts/queue_week70.sh`, chained after E130). E129's moved windows
+(its onsets, reused) with E121's wording of the error look; compared with E121 (the same wording over the log's
+segment). Only the window's start changes. Scorer checked on stubs (E121's answers, no moves: +0.0). Runs whatever E129
+shows; it counts toward adoption only if E129 meets its rule.
+**Rule (fixed before).** The moved window helps under a second wording if E131 − E121 ≥ +4 points with the interval
+excluding 0. The moved window enters K2 v4 only if E129 and E131 both meet their rules.
+
 ## E130 — Is the live log's lag what the onset look corrects? The look on the centred (offline) log (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E125's explanation (the trailing 9 s average makes live segments start late) is mine and untested. The same
