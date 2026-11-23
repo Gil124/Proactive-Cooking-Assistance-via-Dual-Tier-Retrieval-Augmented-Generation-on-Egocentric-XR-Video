@@ -48,6 +48,7 @@ stopped, not solved).
 | *Now*'s judge under reworded instructions (E102's gain) | P4 / P9 | 0.6 | – | ~15 min | E124, chained after E123 |
 | The error look under a paraphrased prompt (robustness of E108) | P1 | 0.6 | – | ~10 min | not met (E119: 47.9 %); E120 met (annotated window holds), E121 met (third wording +6.4): 2 of 3 |
 | Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | not met (E118: 48.5 %, precision 14.5 %) |
+| *When*: a look backwards from the first segment's start moves the onset (the trailing average's lag) | P2 | 0.4 | 0.04 | ~15 min | E125, chained after E124 |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
 | Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |
 | *Now* by looking: the VLM picks the sub-step from the recipe's list | P4 | 0.3 | 0.06 | ~20 min | not met (E112: exact 12.4 vs 57.8 %) |

@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E125 — *When*: move the step's onset back with a look before the log's first segment (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** The live fine log is decoded from a trailing 9 s average (E100c), so a step's first segment can start late.
+K2 v4 dates a step by that start (27.9 % within 10 s). E114's note saw that a fixed 4 s shift would help; that was
+chosen after looking, so it is reported, not tested. A look backwards needs no fitted shift.
+**Design** (`scripts/e125_onset_look.py`, `scripts/queue_week65.sh`, chained after E124). For the 78 of 111 *when*
+questions whose log has the asked step, with s the first segment's start, the 4B (observer's model, thinking off) looks
+backwards in 3 s windows, [s − 3, s), [s − 6, s − 3), … down to s − 12 (3 frames at 1 fps, 448 px), with E114's
+question: "Do these frames show the person doing this step: "<step>"? Answer yes or no." The answer is the start of the
+earliest window in the unbroken run of yes answers ending at s; if the first window is no, s. All other questions as v4.
+Only the onset changes. Within 10 s; paired video bootstrap (10,000, seed 0) against v4's *when*. CPU dry run: 78
+questions, at most 304 looks. Scorer checked on stubs (all no: 27.9 %, +0.0, as v4).
+**Rule (fixed before).** The look improves *when* if look − first is ≥ +4 points with the interval excluding 0.
+
 ## E124 — E102's *now* gain under reworded judge instructions (pre-registered 2026-11-23, before running; GPU judge)
 
 **Why.** K2 v4's largest gain is *now* by rule (E102: +31.1), and *now* is model-judged with one wording of the judge's
