@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E151 — The live reader's cut replies read for their choice (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** E149: with an 8,000-token limit the live reader is level with the batch read (−0.4), but 4 of 252 replies run
+to 55–236 s, all long `evidence` fields; stopping when the JSON list closes would not help (it closes at the end). The
+scorer needs only `choice`, which every reply states in its first ~40 tokens. With a short limit, reading `choice`
+(and `answer`) from the cut reply could keep E147's speed and E149's accuracy.
+**Design** (`scripts/e151_salvage.py`; CPU, no new calls). On E147's stored replies (120-token limit, live end-time order,
+mlx-vlm decoding), where the JSON does not parse, take `choice` and `answer` with a regular expression
+(`"choice": "<x>"`). Scored as E146 against the batch read; paired video bootstrap (10,000, seed 0). Only the parsing
+changes. Reported also for E146's replies (my decoding loop).
+**Rule (fixed before).** On E147's replies: within ±3 points of the batch read (E146's rule). If met, the live reader
+keeps a short reply limit with this parse.
+**Result (2026-11-23, `results/understanding/e151_salvage.md`).** Not met by the letter: 18 cut replies read; live 83.7 vs
+batch 82.9 %, +0.8 (−1.2 … +3.2). The interval passes the upper bound (+3), not the lower: no loss beyond 1.2 points.
+E146's replies (my loop) read the same way: +0.4 (−2.0 … +2.8). With this parse the live reader keeps E147's speed
+(answers 2.3 s median) without E147's loss; a short limit plus the parse is the live reader's design for K2 v4 (the
+rule's equivalence bound is missed on the side of gains).
+
 ## FU13c / FU15c — The omission look under a third wording (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** Looks are adopted only if two of three wordings pass; FU13 and FU13b give wordings 1 and 2.
@@ -1943,6 +1961,10 @@ predicted steps; the alert rule is not the bottleneck.
 these frames? Answer only yes or no."); FU15c applies FU15's 12 s skip to its replies. Only the wording changes.
 **Rule (fixed before).** FU13's for each. Adoption: the look (FU13 form) needs two of FU13 / FU13b / FU13c; the skip
 (FU15 form) needs two of FU15 / FU15b / FU15c, FU15 counting as exploratory only (so FU15b and FU15c both).
+**Result (2026-11-23, `results/fusion/fu13c_alert_look.md`, `fu15c_alert_skip.md`).** Not met: FU13c keeps 21 of 32 true
+alerts (66 %, 0.04 false / 10 min, precision 95 %); FU15c 22 of 32 (69 %, 0.04, 96 %). No wording passes in either form:
+the look is not adopted. Across the eight arms (FU13–FU15c) the look removes 86–97 % of false alerts (1.43 → 0.04–0.17
+/ 10 min) but keeps only 66–78 % of true ones; the true alerts lost are steps done later, out of order.
 
 ## FU15 / FU15b — The omission look skipping the 12 s before the alert (pre-registered 2026-11-23, before running; GPU)
 
@@ -1957,6 +1979,8 @@ this design was chosen after reading FU14's dropped alerts (wording 1), so FU15 
 are not used. Their replies are reused; scans whose only yes was in that window continue. Only the skip changes.
 **Rule (fixed before).** FU13's, on FU15b: false alerts / 10 min at most half of the raw detector's and ≥ 80 % of the
 true alerts kept (≥ 26 of 32). Reported for both.
+**Result (2026-11-23, `results/fusion/fu15_alert_skip.md`, `fu15b_alert_skip.md`).** Not met: FU15b keeps 25 of 32 true
+alerts (78 %, 0.17 false / 10 min), the same as FU14; FU15 (exploratory) 22 of 32 (69 %, 0.04) against FU13's 21.
 
 ## FU14 — FU13 with two yes windows needed to drop an alert (pre-registered 2026-11-23, before running; GPU)
 

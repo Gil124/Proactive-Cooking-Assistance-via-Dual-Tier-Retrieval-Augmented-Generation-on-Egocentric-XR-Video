@@ -44,8 +44,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
 - [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
-- [ ] **FU13c / FU15c** the omission look under a third wording, and with the 12 s skip — pre-registered, chained after FU15
-- [ ] **FU15 / FU15b** the omission look without the 12 s before the alert (FU15 exploratory, FU15b confirmatory) — pre-registered, running
+- [x] **E151** the live reader's cut replies read for their choice (CPU): **not met by the letter** — +0.8 [−1.2, +3.2] (bound passed on the gain side); short limit + parse is the live reader's design
+- [x] **FU13c / FU15c** the omission look under a third wording: **not met** — 66 % / 69 % of true alerts kept; the look is not adopted
+- [x] **FU15 / FU15b** the omission look without the 12 s before the alert: **not met** — FU15b 78 %, FU15 69 %
 - [x] **FU14** FU13 with two yes windows needed to drop an alert: **not met** — 25 of 32 true kept (78 %), 0.17 false / 10 min
 - [x] **FU13** FU12's omission alerts confirmed by a 4B look back at the video: **not met** — false alerts 1.43 → 0.04 / 10 min (precision 49 → 95 %), but 21 of 32 true alerts kept (66 %, rule 80 %)
 - [x] **E150** *now* by rule at t + 4 s: **not met** — +4.3 [+0.0, +9.0] (judged); exact 61.5 vs 57.8 %
