@@ -1951,6 +1951,12 @@ understanding and the objective parts without presence; paired video bootstrap (
 **Rule (fixed before).** Add the error check to K2 v4 if (v4 + error look) − v4 on understanding is > 0 with the interval
 excluding 0.
 
+**Result (2026-11-23, `results/understanding/e110_v4_error.md`): met.** Understanding 62.9 % against v4's 61.4 % (+1.5,
++0.6 … +2.4); objective without presence +2.5 (+0.9 … +4.0); error 57.4 vs 50.0 %. Against K2 v3 live: understanding
++20.6 (+15.5 … +24.6), objective without presence +10.9 (+5.5 … +16.0). The K2 v4 candidate now answers *now* and
+*when* by rule from the fine log, *error* by a 4B look at the log's segment, and order and presence by the reader.
+Blind pages for its parts: `e100c_review`, `e102_review`, `e108_review`.
+
 ## E109 — The 9B as the error-looking VLM (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E108 met (+7.4 over the reader) with the observer's 4B; the 9B already sits in memory as the reader (E105:
