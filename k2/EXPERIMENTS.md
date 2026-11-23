@@ -1934,6 +1934,17 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E124 — E102's *now* gain under reworded judge instructions (pre-registered 2026-11-23, before running; GPU judge)
+
+**Why.** K2 v4's largest gain is *now* by rule (E102: +31.1), and *now* is model-judged with one wording of the judge's
+instructions. E102b changed the judge model (the 4B); this changes only the wording.
+**Design** (`scripts/e124_judge_wording.py`, `scripts/queue_week64.sh`, chained after E123). As E102b with the 9B judge
+and `JUDGE_PARA` (the scale's three levels and the task sentence reworded, fixed now; the ITEMS block and the reply
+template verbatim). The rule's answers and the 9B reader's on `e100c_fine` re-judged per video. Paired video bootstrap
+(10,000, seed 0). Scorer checked on stubs (E102's own judgements: +31.1 [+22.3, +40.7], as E102).
+**Rule (fixed before).** As E102b: the gain survives the reworded judge if rule − reader ≥ +4 points with the interval
+excluding 0.
+
 ## E123 — K2 v4's 9B reader under reworded instructions (pre-registered 2026-11-23, before running; GPU reader)
 
 **Why.** K2 v4's headline numbers (E106, E110) use the 9B reader; E122 checks only the 4B.
@@ -1955,6 +1966,11 @@ seed 0). Scorer checked on stubs (original in both slots: +0.0). The flag is off
 Chained after E121.
 **Rule (fixed before).** K2 v4 is robust to the reader's wording if the interval of reworded − original on understanding
 lies within ±3 points.
+
+**Result (2026-11-23, `results/understanding/e122_reader_wording.md`): met.** With the reworded instructions, K2 v4 on
+one 4B model scores 61.6 % against 62.7 % (−1.1, −2.3 … +0.0), inside ±3. The loss is mostly *order* (73.2 vs 77.7 %);
+*when*, presence and *now* are unchanged, and the reader alone moves +0.5 (−1.2 … +2.2). Objective except *now*
+(9B-judged, by rule in K2 v4, so unchanged here).
 
 ## E121 — The live error look under a third wording (pre-registered 2026-11-23, before running; GPU VLM)
 
