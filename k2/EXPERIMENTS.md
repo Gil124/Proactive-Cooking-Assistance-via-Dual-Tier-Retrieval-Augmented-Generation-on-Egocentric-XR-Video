@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E119 — The error look under another wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** K2 v4 adopted E108's error look (E110). A 4B's yes / no can depend on the prompt's wording; the gain should
+survive a paraphrase before it is relied on.
+**Design** (`E107_PROMPT=2` with `E107_ARM=log`, `scripts/queue_week60.sh`). As E108 (same windows, frames, fallback),
+with a paraphrased prompt fixed now: "Look at these 6 frames from a first-person cooking video, in time order. The
+step being done is "<step>". Is this visible in them: "<description>"? Reply yes or no." Only the wording changes.
+Paired video bootstrap (10,000, seed 0) against the reader; E119 − E108 reported. CPU dry run: prompts as intended;
+E108's prompt unchanged. Chained after E118.
+**Rule (fixed before).** The error look holds under another wording if E119 − reader is ≥ +5 points with the interval
+excluding 0.
+
 ## E118 — Unprompted error detection: a look at each finished step (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** The thesis is proactive assistance: the assistant should flag a mistake without being asked. E107 / E108

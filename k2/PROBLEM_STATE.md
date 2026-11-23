@@ -44,6 +44,7 @@ stopped, not solved).
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
 | Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
+| The error look under a paraphrased prompt (robustness of E108) | P1 | 0.6 | – | ~10 min | E119, chained after E118 |
 | Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | E118, running |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
 | Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |
