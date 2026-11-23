@@ -51,7 +51,9 @@ stopped, not solved).
 | *When*: a look backwards from the first segment's start moves the onset (the trailing average's lag) | P2 | 0.7 | – | ~5 min | met (E125: +6.3 [+2.8, +9.8]; E126 +5.4, E127 +6.3: 3 of 3 wordings; E128: K2 v4 64.1 %) |
 | Mechanism check: the onset look on the centred (offline, no-lag) log | P2 | – | – | ~5 min | not met (E130: +3.6 on the offline log; the lag is part of the reason only) |
 | The onset look reaching back 24 s | P2 | – | – | ~6 min | not met (E132: −3.6) |
-| *When* where the log lacks the step: a 4B scan of the video (33 of 111; reader 1 / 33) | P2 | 0.5 | – | ~45 min | met (E133: +3.6 [+0.9, +6.3]; E136: K2 v4 64.9 %); E134 / E135 (wordings) running; ~80 s of looks per question |
+| *When* where the log lacks the step: a 4B scan of the video (33 of 111; reader 1 / 33) | P2 | 0.5 | – | ~45 min | met (E133: +3.6 [+0.9, +6.3]; E136: K2 v4 64.9 %); E134 not met (+2.7 [+0.0, +7.2]); E135 decides; ~80 s of looks per question |
+| The error look as the majority of its three wordings | P1 | 0.6 | – | CPU | met (E138: +9.6 [+2.9, +17.6]); E139 not met in K2 v4 (+0.4) |
+| *Order* by rule from the fine log (earlier first segment) | P2 | – | – | CPU | not met (E137: −1.8) |
 | The error look over the log's segment with the onset moved back | P1 | 0.1 | – | ~15 min | not met (E129: −2.1; E131: +1.1) |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
 | Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |

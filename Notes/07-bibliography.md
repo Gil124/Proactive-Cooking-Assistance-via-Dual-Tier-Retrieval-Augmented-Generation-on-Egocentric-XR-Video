@@ -316,6 +316,8 @@ T178. Jiang, Kachinthaya, Petryk, Gandelsman (ICLR 2025, arXiv:2410.02762) — *
 T179. Semantic Entropy Probes (Kossen et al., arXiv:2406.15927, 2024) — *linear probes on hidden states predict semantic entropy from one generation.* 2026-11-17.
 T180. Helping Hands (Zhang, Gupta, Zisserman, ICCV 2023, arXiv:2308.07918) — *hand / object boxes as a training target only; RGB alone at inference.* 2026-11-17.
 T181. HOD / EgoVideo (Pei, Huang et al., ICLR 2025, arXiv:2503.00986) — *hand–object dynamics in narrations + a light motion adapter, +5.7 % on EK-100.* 2026-11-17.
+T182. Online Detection of Action Start, ODAS (Shou, Pan, Chan, Miyazawa, Mansour, Vetro, Giro-i-Nieto, Chang, ECCV 2018, arXiv:1802.06822) — *finding an action's start in streaming video, scored by the offset between the detected and the true start; per-frame online labels start late.* 2026-11-23.
+T183. StartNet (Gao, Xu, Davis, Socher, Xiong, ICCV 2019, arXiv:1903.09868) — *two stages: online per-frame action scores, then a separate network that localises the start from past and current scores.* 2026-11-23.
 T182. Mind the Gap (Liang, Zhang, Kwon, Yeung, Zou, NeurIPS 2022, arXiv:2203.02053) — *image and text embeddings of contrastive models occupy separate cones; cross-modal cosines sit far below within-modal ones.* Cited by E44b. 2026-11-18.
 T183. Qwen3-VL-Embedding / Qwen3-VL-Reranker (Qwen team, 2026, arXiv:2601.04720; huggingface.co/qwen/qwen3-vl-embedding-8b) — *multimodal retrieval embeddings (2B: 2048-d, 8B: 4096-d) on Qwen3-VL; MLX via mlx-embeddings (github.com/Blaizzy/mlx-embeddings).* Candidate for E44c. 2026-11-18.
 
@@ -383,3 +385,4 @@ T209. Evolving Infra (MIT Han Lab) — *cluster system; the transferable lesson 
 | Streaming VLM memory on small hardware (E43) | [T158] StreamingVLM, [T159] ReKV, [T160] StreamBridge, [T161] StreamMem / InfiniPot-V, [T162] TimeChat-Online |
 | Step tracking from frame posteriors, CaptainCook4D alerts (FU9, FU10) | [T163] Interactive Cooking, [T164] PROVIA, [T165] STORM-PSR, [T166] HiERO, [T167] TAS survey, [T168] set-constrained Viterbi |
 | Verb heads, hands, doneness, truth probes (E39–E42) | [T169] X-MIC, [T170] V-JEPA 2 probes, [T171] EgoHOIBench, [T172]–[T176] state change / progress, [T177]–[T179] hallucination probes, [T180] [T181] hands |
+| Online action start (E125–E135) | [T182] ODAS, [T183] StartNet |

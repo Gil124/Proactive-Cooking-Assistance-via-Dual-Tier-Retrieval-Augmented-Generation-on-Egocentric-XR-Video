@@ -1934,6 +1934,46 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E139 — K2 v4 with the error look as the vote of three wordings (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** E138 met; does the vote raise K2 v4's understanding over E128 (E108's single wording)?
+**Design** (`scripts/e139_v4_vote.py`). As E128, with E138's vote as the error answers. Only those change. Against E128;
+paired video bootstrap (10,000, seed 0). Cost: three error looks per question instead of one (E115: 2.5 s each, so
+about 7.5 s, inside the 10 s budget; not measured as one run).
+**Rule (fixed before).** The vote replaces E108's look in K2 v4 if (E128 with the vote) − E128 on understanding > 0 with
+the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e139_v4_vote.md`): not met.** 64.6 % against E128's 64.1 % (+0.4, −0.5 … +1.5);
+errors 59.6 vs 57.4 %. K2 v4 keeps E108's single look (64.1 %). The vote is the wording-safe option at three times the
+looks, for the author to weigh. Objective except *now*.
+
+## E138 — The live error look as the majority of its three wordings (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** The live error look passes under two of three wordings (E108 +7.4, E119 −2.1, E121 +6.4): a single wording is a
+gamble. A majority of the three needs three looks instead of one but no chosen wording.
+**Design** (`scripts/e138_error_vote.py`). The majority of E108's, E119's and E121's answers per question (first yes / no
+word; neither counts as no); the reader where the log lacks the step (as E108). No new calls. Balanced accuracy; paired
+video bootstrap (10,000, seed 0) against the reader and E108.
+**Rule (fixed before).** The vote is a wording-robust error look if vote − reader ≥ +5 points with the interval excluding
+0 (E108's rule).
+
+**Result (2026-11-23, `results/understanding/e138_error_vote.md`): met.** The vote scores 59.6 % balanced against the
+reader's 50.0 % (+9.6, +2.9 … +17.6) and E108's 57.4 % (+2.1, −2.7 … +7.4); E119 alone 47.9 %, E121 56.4 %. The vote
+answers no wording's question in particular, so E119's failure does not sink it. Objective. Blind check: the existing
+`e108_review.html` pairs (same windows; the answers are off the page).
+
+## E137 — *Order* by rule from the live fine log (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** *Order* is the reader's (K2 v4: 79.5 %); *now* and *when* gained most when taken from the fine log by rule
+(E102, E106). The same log dates both steps of an order question.
+**Design** (`scripts/e137_order_rule.py`). When the live fine log (E100c's) has both steps, the answer is the step whose
+first segment starts earlier; otherwise the 9B reader's answer on `e100c_fine`. Only *order* changes. Paired video
+bootstrap (10,000, seed 0) against the reader.
+**Rule (fixed before).** Order by rule helps if rule − reader ≥ +3 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e137_order_rule.md`): not met.** 77.7 % against the reader's 79.5 % (−1.8,
+−6.2 … +2.7); 6 answers differ, the rule right on 2. The reader stays for *order*. Objective.
+
 ## E136 — K2 v4 with E133's scan for the *when* questions the log lacks (rule fixed in the script before running, 2026-11-23; CPU)
 
 **Why.** E133 raises *when* where the log lacks the step; does it raise K2 v4's understanding?
@@ -1960,6 +2000,9 @@ wording changes. **Rule (fixed before).** As E133.
 **Design** (`E133_PROMPT=2` in `scripts/e133_when_scan.py`, `scripts/queue_week73.sh`; own files `…_p2`). As E133 with
 E126's wording. Only the wording changes. Scorer checked on stubs (no yes: 1 / 33, +0.0).
 **Rule (fixed before).** As E133: scan − reader ≥ +2 points of all 111 with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e133_when_scan_p2.md`): not met.** 4 of 33 against the reader's 1 (+2.7 of
+all 111, +0.0 … +7.2): the estimate passes +2 but the interval reaches 0. E135 decides (two of three). Objective.
 
 ## E133 — *When* where the live log lacks the step: a 4B scan of the video (pre-registered 2026-11-23, before running; GPU VLM)
 
