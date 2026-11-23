@@ -12,6 +12,7 @@ Writes data/runs/e143_live_reader.json and results/understanding/e143_live_reade
 E145: E143_MODE=once_ids: per question, the batch prompt tokenised whole and fed from an empty cache.
 E144: E143_MODE=once_end | once_start: no appends, the whole log fed once in end- / start-time order (is E143's accuracy
 loss the line order or the joins?).
+E147: E143_DECODE=generate: answers decoded by mlx-vlm's generate from a copy of the live cache (outputs …_gen).
 E146: `all` = the 14 dev videos (live mode), with a paired bootstrap of live − batch accuracy; outputs …_all.
 Usage: [E143_MODE=...] uv run python scripts/e143_live_reader.py [--dry] [V ...]   (default: the three longest dev logs)
 """
@@ -31,9 +32,11 @@ RUNS, M = Path("data/runs"), "qwen35_4b_mlx4"
 HF = "mlx-community/Qwen3.5-4B-MLX-4bit"
 STEP = 30
 VIDS = ["16_3", "16_40", "16_17"]
+GEN = os.environ.get("E143_DECODE") == "generate"  # E147: answers decoded by mlx-vlm's generate from the live cache
 MODE = os.environ.get("E143_MODE", "live")  # E144: once_end / once_start = the whole log fed in one piece (end- / start-time order)
 ALL = sys.argv[1:2] == ["all"]
-OUT = RUNS / f"e143_live_reader{'' if MODE == 'live' else '_' + MODE}{'_all' if ALL else ''}.json"
+TAGF = f"{'' if MODE == 'live' else '_' + MODE}{'_gen' if GEN else ''}{'_all' if ALL else ''}"
+OUT = RUNS / f"e143_live_reader{TAGF}.json"
 
 
 def read_of(v):
@@ -88,7 +91,9 @@ def main(dry, vids):
         mid, tail = rest.split("<<Q>>")
         cache = make_prompt_cache(lm)
         t0 = time.perf_counter()
-        feed(cache, tok.encode(head, add_special_tokens=False))
+        fed = tok.encode(head, add_special_tokens=False)
+        feed(cache, fed)
+        text_log = []
         app = [{"t": 0, "lines": 0, "tokens": 0, "s": round(time.perf_counter() - t0, 2)}]
         first = True
         for t, new in plan[v]:
@@ -96,6 +101,7 @@ def main(dry, vids):
                 continue
             ids = tok.encode(("" if first else "\n") + "\n".join(new), add_special_tokens=False)
             first = False
+            fed, text_log = fed + ids, text_log + new
             t0 = time.perf_counter()
             feed(cache, ids)
             app.append({"t": t, "lines": len(new), "tokens": len(ids), "s": round(time.perf_counter() - t0, 2)})
@@ -106,6 +112,19 @@ def main(dry, vids):
                 t0 = time.perf_counter()
                 out = feed(c, tok.encode(apply_chat_template(proc, model.config, READER.format(log=read_of(v)["log"], questions=f"{q['qid']}: {q['question']}"),
                                                              num_images=0, enable_thinking=False), add_special_tokens=False))
+            elif GEN:  # E147: mlx-vlm's generate (the batch read's decoding) from a copy of the live cache
+                from mlx_vlm import generate
+                from mlx_vlm.generate.common import PromptCacheState
+                fp = apply_chat_template(proc, model.config, READER.format(log="\n".join(text_log), questions=f"{q['qid']}: {q['question']}"),
+                                         num_images=0, enable_thinking=False)
+                assert tok.encode(fp, add_special_tokens=False)[:len(fed)] == fed, "live cache's tokens are not the prompt's prefix"
+                st = PromptCacheState()
+                st.cache, st.token_ids = clone(cache), list(fed)
+                t0 = time.perf_counter()
+                raw = getattr(g := generate(model, proc, fp, max_tokens=120, temperature=0.0, verbose=False, prompt_cache_state=st), "text", g)
+                got = parse_json_list(raw)
+                ans[q["qid"]] = {"s": round(time.perf_counter() - t0, 2), "raw": raw, "answer": {**got[0], "qid": q["qid"]} if got else {}}
+                continue
             else:
                 c = clone(cache)
                 t0 = time.perf_counter()
@@ -140,7 +159,7 @@ def main(dry, vids):
     dd = np.array([np.mean([a - b for v in p for a, b in per[v]]) for p in picks])
     dlo, dhi = np.percentile(dd, [2.5, 97.5])
     L = ["# E143 — a live reader for K2 v4: the log prefilled as it grows, questions answered from the cache (4B, MLX)"
-         + ("" if MODE == "live" else (f" — E145: the batch prompt's own tokens" if MODE == "once_ids" else f" — E144 arm {MODE}: the whole log in one piece, {'end' if MODE == 'once_end' else 'start'}-time order")), "",
+         + (" — E147: answers by mlx-vlm's generate" if GEN else "") + ("" if MODE == "live" else (f" — E145: the batch prompt's own tokens" if MODE == "once_ids" else f" — E144 arm {MODE}: the whole log in one piece, {'end' if MODE == 'once_end' else 'start'}-time order")), "",
          f"Videos {', '.join(vids)} (the longest dev logs); lines appended every {STEP} s once their segment closes; "
          f"{len(qs)} order / presence questions answered at the end. One process, one model.", "",
          "| Measure | value |", "|---|---|",
@@ -155,10 +174,10 @@ def main(dry, vids):
          f"appends is ≤ 30 s and the median answer is ≤ 10 s: {'met' if p90 <= 30 and med <= 10 else 'not met'}. "
          "(Agreement and accuracy are reported, not part of the rule: the line order and tokenisation at the joins differ from the batch read.)"]
     if len(vids) == 14:
-        L += ["", f"Rule (EXPERIMENTS.md E146, fixed before): the live reader answers as well as the batch read if the interval of live − batch "
+        L += ["", f"Rule (EXPERIMENTS.md {('E148' if MODE == 'once_start' else 'E147') if GEN else 'E146'}, fixed before): the live reader answers as well as the batch read if the interval of live − batch "
               f"lies within ±3 points: {'met' if dlo > -0.03 and dhi < 0.03 else 'not met'}; it is no worse if the interval's upper end is > 0: "
               f"{'yes' if dhi > 0 else 'no'}."]
-    Path(f"results/understanding/e143_live_reader{'' if MODE == 'live' else '_' + MODE}{'_all' if ALL else ''}.md").write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/e143_live_reader{TAGF}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

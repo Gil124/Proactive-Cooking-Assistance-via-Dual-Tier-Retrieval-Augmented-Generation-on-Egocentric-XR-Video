@@ -43,7 +43,7 @@ stopped, not solved).
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
-| A live reader: the growing log prefilled incrementally, questions from the cache | P6 | 0.7 | – | ~10 min | met on latency (E143: appends ≤ 0.96 s per 30 s, answers 2.9 s, 3.8 GB); accuracy 74.1 vs 85.2 % (E144, E145: the loop's decoding and the order, 3–6 answers of 54 each); E146 (14 videos) running |
+| A live reader: the growing log prefilled incrementally, questions from the cache | P6 | 0.7 | – | ~10 min | met on latency (E143: appends ≤ 0.96 s per 30 s, answers 2.9 s, 3.8 GB); accuracy 74.1 vs 85.2 % (E144, E145: the loop's decoding and the order, 3–6 answers of 54 each); E146 (14 videos): −4.8 [−7.9, −1.6], a real loss; E147 (mlx-vlm decoding) running, E148 (start order) chained |
 | Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
 | K2 v4's reader under reworded instructions | P6 / P9 | 0.8 | – | ~2 h reads | met (E122 4B: −1.1 [−2.3, +0.0]; E123 9B: +1.6 [+0.6, +2.5]) |
 | *Now*'s judge under reworded instructions (E102's gain) | P4 / P9 | 0.8 | – | ~15 min | met (E124: +32.9 [+23.5, +41.4]) |

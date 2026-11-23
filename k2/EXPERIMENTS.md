@@ -1934,6 +1934,29 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E148 — How much does the end-time line order cost the live reader? (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** If E147 (mlx-vlm decoding, end-time order) still loses against the batch read, what remains is the line order
+and the chunked prefill. This arm removes the order.
+**Design** (`E143_DECODE=generate E143_MODE=once_start` in `scripts/e143_live_reader.py`, `scripts/queue_week83.sh`,
+chained after E147; outputs `…_once_start_gen_all`). As E147 with the whole log in the batch read's start-time order fed
+in one piece (not causal: the cost of the live order, not a live design). Only the order (and the append schedule)
+changes.
+**Rule (fixed before).** As E146: within ±3 points of the batch read. If E148 meets it and E147 does not, the end-time
+order is what the live reader pays for.
+
+## E147 — The live reader with mlx-vlm's own decoding (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** E146: the live reader loses 4.8 points against the batch read (−7.9 … −1.6). E145 pointed at my decoding loop.
+Checked on CPU: the log tokenised line by line gives exactly the batch prompt's tokens (16_10: 4,066 of 4,066), so the
+joins are not the cause; and mlx-vlm's `generate` reuses the live cache when its token ids are the prompt's prefix (probe:
+2.3–3.3 s per answer).
+**Design** (`E143_DECODE=generate` in `scripts/e143_live_reader.py`, `scripts/queue_week82.sh`; outputs `…_gen_all`). As
+E146 (end-time order, 30 s appends, 14 dev videos), but each answer is decoded by mlx-vlm's `generate` (the batch read's
+path) from a copy of the live cache; the script asserts the cache's tokens are the prompt's prefix. Only the decoding
+changes. Smoke test on 16_10: 18 / 18 choices as the batch read, answers 2.4 s.
+**Rule (fixed before).** As E146: within ±3 points of the batch read (interval of live − batch).
+
 ## E146 — The live reader on all 14 dev videos: does it answer as well as the batch read? (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** E143–E145 differ from the batch read by 3–6 answers of 54 each, within noise on three videos; the live reader's
@@ -1943,6 +1966,10 @@ every 30 s in end-time order, answers from the cache) on the 14 dev videos' *ord
 video bootstrap (10,000, seed 0) of live − batch accuracy (the batch read `.Lqwen354bmlx4bits`). Latency as E143.
 **Rule (fixed before).** The live reader answers as well as the batch read if the interval of live − batch lies within
 ±3 points (as E122); reported too: whether it is no worse (the interval's upper end > 0).
+
+**Result (2026-11-23, `results/understanding/e143_live_reader_all.md`): not met.** On the 14 dev videos (252 questions)
+the live reader scores 78.2 % against the batch read's 82.9 % (−4.8, −7.9 … −1.6; 91 % agreement): a real loss, not
+noise. Latency holds: 457 appends ≤ 1.02 s (median 0.25 s), answers 2.4 s median, 4.0 GB. Objective.
 
 ## E145 — Does the decoding loop reproduce the batch read on the batch prompt's own tokens? (pre-registered 2026-11-23, before running; GPU)
 
