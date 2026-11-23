@@ -49,6 +49,7 @@ stopped, not solved).
 | The error look under a paraphrased prompt (robustness of E108) | P1 | 0.6 | – | ~10 min | not met (E119: 47.9 %); E120 met (annotated window holds), E121 met (third wording +6.4): 2 of 3 |
 | Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | not met (E118: 48.5 %, precision 14.5 %) |
 | *When*: a look backwards from the first segment's start moves the onset (the trailing average's lag) | P2 | 0.7 | – | ~5 min | met (E125: +6.3 [+2.8, +9.8]; E126 +5.4, E127 +6.3: 3 of 3 wordings; E128: K2 v4 64.1 %) |
+| Mechanism check: the onset look on the centred (offline, no-lag) log | P2 | 0.5 | – | ~5 min | E130, chained after E129 |
 | The error look over the log's segment with the onset moved back | P1 | 0.35 | 0.03 | ~15 min | E129, chained after E127 |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
 | Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |

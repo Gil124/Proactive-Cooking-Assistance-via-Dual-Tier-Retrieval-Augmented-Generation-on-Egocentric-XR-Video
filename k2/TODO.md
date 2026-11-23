@@ -42,6 +42,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
+- [ ] **E130** the onset look on the centred (offline) log: is the live lag what it corrects? — pre-registered, chained after E129
 - [ ] **E129** the live error look over the log's segment with its start moved back by the onset look — pre-registered, chained after E127
 - [x] **E128** K2 v4 + the onset look (CPU): **met** — 64.1 % (+1.3 [+0.6, +2.0] over E110); K2 v4 candidate 64.1 %, pending the author's blind check (e125_review)
 - [x] **E127** the onset look under a third wording: **met** — 34.2 % (+6.3 [+2.8, +9.8]); three of three wordings pass

@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E130 — Is the live log's lag what the onset look corrects? The look on the centred (offline) log (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E125's explanation (the trailing 9 s average makes live segments start late) is mine and untested. The same
+three heads decoded with a centred 9 s average (the offline log, no lag) should leave the look little to correct.
+**Design** (`E125_LOG=centred` in `scripts/e125_onset_look.py`, `scripts/queue_week69.sh`, chained after E129; own files
+`…_c`). As E125 (wording 1) with the centred log in place of the live one; only the decoding changes. CPU dry run: 78
+questions, at most 296 looks; scorer checked on stubs (all no: 33.3 %, the centred log's first segments).
+**Rule (fixed before).** The lag accounts for E125's gain if the look's gain on the centred log is below +3.2 points (half of
+E125's +6.3). Not met means the look also corrects something other than the lag (e.g. heads that recognise a step late).
+
 ## E129 — The live error look over the log's segment, its start moved back by the onset look (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E125: the live log's segments start late (the trailing 9 s average); E108's error look uses the same first

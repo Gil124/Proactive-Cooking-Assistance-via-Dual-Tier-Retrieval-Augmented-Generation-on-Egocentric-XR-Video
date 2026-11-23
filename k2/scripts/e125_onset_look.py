@@ -8,7 +8,8 @@ Answer yes or no." The answer is the start of the earliest window in the unbroke
 first window is no, s (as v4). Windows before 0 s are skipped. Within 10 s; paired video bootstrap (10,000, seed 0)
 against v4's *when*. Reported, not tested: a fixed 4 s shift (seen before, E114's note). `--stub` scores all-no answers
 (must reproduce v4). Writes data/runs/e125_onset_look.json and results/understanding/e125_onset_look.md.
-Usage: uv run python scripts/e125_onset_look.py [--dry | --stub]
+E130: E125_LOG=centred: the same on E100c's three heads decoded with a centred (non-causal) 9 s average (no lag), outputs …_c.
+Usage: [E125_PROMPT=2|3] [E125_LOG=centred] uv run python scripts/e125_onset_look.py [--dry | --stub]
 """
 import json
 import os
@@ -28,7 +29,9 @@ from k2_bench.understanding import parse_mmss, questions  # noqa: E402
 RUNS = Path("data/runs")
 BACK = (3, 6, 9, 12)
 PW = os.environ.get("E125_PROMPT", "1")  # E126: "2", E127: "3" = other wordings; own files (suffix _p2, _p3)
-SUF = "" if PW == "1" else f"_p{PW}"
+CENTRED = os.environ.get("E125_LOG") == "centred"  # E130: the same three heads, centred (non-causal) 9 s average
+SUF = ("" if PW == "1" else f"_p{PW}") + ("_c" if CENTRED else "")
+EXP = "E130" if CENTRED else {"1": "E125", "2": "E126"}.get(PW, "E127")
 OUT = RUNS / f"e125_onset_look{SUF}.json"
 
 
@@ -44,6 +47,9 @@ def ask(step):
 
 
 def main(dry, stub):
+    if CENTRED:
+        import e100_fine_steps
+        e100_fine_steps.CAUSAL = False
     logs, _ = fine_logs()
     qs = [q for q in questions("dev") if q["type"] == "when" and q["video"] in DEV]
     cand = {}
@@ -105,16 +111,18 @@ def main(dry, stub):
     d, lo, hi = boot("look", "v4")
     ds, los, his = boot("shift4", "v4")
     L = ["# E125 — *when*: move the onset back with a 4B look before the log's first segment" + (" (STUB: all no)" if stub else "")
-         + ("" if PW == "1" else f" — {'E126' if PW == '2' else 'E127'}: wording {PW}"), "",
+         + ("" if PW == "1" else f" — {EXP}: wording {PW}") + (" — E130: centred (offline) log" if CENTRED else ""), "",
          f"{len(qs)} *when* questions, {len(DEV)} dev videos; {len(cand)} have the step in the log (looked at); {moved} onsets moved. Objective.", "",
          "| Answer | within 10 s |", "|---|---|",
-         f"| onset look (E125) | {np.mean(list(ok['look'].values())):.1%} |",
-         f"| first segment (K2 v4, E106) | {np.mean(list(ok['v4'].values())):.1%} |",
+         f"| onset look ({EXP}) | {np.mean(list(ok['look'].values())):.1%} |",
+         f"| first segment ({'centred log' if CENTRED else 'K2 v4, E106'}) | {np.mean(list(ok['v4'].values())):.1%} |",
          f"| fixed 4 s shift (exploratory, chosen after looking; not tested) | {np.mean(list(ok['shift4'].values())):.1%} |", "",
          f"Look − first: {d * 100:+.1f} ({lo * 100:+.1f} … {hi * 100:+.1f}; 95 % interval, videos resampled). "
          f"Shift − first: {ds * 100:+.1f} ({los * 100:+.1f} … {his * 100:+.1f}).", "",
-         f"Rule (EXPERIMENTS.md { {'1': 'E125', '2': 'E126'}.get(PW, 'E127') }, fixed before): the look improves *when* if look − first is ≥ +4 points with the interval excluding 0: "
-         f"{'met' if d >= 0.04 and lo > 0 else 'not met'}."]
+         (f"Rule (EXPERIMENTS.md E130, fixed before): the live log's lag accounts for E125's gain if the look's gain on the centred log is "
+          f"below +3.2 points (half of E125's +6.3): {'met' if d < 0.032 else 'not met'} ({d * 100:+.1f})." if CENTRED else
+          f"Rule (EXPERIMENTS.md {EXP}, fixed before): the look improves *when* if look − first is ≥ +4 points with the interval excluding 0: "
+          f"{'met' if d >= 0.04 and lo > 0 else 'not met'}.")]
     Path(f"results/understanding/e125_onset_look{SUF}{'_stub' if stub else ''}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
