@@ -1934,6 +1934,29 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E150 — *Now* by rule, reading the fine log 4 s after the asked time (pre-registered 2026-11-23, before running; GPU judge)
+
+**Why.** P4 (*now*, N = 4). E100c's log is decoded with a trailing 9 s average (this second and the 8 before it), which
+delays each change of step by about 4 s; E125 found the same delay at step starts (*when*). E102's rule reads the log at
+the asked time t, so just after a change it may still name the previous step.
+**Design** (`scripts/e150_now_shift.py`, `scripts/queue_week85.sh`, chained after E149). E102's rule at t + 4 s (half the
+trailing window; fixed, not tuned), else the reader on `e100c_fine` as E102. Only the reading time changes. Judged by the
+9B with E102's judge prompt (model-judged), against E102's stored answers and judgements; paired video bootstrap (10,000,
+seed 0); objective companion: the exact sub-step share of both. The answer needs the log 4 s past t: fine for a memory
+question; asked live, the answer would come 4 s late.
+**Rule (fixed before).** Adopt the shift if shift − E102 ≥ +4 points with the interval excluding 0, and the exact
+sub-step share is not lower.
+
+## E149 — The live reader with the batch read's reply limit (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** E147 and E148 miss by −4.4 and −4.8 points. Raw replies: 18 of 252 live answers are empty because the reply was
+cut at 120 tokens (long `evidence` fields) and its JSON could not be parsed; the batch read allows 8,000 tokens. The batch
+read got 12–13 of those 18 right: 4.8–5.2 points, the whole gap. Not yet tested: that removing the cap closes it.
+**Design** (`E143_DECODE=generate E143_MAXTOK=8000` in `scripts/e143_live_reader.py`, `scripts/queue_week84.sh`; outputs
+`…_gen_mt8000_all`). As E147 (live end-time order, 30 s appends, 14 dev videos, mlx-vlm decoding from the live cache)
+with replies up to 8,000 tokens. Only the reply limit changes. Latency as E143 (longer replies may take longer).
+**Rule (fixed before).** As E146: within ±3 points of the batch read (interval of live − batch); and E143's latency rule.
+
 ## E148 — How much does the end-time line order cost the live reader? (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** If E147 (mlx-vlm decoding, end-time order) still loses against the batch read, what remains is the line order
@@ -1944,6 +1967,10 @@ in one piece (not causal: the cost of the live order, not a live design). Only t
 changes.
 **Rule (fixed before).** As E146: within ±3 points of the batch read. If E148 meets it and E147 does not, the end-time
 order is what the live reader pays for.
+**Result (2026-11-23, `results/understanding/e143_live_reader_once_start_gen_all.md`).** Not met: 78.2 vs 82.9 %, −4.8
+(−8.3 … −1.2); 92 % agreement. E147 also missed, so by its rule the end-time order is not what the live reader pays for:
+start order in one piece loses as much. Here too 18 replies were cut at 120 tokens (12 right in the batch read, 4.8
+points). (Appends 7–18 s: the whole log in one piece, not a live schedule.)
 
 ## E147 — The live reader with mlx-vlm's own decoding (pre-registered 2026-11-23, before running; GPU)
 
@@ -1956,6 +1983,10 @@ E146 (end-time order, 30 s appends, 14 dev videos), but each answer is decoded b
 path) from a copy of the live cache; the script asserts the cache's tokens are the prompt's prefix. Only the decoding
 changes. Smoke test on 16_10: 18 / 18 choices as the batch read, answers 2.4 s.
 **Rule (fixed before).** As E146: within ±3 points of the batch read (interval of live − batch).
+**Result (2026-11-23, `results/understanding/e143_live_reader_gen_all.md`).** Not met: live 78.6 vs batch 82.9 %, −4.4
+(−7.5 … −1.6); 92 % agreement; latency holds (appends median 0.25 s, max 1.46 s; answers 2.3 s median, 3.5 s 90th pct;
+4.0 GB). The raw replies show why: 18 of 252 replies were cut at 120 tokens (long `evidence` fields) and could not be
+parsed; the batch read (8,000-token limit) got 13 of those right, 5.2 points. E149 tests that.
 
 ## E146 — The live reader on all 14 dev videos: does it answer as well as the batch read? (pre-registered 2026-11-23, before running; GPU)
 

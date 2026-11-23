@@ -43,8 +43,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
-- [ ] **E148** the cost of the end-time order (E147 in start order) — pre-registered, chained after E147
-- [ ] **E147** the live reader with mlx-vlm's own decoding (14 videos) — pre-registered, running
+- [ ] **E150** *now* by rule at t + 4 s (the trailing average's delay; P4) — pre-registered, chained after E149
+- [ ] **E149** E147 with the batch read's reply limit (8,000 tokens, not 120) — pre-registered, running
+- [x] **E148** the cost of the end-time order (E147 in start order): **not met** — 78.2 vs 82.9 % (−4.8 [−8.3, −1.2]): the order is not the cost
+- [x] **E147** the live reader with mlx-vlm's own decoding: **not met** — 78.6 vs 82.9 % (−4.4 [−7.5, −1.6]); 18 of 252 replies cut at 120 tokens, unparsed (5.2 points)
 - [x] **E146** the live reader on all 14 dev videos: **not met** — 78.2 vs 82.9 % (−4.8 [−7.9, −1.6]); latency holds
 - [x] **E145** the decoding loop on the batch prompt's own tokens: **not met** — 79.6 % (94 % agreement): the loop's decoding changes some answers
 - [x] **E144** E143's accuracy loss, order or joins? **unexplained** — once_end 68.5 %, once_start 74.1 % vs batch 85.2 %: the loop itself loses 11 points

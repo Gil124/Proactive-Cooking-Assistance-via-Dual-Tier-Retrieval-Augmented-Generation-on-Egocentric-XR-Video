@@ -43,7 +43,7 @@ stopped, not solved).
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
-| A live reader: the growing log prefilled incrementally, questions from the cache | P6 | 0.7 | – | ~10 min | met on latency (E143: appends ≤ 0.96 s per 30 s, answers 2.9 s, 3.8 GB); accuracy 74.1 vs 85.2 % (E144, E145: the loop's decoding and the order, 3–6 answers of 54 each); E146 (14 videos): −4.8 [−7.9, −1.6], a real loss; E147 (mlx-vlm decoding) running, E148 (start order) chained |
+| A live reader: the growing log prefilled incrementally, questions from the cache | P6 | 0.7 | – | ~10 min | met on latency (E143: appends ≤ 0.96 s per 30 s, answers 2.9 s, 3.8 GB); accuracy 74.1 vs 85.2 % (E144, E145: the loop's decoding and the order, 3–6 answers of 54 each); E146 (14 videos): −4.8 [−7.9, −1.6], a real loss; E147 not met (−4.4), E148 not met (start order −4.8: not the order); 18 / 252 replies cut at 120 tokens ≈ the gap; E149 (8,000 tokens) running |
 | Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
 | K2 v4's reader under reworded instructions | P6 / P9 | 0.8 | – | ~2 h reads | met (E122 4B: −1.1 [−2.3, +0.0]; E123 9B: +1.6 [+0.6, +2.5]) |
 | *Now*'s judge under reworded instructions (E102's gain) | P4 / P9 | 0.8 | – | ~15 min | met (E124: +32.9 [+23.5, +41.4]) |
@@ -67,6 +67,7 @@ stopped, not solved).
 | The 9B as the error-looking VLM (same windows) | P1 | 0.3 | 0.04 | ~30 min | not met (E109: −14.9, replies cut at 16 tokens); E109b not met (still no answer for 28 / 66); closed |
 | The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | met (E105: +7.8 [+3.0, +12.5]; 4B = 9B on the fine memory) |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b met (4B judge: +23.3 [+13.5, +33.6]) |
+| *Now* by rule read 4 s after the asked time (the trailing average's delay) | P4 | 0.4 | 0.08 | ~5 min judge | pre-registered (E150), chained after E149 |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
 | Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.8 | – | CPU heads + 2.5 h reads | E100 stage A met (+10.8); E100b 37.8 %; stage B met (memory +9.7 [+7.1, +12.4]) |
@@ -85,3 +86,5 @@ stopped, not solved).
 - Sharper-looking frames need not give better captions: measure the downstream score, and gate frames rather than deblur (author's library; TaskGuard).
 - Queues started with `&` inside a command are not tracked; check them by hand.
 - Editing a running zsh script can change what it runs; never edit a queue while it runs.
+- When a new path is compared with a reference read, match every generation setting first, the reply limit too (E143–E148: a 120-token cap against the batch read's 8,000 cost ≈ 5 points, found only in E147's raw replies after four runs).
+- `chain_after.sh` takes bare queue names (`queue_week84`), not paths: with a path it never finds the log's `== done` and does not start the next job.
