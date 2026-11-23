@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E112 — *Now* by looking: the VLM picks the sub-step from the recipe's list (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** Looking beats the memory for errors (E107, E108). *Now* by rule from the fine log names the exact sub-step 57.8 %
+of the time (E102); a look at the last seconds might name it more often.
+**Design** (`scripts/e112_now_look.py`, `scripts/queue_week54.sh`). The 161 dev *now* questions. The 4B (observer's model,
+thinking off) sees 4 frames at t − 3 … t (1 fps grid, 448 px), in time order, and the recipe's numbered sub-step list
+(E104's `steps()`: 23 or 15, every gold is in it) plus "none of these"; it answers the number (8 tokens; first number).
+Objective: the answer is exactly the gold sub-step, against E102's rule answers; paired video bootstrap (10,000, seed
+0). Judged *now* is not used (no judge). CPU dry run: 161 questions, 4 frames each, prompt as intended. Chained after
+E109b.
+**Rule (fixed before).** Looking beats the log for *now* if look − rule on the exact share is ≥ +4 points with the
+interval excluding 0.
+
 ## E109b — The 9B as the error-looking VLM, with room to answer (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E109 cut 30 of the 9B's 66 replies before a yes / no (16 tokens).

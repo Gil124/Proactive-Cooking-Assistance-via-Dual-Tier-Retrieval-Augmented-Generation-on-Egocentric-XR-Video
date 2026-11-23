@@ -42,6 +42,7 @@ stopped, not solved).
 | The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.8 | – | ~2.5 h reads | met (E103: +7.3 [+2.6, +12.2]; 4B 6 points below the 9B) |
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
+| *Now* by looking: the VLM picks the sub-step from the recipe's list | P4 | 0.3 | 0.06 | ~20 min | E112, chained after E109b |
 | More frames for the error look (12, not 6) | P1 | 0.3 | 0.04 | ~30 min | E111, running |
 | K2 v4 + the error look | P1 | 0.7 | – | CPU | met (E110: +1.5 [+0.6, +2.4] understanding; 62.9 %) |
 | The 9B as the error-looking VLM (same windows) | P1 | 0.3 | 0.04 | ~30 min | not met (E109: −14.9, replies cut at 16 tokens); E109b (64 tokens) chained after E111 |
