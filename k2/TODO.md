@@ -43,8 +43,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
-- [ ] **FU13b** FU13 under E126's wording — pre-registered, running
-- [ ] **FU14** FU13 with two yes windows needed to drop an alert — pre-registered, chained after FU13b
+- [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
+- [ ] **FU13c / FU15c** the omission look under a third wording, and with the 12 s skip — pre-registered, chained after FU15
+- [ ] **FU15 / FU15b** the omission look without the 12 s before the alert (FU15 exploratory, FU15b confirmatory) — pre-registered, running
+- [x] **FU14** FU13 with two yes windows needed to drop an alert: **not met** — 25 of 32 true kept (78 %), 0.17 false / 10 min
 - [x] **FU13** FU12's omission alerts confirmed by a 4B look back at the video: **not met** — false alerts 1.43 → 0.04 / 10 min (precision 49 → 95 %), but 21 of 32 true alerts kept (66 %, rule 80 %)
 - [x] **E150** *now* by rule at t + 4 s: **not met** — +4.3 [+0.0, +9.0] (judged); exact 61.5 vs 57.8 %
 - [x] **E149** E147 with the batch read's reply limit (8,000 tokens): **not met, narrowly** — −0.4 [−3.2, +2.4]; no worse; 4 runaway replies (55–236 s) need a stop

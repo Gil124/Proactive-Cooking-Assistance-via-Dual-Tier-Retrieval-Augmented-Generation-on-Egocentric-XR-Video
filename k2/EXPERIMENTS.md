@@ -1934,6 +1934,30 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## FU13c / FU15c — The omission look under a third wording (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** Looks are adopted only if two of three wordings pass; FU13 and FU13b give wordings 1 and 2.
+**Design** (`scripts/fusion/fu13c_alert_look.py`, a copy of FU13b's script; then `FU15_PROMPT=3` in
+`scripts/fusion/fu15_alert_skip.py`; `scripts/queue_week90.sh`, chained after FU15 / FU15b). FU13 with E127's wording
+("A cooking video, filmed from the cook's eyes: 3 of its frames are attached, in order. Has the step "<step>" begun in
+these frames? Answer only yes or no."); FU15c applies FU15's 12 s skip to its replies. Only the wording changes.
+**Rule (fixed before).** FU13's for each. Adoption: the look (FU13 form) needs two of FU13 / FU13b / FU13c; the skip
+(FU15 form) needs two of FU15 / FU15b / FU15c, FU15 counting as exploratory only (so FU15b and FU15c both).
+
+## FU15 / FU15b — The omission look skipping the 12 s before the alert (pre-registered 2026-11-23, before running; GPU)
+
+**Why.** FU13b (not met: 24 of 32 true alerts kept, 0.17 false / 10 min) and FU14 (not met: 25 of 32, 0.17). FU14's
+dropped true alerts are steps done later (out of order), and in 4 of the 8 parent scans the yes that drops them is the
+window just before the alert (t − 3 … t). With the log's lag (E125: the step begins up to ~12 s before its first segment),
+that window can already show the child step, which may look like the parent (stirring, adding to the pan). **Disclosed:**
+this design was chosen after reading FU14's dropped alerts (wording 1), so FU15 is exploratory; FU15b, on wording 2
+(FU13b's replies, whose drops I have not read), is the confirmatory arm.
+**Design** (`scripts/fusion/fu15_alert_skip.py`, `FU15_PROMPT=1|2`, `scripts/queue_week89.sh`). As FU13 (FU15) / FU13b
+(FU15b), one yes window drops a parent, but windows starting later than 12 s before the alert (here the first, t − 3)
+are not used. Their replies are reused; scans whose only yes was in that window continue. Only the skip changes.
+**Rule (fixed before).** FU13's, on FU15b: false alerts / 10 min at most half of the raw detector's and ≥ 80 % of the
+true alerts kept (≥ 26 of 32). Reported for both.
+
 ## FU14 — FU13 with two yes windows needed to drop an alert (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** FU13 (not met): the look removes 32 of 33 false alerts (1.43 → 0.04 / 10 min, precision 95 %) but also 11 of
@@ -1945,6 +1969,9 @@ only with two yes windows. FU13's replies are reused; only the scans that stoppe
 number of yes windows changes (1 → 2, fixed, not tuned).
 **Rule (fixed before).** As FU13: false alerts / 10 min at most half of the raw detector's and ≥ 80 % of the true alerts
 kept.
+**Result (2026-11-23, `results/fusion/fu14_alert_look2.md`).** Not met: 29 alerts kept, 25 of 32 true (78 %; 26 needed),
+0.17 false / 10 min (precision 86 %). The 7 true alerts still dropped are steps done later (out of order); the yes
+windows come from similar-looking work, 4 of 8 in the window just before the alert (FU15).
 
 ## FU13b — FU13 under a second wording (pre-registered 2026-11-23, before running; GPU)
 
@@ -1954,6 +1981,8 @@ FU13). As FU13 with E126's wording ("Three frames from a first-person cooking vi
 already working on "<step>" in them? Reply with yes or no only."). Only the wording changes.
 **Rule (fixed before).** As FU13. The look is adopted in the omission path only if FU13 and FU13b both meet it (else a
 third wording decides).
+**Result (2026-11-23, `results/fusion/fu13b_alert_look.md`).** Not met: 28 alerts kept, 24 of 32 true (75 %), 0.17 false
+/ 10 min (precision 86 %). FU13c (third wording) decides the look.
 
 ## FU13 — FU12's omission alerts confirmed by a 4B look back at the video (pre-registered 2026-11-23, before running; GPU)
 
