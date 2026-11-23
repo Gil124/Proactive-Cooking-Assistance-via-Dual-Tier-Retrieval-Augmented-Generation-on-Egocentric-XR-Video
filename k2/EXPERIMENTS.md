@@ -1934,6 +1934,16 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E109 — The 9B as the error-looking VLM (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E108 met (+7.4 over the reader) with the observer's 4B; the 9B already sits in memory as the reader (E105:
+either reader works), so it could look instead if it sees errors better.
+**Design** (`E107_VLM=mlx-community/Qwen3.5-9B-MLX-4bit` with `E107_ARM=log`, `scripts/queue_week51.sh`). As E108 (same
+windows from the live fine log, same prompts, same fallback); only the VLM changes (the 9B, mlx-vlm, thinking off).
+Paired video bootstrap (10,000, seed 0) of E109 − E108. CPU dry run: same windows and prompts as E108. GPU smoke test:
+the run itself (a load failure ends it at once).
+**Rule (fixed before).** The 9B looks better than the 4B if E109 − E108 is ≥ +5 points with the interval excluding 0.
+
 ## E108 — Errors looked at where the live fine log puts the step (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E107 shows the VLM the annotated window, which a live system does not have. The live fine log (E100c) finds
@@ -1946,6 +1956,13 @@ draft spanned first start to last end, 0–951 s for a recurring step; changed t
 **Rule (fixed before).** The live log's windows let the VLM answer errors if E108 − reader is ≥ +5 points with the
 interval excluding 0. If met, it is a candidate error check for K2 v4, under its own rule.
 
+**Result (2026-11-23, `results/understanding/e107_error_look_log.md`): met.** 94 questions; the log had the step for
+66 (28 fell back to the reader). Balanced accuracy 57.4 % against the reader's 50.0 % (+7.4, +2.8 … +12.0); E107 (the
+annotated window) − E108 +9.6 (+1.7 … +19.0). By tag: measurement 63.6 %, technique 59.1 %, preparation 57.1 %. Objective.
+The live log's windows keep most of the errors' signal; the rest is lost to steps the log misses or misplaces.
+Candidate error check for K2 v4 (one VLM call per question over the log's segment). Blind page
+`results/understanding/e108_review.html` (21 pairs over the log's windows; the VLM's answers in the clips file).
+
 ## E107b — Text-only control for E107 (pre-registered 2026-11-23, before running; GPU)
 
 **Why.** The *no* descriptions come from other videos and may not fit the step (e.g. a measurement in the wrong unit),
@@ -1955,6 +1972,11 @@ description alone: … did this happen"; only the frames are removed (and the wo
 bootstrap (10,000, seed 0) of E107 − text-only. CPU dry run: prompts as intended. Runs first in queue 50, then E108.
 **Rule (fixed before).** E107's score comes from the frames if E107 − text-only is ≥ +5 points with the interval excluding
 0. If not met, E107's result is recorded as the text's, not the frames'.
+
+**Result (2026-11-23, `results/understanding/e107_error_look_text.md`): met.** With no frames the 4B answers no to
+97 % and scores 51.1 % balanced (+1.1, −2.6 … +5.0 over chance); E107 − text-only +16.0 (+11.9 … +20.4). The text alone
+does not tell the errors apart; E107's score comes from the frames. Caveat: without frames the model nearly always
+says no, so this control shows the text gives no usable cue to this model, not that no text cue exists. Objective.
 
 ## E107 — Are the annotated errors visible to the local VLM at all? (pre-registered 2026-11-22, before running; GPU VLM)
 
