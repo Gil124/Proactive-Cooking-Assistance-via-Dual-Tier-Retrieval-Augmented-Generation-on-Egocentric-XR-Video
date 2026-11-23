@@ -1934,6 +1934,22 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E114 — *When*: choose among the fine log's segments of the step with a look (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** K2 v4 dates a step by the first segment of it in the live fine log (E106: 27.9 % within 10 s). For 49 of the
+111 *when* questions the log has two or more segments of the asked step; the first is within 10 s for 17 of them and
+some segment for 32 (CPU check of the ceiling: up to +15 questions). A yes / no look, which the 4B answers well (E107),
+might pick the right one.
+**Design** (`scripts/e114_when_look.py`, `scripts/queue_week56.sh`). For those 49, the 4B (observer's model, thinking off)
+looks at each of the first 4 segments by time: 3 frames evenly spaced over it (448 px), "Do these frames show the
+person doing this step: "<step>"? Answer yes or no." The answer is the start of the earliest segment answered yes;
+if none, the first segment. All other questions as v4 (first segment, else the 9B reader's never-unknown answer on
+`e100c_fine`). Only the choice among segments changes. Within 10 s; paired video bootstrap (10,000, seed 0) against v4's
+*when*. CPU dry run: 49 questions, 149 looks. Chained after E113.
+(Seen in the same CPU check, not tested: shifting the first segment's start back 4 s, for the trailing average's lag,
+would put 36 instead of 30 of the 78 within 10 s; exploratory, chosen after looking, so not a result.)
+**Rule (fixed before).** The look improves *when* if look − first is ≥ +4 points with the interval excluding 0.
+
 ## E113 — The error look with a reference of the step done correctly (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E108's look judges an error from the video alone. Mistake detection often compares with a correct execution
