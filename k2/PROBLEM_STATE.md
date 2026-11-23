@@ -43,9 +43,10 @@ stopped, not solved).
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
 | K2 v4 on one model (the 4B reads too) | P6 | 0.6 | – | CPU | met (E116: −0.2 [−2.1, +1.6]; one 4B model) |
-| Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | E115, running |
+| Latency of K2 v4's looks (≤ 10 s median) | P6 | 0.7 | – | ~10 min | met (E115: 2.5 s / 1.4 s median; 3.8 GB) |
+| Unprompted error detection: a look at each finished step | P1 | 0.3 | 0.04 | ~25 min | E118, running |
 | *When*: a look picks among the log's segments of the step (ceiling +15 questions) | P2 | 0.35 | 0.04 | ~20 min | not met (E114: +5.4 [+0.0, +10.9]) |
-| Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 (second reference) chained after E115 |
+| Error look with a reference of the step done correctly (another dev video) | P1 | 0.3 | 0.04 | ~15 min | not met (E113: +6.4 [−1.6, +16.4]); E117 not met (+6.4 again [−2.8, +16.7]) |
 | *Now* by looking: the VLM picks the sub-step from the recipe's list | P4 | 0.3 | 0.06 | ~20 min | not met (E112: exact 12.4 vs 57.8 %) |
 | More frames for the error look (12, not 6) | P1 | 0.3 | 0.04 | ~30 min | not met (E111: −2.1) |
 | K2 v4 + the error look | P1 | 0.7 | – | CPU | met (E110: +1.5 [+0.6, +2.4] understanding; 62.9 %) |
@@ -59,6 +60,7 @@ stopped, not solved).
 
 ## Lessons (engineering)
 
+- Chain the next job before the running one can end; a short job left last idles the GPU (E117 → 45 min).
 - A new arm needs every per-arm table entry (titles, rules); dry runs stop before scoring, so run the scorer on a stub too (E113 lost 50 min of GPU).
 - A reply cap that fits one model's answers can cut another's: check the raw replies before reading a score (E109: the 9B explains first).
 - A batched read leaks answers across questions; read one question per call (E81).

@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E118 — Unprompted error detection: a look at each finished step (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** The thesis is proactive assistance: the assistant should flag a mistake without being asked. E107 / E108
+answer a question that names the error; here the look gets only the step.
+**Design** (`scripts/e118_detect.py`, `scripts/queue_week59.sh`). Every segment of the live fine log (E100c's; 14 dev
+videos; ≥ 5 s, not "other"): 413, of which 63 overlap in time an annotated visual error of that step (the benchmark's
+VISUAL_ERRORS). The 4B (thinking off) sees 6 frames evenly spaced over the segment and is asked whether the person
+made a mistake in that step (with examples of the error kinds); yes / no. Balanced accuracy (chance 50 %), precision,
+recall; paired video bootstrap (10,000, seed 0). CPU dry run: 413 items; the scorer run on random stub answers gives
+−5.0 (chance), so it works end to end (lesson from E113).
+**Rule (fixed before).** A look at each finished step detects errors if balanced accuracy − 50 % is ≥ +5 points with the
+interval excluding 0.
+
 ## E117 — E113 replicated with another reference video (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E113's reference raised the error look by +6.4 with an interval including 0; the reference video was the
@@ -1943,6 +1956,11 @@ video for each step (the first if there is only one); only the reference sample 
 E108. Chained after E115.
 **Rule (fixed before).** As E113: a reference helps if E117 − E108 is ≥ +5 points with the interval excluding 0. The
 reference is adopted only if both E113's and E117's estimates are ≥ +5 and E117's interval excludes 0.
+
+**Result (2026-11-23, `results/understanding/e107_error_look_ref2.md`): not met.** With the second reference video the
+error look again scores +6.4 over E108 (−2.8 … +16.7). Both samples give the same estimate and neither interval
+excludes 0, so by the rule the reference is not adopted; it stays a candidate that 14 dev videos cannot settle.
+Objective.
 
 ## E116 — K2 v4 on one model: the 4B also reads (pre-registered 2026-11-23, before running; CPU)
 
@@ -1969,6 +1987,10 @@ frames of the live log's segment) and 20 *when* looks (E114's prompt, 3 frames),
 kind is dropped as a warm-up; frame decoding excluded (the live loop keeps frames). Median and 90th percentile wall
 time per call; mlx peak memory (the 4B only). Chained after E114.
 **Rule (fixed before).** The error look fits answering a question if its median is ≤ 10 s.
+
+**Result (2026-11-23, `results/understanding/e115_latency.md`): met.** Median wall time per call: error look (6 frames)
+2.5 s, *when* look (3 frames) 1.4 s (90th percentiles the same); mlx peak memory 3.8 GB with the 4B only. Both looks fit
+answering a question while cooking, and one 4B model (E116) leaves most of the 16 GB free. Objective.
 
 ## E114 — *When*: choose among the fine log's segments of the step with a look (pre-registered 2026-11-23, before running; GPU VLM)
 

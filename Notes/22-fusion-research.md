@@ -372,3 +372,4 @@ stays; a gated model is an option after the author's labels.
 - 2026-11-23: E113: 3 reference frames of the step done correctly raise the error look to 63.8 % (+6.4 over E108, −1.6 … +16.4; not met, interval includes 0).
 - 2026-11-23: E116: K2 v4 on one model (the 4B observes, looks and reads): understanding 62.7 % against 62.9 % with the 9B reader (−0.2, −2.1 … +1.6; non-inferiority margin −3 met). The prototype can hold one 4B model.
 - 2026-11-23: E114: a 4B look choosing among the log's segments of the step raises *when* to 33.3 % (+5.4 over the first segment, +0.0 … +10.9; not met, the interval touches 0).
+- 2026-11-23: E115: on the 16 GB Mac an error look takes 2.5 s and a *when* look 1.4 s (median; 3.8 GB peak with the 4B). E117: a second reference video gives the same +6.4 for the error look (−2.8 … +16.7); not adopted.
