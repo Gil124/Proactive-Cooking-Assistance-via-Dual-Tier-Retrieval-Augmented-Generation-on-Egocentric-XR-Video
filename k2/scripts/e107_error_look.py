@@ -196,7 +196,8 @@ def main(dry):
     tags = sorted({q["tag"] for q in qs})
     title = {"look": "the annotated errors, looked at directly: 4B VLM on 6 frames of the question's window",
              "text": "text-only control: the 4B asked the same error questions with no frames",
-             "log": "errors looked at where the live fine step log puts the step (no annotated window)"}[ARM]
+             "log": "errors looked at where the live fine step log puts the step (no annotated window)",
+             "ref": "errors looked at over the live log's segment, with 3 reference frames of the step done correctly"}[ARM]
     L = [f"# {TAG} — {title}", "",
          f"{len(qs)} *error* questions, {len(vids)} dev videos (gold yes = the video's annotated error, no = another video's error of the same "
          f"category, same window). Objective. The VLM answered yes to {yes:.0%}" + (f"; the log lacked the step for {fell} (the reader's answer)" if ARM == "log" else "") + ".", "",

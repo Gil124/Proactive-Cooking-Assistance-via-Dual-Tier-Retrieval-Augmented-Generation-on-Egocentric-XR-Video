@@ -1963,6 +1963,12 @@ last 6. Only the reference is added. Paired video bootstrap (10,000, seed 0) of 
 the 66 looks has a reference; prompts as intended; E108's prompt unchanged. GPU smoke test: the run itself.
 **Rule (fixed before).** A reference helps if E113 − E108 is ≥ +5 points with the interval excluding 0.
 
+**Result (2026-11-23, `results/understanding/e107_error_look_ref.md`): not met.** Balanced 63.8 % against E108's 57.4 %
+(+6.4, −1.6 … +16.4); against chance +13.8 (+5.9 … +22.1). The VLM said yes to 52 % (E108: 30 %). The point estimate
+passes +5 but the interval includes 0, so the reference is not adopted. Objective. (The first run's scoring step
+failed on a missing title for the new arm after all answers were saved; fixed and re-scored from the saved answers,
+no new calls. The GPU sat idle 03:52–04:43 because of it.)
+
 ## E112 — *Now* by looking: the VLM picks the sub-step from the recipe's list (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** Looking beats the memory for errors (E107, E108). *Now* by rule from the fine log names the exact sub-step 57.8 %
