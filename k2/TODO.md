@@ -40,6 +40,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **Author:** blind checks `results/understanding/e100_review.html`, `e100b_review.html`, `e100s_review.html`, `e100c_review.html`, `e102_review.html`, `e107_review.html`, `e108_review.html` (E100 / E100b / stage B / E100c start times; E102 *now* answers)
 - [x] **E104** zero-shot fine step log (step texts ↔ frames, no recordings of the recipe; P5): **not met** — *when* by rule +1.8 [−3.7, +7.1]; per-second 31.3 %, *now* exact 37.3 % (trained 51.5 / 57.8 %)
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
+- [ ] **E111** E108 with 12 frames instead of 6 — pre-registered, chained after E109
+- [ ] **E110** K2 v4 + E108's error check (CPU) — pre-registered, running
 - [ ] **E109** E108 with the 9B as the VLM — pre-registered, running
 - [x] **E108** errors looked at over the live fine log's first segment of the step (no annotated window): **met** — balanced 57.4 vs 50.0 % (+7.4 [+2.8, +12.0]); blind page `results/understanding/e108_review.html`
 - [x] **E107b** E107's text-only control (no frames): **met** — text only 51.1 % (says no 97 %); E107 − text +16.0 [+11.9, +20.4]

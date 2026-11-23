@@ -42,6 +42,8 @@ stopped, not solved).
 | The fine step log's gain with a smaller reader (4B) | P2 / P6 | 0.8 | – | ~2.5 h reads | met (E103: +7.3 [+2.6, +12.2]; 4B 6 points below the 9B) |
 | K2 v4 answering: *now* and *when* by rule from the fine log, the reader for the rest | P2 / P4 | 0.8 | – | CPU | met (E106: understanding +6.8 [+5.1, +8.5], mostly *now*; K2 v4 candidate, pending the author's blind checks) |
 | Errors looked at directly: the VLM on frames of the error's window (is P1's error half bound by the model?) | P1 | 0.3 | 0.08 | ~1 h | met (E107: balanced 67.0 %, +17.0 [+11.3, +23.9]); E107b met (text only 51.1 %); E108 met (live log's window: 57.4 %, +7.4 [+2.8, +12.0]) |
+| More frames for the error look (12, not 6) | P1 | 0.3 | 0.04 | ~30 min | E111, chained after E109 |
+| K2 v4 + the error look | P1 | 0.6 | – | CPU | E110, running |
 | The 9B as the error-looking VLM (same windows) | P1 | 0.3 | 0.04 | ~30 min | E109, running |
 | The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | met (E105: +7.8 [+3.0, +12.5]; 4B = 9B on the fine memory) |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b met (4B judge: +23.3 [+13.5, +33.6]) |

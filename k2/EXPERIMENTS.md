@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E111 — More frames for the error look (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** E108 spreads 6 frames over the log's segment, which can run for minutes; an error may fall between frames.
+**Design** (`E107_K=12` with `E107_ARM=log`, `scripts/queue_week52.sh`). As E108 (the 4B, same windows, prompts and
+fallback); only the number of frames changes, 6 → 12. Paired video bootstrap (10,000, seed 0) of E111 − E108. CPU dry
+run: 12 frames per window. Chained after E109.
+**Rule (fixed before).** More frames help if E111 − E108 is ≥ +5 points with the interval excluding 0.
+
+## E110 — K2 v4 candidate plus the error check by looking (pre-registered 2026-11-23, before running; CPU)
+
+**Why.** E108 met; its answers can replace the reader's *error* answers in K2 v4 (E106).
+**Design** (`scripts/e110_v4_error.py`). As E106's v4, but the *error* answers are E108's (the 4B on the live log's
+segment; the reader's answer where the log lacks the step); only they change. Against v4 (primary) and K2 v3 live;
+understanding and the objective parts without presence; paired video bootstrap (10,000, seed 0).
+**Rule (fixed before).** Add the error check to K2 v4 if (v4 + error look) − v4 on understanding is > 0 with the interval
+excluding 0.
+
 ## E109 — The 9B as the error-looking VLM (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** E108 met (+7.4 over the reader) with the observer's 4B; the 9B already sits in memory as the reader (E105:

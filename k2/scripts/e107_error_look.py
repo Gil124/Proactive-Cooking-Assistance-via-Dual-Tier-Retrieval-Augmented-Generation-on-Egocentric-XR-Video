@@ -10,6 +10,7 @@ accuracy, chance 50 %); paired video bootstrap (10,000 resamples, seed 0), again
 E107_ARM (later arms; only that one thing changes):
   look (E107, default): as above.
   text (E107b): no frames; the same question asked of the description alone ("did this happen", no frames sentence).
+  E107_K=12 (E111): 12 frames instead of 6 (outputs …_k12).
   E107_VLM=<hf id> (E109): that MLX VLM instead of the 4B, with any arm (outputs …_9b).
   log  (E108):  frames from the live fine step log instead of the stated window: 6 frames evenly spaced over the first
                 segment of the asked step in the log (as *when* by rule; E100c's log); the stated window is removed
@@ -32,13 +33,13 @@ from k2_bench.datasets import captaincook4d  # noqa: E402
 from k2_bench.understanding import parse_mmss, questions, score_one  # noqa: E402
 from k2_bench.video import sample_frames  # noqa: E402
 
-K, WIDTH = 6, 448
+K, WIDTH = int(os.environ.get("E107_K", 6)), 448  # E111: E107_K=12
 RUNS = Path("data/runs")
 ARM = os.environ.get("E107_ARM", "look")
 VLM = os.environ.get("E107_VLM")  # E109: another MLX VLM (hf id) in place of the observer's 4B
-SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "")
+SUF = ("" if ARM == "look" else f"_{ARM}") + ("_9b" if VLM else "") + (f"_k{K}" if K != 6 else "")
 OUT = RUNS / f"e107_error_look{SUF}.json"
-TAG = "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
+TAG = "E111" if K != 6 else "E109" if VLM else {"look": "E107", "text": "E107b", "log": "E108"}[ARM]
 
 
 def step_of(q):
@@ -162,12 +163,12 @@ def main(dry):
     L += [f"| {t} | {sum(q['tag'] == t for q in qs)} | {np.mean([look[q['qid']] for q in qs if q['tag'] == t]):.1%} |" for t in tags]
     L += ["", f"VLM − chance: {(b_l - 0.5) * 100:+.1f} ({cl * 100:+.1f} … {ch * 100:+.1f}); VLM − reader: {(b_l - b_r) * 100:+.1f} "
           f"({rl * 100:+.1f} … {rh * 100:+.1f}); 95 % intervals, videos resampled."]
-    if VLM:  # E109: paired with E108 (the 4B on the same windows)
+    if VLM or K != 6:  # E109 / E111: paired with E108 (the 4B on the same windows)
         e8 = json.loads((RUNS / f"e107_error_look_{ARM}.json").read_text())
         four = {q["qid"]: read[q["qid"]] if e8[q["qid"]].get("fallback") else score_one(q, e8[q["qid"]], None) for q in qs}
         dn = np.array([bal(qs, look, p) - bal(qs, four, p) for p in picks])
         b_9, b_l4, (nl, nh) = b_l, bal(qs, four, vids), np.percentile(dn, [2.5, 97.5])
-        L += [f"E109 (9B) − E108 (4B), same windows: {(b_9 - b_l4) * 100:+.1f} ({nl * 100:+.1f} … {nh * 100:+.1f}); E108 {b_l4:.1%}."]
+        L += [f"{TAG} − E108 (4B, 6 frames), same windows: {(b_9 - b_l4) * 100:+.1f} ({nl * 100:+.1f} … {nh * 100:+.1f}); E108 {b_l4:.1%}."]
     if ref:
         de = np.array([bal(qs, ref, p) - bal(qs, look, p) for p in picks])
         b_e, (el, eh) = bal(qs, ref, vids), np.percentile(de, [2.5, 97.5])
@@ -175,6 +176,9 @@ def main(dry):
     if ARM == "look":
         L += ["", f"Rule (EXPERIMENTS.md E107, fixed before): the errors are visible to the local VLM if its balanced accuracy − 50 % is ≥ +5 points "
               f"with the interval excluding 0: {'met' if b_l - 0.5 >= 0.05 and cl > 0 else 'not met'}."]
+    elif K != 6:
+        L += ["", f"Rule (EXPERIMENTS.md E111, fixed before): more frames help if E111 − E108 is ≥ +5 points with the interval excluding 0: "
+              f"{'met' if b_9 - b_l4 >= 0.05 and nl > 0 else 'not met'} ({(b_9 - b_l4) * 100:+.1f}, {nl * 100:+.1f} … {nh * 100:+.1f})."]
     elif VLM:
         L += ["", f"Rule (EXPERIMENTS.md E109, fixed before): the 9B looks better than the 4B if E109 − E108 is ≥ +5 points with the "
               f"interval excluding 0: {'met' if b_9 - b_l4 >= 0.05 and nl > 0 else 'not met'} ({(b_9 - b_l4) * 100:+.1f}, {nl * 100:+.1f} … {nh * 100:+.1f})."]
