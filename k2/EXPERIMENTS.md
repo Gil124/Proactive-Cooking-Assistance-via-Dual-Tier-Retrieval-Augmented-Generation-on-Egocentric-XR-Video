@@ -1934,6 +1934,33 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E136 — K2 v4 with E133's scan for the *when* questions the log lacks (rule fixed in the script before running, 2026-11-23; CPU)
+
+**Why.** E133 raises *when* where the log lacks the step; does it raise K2 v4's understanding?
+**Design** (`scripts/e136_v4_scan.py`). As E128 (v4 + error look + onset look), with E133's scan answers for the 33
+questions. Only those answers change. Against E128; paired video bootstrap (10,000, seed 0). (The rule was written in the
+script before it ran; this entry was written after, in the same hour.)
+**Rule (fixed before).** The scan adds to K2 v4 if (+ scan) − E128 on understanding > 0 with the interval excluding 0. It
+enters K2 v4 only if at least two of three wordings (E133, E134, E135) meet E133's rule, and only once its cost is
+settled (below).
+
+**Result (2026-11-23, `results/understanding/e136_v4_scan.md`): met.** 64.9 % against E128's 64.1 % (+0.7, +0.2 … +1.3);
+*when* 37.8 %. Not yet adopted: E134 / E135 are running, and the scan is expensive. E133 spent ~59 looks per question
+(1,940 for 33; ~1.4 s each, E115), about 80 s, far above E115's 10 s budget for one answer. Live, it would have to run
+as the video arrives (one look per step not yet in the log, every 15 s), which is not measured. Objective except *now*.
+
+## E135 — E133's scan under a third wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Design** (`E133_PROMPT=3`, `scripts/queue_week74.sh`, chained after E134). As E133 with E127's wording. Only the
+wording changes. **Rule (fixed before).** As E133.
+
+## E134 — E133's scan under a second wording (pre-registered 2026-11-23, before running; GPU VLM)
+
+**Why.** Lesson of E119: test a second wording before adopting a look.
+**Design** (`E133_PROMPT=2` in `scripts/e133_when_scan.py`, `scripts/queue_week73.sh`; own files `…_p2`). As E133 with
+E126's wording. Only the wording changes. Scorer checked on stubs (no yes: 1 / 33, +0.0).
+**Rule (fixed before).** As E133: scan − reader ≥ +2 points of all 111 with the interval excluding 0.
+
 ## E133 — *When* where the live log lacks the step: a 4B scan of the video (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** For 33 of 111 *when* questions the live log never shows the asked step, and K2 v4 falls back to the reader,
@@ -1945,6 +1972,10 @@ questions change. Within 10 s, in points of all 111; paired bootstrap over the s
 seed 0). CPU dry run: 1,940 looks (~45 min). Scorer checked on stubs (no yes: 1 / 33, +0.0).
 **Rule (fixed before).** The scan improves *when* if scan − reader ≥ +2 points of all 111 with the interval excluding 0.
 
+**Result (2026-11-23, `results/understanding/e133_when_scan.md`): met.** The 4B said yes to 16 % of windows; 5 of the 33
+are within 10 s against the reader's 1 (+3.6 points of all 111, +0.9 … +6.3). Small numbers: four questions. Replies
+clean (1,921 of 1,940 begin with yes / no; the rest count as no). Objective. Blind page `e133_review.html` (7 clips).
+
 ## E132 — The onset look reaching back 24 s, not 12 (pre-registered 2026-11-23, before running; GPU VLM)
 
 **Why.** In E125, 14 of 78 looks said yes to all four windows, so the 12 s reach may be what stops them.
@@ -1952,6 +1983,10 @@ seed 0). CPU dry run: 1,940 looks (~45 min). Scorer checked on stubs (no yes: 1 
 windows back (to s − 24) instead of 4; only the reach changes. Paired against E125's answers. Scorer checked on stubs
 (E125's answers then no: +0.0).
 **Rule (fixed before).** A longer reach helps if E132 − E125 ≥ +3 points with the interval excluding 0.
+
+**Result (2026-11-23, `results/understanding/e125_onset_look_b24.md`): not met.** Reaching back 24 s gives 30.6 % (+2.7
+against the first segment) against E125's 34.2 % (−3.6, −8.0 … +0.0): the longer runs of yes overshoot. E125's 12 s
+stays. Objective.
 
 ## E131 — E129 under E121's wording (pre-registered 2026-11-23, before running; GPU VLM)
 

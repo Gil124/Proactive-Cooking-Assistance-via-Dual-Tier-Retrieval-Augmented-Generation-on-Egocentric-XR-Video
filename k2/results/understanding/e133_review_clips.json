@@ -1,0 +1,149 @@
+[
+ {
+  "id": "16_40/when/4",
+  "video": "16_40",
+  "t0": 1227.0,
+  "t1": 1296,
+  "question": "When does this start: \"Cook for 1 minute, mixing everything\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 21:27"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 21:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 20:33"
+   }
+  ]
+ },
+ {
+  "id": "22_37/when/3",
+  "video": "22_37",
+  "t0": 187.31,
+  "t1": 219,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 03:33"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 03:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 03:13"
+   }
+  ]
+ },
+ {
+  "id": "16_44/when/2",
+  "video": "16_44",
+  "t0": 239.6,
+  "t1": 276,
+  "question": "When does this start: \"Add 1/3 tsp salt to the pan\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 04:18"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 04:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:06"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/4",
+  "video": "22_13",
+  "t0": 676.38,
+  "t1": 720,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 11:54"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 11:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:22"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/6",
+  "video": "22_13",
+  "t0": 751.5,
+  "t1": 807,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 13:21"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 13:15"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 12:38"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/0",
+  "video": "22_41",
+  "t0": 9,
+  "t1": 38,
+  "question": "When does this start: \"Take a tomato\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 00:32"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 00:15"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 00:23"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/7",
+  "video": "22_41",
+  "t0": 444,
+  "t1": 490.49,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 07:34"
+   },
+   {
+    "src": "scan (E133)",
+    "text": "starts at 07:30"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 08:04"
+   }
+  ]
+ }
+]

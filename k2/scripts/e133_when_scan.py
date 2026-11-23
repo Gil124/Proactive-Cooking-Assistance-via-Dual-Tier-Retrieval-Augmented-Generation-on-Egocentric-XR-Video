@@ -7,7 +7,8 @@ window nearest the reader's time (the reader's time if no window is yes, or if t
 Only these questions change; the rest as K2 v4 (with E125's onsets). Within 10 s; paired video bootstrap (10,000,
 seed 0) against the reader's answers. `--stub`: no yes anywhere (must reproduce the reader). `--dry`: counts only.
 Writes data/runs/e133_when_scan.json and results/understanding/e133_when_scan.md.
-Usage: uv run python scripts/e133_when_scan.py [--dry | --stub]
+E134 / E135: E133_PROMPT=2 / 3: E126's / E127's wording (outputs …_p2 / …_p3).
+Usage: [E133_PROMPT=2|3] uv run python scripts/e133_when_scan.py [--dry | --stub]
 """
 import json
 import os
@@ -27,10 +28,17 @@ from k2_bench.datasets import captaincook4d  # noqa: E402
 from k2_bench.understanding import parse_mmss, questions  # noqa: E402
 
 RUNS = Path("data/runs")
-OUT = RUNS / "e133_when_scan.json"
 STRIDE = 15
-ASK = ("These 3 frames, in time order, are from an egocentric cooking video. "
-       "Do these frames show the person doing this step: \"{step}\"? Answer yes or no.")
+PW = os.environ.get("E133_PROMPT", "1")  # E134: "2" (E126's wording), E135: "3" (E127's); own files …_p2 / …_p3
+SUF = "" if PW == "1" else f"_p{PW}"
+EXP = {"1": "E133", "2": "E134"}.get(PW, "E135")
+OUT = RUNS / f"e133_when_scan{SUF}.json"
+ASK = {"1": ("These 3 frames, in time order, are from an egocentric cooking video. "
+             "Do these frames show the person doing this step: \"{step}\"? Answer yes or no."),
+       "2": ("Three frames from a first-person cooking video follow, oldest first. Is the person already working on "
+             "\"{step}\" in them? Reply with yes or no only."),
+       "3": ("A cooking video, filmed from the cook's eyes: 3 of its frames are attached, in order. Has the step "
+             "\"{step}\" begun in these frames? Answer only yes or no.")}[PW]
 
 
 def length(v):
@@ -86,16 +94,17 @@ def main(dry, stub):
     d = np.array([sum(x for v in p for x in per[v]) / n_all * len(vids) / len(vids) for p in picks])  # in points of all 111
     lo, hi = np.percentile(d, [2.5, 97.5])
     S, R = sum(ok_s.values()), sum(ok_r.values())
-    L = ["# E133 — *when* where the live log lacks the step: a 4B scan of the video" + (" (STUB: no yes)" if stub else ""), "",
+    L = ["# E133 — *when* where the live log lacks the step: a 4B scan of the video" + (" (STUB: no yes)" if stub else "")
+         + ("" if PW == "1" else f" — {EXP}: wording {PW}"), "",
          f"{n_all} *when* questions, {len(DEV)} dev videos; {len(miss)} without the step in the log (scanned, 3 s windows every {STRIDE} s; "
          f"the 4B said yes to {np.mean(yes_rate):.0%} of windows). Objective.", "",
          "| Answer (these questions) | within 10 s |", "|---|---|",
-         f"| scan, yes nearest the reader (E133) | {int(S)} / {len(miss)} |", f"| reader (K2 v4's fallback) | {int(R)} / {len(miss)} |", "",
+         f"| scan, yes nearest the reader ({EXP}) | {int(S)} / {len(miss)} |", f"| reader (K2 v4's fallback) | {int(R)} / {len(miss)} |", "",
          f"Scan − reader in points of all {n_all} *when* questions: {(S - R) / n_all * 100:+.1f} ({lo * 100:+.1f} … {hi * 100:+.1f}; "
          "95 % interval, the scanned questions' videos resampled).", "",
-         f"Rule (EXPERIMENTS.md E133, fixed before): the scan improves *when* if scan − reader is ≥ +2 points of all {n_all} with the interval "
+         f"Rule (EXPERIMENTS.md {EXP}, fixed before): the scan improves *when* if scan − reader is ≥ +2 points of all {n_all} with the interval "
          f"excluding 0: {'met' if (S - R) / n_all >= 0.02 and lo > 0 else 'not met'}."]
-    Path(f"results/understanding/e133_when_scan{'_stub' if stub else ''}.md").write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/e133_when_scan{SUF}{'_stub' if stub else ''}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

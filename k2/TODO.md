@@ -42,8 +42,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E106** K2 v4 candidate (fine log in the live memory; *now* and *when* by rule, reader for the rest): **met** — understanding 61.4 vs 54.6 % (+6.8 [+5.1, +8.5]; mostly *now*, judged), +19.1 over K2 v3 live; prototype pending the author's blind checks
 - [x] **E116** K2 v4 on one model (4B reader too; CPU): **met** — 62.7 vs 62.9 % (−0.2 [−2.1, +1.6]); one 4B model suffices
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
-- [ ] **E133** *when* where the live log lacks the step: a 4B scan of the video — pre-registered, chained after E132
-- [ ] **E132** the onset look reaching back 24 s, not 12 — pre-registered, running
+- [ ] **E135** E133's scan under a third wording — pre-registered, chained after E134
+- [ ] **E134** E133's scan under a second wording — pre-registered, running
+- [x] **E136** K2 v4 + the scan (CPU): **met** — 64.9 % (+0.7 [+0.2, +1.3]); not adopted yet (wordings; ~80 s of looks per question)
+- [x] **E133** *when* where the live log lacks the step, a 4B scan: **met** — 5 / 33 vs 1 / 33 (+3.6 [+0.9, +6.3] of all 111); blind page e133_review
+- [x] **E132** the onset look reaching back 24 s: **not met** — −3.6 against E125
 - [x] **E131** E129 under E121's wording: **not met** — +1.1 [−4.0, +7.1]
 - [x] **E130** the onset look on the centred (offline) log: **not met** — +3.6 there (vs +6.3 live): the lag does not account for all of E125's gain
 - [x] **E129** the live error look over the moved window: **not met** — 55.3 vs 57.4 % (−2.1)
