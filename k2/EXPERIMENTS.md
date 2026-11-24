@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E165 — K2 v4 with E164's *presence* answers (pre-registered 2026-11-24, before running; CPU)
+
+**Why.** E164 met its rule on all three wordings (+8.6, +7.1, +9.3). Companion (computed after E164, not part of its
+rule): answering yes to all 20 without looking gives 17 / 20 (+7.1); the looks give 19, 17, 20. The gain is mostly the
+prior that a recipe step the log missed was done; the looks add 0–3 answers, and only 3 of the 20 are gold no.
+**Design** (`E136_PRES=retrieve` with `E136_SRC=retrieve E136_ORDER=longest` in `scripts/e136_v4_scan.py`; outputs
+`…_ret_ordlong_pres`). E163 with E164's answers (wording 1) for the 20 questions. Also reported, not part of the rule:
+the same with "yes" for all 20 (no looks).
+**Rule (fixed before).** E136's form: (+ E164) − E163 on understanding > 0 with the interval excluding 0.
+**Result (2026-11-24, `results/understanding/e136_v4_scan_ret_ordlong_pres.md`): met.** Understanding 69.4 vs 67.7 %
+(+1.7, +0.7 … +3.0); presence 95.7 vs 87.1 %. Reference (not part of the rule): yes for all 20 without looking, 69.1 %
+(presence 94.3 %). K2 v4 candidate 69.4 %, of which 1.4 points come from the recipe prior and 0.3 from the looks. (The
+script's rule line reads "the dated order answers add"; it is E165's.)
+
 ## E164 — *Presence* for the recipe's own steps the log lacks: retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** P1 (presence). K2 v4's presence is 87.1 %. CPU breakdown (this heartbeat): 65 of 70 gold-no questions ask
@@ -1948,6 +1962,13 @@ else no. The rest keep the reader. Only those answers' source changes. Accuracy 
 (10,000, seed 0) against the reader.
 **Rule (fixed before).** E164 − reader ≥ +4 points with the interval excluding 0, per wording; adopted if two of three
 meet it (E164b / E164c in the same queue).
+**Result (2026-11-24, `results/understanding/e164_presence_retrieve{,_p2,_p3}.md`): met, three of three.** E164 95.7 %
+(+8.6, +3.6 … +15.0; 19 / 20 vs the reader's 7), E164b 94.3 % (+7.1, +3.6 … +11.4; 17 / 20), E164c 96.4 % (+9.3,
++3.6 … +15.7; 20 / 20). **Read with care:** 17 of the 20 are gold yes, so yes for all 20 without looking gives 17 / 20
+(+7.1). On the 17 gold yes the looks say yes for 17, 15, 17; on the 3 gold no they say no for 2, 2, 3. Half of all
+windows got a yes (51, 50, 54 of 100). The gain is mostly the prior that a recipe step the log missed was done; with 3
+gold-no questions the looks' discrimination is not shown. Objective. Blind page `e164_review.html` (18 clips: is the
+step happening in the window the look said yes to?).
 
 ## E163 — K2 v4 with E162b's *order* answers (pre-registered 2026-11-24, before running; CPU)
 

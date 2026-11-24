@@ -1,0 +1,308 @@
+[
+ {
+  "id": "16_3/presence/0",
+  "video": "16_3",
+  "t0": 1886,
+  "t1": 1895,
+  "question": "Is the person doing this step in the clip: \"Add garlic to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 31:29"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_3/presence/1",
+  "video": "16_3",
+  "t0": 1824,
+  "t1": 1833,
+  "question": "Is the person doing this step in the clip: \"Add tomatoes to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 30:27"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_31/presence/0",
+  "video": "22_31",
+  "t0": 99,
+  "t1": 108,
+  "question": "Is the person doing this step in the clip: \"Add the chopped cilantro to the bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 01:42"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_31/presence/2",
+  "video": "22_31",
+  "t0": 222,
+  "t1": 231,
+  "question": "Is the person doing this step in the clip: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 03:45"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_37/presence/4",
+  "video": "22_37",
+  "t0": 450,
+  "t1": 459,
+  "question": "Is the person doing this step in the clip: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 07:33"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_10/presence/3",
+  "video": "16_10",
+  "t0": 832,
+  "t1": 841,
+  "question": "Is the person doing this step in the clip: \"Add 1/8 tsp of turmeric to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 13:55"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_13/presence/0",
+  "video": "22_13",
+  "t0": 573,
+  "t1": 582,
+  "question": "Is the person doing this step in the clip: \"Scoop the tomatoes from the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 09:36"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_21/presence/4",
+  "video": "22_21",
+  "t0": 697,
+  "t1": 706,
+  "question": "Is the person doing this step in the clip: \"Put tomatoes on a serving plate\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 11:40"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_26/presence/1",
+  "video": "22_26",
+  "t0": 562,
+  "t1": 571,
+  "question": "Is the person doing this step in the clip: \"Transfer omelette to the plate and serve with the tomatoes\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 09:25"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_26/presence/3",
+  "video": "22_26",
+  "t0": 318,
+  "t1": 327,
+  "question": "Is the person doing this step in the clip: \"Heat 1 tbsp oil in a non-stick frying pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 05:21"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_26/presence/8",
+  "video": "22_26",
+  "t0": 231,
+  "t1": 240,
+  "question": "Is the person doing this step in the clip: \"Beat the contents of the bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 03:54"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30/presence/0",
+  "video": "22_30",
+  "t0": 452,
+  "t1": 461,
+  "question": "Is the person doing this step in the clip: \"Scoop the tomatoes from the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 07:35"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30/presence/1",
+  "video": "22_30",
+  "t0": 155,
+  "t1": 164,
+  "question": "Is the person doing this step in the clip: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 02:38"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30/presence/2",
+  "video": "22_30",
+  "t0": 465,
+  "t1": 474,
+  "question": "Is the person doing this step in the clip: \"Transfer omelette to the plate and serve with the tomatoes\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 07:48"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30/presence/4",
+  "video": "22_30",
+  "t0": 451,
+  "t1": 460,
+  "question": "Is the person doing this step in the clip: \"Beat the contents of the bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 07:34"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_41/presence/0",
+  "video": "22_41",
+  "t0": 325,
+  "t1": 334,
+  "question": "Is the person doing this step in the clip: \"Take a tomato\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 05:28"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_41/presence/2",
+  "video": "22_41",
+  "t0": 405,
+  "t1": 414,
+  "question": "Is the person doing this step in the clip: \"Crack one egg in a bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 06:48"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_41/presence/4",
+  "video": "22_41",
+  "t0": 325,
+  "t1": 334,
+  "question": "Is the person doing this step in the clip: \"Put tomatoes on a serving plate\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E164)",
+    "text": "yes, around 05:28"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ }
+]

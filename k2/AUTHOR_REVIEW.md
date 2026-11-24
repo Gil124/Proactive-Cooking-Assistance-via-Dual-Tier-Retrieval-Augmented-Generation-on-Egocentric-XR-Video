@@ -250,6 +250,7 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e154_review.html` (4 clips) | E154: when does the step start, for steps the live log never shows? The reader's guess vs the 4B's look at the 5 retrieved windows vs the annotation; within 10 s 5 / 33 vs 1 / 33 (objective) | – |
 | `results/understanding/e158_review.html` (16 clips) | E158: is a step the live log missed really happening where the 4B's look on a retrieved window dated it? (*order* 87.5 vs 79.5 %, objective) | – |
 | `results/understanding/e162_review.html` (12 clips) | E162b: is each step happening at the start of its longest segment in the live log? (*order* 93.8 vs 87.5 %, objective) | – |
+| `results/understanding/e164_review.html` (18 clips) | E164: is a recipe step the live log missed happening in the window the 4B's look said yes to? (presence 95.7 vs 87.1 %; yes-for-all gives 94.3 %, objective) | – |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
@@ -281,3 +282,4 @@ Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `resu
 - 2026-11-24: §9 blind page `e154_review.html` (E154: start times, reader vs retrieved looks vs annotation).
 - 2026-11-24: §9 blind page `e158_review.html` (E158: is the dated missing step happening there?).
 - 2026-11-24: §9 blind page `e162_review.html` (E162b: is each step happening at its longest segment's start?).
+- 2026-11-24: §9 blind page `e164_review.html` (E164: is the missed recipe step happening in the look's yes window?).
