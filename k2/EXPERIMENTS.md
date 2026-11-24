@@ -1949,8 +1949,11 @@ check yes) reproduces E125 (34.2 %, +0.0).
 **Rule (fixed before).** Checking the segment helps *when* if E170 − E125 ≥ +4 points with the interval excluding 0,
 per wording; adopted for K2 v4 if two of three wordings meet it.
 **Result (2026-11-24, `results/understanding/e170_when_verify{,_p2,_p3}.md`).** Not met, none of three. Wording 1:
-33.3 % vs E125's 34.2 %, −0.9 (−6.2 … +4.5), 22 starts moved; wording 2: 36.0 vs 33.3 %, +2.7 (−1.9 … +8.0), 22 moved;
-wording 3: 36.9 vs 34.2 %, +2.7 (−2.7 … +8.9), 18 moved. Not adopted; K2 v4 unchanged (69.1 % with the presence prior).
+33.3 % vs E125's 34.2 %, −0.9 (−6.2 … +4.5), 22 starts moved; wording 2: 36.0 vs 33.3 %, +2.7 (−1.9 … +8.0), 18 moved;
+wording 3: 36.9 vs 34.2 %, +2.7 (−2.7 … +8.9), 22 moved. Not adopted; K2 v4 unchanged (69.1 % with the presence prior).
+Diagnosis (after the result, not tested): the check does reject most early first segments (says no on 18, 22, 18 of
+the 27), but the segment it then picks starts within 10 s of the onset for only 4, 6, 6 of the moved questions; the
+loss is in the later segments' placement, not in the check.
 
 ## E169 — Is the longest-segment order a property of one step log? (pre-registered 2026-11-24, before running; CPU)
 
