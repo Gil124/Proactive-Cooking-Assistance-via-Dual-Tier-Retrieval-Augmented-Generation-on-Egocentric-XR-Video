@@ -1947,6 +1947,10 @@ paired video bootstrap (10,000, seed 0) against the same wording's E125. Stub (n
 wordings (+0.0).
 **Rule (fixed before).** E171 − E125 ≥ +4 points with the interval excluding 0, per wording; adopted for K2 v4 if two of
 three meet it.
+**Result (2026-11-24, `results/understanding/e171_when_reject_retrieve{,_p2,_p3}.md`).** Not met, none of three, and
+all below E125: wording 1 32.4 vs 34.2 %, −1.8 (−6.3 … +2.7), 28 of 30 rejected steps dated by a retrieved yes;
+wording 2 30.6 vs 33.3 %, −2.7 (−7.1 … +1.8), 33 of 38; wording 3 33.3 vs 34.2 %, −0.9 (−5.5 … +3.6), 27 of 28. A
+retrieved yes almost always exists and is no better placed than the rejected segment. Not adopted; K2 v4 unchanged.
 
 ## E170 — *When*: check the log's first segment with a look, else take the next (pre-registered 2026-11-24, before running; GPU)
 
