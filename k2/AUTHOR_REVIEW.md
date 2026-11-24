@@ -254,7 +254,115 @@ revived (not storage), storage things link only with a shared colour / material 
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
+## 10. What counts as a step's start (onset), 2026-11-24
+
+CaptainCook4D's annotation starts a step when the preparation for it starts. The author's reviews of the
+*when* pages (E125) showed that this is not the start the author sees, so the definition below is what
+every *when* label, check and metric in this work uses from now on (glossary: *step onset*).
+
+> **Step onset.** A step begins at the first instant at which the defining action of that step is
+> observably in progress and can be identified by a human observer from the visible evidence alone,
+> without inference about the actor's intent. Preparation (retrieving ingredients or utensils, opening
+> containers, measuring or filling a utensil) is not part of the step it precedes, and neither is the
+> point at which the upcoming step becomes predictable from context.
+
+Three moments are kept apart (example `16_3/when/1`, the milk): **preparation** 13:56 (opens the fridge)
+→ **guessable** 14:09 (a bowl of milk and a tablespoon: "I could try to guess he's doing this") →
+**onset** 14:21 (the milk goes in). Only the onset is ground truth. The guessable moment depends on the
+observer (the same bowl and spoon could be tea or pancakes), so it is not a boundary.
+
+**Why this and not the others.** The aim is to know the exact moment something happened, in real time.
+A real-time detector can only see what is visibly happening, so the label must be an observable event two
+annotators can point at; a boundary at the preparation or at the guessable moment cannot be checked.
+
+**Anticipation is measured, not labelled.** If a model recognises the step before the onset, that is
+better (predicting, not reacting). It is scored as *lead time* = onset − the first correct, stable detection,
+reported with the rate of early false alarms (a detection at 14:09 that flips to another action at 14:15
+does not count as a lead). Retrospective start times (the E125 files) cannot give a lead time; that needs
+the time a **live** run first detected the step.
+
+**Edge rules, from the author's notes.**
+- *Interrupted start* (`22_37/when/2`, `16_44/when/7`): cuts, stops, resumes → the onset is where the sustained
+  action begins (02:20, 15:26), not the first attempt. **Open:** `22_2/when/1` took the first crack attempt
+  (03:05); decide one rule.
+- *Several items* (`22_30/when/3`, `22_41/when/2`): the first item going in is the onset; the later ones are the same step.
+- *Overlapping steps* (`16_10/when/7`): the earlier of the two actions starts at its own onset (mixing 17:44; pouring ends 17:53).
+- *Ambiguous objects* (`22_21/when/0`): onset waits until the action can be identified (tomato at 00:14, not 00:11).
+- *Measuring* (`22_31/when/3`, `22_37/when/0`): filling or levelling the spoon is preparation; the step starts when the amount is added or heated.
+- *Action not in the clip* (`22_30/when/1`, `22_137/when/2`, `22_21/when/4`): no onset; reported apart from timing errors.
+
+### E125 author check (34 clips, 14 videos; `e125_review.json`, 2026-11-24)
+
+The page showed three start times per step: the live log's first segment (K2 v4), that start moved back by
+E125's onset look, and the dataset's annotation; ticks asked for options "within about 10 s".
+
+- **Ticks:** K2 v4's first segment 9, E125 6, annotation 4; none of the options 16 (of which 3 are
+  steps not shown in the clip, and 1 has no usable time). Notes carry the author's own onset in 18 clips.
+- **Against the author's onset (n = 18, medians; error = option − author, s):**
+
+| Option | Median \|error\| | Median signed | Within 3 s | Within 10 s | Early > 3 s / late > 3 s |
+|---|---|---|---|---|---|
+| K2 v4 first segment | 6.0 | +1.0 | 7 / 18 | 11 / 18 | 5 / 6 |
+| E125 onset look | 9.5 | −5.0 | 5 / 18 | 10 / 18 | 10 / 3 |
+| Dataset annotation | 8.0 | −8.0 | 6 / 18 | 10 / 18 | 12 / 0 |
+
+  (Reading 16_44, 22_21 and 22_37/2 as the sustained action: K2 median 5.0 / +0.0, E125 9.0 / −6.0,
+  annotation 10.0 / −10.0.)
+- **Reading.** The annotation is early in 12 of 18 and late in none, consistent with it dating the start
+  of the preparation. E125 moves the start earlier (median −6 s from K2), into the preparation: it
+  overshoots where the log's segment was already right (`16_3/when/1`, `22_13/when/2`, `22_41/when/5`:
+  9–12 s early). K2 v4's first segment is the best centred (median +1 s) but late up to 32 s when the
+  step is entered late (`22_41/when/2`, `16_44/when/7`).
+- **What it means for E125's objective result.** E125 beats the first segment by +6.3 points within 10 s
+  against the annotation, and a fixed 4 s shift gets +5.4. Both move the start toward an annotation the
+  author finds early, so the gain may come from the annotation, not from a better start. The result is
+  kept, but it should be read as "closer to the annotation" until the same comparison is made against
+  onsets dated by the definition above.
+- **All 30 clips with an onset** (the 34 minus 3 where the step is not in the clip and `16_3/when/0`; the
+  author's time where a note gives one, else the ticked option counts as right, within about 2 s): within
+  3 s of the author's onset K2 v4's first segment 12 / 30 (40 %), E125 9 / 30 (30 %), the annotation 9 / 30
+  (30 %); at least one of the three is right in 24 / 30. The author's notes are taken as the correct
+  moment (author: "in my notes is the correct moment most of the times").
+- **Limits.** Small (30 clips, 18 with a written time); the early / late direction above is only known for
+  those 18, which are mostly clips where no option was right, so use the signs, not the sizes. Clips are
+  only the questions where E125 moved the start and the options lie within 60 s of each other (up to 3 per video).
+- **Open for the author.** (1) The tolerance: ticks were tighter than the page's 10 s (the six ticked
+  options were all within 2 s of the author's time), yet 6 clips were marked *none* with an option within
+  2 s (`22_2/when/1`, `22_37/when/6`, `16_44/when/7`, `22_21/when/0`, `22_30/when/3`, `22_41/when/2`);
+  fix a tolerance (±2 s, ±5 s) and recheck them. (2) `16_3/when/0`: the note gives the action at 00:57
+  but the clip ends at 00:46; which time is meant?
+
+### Onset annotation (44 clips; `data/author/onset_annotation.json`, 2026-11-24)
+
+The author marked the onset by the definition above with no system times shown (`scripts/onset_annotation_page.py`):
+Part A, 18 clips from the E125 review that needed a time; Part B, an unfiltered sample of 26 dev *when* questions
+(up to 2 per video, seed 0, 90 s windows with a jittered start). None marked absent; 2 excluded by the author's notes
+(`22_30/when/5`, `22_30/when/7`: "the camera does not catch it"). `16_3/when/0` is settled at 00:57.6 (open item 2).
+`22_41/when/3` keeps its time with the note that the action was "more like just shaking the bowl a bit with the hand".
+Scored by `scripts/onset_author_check.py` → `results/understanding/onset_author_check.md` (objective against one
+annotator; Part A was seen before, so Part B is the clean test).
+
+| Part B (unfiltered, 26 clips) | median \|error\| s | median signed s | within 3 s | within 10 s | early > 3 s / late > 3 s |
+|---|---|---|---|---|---|---|
+| K2 v4 (log's first segment, else reader; 2 no time) | 66.1 | −40.1 | 3 / 26 | 7 / 26 | 20 / 1 |
+| E125 onset look (else reader) | 66.1 | −40.1 | 3 / 26 | 7 / 26 | 20 / 1 |
+| Dataset annotation | 9.2 | −9.1 | 3 / 26 | 14 / 26 | 22 / 1 |
+
+- **The annotation is early, as the E125 check said:** 22 of 26 more than 3 s before the author's onset, median 9 s,
+  consistent with it dating the preparation. Within 10 s it is still the closest of the three.
+- **K2 v4's problem on unfiltered questions is the wrong segment, not the boundary.** Its first segment of the step
+  is far too early (17 of the 20 logged steps > 3 s early, median 66 s): the log names the step once long before it
+  happens (e.g. `22_137/when/1` first segment 00:12, onset 04:28). The log does have a segment within 10 s of the
+  onset in 13 of those 20 (the first segment: 6): choosing the right segment is the open part. Where the first
+  segment is the right one (Part A, picked from clips with options close together) it is the best centred
+  (median +1.8 s, 7 / 16 within 3 s).
+- **E125's onset look moves starts earlier** (Part A median −4.5 s vs K2's +1.8 s), toward the preparation, so its
+  objective gain against the annotation (+6.3) is not a gain against the onset (within 3 s: 5 vs 7 of 16).
+- **Limits.** One annotator, 42 usable clips (20 logged in Part B); medians and counts only, no test.
+
 ## Change log
+- 2026-11-24: §10 onset annotation (44 clips) read against K2 v4, E125 and the annotation.
+- 2026-11-24: §10 step onset defined (glossary: step onset, preparation, guessable moment, lead time); E125 author check read against it.
 - 2026-11-22: §9 blind pages `e100c_review.html` (E100c: start times on the live memory with vs without the fine log) and `e102_review.html` (E102: *now* by rule vs reader vs annotation).
 - 2026-11-23: §9 blind page `e107_review.html` (E107: annotated error vs another video's error over the step's window).
 - 2026-11-23: §9 blind page `e108_review.html` (E108: the same pairs over the live log's windows).

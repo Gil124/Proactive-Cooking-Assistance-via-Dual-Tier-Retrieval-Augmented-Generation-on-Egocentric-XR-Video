@@ -30,6 +30,10 @@ Use this spelling and casing in code, comments, and papers unless a library API 
 | Nominal difference | Different wording, language, or interchangeable utensil for the same step. Not a variation |
 | Attested / composed variation | Described in full by one source recipe / obtained by combining steps from several sources |
 | Deviation | An execution that is not a prefix of any valid variation. The condition under which the assistant may intervene |
+| Step onset | The first instant at which a step's defining action is observably in progress and a human observer can identify it from the visible evidence alone, without inferring the actor's intent. The ground-truth start time (`k2/AUTHOR_REVIEW.md` §10) |
+| Preparation | Actions that make a step possible but are not the step: fetching ingredients or utensils, opening containers, filling or levelling a measuring spoon. Not part of the step; recorded apart from it |
+| Guessable moment | The earlier instant at which the upcoming step can be predicted from context (a bowl and a spoon are out). Observer-dependent, so never a boundary; used only to judge anticipation |
+| Lead time | Onset minus the time of a detector's first correct, stable detection of the step. Positive: anticipated; zero: on time; negative: late. Reported with the rate of early false alarms |
 
 ## Architecture symbols
 

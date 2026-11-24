@@ -1,0 +1,354 @@
+[
+ {
+  "id": "16_3/when/5",
+  "part": "A",
+  "video": "16_3",
+  "t0": 2014,
+  "t1": 2032,
+  "question": "When does this start: \"Cook covered for 1 minute or until the tomatoes soften\"?"
+ },
+ {
+  "id": "22_2/when/7",
+  "part": "A",
+  "video": "22_2",
+  "t0": 854.45,
+  "t1": 871,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?"
+ },
+ {
+  "id": "22_31/when/6",
+  "part": "A",
+  "video": "22_31",
+  "t0": 624,
+  "t1": 648,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?"
+ },
+ {
+  "id": "16_17/when/5",
+  "part": "A",
+  "video": "16_17",
+  "t0": 1460,
+  "t1": 1478,
+  "question": "When does this start: \"Slowly pour the whisked eggs into the pan\"?"
+ },
+ {
+  "id": "16_17/when/6",
+  "part": "A",
+  "video": "16_17",
+  "t0": 1479.05,
+  "t1": 1498,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?"
+ },
+ {
+  "id": "16_10/when/0",
+  "part": "A",
+  "video": "16_10",
+  "t0": 140.45,
+  "t1": 162,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?"
+ },
+ {
+  "id": "16_44/when/1",
+  "part": "A",
+  "video": "16_44",
+  "t0": 87.15,
+  "t1": 120,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?"
+ },
+ {
+  "id": "22_13/when/1",
+  "part": "A",
+  "video": "22_13",
+  "t0": 244.44,
+  "t1": 263,
+  "question": "When does this start: \"Beat the contents of the bowl\"?"
+ },
+ {
+  "id": "22_21/when/7",
+  "part": "A",
+  "video": "22_21",
+  "t0": 685.79,
+  "t1": 703,
+  "question": "When does this start: \"Transfer omelette to the plate and serve with the tomatoes\"?"
+ },
+ {
+  "id": "22_26/when/0",
+  "part": "A",
+  "video": "22_26",
+  "t0": 88,
+  "t1": 106,
+  "question": "When does this start: \"Take a tomato\"?"
+ },
+ {
+  "id": "22_26/when/1",
+  "part": "A",
+  "video": "22_26",
+  "t0": 98.07,
+  "t1": 114,
+  "question": "When does this start: \"Cut tomato into two pieces\"?"
+ },
+ {
+  "id": "22_41/when/6",
+  "part": "A",
+  "video": "22_41",
+  "t0": 431.86,
+  "t1": 460,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?"
+ },
+ {
+  "id": "16_3/when/0",
+  "part": "A",
+  "video": "16_3",
+  "t0": 0.21999999999999975,
+  "t1": 46,
+  "question": "When does this start: \"Chop 1 green chilli\"?"
+ },
+ {
+  "id": "16_44/when/7",
+  "part": "A",
+  "video": "16_44",
+  "t0": 900.4,
+  "t1": 932,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?"
+ },
+ {
+  "id": "22_21/when/0",
+  "part": "A",
+  "video": "22_21",
+  "t0": 0.0,
+  "t1": 17,
+  "question": "When does this start: \"Take a tomato\"?"
+ },
+ {
+  "id": "22_37/when/2",
+  "part": "A",
+  "video": "22_37",
+  "t0": 128,
+  "t1": 146,
+  "question": "When does this start: \"Cut tomato into two pieces\"?"
+ },
+ {
+  "id": "16_3/when/3",
+  "part": "B",
+  "video": "16_3",
+  "t0": 1795.6,
+  "t1": 1885.6,
+  "question": "When does this start: \"Add garlic to the pan\"?"
+ },
+ {
+  "id": "16_3/when/4",
+  "part": "B",
+  "video": "16_3",
+  "t0": 1813.9,
+  "t1": 1903.9,
+  "question": "When does this start: \"Cook for 1 minute, mixing everything\"?"
+ },
+ {
+  "id": "16_40/when/1",
+  "part": "B",
+  "video": "16_40",
+  "t0": 494.1,
+  "t1": 584.1,
+  "question": "When does this start: \"Chop 1/4 tomato\"?"
+ },
+ {
+  "id": "16_40/when/2",
+  "part": "B",
+  "video": "16_40",
+  "t0": 688.4,
+  "t1": 778.4,
+  "question": "When does this start: \"Add chopped onions to the pan\"?"
+ },
+ {
+  "id": "22_2/when/3",
+  "part": "B",
+  "video": "22_2",
+  "t0": 414.0,
+  "t1": 504.0,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?"
+ },
+ {
+  "id": "22_2/when/6",
+  "part": "B",
+  "video": "22_2",
+  "t0": 816.9,
+  "t1": 906.9,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?"
+ },
+ {
+  "id": "22_31/when/0",
+  "part": "B",
+  "video": "22_31",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?"
+ },
+ {
+  "id": "22_31/when/2",
+  "part": "B",
+  "video": "22_31",
+  "t0": 333.7,
+  "t1": 423.7,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?"
+ },
+ {
+  "id": "22_37/when/1",
+  "part": "B",
+  "video": "22_37",
+  "t0": 73.9,
+  "t1": 163.9,
+  "question": "When does this start: \"Take a tomato\"?"
+ },
+ {
+  "id": "22_37/when/4",
+  "part": "B",
+  "video": "22_37",
+  "t0": 313.4,
+  "t1": 403.4,
+  "question": "When does this start: \"Scoop the tomatoes from the pan\"?"
+ },
+ {
+  "id": "22_137/when/1",
+  "part": "B",
+  "video": "22_137",
+  "t0": 200.3,
+  "t1": 290.3,
+  "question": "When does this start: \"1/2 tsp ground black pepper to the bowl\"?"
+ },
+ {
+  "id": "22_137/when/5",
+  "part": "B",
+  "video": "22_137",
+  "t0": 368.9,
+  "t1": 458.9,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?"
+ },
+ {
+  "id": "16_17/when/0",
+  "part": "B",
+  "video": "16_17",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Crack one egg in the bowl\"?"
+ },
+ {
+  "id": "16_17/when/4",
+  "part": "B",
+  "video": "16_17",
+  "t0": 1250.5,
+  "t1": 1340.5,
+  "question": "When does this start: \"Add 1/8 tsp of turmeric to the pan\"?"
+ },
+ {
+  "id": "16_10/when/3",
+  "part": "B",
+  "video": "16_10",
+  "t0": 585.0,
+  "t1": 675.0,
+  "question": "When does this start: \"Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat\"?"
+ },
+ {
+  "id": "16_10/when/5",
+  "part": "B",
+  "video": "16_10",
+  "t0": 699.7,
+  "t1": 789.7,
+  "question": "When does this start: \"Saute the onions on medium heat until they are soft and translucent\"?"
+ },
+ {
+  "id": "16_44/when/2",
+  "part": "B",
+  "video": "16_44",
+  "t0": 219.7,
+  "t1": 309.7,
+  "question": "When does this start: \"Add 1/3 tsp salt to the pan\"?"
+ },
+ {
+  "id": "16_44/when/5",
+  "part": "B",
+  "video": "16_44",
+  "t0": 715.5,
+  "t1": 805.5,
+  "question": "When does this start: \"Whisk the egg mixture in the bowl\"?"
+ },
+ {
+  "id": "22_13/when/0",
+  "part": "B",
+  "video": "22_13",
+  "t0": 164.4,
+  "t1": 254.4,
+  "question": "When does this start: \"Crack one egg in a bowl\"?"
+ },
+ {
+  "id": "22_13/when/5",
+  "part": "B",
+  "video": "22_13",
+  "t0": 670.7,
+  "t1": 760.7,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?"
+ },
+ {
+  "id": "22_21/when/1",
+  "part": "B",
+  "video": "22_21",
+  "t0": 133.2,
+  "t1": 223.2,
+  "question": "When does this start: \"Crack one egg in a bowl\"?"
+ },
+ {
+  "id": "22_21/when/3",
+  "part": "B",
+  "video": "22_21",
+  "t0": 245.9,
+  "t1": 335.9,
+  "question": "When does this start: \"Beat the contents of the bowl\"?"
+ },
+ {
+  "id": "22_26/when/3",
+  "part": "B",
+  "video": "22_26",
+  "t0": 187.4,
+  "t1": 277.4,
+  "question": "When does this start: \"Crack one egg in a bowl\"?"
+ },
+ {
+  "id": "22_26/when/6",
+  "part": "B",
+  "video": "22_26",
+  "t0": 494.9,
+  "t1": 584.9,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?"
+ },
+ {
+  "id": "22_30/when/5",
+  "part": "B",
+  "video": "22_30",
+  "t0": 365.8,
+  "t1": 455.8,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?"
+ },
+ {
+  "id": "22_30/when/7",
+  "part": "B",
+  "video": "22_30",
+  "t0": 423.5,
+  "t1": 513.5,
+  "question": "When does this start: \"Transfer omelette to the plate and serve with the tomatoes\"?"
+ },
+ {
+  "id": "22_41/when/3",
+  "part": "B",
+  "video": "22_41",
+  "t0": 266.1,
+  "t1": 356.1,
+  "question": "When does this start: \"Beat the contents of the bowl\"?"
+ },
+ {
+  "id": "22_41/when/4",
+  "part": "B",
+  "video": "22_41",
+  "t0": 292.0,
+  "t1": 382.0,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?"
+ }
+]

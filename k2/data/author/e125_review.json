@@ -1,0 +1,620 @@
+{
+ "page": "e125_review",
+ "clips": [
+  {
+   "id": "16_3/when/0",
+   "video": "16_3",
+   "t0": 0.21999999999999975,
+   "t1": 46,
+   "order": [
+    "first segment (K2 v4)",
+    "dataset annotation",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "16_3/when/1",
+   "video": "16_3",
+   "t0": 829.52,
+   "t1": 867,
+   "order": [
+    "dataset annotation",
+    "onset look (E125)",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "16_3/when/5",
+   "video": "16_3",
+   "t0": 2014,
+   "t1": 2032,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "16_40/when/0",
+   "video": "16_40",
+   "t0": 230.23,
+   "t1": 256,
+   "order": [
+    "first segment (K2 v4)",
+    "dataset annotation",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "16_40/when/7",
+   "video": "16_40",
+   "t0": 1571.9,
+   "t1": 1621,
+   "order": [
+    "first segment (K2 v4)",
+    "dataset annotation",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "22_2/when/1",
+   "video": "22_2",
+   "t0": 157.21,
+   "t1": 193,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_2/when/2",
+   "video": "22_2",
+   "t0": 305.69,
+   "t1": 339,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_2/when/7",
+   "video": "22_2",
+   "t0": 854.45,
+   "t1": 871,
+   "order": [
+    "dataset annotation",
+    "first segment (K2 v4)",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "22_31/when/1",
+   "video": "22_31",
+   "t0": 247,
+   "t1": 271,
+   "order": [
+    "dataset annotation",
+    "onset look (E125)",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "22_31/when/3",
+   "video": "22_31",
+   "t0": 561,
+   "t1": 585,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_31/when/6",
+   "video": "22_31",
+   "t0": 624,
+   "t1": 648,
+   "order": [
+    "dataset annotation",
+    "first segment (K2 v4)",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "22_37/when/0",
+   "video": "22_37",
+   "t0": 0,
+   "t1": 12.41,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_37/when/2",
+   "video": "22_37",
+   "t0": 128,
+   "t1": 146,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_37/when/6",
+   "video": "22_37",
+   "t0": 426.24,
+   "t1": 442,
+   "order": [
+    "dataset annotation",
+    "first segment (K2 v4)",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "22_137/when/2",
+   "video": "22_137",
+   "t0": 266,
+   "t1": 284,
+   "order": [
+    "first segment (K2 v4)",
+    "dataset annotation",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "16_17/when/5",
+   "video": "16_17",
+   "t0": 1460,
+   "t1": 1478,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125) + dataset annotation"
+   ]
+  },
+  {
+   "id": "16_17/when/6",
+   "video": "16_17",
+   "t0": 1479.05,
+   "t1": 1498,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "16_10/when/0",
+   "video": "16_10",
+   "t0": 140.45,
+   "t1": 162,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "16_10/when/7",
+   "video": "16_10",
+   "t0": 1057.94,
+   "t1": 1082,
+   "order": [
+    "first segment (K2 v4)",
+    "dataset annotation",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "16_44/when/1",
+   "video": "16_44",
+   "t0": 87.15,
+   "t1": 120,
+   "order": [
+    "onset look (E125)",
+    "dataset annotation",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "16_44/when/7",
+   "video": "16_44",
+   "t0": 900.4,
+   "t1": 932,
+   "order": [
+    "dataset annotation",
+    "onset look (E125)",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "22_13/when/1",
+   "video": "22_13",
+   "t0": 244.44,
+   "t1": 263,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_13/when/2",
+   "video": "22_13",
+   "t0": 371,
+   "t1": 395,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_21/when/0",
+   "video": "22_21",
+   "t0": 0,
+   "t1": 17,
+   "order": [
+    "dataset annotation",
+    "first segment (K2 v4)",
+    "onset look (E125)"
+   ]
+  },
+  {
+   "id": "22_21/when/4",
+   "video": "22_21",
+   "t0": 316.99,
+   "t1": 332,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125) + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_21/when/7",
+   "video": "22_21",
+   "t0": 685.79,
+   "t1": 703,
+   "order": [
+    "onset look (E125)",
+    "first segment (K2 v4)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_26/when/0",
+   "video": "22_26",
+   "t0": 88,
+   "t1": 106,
+   "order": [
+    "onset look (E125)",
+    "dataset annotation",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "22_26/when/1",
+   "video": "22_26",
+   "t0": 98.07,
+   "t1": 114,
+   "order": [
+    "onset look (E125)",
+    "dataset annotation",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "22_26/when/2",
+   "video": "22_26",
+   "t0": 155.44,
+   "t1": 181,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_30/when/1",
+   "video": "22_30",
+   "t0": 51,
+   "t1": 75,
+   "order": [
+    "onset look (E125)",
+    "dataset annotation",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "22_30/when/3",
+   "video": "22_30",
+   "t0": 165,
+   "t1": 183,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125) + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_41/when/2",
+   "video": "22_41",
+   "t0": 169.73,
+   "t1": 216,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_41/when/5",
+   "video": "22_41",
+   "t0": 361.66,
+   "t1": 395,
+   "order": [
+    "dataset annotation",
+    "onset look (E125)",
+    "first segment (K2 v4)"
+   ]
+  },
+  {
+   "id": "22_41/when/6",
+   "video": "22_41",
+   "t0": 431.86,
+   "t1": 460,
+   "order": [
+    "first segment (K2 v4)",
+    "onset look (E125)",
+    "dataset annotation"
+   ]
+  }
+ ],
+ "labels": {
+  "16_3/when/0": {
+   "ok": {
+    "onset look (E125)": true
+   },
+   "none": true,
+   "unsure": false,
+   "note": "the opening of the fridge to fetch the green chili is at 06, but when woe an as observer get enough context to understand he's going to chop it it is at 31 when he gets the chopping board. but the action starts actually only in 00:57."
+  },
+  "16_3/when/1": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "Again at 13:56 we open the fridge to start the process, but only at 14;09 we understand that there is a bowwl milk and a tbsp measuring spoon so only at that moment wee have the context, but it actually happens in 14:21."
+  },
+  "16_3/when/5": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "for me A is closest although I would say a second before."
+  },
+  "16_40/when/0": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "it actually happens after so only at 04:17."
+  },
+  "16_40/when/7": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "only at 27:10 he actually has 1/8 of a tsp with turmeric and proceeds to add it."
+  },
+  "22_2/when/1": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "I would say 03:05 that's when he tries to crack so he starts but fails cracking it at first attempt so he fetches a knife to help but cracking in the bowl starts at 03:05"
+  },
+  "22_2/when/2": {
+   "ok": {
+    "onset look (E125)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "a is pretty close would say just one second of delay here so it should be 05:20"
+  },
+  "22_2/when/7": {
+   "ok": {
+    "onset look (E125)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_31/when/1": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "only at the end so at 04:31 I would say before that he's filling the tbsp so the heat action has not started yet"
+  },
+  "22_31/when/3": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "only happens at 09:50. It seems to me that these moments of measuring stuff to add are the most difficult to get right when it starts."
+  },
+  "22_31/when/6": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "the stir action some of them seem to be spot on"
+  },
+  "22_37/when/0": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "chopping only starts happening at 00:25, again anything involving measurement spoons none is right"
+  },
+  "22_37/when/2": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "A is right but as a human spectator at 02:18 he starts cutting but then stops momentarily and returns at 02:20"
+  },
+  "22_37/when/6": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "it happens at 07:14 right in the middle of all the options"
+  },
+  "22_137/when/2": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "this action never happens in this clip maybe later, but the only thing he does is adding an amount of black pepper to a bowl."
+  },
+  "16_17/when/5": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_17/when/6": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_10/when/0": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_10/when/7": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "it's at 17:44 the problem here is that the user is almost doing 2 steps at the same time, so he only fifnshes pouring the eggs at 17:53 but he started mixing at 17:44"
+  },
+  "16_44/when/1": {
+   "ok": {
+    "onset look (E125)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_44/when/7": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "is mixing since 15:08, but he does a lot of pause and only start seriously doing it at 15:26"
+  },
+  "22_13/when/1": {
+   "ok": {
+    "onset look (E125)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_13/when/2": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "although the first tomato in the pan was at 06:26, he only starts frying both at 06:29"
+  },
+  "22_21/when/0": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "00;11 would be the closest answer bu in this case www can only be certain what he has in the hand is a tomato at 00:14"
+  },
+  "22_21/when/4": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "he's just prepping and cleaning the utensils for the next step which might be the correct action"
+  },
+  "22_21/when/7": {
+   "ok": {
+    "onset look (E125)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_26/when/0": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_26/when/1": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_26/when/2": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "it's at 02:49"
+  },
+  "22_30/when/1": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "it happens after the end of this clip, the clip in itself is just the user finding the oil"
+  },
+  "22_30/when/3": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "first tomato goes in at 02:53, second tomato (the last one) at 02:55"
+  },
+  "22_41/when/2": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "first tomato goes in at 02:58,  second tomato at 03:01"
+  },
+  "22_41/when/5": {
+   "ok": {
+    "first segment (K2 v4)": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "06:29/06:30"
+  },
+  "22_41/when/6": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  }
+ }
+}
