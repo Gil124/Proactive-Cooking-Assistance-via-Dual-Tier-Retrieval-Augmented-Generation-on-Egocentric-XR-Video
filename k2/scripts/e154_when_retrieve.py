@@ -49,12 +49,13 @@ ASK = {"1": ("These 3 frames, in time order, are from an egocentric cooking vide
              "\"{step}\" begun in these frames? Answer only yes or no.")}[PW]
 
 
-def retrieved(miss, step):
-    z = np.load("data/e160_siglip_text.npz" if SIG else "data/e104_text.npz")
+def retrieved(miss, step, sig=None):
+    sig = SIG if sig is None else sig  # E161: both retrievers
+    z = np.load("data/e160_siglip_text.npz" if sig else "data/e104_text.npz")
     tx = {str(t): e for t, e in zip(z["texts"], z["e"])}
     out = {}
     for q in miss:
-        f = np.load(f"data/emb1/{'siglip2_so400m' if SIG else 'qwen3vl_emb2b'}/{q['video']}.npz")
+        f = np.load(f"data/emb1/{'siglip2_so400m' if sig else 'qwen3vl_emb2b'}/{q['video']}.npz")
         t, e = f["t"], f["e"].astype(np.float32)
         e /= np.linalg.norm(e, axis=1, keepdims=True) + 1e-8
         c = e @ tx[step[q["qid"]]]

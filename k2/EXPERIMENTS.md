@@ -1934,6 +1934,23 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E161 — Retrieve-then-look over the union of both retrievers' windows (pre-registered 2026-11-24, before running; CPU + GPU)
+
+**Why.** E160: with SigLIP 2 as the retriever, *order* holds (+9.8, +2.7 … +18.8) but *when* does not (3 / 33, +1.8,
+−1.8 … +5.4); Qwen3-VL-Embedding gave 5 / 33. The two retrievers may find different windows; looking at both sets
+costs ≤ 10 looks per step.
+**Design** (`scripts/e161_union.py N`; `scripts/queue_week98.sh`). For each wording N, the windows are the union of
+Qwen3-VL-Embedding's top 5 and SigLIP 2's top 5, with each run's own replies (a window both chose: the Qwen run's reply);
+E154's answer rule for *when* (the 33 the log lacks) and E158's for *order*. Wording 1 needs no new looks (E154, E158,
+E160a, E160b); wordings 2 and 3 first run the SigLIP 2 looks with that wording (`E154_ENC=siglip2 E133_PROMPT=2|3` for
+both scripts, GPU), then the union. Only the window set changes.
+**Rule (fixed before).** Per part and wording, E154's rule (*when*) and E158's (*order*); the union is adopted for a part
+if two of three wordings meet it.
+**Result, wording 1 (2026-11-24, `results/understanding/e161_union.md`).** Met for both parts, with exactly E154's and
+E158's numbers: *when* 5 / 33 (+3.6, +0.9 … +6.3), *order* 87.5 % (+8.0, +0.9 … +17.0). SigLIP 2's extra windows change
+no answer's correctness here. Wordings 2 and 3 running. (The SigLIP 2 runs for wordings 2 / 3 write `…_p2_sig` /
+`…_p3_sig` files whose titles say E160a / E160b; they are E161's side runs.)
+
 ## E160 — Retrieve-then-look with SigLIP 2 as the retriever (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** E154 (*when*) and E158 (*order*) are adopted with Qwen3-VL-Embedding as the retrieval tier. Is the gain the
@@ -1945,6 +1962,10 @@ As E154 and E158 (wording 1), with SigLIP 2 frame features (data/emb1/siglip2_so
 ranking. Only the retriever changes.
 **Rule (fixed before).** E160a: E154's rule; E160b: E158's rule. The two-tier gain does not hang on one embedding model
 if both are met.
+**Result (2026-11-24, `results/understanding/e154_when_retrieve_sig.md`, `e158_order_retrieve_sig.md`).** Not met (one
+of two). E160b (*order*) met: 89.3 vs 79.5 % (+9.8, +2.7 … +18.8), above Qwen3-VL-Embedding's 87.5 %. E160a (*when*) not
+met: 3 / 33 vs 1 / 33 (+1.8, −1.8 … +5.4; Qwen: 5 / 33). The 4B said yes to 49 % of the windows. The *order* gain
+survives a change of retriever; the *when* gain on 33 questions depends on it.
 
 ## E159 — K2 v4 with E158's dated *order* answers (pre-registered 2026-11-24, before running; CPU)
 

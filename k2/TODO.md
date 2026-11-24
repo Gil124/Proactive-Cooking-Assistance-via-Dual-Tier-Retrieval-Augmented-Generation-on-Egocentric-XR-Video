@@ -44,7 +44,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
 - [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
-- [ ] **E160** retrieve-then-look with SigLIP 2 as the retriever (*when* E160a, *order* E160b) — pre-registered, running
+- [ ] **E161** retrieve-then-look over both retrievers' windows — wording 1 met for both parts (= E154 / E158); wordings 2, 3 running
+- [x] **E160** retrieve-then-look with SigLIP 2 as the retriever: **not met (1 of 2)** — *order* +9.8 [+2.7, +18.8] met; *when* +1.8 [−1.8, +5.4] not
 - [ ] **Author:** blind check `results/understanding/e158_review.html` (E158: is the missing step happening where the look dated it?)
 - [x] **E159** K2 v4 + E158's dated order (CPU): **met** — 66.5 vs 64.9 % (+1.6 [+0.2, +3.4]); the K2 v4 candidate
 - [x] **E158 / E158b / E158c** *order* where the log lacks a step, dated by retrieve-then-look: **met on 2 of 3** — 87.5 vs 79.5 % (+8.0 [+0.9, +17.0]); E158c +7.1; E158b +6.2 [+0.0, +15.2]
