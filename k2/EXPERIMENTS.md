@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of
+true ones (a yes on a step not yet done drops the alert). E172 / E173: P(yes) ranks better than chance (AUROC
+0.67–0.80); a held-out threshold could demand a surer yes before dropping an alert (T211).
+**Design** (`scripts/fusion/fu16_alert_pyes.py`, `E125_PROMPT=1|2|3` = FU13 / FU13b / FU13c's wordings,
+`scripts/queue_week107.sh`). FU13's 65 alerts (32 true), truth and windows (3 s, every 15 s back from the alert), with no
+early stop: each window's first-token P(yes); a parent's score its maximum; an alert's keep score 1 − the minimum over
+its named parents. Per video, the threshold maximising balanced accuracy (true kept, false dropped) on the other videos'
+alerts (ties: nearest 0.5). 4,066 looks per wording. Stub (P from FU13's text) reproduces FU13 / FU13b / FU13c exactly.
+**Rule (fixed before; FU13's).** False alerts / 10 min at most half the raw detector's and ≥ 80 % of true alerts kept,
+per wording; adopted if two of three meet it.
+
 ## E173 — Done vs annotated-missing recipe steps, the looks scored by first-token P(yes) (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** E168: the retrieved looks' yes / no text does not tell a done recipe step from a really missing one (balanced
