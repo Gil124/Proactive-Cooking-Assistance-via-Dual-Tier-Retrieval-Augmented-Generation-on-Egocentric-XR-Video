@@ -1945,6 +1945,11 @@ Positives: E164's 17 gold-yes questions with that wording's replies. Balanced ac
 video bootstrap (10,000, seed 0).
 **Rule (fixed before).** The looks discriminate if the balanced accuracy is ≥ 70 % with the interval's lower end > 50 %,
 per wording; two of three for a verdict. If not, presence should use the recipe prior, not the looks.
+**Result (2026-11-24, `results/understanding/e168_missing_probe{,_p2,_p3}.md`).** Not met, none of three: balanced
+63.9 % (50.0 … 70.0; yes on done steps 100 %, on missing steps 72 %), 66.3 % (44.7 … 82.2; 88 / 56 %), 69.4 % (60.0 …
+83.3; 100 / 61 %). The looks lean yes on any recipe step; they tell done from missing only weakly. By this rule, K2 v4's
+presence for the recipe's own steps the log lacks should be the recipe prior (yes, no looks: K2 v4 69.1 %, E165's
+reference row) rather than E164's looks (69.4 %); the 0.3 points the looks add are not shown to come from seeing.
 
 ## E167 — *Now* by rule: a time between segments takes the next segment if it starts within 12 s (pre-registered 2026-11-24, before running; GPU judge)
 

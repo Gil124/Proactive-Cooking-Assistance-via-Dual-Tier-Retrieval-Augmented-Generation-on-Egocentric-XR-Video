@@ -44,7 +44,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
 - [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
-- [ ] **E168** do the retrieved looks tell a done recipe step from one annotated missing (18)? — pre-registered, running
+- [x] **E168** do the retrieved looks tell a done recipe step from one annotated missing (18)? **not met** — balanced 63.9 / 66.3 / 69.4 %; presence should use the recipe prior (K2 v4 69.1 %)
 - [x] **E167** *now* by rule: a time between segments takes the next segment if it starts within 12 s: **not met** — +1.6 [−2.6, +6.0] (judged); exact 60.9 vs 57.8 %
 - [x] **E166 / E166b / E166c** the error look on the 12 s after the step (its effects; AEM): **not met** — −1.1, −10.6, −2.1
 - [ ] **Author:** blind check `results/understanding/e164_review.html`; decide whether presence should use the looks or simply the recipe prior (yes for recipe steps the log missed: 17 / 20 without looks)
