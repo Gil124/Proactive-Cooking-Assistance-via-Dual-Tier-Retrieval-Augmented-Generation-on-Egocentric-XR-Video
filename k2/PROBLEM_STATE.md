@@ -61,6 +61,7 @@ stopped, not solved).
 | *Order* by the log's longest segments (and retrieved dates for missing steps) | P2 | 0.5 | – | CPU | met (E162b: 93.8 %, +6.2 [+1.8, +11.6]); E163: K2 v4 67.7 %; blind page e162_review |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
+| The error look on the 12 s after the step (its effects; AEM, T103) | P1 | 0.3 | 0.02 | ~10 min | E166 (+ two wordings) running |
 | The error look over the step's longest segment | P1 | 0.3 | 0.02 | ~5 min | not met (E153: +3.2 [−1.6, +10.0]) |
 | The error look over all of the step's segments (50 of 66 steps are split) | P1 | – | – | ~5 min | not met (E140: −1.1) |
 | *Now* by rule checked by a 4B look (reader where it says no) | P4 | – | – | ~5 min | not met (E141: −2.8; E142: −11.5; judged) |

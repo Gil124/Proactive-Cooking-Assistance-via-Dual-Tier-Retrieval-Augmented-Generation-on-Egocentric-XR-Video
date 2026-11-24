@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E166 — The error look on the 12 s after the step (its effects) (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P1 (errors, 57.4 % balanced: K2 v4's weakest type). AEM (T103) judges an action by its effects after it is
+done; many CaptainCook4D errors (quantities, doneness, a burnt or under-cooked result) may show in the pan or bowl
+after the step rather than during it. E108 looks during the step's first log segment.
+**Design** (`scripts/e166_error_after.py`, a copy of E153's script, `E107_PROMPT=1|2|3`, `scripts/queue_week100.sh`).
+As E108 (6 frames, 448 px, its question per wording; the reader where the log lacks the step), with the window the 12 s
+right after the step's first log segment ends. Only the window changes. Balanced accuracy; paired video bootstrap
+(10,000, seed 0) against E108 (wording 1). The 12 s is fixed here, as E156's.
+**Rule (fixed before).** E166 − E108 ≥ +4 points with the interval excluding 0, per wording; adopted if two of three
+meet it.
+
 ## E165 — K2 v4 with E164's *presence* answers (pre-registered 2026-11-24, before running; CPU)
 
 **Why.** E164 met its rule on all three wordings (+8.6, +7.1, +9.3). Companion (computed after E164, not part of its
