@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E164 — *Presence* for the recipe's own steps the log lacks: retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P1 (presence). K2 v4's presence is 87.1 %. CPU breakdown (this heartbeat): 65 of 70 gold-no questions ask
+about the other recipe's steps and the reader gets 63 of them; of the 17 gold-yes questions whose step the live log
+lacks, the reader gets 4. Those, with 3 gold-no questions about the recipe's own steps, are 20 questions where the
+log has nothing to say. **Disclosed:** whether a step belongs to the video's recipe is taken from the recipe's step
+list (every annotated sub-step of that recipe in the dev recordings, as E104); a deployed assistant has this from the
+recipe it is following (K1), not from annotations of the same videos.
+**Design** (`scripts/e164_presence_retrieve.py`, `E133_PROMPT=1|2|3`, `scripts/queue_week99.sh`). For those 20: E154's
+retrieval (the step text's 5 best 3 s windows by Qwen3-VL-Embedding) and E133's question; yes if any window says yes,
+else no. The rest keep the reader. Only those answers' source changes. Accuracy over all 140; paired video bootstrap
+(10,000, seed 0) against the reader.
+**Rule (fixed before).** E164 − reader ≥ +4 points with the interval excluding 0, per wording; adopted if two of three
+meet it (E164b / E164c in the same queue).
+
 ## E163 — K2 v4 with E162b's *order* answers (pre-registered 2026-11-24, before running; CPU)
 
 **Why.** E162b met its rule (*order* 93.8 vs E158's 87.5 %, +6.2, +1.8 … +11.6).
