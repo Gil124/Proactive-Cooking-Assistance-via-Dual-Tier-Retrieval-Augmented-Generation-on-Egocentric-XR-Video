@@ -62,7 +62,7 @@ stopped, not solved).
 | *When*: check each of the step's segments with a look; the first yes (27 of 78 first segments > 10 s early) | P2 | 0.4 | 0.03 | ~20 min | not met (E170: −0.9, +2.7, +2.7; intervals include 0) |
 | *When*: a rejected first segment (E170's check) → date by retrieve-then-look | P2 | 0.3 | 0.02 | ~20 min | not met (E171: −1.8, −2.7, −0.9) |
 | The error look scored by first-token P(yes), threshold held out by video (T211); E119's loss was reply format (first-word reading 61.7 %) | P1 | 0.3 | 0.03 | ~15 min | not met (E172: +1.1, +0.0, +6.4 [+0.0, +12.7]; AUROC 0.67–0.79) |
-| Done vs missing recipe steps by first-token P(yes) (E168's test) | P1 | 0.3 | 0.02 | ~10 min | running (E173) |
+| Done vs missing recipe steps by first-token P(yes) (E168's test) | P1 | 0.3 | 0.02 | ~10 min | not met (E173: 1 of 3; 69.0 / 80.2 / 51.8 %, AUROC 0.71–0.80) |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
 | The error look on the 12 s after the step (its effects; AEM, T103) | P1 | 0.3 | 0.02 | ~10 min | not met (E166: −1.1, −10.6, −2.1) |

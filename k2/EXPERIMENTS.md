@@ -1946,6 +1946,12 @@ video, the threshold maximising balanced accuracy on the other videos' items (ti
 over the 35; video bootstrap (10,000, seed 0). Stub (P from the stored text) reproduces E168 exactly.
 **Rule (fixed before; E168's).** Balanced accuracy ≥ 70 % with the interval's lower end > 50 %, per wording; two of
 three for a verdict. If met, the looks (scored by P(yes)) are a candidate for presence; if not, the prior stands.
+**Result (2026-11-24, `results/understanding/e173_missing_pyes{,_p2,_p3}.md`).** Not met (one of three). Wording 1:
+69.0 % (44.0 … 84.6), done called done 82 %, missing called done 44 %, AUROC 0.725; wording 2: 80.2 % (65.9 … 90.0),
+88 / 28 %, AUROC 0.801, met; wording 3: 51.8 % (33.3 … 71.2), 65 / 61 %, AUROC 0.706 (its held-out thresholds vary
+0.50–0.81 across videos and it falls below E168c's text, 69.4 %). First-token yes + no mass 0.994 / 0.921 / 0.994.
+P(yes) ranks done above missing (AUROC 0.71–0.80), but a threshold learnt on 34 items does not carry across videos
+under every wording. Presence stays with the recipe prior (author's call).
 
 ## E172 — The error look scored by first-token P(yes), with a held-out threshold (pre-registered 2026-11-24, before running; GPU)
 

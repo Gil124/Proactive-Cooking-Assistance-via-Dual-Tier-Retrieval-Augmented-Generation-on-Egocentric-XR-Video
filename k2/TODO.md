@@ -48,7 +48,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E170 / E170b / E170c** *when*: the first segment checked by a look, else the next (`scripts/e170_when_verify.py`, `queue_week103.sh`): **not met** — −0.9 [−6.2, +4.5], +2.7 [−1.9, +8.0], +2.7 [−2.7, +8.9]
 - [x] **E171 / E171b / E171c** *when*: a rejected first segment → retrieve-then-look (`scripts/e171_when_reject_retrieve.py`, `queue_week104.sh`): **not met** — −1.8 [−6.3, +2.7], −2.7 [−7.1, +1.8], −0.9 [−5.5, +3.6]
 - [x] **E172 / E172b / E172c** the error look scored by first-token P(yes), held-out threshold (`scripts/e172_error_pyes.py`, `queue_week105.sh`; T211): **not met** — +1.1 [−7.4, +9.6], +0.0, +6.4 [+0.0, +12.7]; by-product: E119's drop was reply format (first word: 61.7 %)
-- [ ] **E173 / E173b / E173c** done vs annotated-missing recipe steps by first-token P(yes) (`scripts/e173_missing_pyes.py`, `queue_week106.sh`; running)
+- [x] **E173 / E173b / E173c** done vs annotated-missing recipe steps by first-token P(yes) (`scripts/e173_missing_pyes.py`, `queue_week106.sh`): **not met** (1 of 3) — 69.0 %, 80.2 % [65.9, 90.0] met, 51.8 %; prior stands
 - [x] **E168** do the retrieved looks tell a done recipe step from one annotated missing (18)? **not met** — balanced 63.9 / 66.3 / 69.4 %; presence should use the recipe prior (K2 v4 69.1 %)
 - [x] **E167** *now* by rule: a time between segments takes the next segment if it starts within 12 s: **not met** — +1.6 [−2.6, +6.0] (judged); exact 60.9 vs 57.8 %
 - [x] **E166 / E166b / E166c** the error look on the 12 s after the step (its effects; AEM): **not met** — −1.1, −10.6, −2.1
