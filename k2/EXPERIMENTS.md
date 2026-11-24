@@ -1945,6 +1945,9 @@ before. No shift. As E150: 9B judge with E102's prompt against E102's stored jud
 sub-step share reported. Needs the log up to 12 s past t (a memory question; live, 12 s late).
 **Rule (fixed before).** E150's: E167 − E102 ≥ +4 points (judged) with the interval excluding 0 and the exact sub-step
 share not lower.
+**Result (2026-11-24, `results/understanding/e150_now_shift_gapnext.md`).** Not met: 64.0 vs 62.4 % (9B-judged), +1.6
+(−2.6 … +6.0); exact sub-step 60.9 vs 57.8 % (objective; 12 answers changed). (The output's text says "shift"; it is the
+gap rule.)
 
 ## E166 — The error look on the 12 s after the step (its effects) (pre-registered 2026-11-24, before running; GPU)
 
