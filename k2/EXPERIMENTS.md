@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E172 — The error look scored by first-token P(yes), with a held-out threshold (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** T211 (Huang et al. 2026, arXiv 2608.08315): frozen 7–8B VLMs that cannot state timestamps ground well when
+asked yes / no on clips and ranked by the first token's P(yes). K2's looks read the reply's text. The error look is
+the weakest objective type (57.4 % balanced) and was called wording-sensitive (E119 47.9 %). Found while writing the
+stub (CPU, stored replies, not a tested claim): 21 of E119's 66 replies start "Based on the provided frames…" and are
+cut at 16 tokens, which E119's scoring counts as wrong; read by the first word (else no), the three wordings' stored
+replies give 58.5 / 61.7 / 56.4 % balanced (E108 / E119 / E121 as scored: 57.4 / 47.9 / 56.4 %). So E119's failure was
+largely reply format, not perception. That first-word reading is the baseline here.
+**Design** (`scripts/e172_error_pyes.py`, `E107_PROMPT=1|2|3`, `scripts/queue_week105.sh`). The same 66 looks as E108 /
+E119 / E121 (live log's segment, 6 frames, same prompt). Score: P(yes) = Σ p(yes forms) / (Σ p(yes forms) + Σ p(no
+forms)) of the first generated token (5 + 5 token ids). Per video, the threshold maximising balanced accuracy on the
+other 13 videos' looks (ties: nearest 0.5); error if P(yes) ≥ it. The 28 questions without a log segment keep the
+reader. Balanced accuracy over 94; paired video bootstrap (10,000, seed 0). Reported, not tested: AUROC, the fixed 0.5
+threshold, the yes + no mass. Stub (P from the first word) gives +0.0 on all three wordings.
+**Rule (fixed before).** E172 − first word ≥ +4 points with the interval excluding 0, per wording; adopted for K2 v4
+if two of three meet it.
+
 ## E171 — *When*: where a look rejects the log's first segment, date the step by retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** E170's diagnosis (post hoc): its check says no on most first segments that start > 10 s early, but the step's

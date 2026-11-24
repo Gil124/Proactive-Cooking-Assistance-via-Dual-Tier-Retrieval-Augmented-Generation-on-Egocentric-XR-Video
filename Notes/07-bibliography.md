@@ -354,6 +354,7 @@ T207. TaskGuard (arXiv:2609.08011) — *via the author's library: deblurring bef
 T208. Artificial Analysis Decision Index v2 — *a Decision Score that rewards calibrated confidence as well as accuracy.* Loosely related: a way to score *when* answers that carry a confidence, and a reminder to check the 9B judge's calibration. 2026-11-22.
 T209. Evolving Infra (MIT Han Lab) — *cluster system; the transferable lesson is evicting KV-cache entries by their likelihood of reuse.* Only relevant if E43's rolling KV cache of frames returns. 2026-11-22.
 T210. Loginova, PhD thesis (Univ. Trento, 38th cycle; iris.unitn.it) — *post-completion mistake detection on CaptainCook4D and others; argues end-to-end VLMs are limited for procedural verification and proposes structure first (a hidden Markov model) [read from the search summary only].* 2026-11-24.
+T211. Huang, Devereux, Wang, "Your VLM Already Knows When: Training-Free Temporal Grounding by Asking Yes or No", arXiv 2608.08315 (2026) — *frozen 7–8B VLMs fail at stating timestamps (as low as 3.8 % R@0.5 on Charades-STA, confidently wrong); a coarse-to-fine scan of yes / no questions on 3-frame clips, ranked by the first token's normalised P(yes), gives 56.8 %; boundaries are a fixed window around the peak (thresholded support did much worse); 3 → 5 frames with a wider extent helps. Used in E172 (P(yes) for the error look).* 2026-11-24.
 
 ## Quick lookup by system role
 
@@ -388,3 +389,4 @@ T210. Loginova, PhD thesis (Univ. Trento, 38th cycle; iris.unitn.it) — *post-c
 | Verb heads, hands, doneness, truth probes (E39–E42) | [T169] X-MIC, [T170] V-JEPA 2 probes, [T171] EgoHOIBench, [T172]–[T176] state change / progress, [T177]–[T179] hallucination probes, [T180] [T181] hands |
 | Online action start (E125–E135) | [T182] ODAS, [T183] StartNet |
 | Structure before the VLM: retrieve-then-look, longest-segment order (E154–E166) | [T103] AEM, [T210] Loginova (structure first) |
+| A look's first-token P(yes) as a score, not its text (E172) | [T211] Huang et al. (yes / no grounding) |

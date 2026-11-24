@@ -61,6 +61,7 @@ stopped, not solved).
 | *Order* by the log's longest segments (and retrieved dates for missing steps) | P2 | 0.5 | – | CPU | met (E162b: 93.8 %, +6.2 [+1.8, +11.6]); E163: K2 v4 67.7 %; blind page e162_review; E169 not met (SigLIP-2-only logs +2.7, +1.8: depends on log quality) |
 | *When*: check each of the step's segments with a look; the first yes (27 of 78 first segments > 10 s early) | P2 | 0.4 | 0.03 | ~20 min | not met (E170: −0.9, +2.7, +2.7; intervals include 0) |
 | *When*: a rejected first segment (E170's check) → date by retrieve-then-look | P2 | 0.3 | 0.02 | ~20 min | not met (E171: −1.8, −2.7, −0.9) |
+| The error look scored by first-token P(yes), threshold held out by video (T211); E119's loss was reply format (first-word reading 61.7 %) | P1 | 0.3 | 0.03 | ~15 min | running (E172) |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
 | The error look on the 12 s after the step (its effects; AEM, T103) | P1 | 0.3 | 0.02 | ~10 min | not met (E166: −1.1, −10.6, −2.1) |
