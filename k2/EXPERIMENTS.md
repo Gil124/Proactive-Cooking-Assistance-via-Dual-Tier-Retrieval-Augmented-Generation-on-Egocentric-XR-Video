@@ -1934,6 +1934,24 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E169 — Is the longest-segment order a property of one step log? (pre-registered 2026-11-24, before running; CPU)
+
+**Why.** E162b (*order* 93.8 %) answers both-logged *order* questions by the order of the steps' longest segments in the
+live log (E100c: three heads, causal). A claimed gain from one log could be an artefact of its decoding.
+**Design** (`scripts/e169_order_logs.py`; CPU, no new calls). Only the both-logged part of E162b (no retrieved looks):
+an *order* question both of whose steps are in the log is answered by their longest segments' order; the rest keep the
+9B reader on `e100c_fine`. On four logs from `scripts/e100_fine_steps.py` (heads trained leave-one-video-out, as
+always): three heads causal (the live log), three heads centred, SigLIP 2 alone causal, SigLIP 2 alone centred.
+Accuracy over all 112; paired video bootstrap (10,000, seed 0) against the reader.
+**Rule (fixed before).** On each of the three other logs, rule − reader ≥ +4 points with the interval excluding 0; the
+longest-segment order is not one log's artefact if all three meet it.
+**Result (2026-11-24, `results/understanding/e169_order_logs.md`).** Not met. Live log (three heads, causal): 84.8 %,
++5.4 (+1.8 … +9.8) over the reader's 79.5 % (this part alone; E162b's 93.8 % adds the retrieved looks). Three heads
+centred: identical, and necessarily so: the centred log is the causal one shifted 4 s earlier (same labels, same
+segments; checked on 16_10), so it is not an independent test, which I did not see when fixing the rule. SigLIP 2 alone:
++2.7 (−2.7 … +8.0) causal, +1.8 (−4.5 … +8.0) centred. The longest-segment order helps with the three-head log; with a
+weaker log its gain shrinks below the bar. E162b's gain depends on the log's quality.
+
 ## E168 — Do the retrieved looks tell a done recipe step from a really missing one? (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** E164 / E165: presence for the recipe's own steps the log lacks rose mostly by the prior (yes for all 20: +7.1),

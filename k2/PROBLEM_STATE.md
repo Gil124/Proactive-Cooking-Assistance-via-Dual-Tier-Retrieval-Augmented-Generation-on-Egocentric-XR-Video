@@ -58,7 +58,7 @@ stopped, not solved).
 | *Order* where the log lacks a step (60 of 112): date it by retrieve-then-look | P2 | 0.4 | 0.02 | ~30 min | met (E158 +8.0 [+0.9, +17.0], E158c +7.1, E158b +6.2: 2 of 3); E159: K2 v4 66.5 % (+1.6 [+0.2, +3.4]); adopted; blind page e158_review |
 | Retrieve-then-look with SigLIP 2 as the retriever (*when*, *order*) | P2 | 0.5 | – | ~15 min | not met (E160: *order* +9.8 [+2.7, +18.8] met, *when* +1.8 [−1.8, +5.4] not); E161 (union): *when* 2 of 3, *order* 3 of 3, adopted (K2 v4 unchanged) |
 | *Presence* for the recipe's own steps the log lacks (20 of 140; reader 7 / 20): retrieve-then-look | P1 | 0.4 | 0.03 | ~10 min | met 3 of 3 (E164 +8.6 [+3.6, +15.0]), but yes-for-all gives +7.1 (the recipe prior); E165: K2 v4 69.4 %; blind page e164_review; E168 not met (balanced 63.9–69.4 % on 18 annotated missing steps): presence by the recipe prior (K2 v4 69.1 %) |
-| *Order* by the log's longest segments (and retrieved dates for missing steps) | P2 | 0.5 | – | CPU | met (E162b: 93.8 %, +6.2 [+1.8, +11.6]); E163: K2 v4 67.7 %; blind page e162_review |
+| *Order* by the log's longest segments (and retrieved dates for missing steps) | P2 | 0.5 | – | CPU | met (E162b: 93.8 %, +6.2 [+1.8, +11.6]); E163: K2 v4 67.7 %; blind page e162_review; E169 not met (SigLIP-2-only logs +2.7, +1.8: depends on log quality) |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
 | The error look on the 12 s after the step (its effects; AEM, T103) | P1 | 0.3 | 0.02 | ~10 min | not met (E166: −1.1, −10.6, −2.1) |
@@ -100,4 +100,5 @@ stopped, not solved).
 - Editing a running zsh script can change what it runs; never edit a queue while it runs.
 - When a new path is compared with a reference read, match every generation setting first, the reply limit too (E143–E148: a 120-token cap against the batch read's 8,000 cost ≈ 5 points, found only in E147's raw replies after four runs).
 - A comparison arm built from shared variables must be checked against the stored number it stands for (E152's E125 arm printed +0.0 against a 4.5-point gap).
+- Check that a robustness arm is independent before fixing its rule (E169: the centred log is the causal log shifted 4 s, so the order cannot change).
 - `chain_after.sh` takes bare queue names (`queue_week84`), not paths: with a path it never finds the log's `== done` and does not start the next job.
