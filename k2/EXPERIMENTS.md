@@ -1934,6 +1934,35 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E163 — K2 v4 with E162b's *order* answers (pre-registered 2026-11-24, before running; CPU)
+
+**Why.** E162b met its rule (*order* 93.8 vs E158's 87.5 %, +6.2, +1.8 … +11.6).
+**Design** (`E136_SRC=retrieve E136_ORDER=longest` in `scripts/e136_v4_scan.py`; outputs `…_ret_ordlong`). E155 with
+E162b's answers for every *order* question both of whose steps it dates (longest segments; retrieved looks for missing
+steps); the rest keep the reader. Compared with E155 (the rows' "E155"); E159 for reference.
+**Rule (fixed before).** E136's form: (+ E162b) − E155 on understanding > 0 with the interval excluding 0.
+**Result (2026-11-24, `results/understanding/e136_v4_scan_ret_ordlong.md`): met.** Understanding 67.7 vs 64.9 % (+2.9,
++0.9 … +5.4); *order* 93.8 %; objective parts without presence +4.8 (+1.5 … +8.9). K2 v4 candidate: 67.7 % (E159's
+66.5 %; K2 v3 live 42.3 %). (The rule line printed by the script says "the dated order answers add"; it is E163's.)
+
+## E162 — *Order* with logged steps dated by their longest segment (pre-registered 2026-11-24, before running; CPU)
+
+**Why.** E158 dates a step the log has by its first segment, which E152 found is often a short early false detection
+(20 of 78 *when* answers > 2 min early); the longest segment is the step's main occurrence more often (E152: +4.5,
+not met for *when*, where the exact time matters; *order* needs only the relative order). E137 (order of first segments
+for all questions): −1.8.
+**Design** (`scripts/e162_order_longest.py`; CPU, no new calls). (a) As E158 (wording 1, its replies), with a logged
+step dated by the start of its longest segment (ties: the first). (b) The same rule for the 52 questions with both steps
+in the log (the longest segments' order), which E158 leaves to the reader. Accuracy over all 112; paired video bootstrap
+(10,000, seed 0).
+**Rule (fixed before).** (a) E162a − E158 ≥ +2 points with the interval excluding 0; (b) E162b (E158 + part b) − E158
+≥ +2 points with the interval excluding 0.
+**Result (2026-11-24, `results/understanding/e162_order_longest.md`).** (a) Not met: 88.4 vs 87.5 % (+0.9, +0.0 … +2.7).
+(b) Met: 93.8 % (+6.2, +1.8 … +11.6); the reader 79.5 %. With the longest segments, the log's own order beats the
+reader on the both-logged questions (E137's first segments: −1.8). No VLM call, so no wording test; one rule fixed
+before running, the idea taken from E152. Objective. Blind page `e162_review.html` (12 clips: is each step happening
+at its longest segment's start?).
+
 ## E161 — Retrieve-then-look over the union of both retrievers' windows (pre-registered 2026-11-24, before running; CPU + GPU)
 
 **Why.** E160: with SigLIP 2 as the retriever, *order* holds (+9.8, +2.7 … +18.8) but *when* does not (3 / 33, +1.8,
@@ -1950,6 +1979,11 @@ if two of three wordings meet it.
 E158's numbers: *when* 5 / 33 (+3.6, +0.9 … +6.3), *order* 87.5 % (+8.0, +0.9 … +17.0). SigLIP 2's extra windows change
 no answer's correctness here. Wordings 2 and 3 running. (The SigLIP 2 runs for wordings 2 / 3 write `…_p2_sig` /
 `…_p3_sig` files whose titles say E160a / E160b; they are E161's side runs.)
+**Result, wordings 2 and 3 (`results/understanding/e161_union_p2.md`, `…_p3.md`).** E161b: *when* 4 / 33 (+2.7, +0.0 …
++5.4, not met), *order* 88.4 % (+8.9, +1.8 … +17.0, met); E161c: *when* 5 / 33 (+3.6, +0.9 … +6.3, met), *order* 87.5 %
+(+8.0, +0.9 … +17.0, met). By its rule the union is adopted for both parts (*when* 2 of 3, as Qwen alone; *order* 3 of 3,
+Qwen alone 2 of 3). Its wording-1 answers equal E154's / E158's, so K2 v4's numbers do not change; it makes *order*
+pass all three wordings at up to twice the looks.
 
 ## E160 — Retrieve-then-look with SigLIP 2 as the retriever (pre-registered 2026-11-24, before running; GPU)
 

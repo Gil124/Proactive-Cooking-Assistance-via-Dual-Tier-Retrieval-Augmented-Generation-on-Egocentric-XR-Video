@@ -44,7 +44,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
 - [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
-- [ ] **E161** retrieve-then-look over both retrievers' windows — wording 1 met for both parts (= E154 / E158); wordings 2, 3 running
+- [ ] **Author:** blind check `results/understanding/e162_review.html` (E162b: is each step happening at its longest segment's start?)
+- [x] **E163** K2 v4 + E162b's order answers (CPU): **met** — 67.7 vs 64.9 % (+2.9 [+0.9, +5.4]); the K2 v4 candidate
+- [x] **E162** *order* with logged steps dated by their longest segment (CPU): (a) **not met** +0.9; (b) **met** — 93.8 vs 87.5 % (+6.2 [+1.8, +11.6]) answering both-logged questions too
+- [x] **E161** retrieve-then-look over both retrievers' windows: **met** (*when* 2 of 3, = Qwen alone; *order* 3 of 3); K2 v4 numbers unchanged
 - [x] **E160** retrieve-then-look with SigLIP 2 as the retriever: **not met (1 of 2)** — *order* +9.8 [+2.7, +18.8] met; *when* +1.8 [−1.8, +5.4] not
 - [ ] **Author:** blind check `results/understanding/e158_review.html` (E158: is the missing step happening where the look dated it?)
 - [x] **E159** K2 v4 + E158's dated order (CPU): **met** — 66.5 vs 64.9 % (+1.6 [+0.2, +3.4]); the K2 v4 candidate
