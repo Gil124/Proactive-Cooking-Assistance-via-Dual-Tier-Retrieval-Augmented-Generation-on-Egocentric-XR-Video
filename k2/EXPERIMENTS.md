@@ -1934,6 +1934,21 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E170 — *When*: check the log's first segment with a look, else take the next (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** K2 v4's weakest objective type is *when* (37.8 % within 10 s). E125 starts from the asked step's first segment
+in the live log; 27 of the 78 logged steps start > 10 s before the annotated onset (E152's short early segments). E152
+(the longest segment) moved too many correct answers. A check of each segment is a targeted alternative. Disclosed peek
+(annotation only, no look run): for 19 of the 27, a later segment of the step starts within reach of the onset.
+**Design** (`scripts/e170_when_verify.py`, `E125_PROMPT=1|2|3`, `scripts/queue_week103.sh`). For each logged *when*
+question: the 4B looks at 3 frames around the middle of each of the step's segments in time order (up to 4), with
+E125's question; the first segment whose look says yes is chosen (none: the first). E125's backward onset look then
+runs from the chosen start (E125's stored replies when the first is chosen). Others: the reader, as E125. Within 10 s
+over all 111; paired video bootstrap (10,000, seed 0) against the same wording's E125 / E126 / E127. Stub (every
+check yes) reproduces E125 (34.2 %, +0.0).
+**Rule (fixed before).** Checking the segment helps *when* if E170 − E125 ≥ +4 points with the interval excluding 0,
+per wording; adopted for K2 v4 if two of three wordings meet it.
+
 ## E169 — Is the longest-segment order a property of one step log? (pre-registered 2026-11-24, before running; CPU)
 
 **Why.** E162b (*order* 93.8 %) answers both-logged *order* questions by the order of the steps' longest segments in the
