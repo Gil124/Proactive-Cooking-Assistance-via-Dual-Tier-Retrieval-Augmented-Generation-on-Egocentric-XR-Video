@@ -1951,6 +1951,12 @@ reader. Balanced accuracy over 94; paired video bootstrap (10,000, seed 0). Repo
 threshold, the yes + no mass. Stub (P from the first word) gives +0.0 on all three wordings.
 **Rule (fixed before).** E172 − first word ≥ +4 points with the interval excluding 0, per wording; adopted for K2 v4
 if two of three meet it.
+**Result (2026-11-24, `results/understanding/e172_error_pyes{,_p2,_p3}.md`).** Not met, none of three. Wording 1: 59.6
+vs 58.5 %, +1.1 (−7.4 … +9.6); wording 2: 61.7 vs 61.7 %, +0.0 (−6.1 … +6.0); wording 3: 62.8 vs 56.4 %, +6.4
+(+0.0 … +12.7, the lower end at 0). AUROC of P(yes) 0.720 / 0.794 / 0.671; held-out thresholds 0.05–0.34, 0.07–0.36,
+0.18–0.20; yes + no mass of the first token 0.764 / 0.538 / 0.996 (wording 2 often starts "Based…"). Not adopted.
+The first-word reading itself is the useful by-product: the error look is not as wording-sensitive as E119 suggested
+(58.5 / 61.7 / 56.4 %); a K2 v4 change to that reading would need its own pre-registered check.
 
 ## E171 — *When*: where a look rejects the log's first segment, date the step by retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
 
