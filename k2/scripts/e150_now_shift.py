@@ -7,7 +7,8 @@ reader's answer on `e100c_fine`, as E102. The answer needs the log 4 s past the 
 live, the answer is 4 s late). Compared with E102's rule (its stored answers and 9B judgements,
 data/runs/e102_now_rule.json); paired video bootstrap (10,000 resamples, seed 0). Objective companion: exact sub-step.
 Writes results/understanding/e150_now_shift.md and data/runs/e150_now_shift.json.
-Usage: uv run python scripts/e150_now_shift.py [--dry | --stub]   (--dry: no judge; --stub: a fake judge, CPU only)
+E167: E150_MODE=gapnext: no shift; at a time between segments, the next segment if it starts within 12 s (outputs …_gapnext).
+Usage: [E150_MODE=gapnext] uv run python scripts/e150_now_shift.py [--dry | --stub]   (--dry: no judge; --stub: a fake judge, CPU only)
 """
 import json
 import os
@@ -26,6 +27,19 @@ from k2_bench.understanding import clean, questions, summarise  # noqa: E402
 
 RUNS, M = Path("data/runs"), "qwen35_4b_mlx4"
 SHIFT = 4.0
+GAPNEXT = os.environ.get("E150_MODE") == "gapnext"  # E167: in a gap, the next segment if it starts within 12 s; no shift
+REACH = 12
+EXP = "E167" if GAPNEXT else "E150"
+SUF = "_gapnext" if GAPNEXT else ""
+
+
+def rule2(segs, t):
+    """E167: E102's rule, except at a time between segments: the next segment if it starts within REACH s."""
+    if not any(s["t_start"] <= t < s["t_end"] for s in segs):
+        nxt = [s for s in segs if t < s["t_start"] <= t + REACH]
+        if nxt:
+            return str(min(nxt, key=lambda s: s["t_start"])["text"])
+    return rule(segs, t)
 
 
 def main(dry, stub):
@@ -35,7 +49,7 @@ def main(dry, stub):
     ref = {v: json.load(open(RUNS / "e100c_fine" / M / f"{v}.understanding.Lqwen359bmlx4bits.json")) for v in DEV}
     ans, fell, exact, ex0, changed = {v: {} for v in DEV}, 0, 0, 0, 0
     for q in qs:
-        a, a0 = rule(logs[q["video"]], q["t"] + SHIFT), rule(logs[q["video"]], q["t"])
+        a, a0 = (rule2(logs[q["video"]], q["t"]) if GAPNEXT else rule(logs[q["video"]], q["t"] + SHIFT)), rule(logs[q["video"]], q["t"])
         exact += a is not None and clean(a) == clean(q["gold"])
         ex0 += a0 is not None and clean(a0) == clean(q["gold"])
         changed += a != a0
@@ -55,7 +69,7 @@ def main(dry, stub):
         for v in DEV:
             items = "\n".join(f"{q['qid']}: GOLD: {q['gold']} | ANSWER: {ans[v][q['qid']]['answer']}" for q in qs if q["video"] == v)
             judged[v] = {j.get("qid"): j for j in parse_json_list(_chat(JUDGE.format(items=items)))}
-    Path(RUNS / "e150_now_shift.json").write_text(json.dumps({"answers": ans, "judged": judged}, indent=1))
+    Path(RUNS / f"e150_now_shift{SUF}.json").write_text(json.dumps({"answers": ans, "judged": judged}, indent=1))
     from e94_frames import _now
     res = {"shift": {v: {"answers": ans[v], "judged": judged[v]} for v in DEV},
            "e102": {v: {"answers": e102["answers"][v], "judged": e102["judged"][v]} for v in DEV}}
@@ -64,17 +78,17 @@ def main(dry, stub):
     d = np.array([_now(qs, res["shift"], p, summarise) - _now(qs, res["e102"], p, summarise) for p in picks])
     lo, hi = np.percentile(d, [2.5, 97.5])
     df = full["shift"] - full["e102"]
-    L = ["# E150 — *now* by rule, the fine log read 4 s after the asked time (the trailing average's delay)", "",
+    L = [("# E167 — *now* by rule, the next segment for times in a gap (≤ 12 s before it)" if GAPNEXT else "# E150 — *now* by rule, the fine log read 4 s after the asked time (the trailing average's delay)"), "",
          f"{n} *now* questions, {len(DEV)} dev videos; scored by the 9B judge (model-judged). The shift changed {changed} answers; "
          f"fell back to the reader for {fell}. Objective companion: exact sub-step {exact} / {n} ({exact / n:.1%}) vs E102's rule "
          f"{ex0} / {n} ({ex0 / n:.1%}).", "",
          "| Answer | *now* (judged) |", "|---|---|",
-         f"| rule at t + {SHIFT:.0f} s (E150) | {full['shift']:.1%} |", f"| rule at t (E102, stored) | {full['e102']:.1%} |", "",
-         f"Shift − E102: {df * 100:+.1f} (95 % interval, videos resampled: {lo * 100:+.1f} … {hi * 100:+.1f}).", "",
-         f"Rule (EXPERIMENTS.md E150, fixed before): adopt the shift if shift − E102 ≥ +4 points with the interval excluding 0 "
+         f"| {'gap → next segment (E167)' if GAPNEXT else f'rule at t + {SHIFT:.0f} s (E150)'} | {full['shift']:.1%} |", f"| rule at t (E102, stored) | {full['e102']:.1%} |", "",
+         f"{EXP} − E102: {df * 100:+.1f} (95 % interval, videos resampled: {lo * 100:+.1f} … {hi * 100:+.1f}).", "",
+         f"Rule (EXPERIMENTS.md {EXP}, fixed before; E150's): adopt it if shift − E102 ≥ +4 points with the interval excluding 0 "
          f"and the exact sub-step share not lower: {'met' if df >= 0.04 and lo > 0 and exact >= ex0 else 'not met'}."]
     if not stub:
-        Path("results/understanding/e150_now_shift.md").write_text("\n".join(L) + "\n")
+        Path(f"results/understanding/e150_now_shift{SUF}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

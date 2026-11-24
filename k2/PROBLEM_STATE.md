@@ -79,6 +79,7 @@ stopped, not solved).
 | The live prototype's fine log read by the 4B (one model observes and answers) | P6 | 0.7 | 0.7 | ~5 h reads | met (E105: +7.8 [+3.0, +12.5]; 4B = 9B on the fine memory) |
 | *Now* by rule from the fine step log (no reader) | P4 | 0.6 | 0.30 | minutes, judge only | met (E102: 62.4 vs 31.4 %, +31.1 judged; exact 57.8 %); E102b met (4B judge: +23.3 [+13.5, +33.6]) |
 | *Now* by rule read 4 s after the asked time (the trailing average's delay) | P4 | 0.4 | 0.08 | ~5 min judge | not met (E150: +4.3 [+0.0, +9.0], judged) |
+| *Now* by rule: a time between segments takes the next segment if it starts within 12 s | P4 | 0.4 | 0.07 | ~5 min judge | E167 running |
 | Answer *when* from the step log by rule (no reader) | P2 | 0 | – | CPU | closed (E99) |
 | C-RADIOv4 as a fourth head, late fusion at matched false steps (offline only: 762 ms / frame) | P5 | 0.1 | 0.05 | CPU, ~1 h | candidate (E96 screen passed by 1 point) |
 | Finer step vocabulary in the step log (recipe sub-steps, not 7 phases) | P1 / P2 | 0.8 | – | CPU heads + 2.5 h reads | E100 stage A met (+10.8); E100b 37.8 %; stage B met (memory +9.7 [+7.1, +12.4]) |

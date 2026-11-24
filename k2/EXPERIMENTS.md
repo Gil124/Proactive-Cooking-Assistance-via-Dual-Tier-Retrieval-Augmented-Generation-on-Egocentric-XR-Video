@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E167 — *Now* by rule: a time between segments takes the next segment if it starts within 12 s (pre-registered 2026-11-24, before running; GPU judge)
+
+**Why.** P4. 32 of 161 *now* times fall between the live log's segments, where E102's rule takes the last segment
+before. The log names a step up to ~12 s after it begins (E125's reach), so a time in a gap shortly before the next
+segment likely already belongs to that step (for 16 of the 32 the next start is nearer than the last end).
+**Design** (`E150_MODE=gapnext` in `scripts/e150_now_shift.py`, `scripts/queue_week101.sh`). E102's rule, except at a time
+between segments: the next segment's text if it starts within 12 s (fixed from E125's reach, not tuned), else the last
+before. No shift. As E150: 9B judge with E102's prompt against E102's stored judgements; paired video bootstrap; exact
+sub-step share reported. Needs the log up to 12 s past t (a memory question; live, 12 s late).
+**Rule (fixed before).** E150's: E167 − E102 ≥ +4 points (judged) with the interval excluding 0 and the exact sub-step
+share not lower.
+
 ## E166 — The error look on the 12 s after the step (its effects) (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** P1 (errors, 57.4 % balanced: K2 v4's weakest type). AEM (T103) judges an action by its effects after it is
