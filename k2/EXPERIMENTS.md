@@ -1934,6 +1934,34 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E158 / E158b / E158c — *Order* where the log lacks a step: date it by retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** 60 of 112 *order* questions name a step the live log lacks; the reader gets 43 of them (72 %; 79.5 % over all).
+E154 dates missing steps by retrieving the step text's best windows and looking (two of three wordings).
+**Design** (`scripts/e158_order_retrieve.py`, `E133_PROMPT=1|2|3`, `scripts/queue_week96.sh`). For those questions,
+each missing step is dated as in E154 (top 5 windows, E133's question; the earliest yes window's start; none: undated);
+a step in the log by its first segment's start. Both dated (and not equal): the earlier is the answer; else the 9B
+reader. Other questions keep the reader. Only those questions' source changes. Accuracy over all 112; paired video
+bootstrap (10,000, seed 0) against the reader.
+**Rule (fixed before).** E158 − reader ≥ +4 points with the interval excluding 0, per wording; adopted if two of three
+meet it (E158b / E158c run in the same queue).
+
+## E157 / E157b / E157c — *When* from the step's segment that best matches the step text (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P2. E152: the first segment of a step is often a short early false detection (20 of 78 answers > 2 min
+early); taking the longest segment gave +4.5 (−0.9 … +9.9), not enough. E154 / E155 showed the step text's
+Qwen3-VL-Embedding match finds the step's frames (two of three wordings). Choosing, among the log's segments of the
+step, the one whose frames best match the step text may pick the real occurrence more often.
+**Design** (`E125_SEG=retrieve` in `scripts/e125_onset_look.py`, `scripts/queue_week96.sh`; outputs `…_ret`, `…_p2_ret`,
+`…_p3_ret`). For the 78 *when* questions whose log has the step: s = the start of the step's segment with the highest
+mean cosine (frame feature ↔ step text, as E154) over its seconds; then E125's onset look back from s (windows to
+s − 12, the first no stops), in wording 1 (E157), 2 (E157b) and 3 (E157c). Only the segment choice changes. Each is
+paired against the same wording's first-segment run (E125 / E126 / E127), whose replies are reused where s is the same.
+**Rule (fixed before).** E152's, per wording: ≥ +4 points with the interval excluding 0. Adopted if two of three meet it.
+**Withdrawn before running (2026-11-24).** The stub test (no yes anywhere) showed the best-matching segment's start alone
+within 10 s for 23.4 % (the first segment: 27.9 %). The look moves s back by at most 12 s, so it cannot add the 15 points
+needed; not run. The script option stays for the record.
+
 ## E156 — The error look where the log lacks the step, on a retrieved window (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** P1. E154 / E155: retrieving windows by the step text's embedding, then looking, works for *when* (two of three
@@ -1946,6 +1974,8 @@ answers. Only the fallback questions' source changes (retrieved look instead of 
 video bootstrap (10,000, seed 0) against E108. The 12 s width is fixed here, not tuned.
 **Rule (fixed before).** E156 − E108 ≥ +4 points with the interval excluding 0. If met, two more wordings decide. E156b / E156c
 (E119's / E121's wordings, `E107_PROMPT=2|3`) run in the same queue and count only if E156 meets the rule.
+**Result (2026-11-24, `results/understanding/e156_error_retrieve{,_p2,_p3}.md`).** Not met: balanced 62.8 vs 57.4 %, +5.3
+(−0.8 … +11.8); E156b −1.1 (−10.4 … +7.1); E156c +3.2 (−1.8 … +8.9). Not adopted.
 
 ## E155 — K2 v4 with E154's retrieved looks for the *when* questions the log lacks (pre-registered 2026-11-24, before running; CPU)
 
