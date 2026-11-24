@@ -1934,6 +1934,30 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E160 — Retrieve-then-look with SigLIP 2 as the retriever (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** E154 (*when*) and E158 (*order*) are adopted with Qwen3-VL-Embedding as the retrieval tier. Is the gain the
+two-tier design, or that one embedding model? SigLIP 2 (already in the live tracker, 240 ms / frame against 551 ms)
+has its own text tower.
+**Design** (`E154_ENC=siglip2` in `scripts/e154_when_retrieve.py` (E160a) and `scripts/e158_order_retrieve.py` (E160b);
+`scripts/e160_siglip_text.py` embeds the 39 sub-step texts with SigLIP 2's text tower; `scripts/queue_week97.sh`).
+As E154 and E158 (wording 1), with SigLIP 2 frame features (data/emb1/siglip2_so400m) and text features for the
+ranking. Only the retriever changes.
+**Rule (fixed before).** E160a: E154's rule; E160b: E158's rule. The two-tier gain does not hang on one embedding model
+if both are met.
+
+## E159 — K2 v4 with E158's dated *order* answers (pre-registered 2026-11-24, before running; CPU)
+
+**Why.** E158 met its rule on two of three wordings (E158 +8.0, E158c +7.1; E158b +6.2 with the interval reaching 0).
+**Design** (`E136_SRC=retrieve E136_ORDER=retrieve` in `scripts/e136_v4_scan.py`; CPU, no new calls; outputs
+`…_ret_ord`). E155 (K2 v4 + E154's retrieved *when* looks) with E158's answers (wording 1) for the 52 *order* questions it
+dates. Only those answers change.
+**Rule (fixed before).** E136's form: (+ dated order) − E155 on understanding > 0 with the interval excluding 0.
+**Result (2026-11-24, `results/understanding/e136_v4_scan_ret_ord.md`): met.** Understanding 66.5 vs 64.9 % (+1.6, +0.2 …
++3.4); *order* 87.5 vs 79.5 %; objective parts without presence +2.7 (+0.3 … +5.7). K2 v4 candidate: E155 + E158's
+dated order, 66.5 % (K2 v3 live 42.3 %). Blind page `e158_review.html` (16 clips: is the missing step happening where
+the look dated it?).
+
 ## E158 / E158b / E158c — *Order* where the log lacks a step: date it by retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** 60 of 112 *order* questions name a step the live log lacks; the reader gets 43 of them (72 %; 79.5 % over all).
@@ -1945,6 +1969,9 @@ reader. Other questions keep the reader. Only those questions' source changes. A
 bootstrap (10,000, seed 0) against the reader.
 **Rule (fixed before).** E158 − reader ≥ +4 points with the interval excluding 0, per wording; adopted if two of three
 meet it (E158b / E158c run in the same queue).
+**Result (2026-11-24, `results/understanding/e158_order_retrieve{,_p2,_p3}.md`): met, two of three wordings.** E158: 87.5
+vs 79.5 % (+8.0, +0.9 … +17.0; 52 of 60 answered by the dated steps); E158c: 86.6 % (+7.1, +0.9 … +14.3; 53); E158b:
+85.7 % (+6.2, +0.0 … +15.2; 42; not met). Objective. Adopted (E159).
 
 ## E157 / E157b / E157c — *When* from the step's segment that best matches the step text (pre-registered 2026-11-24, before running; GPU)
 

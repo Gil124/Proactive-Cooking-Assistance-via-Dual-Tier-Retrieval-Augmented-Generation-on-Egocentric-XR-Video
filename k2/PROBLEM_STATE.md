@@ -55,7 +55,8 @@ stopped, not solved).
 | The onset look reaching back 24 s | P2 | – | – | ~6 min | not met (E132: −3.6) |
 | *When* where the log lacks the step: a 4B scan of the video (33 of 111; reader 1 / 33) | P2 | 0.5 | – | ~45 min | met (E133: +3.6 [+0.9, +6.3]; E136: K2 v4 64.9 %); not adopted: E134, E135 not met (+2.7 each; 1 of 3 wordings); ~80 s of looks per question |
 | *When* where the log lacks the step: 5 windows retrieved by embedding, then a look | P2 | 0.4 | 0.03 | ~5 min | met (E154 +3.6 [+0.9, +6.3], E154c +3.6, E154b +2.7: 2 of 3); E155: K2 v4 64.9 % (+0.7 [+0.2, +1.4]); adopted; blind page e154_review |
-| *Order* where the log lacks a step (60 of 112): date it by retrieve-then-look | P2 | 0.4 | 0.02 | ~30 min | E158 (+ two wordings) running |
+| *Order* where the log lacks a step (60 of 112): date it by retrieve-then-look | P2 | 0.4 | 0.02 | ~30 min | met (E158 +8.0 [+0.9, +17.0], E158c +7.1, E158b +6.2: 2 of 3); E159: K2 v4 66.5 % (+1.6 [+0.2, +3.4]); adopted; blind page e158_review |
+| Retrieve-then-look with SigLIP 2 as the retriever (*when*, *order*) | P2 | 0.5 | – | ~15 min | E160 running |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
 | The error look over the step's longest segment | P1 | 0.3 | 0.02 | ~5 min | not met (E153: +3.2 [−1.6, +10.0]) |

@@ -28,6 +28,7 @@ from e125_onset_look import OUT, SUF  # noqa: E402 (reads E125_PROMPT)
 from k2_bench.understanding import parse_mmss, questions, summarise  # noqa: E402
 import e133_when_scan as sc33  # noqa: E402
 RET = os.environ.get("E136_SRC") == "retrieve"  # E155: E154's retrieved looks (wording 1) instead of E133's scan
+ORD = os.environ.get("E136_ORDER") == "retrieve"  # E159: + E158's dated *order* answers (wording 1)
 
 
 def scan_times(qs, rd):
@@ -85,7 +86,12 @@ def main():
         if q["qid"] in sca:
             t = sca[q["qid"]]
             sn[q["video"]]["answers"][q["qid"]] = {"time": f"{t // 60}:{t % 60:02d}", "answer": "scan"}
-    res = {"+ scan": sn, "v4 + error look + onset look": on, "v4 + error look": err, "e93_live": {v: merged("e93_live", v) for v in DEV}}
+    if ORD:  # E159: the rows' "+ scan" is then E155 + dated order; E155 itself is kept as "E155"
+        from e158_order_retrieve import dated_answers
+        e155 = {v: {"answers": dict(r["answers"]), "judged": r["judged"]} for v, r in sn.items()}
+        for qid, c in dated_answers().items():
+            sn[qid.split("/")[0]]["answers"][qid] = {"answer": c, "choice": c}
+    res = {"+ scan": sn, **({"E155": e155} if ORD else {}), "v4 + error look + onset look": on, "v4 + error look": err, "e93_live": {v: merged("e93_live", v) for v in DEV}}
 
     def sc(r, pick, obj):
         rq, rr = [], {}
@@ -98,7 +104,7 @@ def main():
         return float(np.mean([s["when_10s"] or 0, s["order"] or 0, s["error"] or 0])) if obj else s["understanding"]
     keys = ("understanding", "now", "when_10s", "order", "presence", "error")
     L = ["# E136 — K2 v4 (E128: + error look + onset look) plus E133's scan for the *when* questions the log lacks"
-         + (" — E155: E154's retrieved looks in place of the scan (rows say “scan”)" if RET else ""), "",
+         + (" — E155: E154's retrieved looks in place of the scan (rows say “scan”)" if RET else "") + (" — E159: + E158's dated order answers (“+ scan” = E155 + dated order)" if ORD else ""), "",
          f"{len(DEV)} dev videos ({len(qs)} questions); *now* judged by the 9B (model-judged), the rest objective.", "",
          "| Answers | " + " | ".join(keys) + " |", "|---|" + "---|" * len(keys)]
     for r in res:
@@ -107,16 +113,16 @@ def main():
     picks = np.random.default_rng(0).choice(DEV, (10000, len(DEV)), replace=True)
     L += ["", "| A − B | measure | difference | 95 % interval (videos resampled) |", "|---|---|---|---|"]
     out = {}
-    for b in ("v4 + error look + onset look", "e93_live"):
+    for b in (("E155",) if ORD else ()) + ("v4 + error look + onset look", "e93_live"):
         for obj in (False, True):
             d = np.array([sc("+ scan", p, obj) - sc(b, p, obj) for p in picks])
             lo, hi = np.percentile(d, [2.5, 97.5])
             out[b, obj] = (sc("+ scan", DEV, obj) - sc(b, DEV, obj), lo, hi)
             L.append(f"| + scan − {b} | {'objective w/o presence' if obj else 'understanding'} | {out[b, obj][0] * 100:+.1f} | {lo * 100:+.1f} … {hi * 100:+.1f} |")
-    d, lo, hi = out["v4 + error look + onset look", False]
-    L += ["", f"Rule (EXPERIMENTS.md {'E155' if RET else 'E136'}, fixed before): the {'retrieved looks add' if RET else 'scan adds'} to K2 v4 if (+ scan) − E128 on understanding is > 0 with "
+    d, lo, hi = out["E155" if ORD else "v4 + error look + onset look", False]
+    L += ["", f"Rule (EXPERIMENTS.md {'E159' if ORD else 'E155' if RET else 'E136'}, fixed before): the {'dated order answers add' if ORD else 'retrieved looks add' if RET else 'scan adds'} to K2 v4 if (+ scan) − {'E155' if ORD else 'E128'} on understanding is > 0 with "
           f"the interval excluding 0: {'met' if d > 0 and lo > 0 else 'not met'} ({d * 100:+.1f}, {lo * 100:+.1f} … {hi * 100:+.1f})."]
-    Path(f"results/understanding/e136_v4_scan{'_ret' if RET else ''}.md").write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/e136_v4_scan{'_ret' if RET else ''}{'_ord' if ORD else ''}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

@@ -1,0 +1,274 @@
+[
+ {
+  "id": "16_10|Chop 1/4 medium onion",
+  "video": "16_10",
+  "t0": 62,
+  "t1": 71,
+  "question": "Is the person doing this step in the clip: \"Chop 1/4 medium onion\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 01:05"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_10|Add 1/3 tsp salt to the pan",
+  "video": "16_10",
+  "t0": 451,
+  "t1": 460,
+  "question": "Is the person doing this step in the clip: \"Add 1/3 tsp salt to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 07:34"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_10|Slowly pour the whisked eggs into the pan",
+  "video": "16_10",
+  "t0": 475,
+  "t1": 484,
+  "question": "Is the person doing this step in the clip: \"Slowly pour the whisked eggs into the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 07:58"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_17|Add 1/3 tsp salt to the pan",
+  "video": "16_17",
+  "t0": 156,
+  "t1": 165,
+  "question": "Is the person doing this step in the clip: \"Add 1/3 tsp salt to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 02:39"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_17|Add chilli to the pan",
+  "video": "16_17",
+  "t0": 1407,
+  "t1": 1416,
+  "question": "Is the person doing this step in the clip: \"Add chilli to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 23:30"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_40|Add tomatoes to the pan",
+  "video": "16_40",
+  "t0": 1147,
+  "t1": 1156,
+  "question": "Is the person doing this step in the clip: \"Add tomatoes to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 19:10"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_44|Mince peeled garlic cloves",
+  "video": "16_44",
+  "t0": 108,
+  "t1": 117,
+  "question": "Is the person doing this step in the clip: \"Mince peeled garlic cloves\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 01:51"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_44|Add 1/3 tsp salt to the pan",
+  "video": "16_44",
+  "t0": 262,
+  "t1": 271,
+  "question": "Is the person doing this step in the clip: \"Add 1/3 tsp salt to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 04:25"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "16_44|Add garlic to the pan",
+  "video": "16_44",
+  "t0": 664,
+  "t1": 673,
+  "question": "Is the person doing this step in the clip: \"Add garlic to the pan\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 11:07"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_21|Put tomatoes on a serving plate",
+  "video": "22_21",
+  "t0": 591,
+  "t1": 600,
+  "question": "Is the person doing this step in the clip: \"Put tomatoes on a serving plate\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 09:54"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30|Add the chopped cilantro to the bowl",
+  "video": "22_30",
+  "t0": 92,
+  "t1": 101,
+  "question": "Is the person doing this step in the clip: \"Add the chopped cilantro to the bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 01:35"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30|Cut tomato into two pieces",
+  "video": "22_30",
+  "t0": 113,
+  "t1": 122,
+  "question": "Is the person doing this step in the clip: \"Cut tomato into two pieces\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 01:56"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_30|Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space",
+  "video": "22_30",
+  "t0": 454,
+  "t1": 463,
+  "question": "Is the person doing this step in the clip: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 07:37"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_37|Put tomatoes on a serving plate",
+  "video": "22_37",
+  "t0": 350,
+  "t1": 359,
+  "question": "Is the person doing this step in the clip: \"Put tomatoes on a serving plate\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 05:53"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_41|Stop stirring when it's nearly cooked to allow it to set into an omelette",
+  "video": "22_41",
+  "t0": 184,
+  "t1": 193,
+  "question": "Is the person doing this step in the clip: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 03:07"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ },
+ {
+  "id": "22_41|Add the chopped cilantro to the bowl",
+  "video": "22_41",
+  "t0": 288,
+  "t1": 297,
+  "question": "Is the person doing this step in the clip: \"Add the chopped cilantro to the bowl\"?",
+  "options": [
+   {
+    "src": "4B look on a retrieved window (E158)",
+    "text": "yes, around 04:51"
+   },
+   {
+    "src": "(the alternative)",
+    "text": "no"
+   }
+  ]
+ }
+]

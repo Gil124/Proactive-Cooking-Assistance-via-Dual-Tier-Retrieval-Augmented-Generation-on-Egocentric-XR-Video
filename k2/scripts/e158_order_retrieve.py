@@ -26,7 +26,7 @@ from k2_bench.understanding import questions, score_one  # noqa: E402
 
 RUNS = Path("data/runs")
 SUF = r54.SUF
-EXP = {"": "E158", "_p2": "E158b"}.get(SUF, "E158c")
+EXP = "E160b" if r54.SIG else {"": "E158", "_p2": "E158b"}.get(SUF, "E158c")  # E160b: E154_ENC=siglip2
 OUT = RUNS / f"e158_order_retrieve{SUF}.json"
 
 
@@ -99,3 +99,30 @@ def main(dry, stub):
 
 if __name__ == "__main__":
     main("--dry" in sys.argv, "--stub" in sys.argv)
+
+
+def dated_answers(path=OUT):
+    """qid → "A" / "B" for the order questions E158 answers by the dated steps (E159's K2 v4 composition)."""
+    logs, _ = fine_logs()
+    qs = [q for q in questions("dev") if q["type"] == "order" and q["video"] in DEV]
+    first = {}
+    for v in DEV:
+        for s in sorted(logs[v], key=lambda s: s["t_start"]):
+            first.setdefault((v, s["text"]), int(s["t_start"]))
+    said = json.loads(Path(path).read_text())
+    items = [{"qid": k, "video": k.split("|", 1)[0]} for k in said]
+    wins = r54.retrieved(items, {i["qid"]: i["qid"].split("|", 1)[1] for i in items})
+    when = dict(first)
+    for i in items:
+        yes = [w[0] for w, s in zip(wins[i["qid"]], said[i["qid"]]) if s.lower().startswith("yes")]
+        if yes:
+            when[tuple(i["qid"].split("|", 1))] = min(yes)
+    out = {}
+    for q in qs:
+        x, y = re.findall(r'"([^"]+)"', q["question"])[:2]
+        if (q["video"], x) in first and (q["video"], y) in first:
+            continue
+        tx, ty = when.get((q["video"], x)), when.get((q["video"], y))
+        if tx is not None and ty is not None and tx != ty:
+            out[q["qid"]] = "A" if tx < ty else "B"
+    return out

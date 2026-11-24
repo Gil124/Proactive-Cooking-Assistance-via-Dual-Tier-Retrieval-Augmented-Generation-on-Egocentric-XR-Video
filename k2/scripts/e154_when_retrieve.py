@@ -13,7 +13,8 @@ Only these questions change; the rest as K2 v4 (with E125's onsets). Within 10 s
 seed 0) against the reader's answers. `--stub`: no yes anywhere (must reproduce the reader). `--dry`: counts only.
 Writes data/runs/e133_when_scan.json and results/understanding/e133_when_scan.md.
 E134 / E135: E133_PROMPT=2 / 3: E126's / E127's wording (outputs …_p2 / …_p3).
-Usage: [E133_PROMPT=2|3] uv run python scripts/e133_when_scan.py [--dry | --stub]
+E160a: E154_ENC=siglip2: SigLIP 2 frame and text features for the retrieval (outputs …_sig).
+Usage: [E154_ENC=siglip2] [E133_PROMPT=2|3] uv run python scripts/e133_when_scan.py [--dry | --stub]
 """
 import json
 import os
@@ -35,8 +36,9 @@ from k2_bench.understanding import parse_mmss, questions  # noqa: E402
 RUNS = Path("data/runs")
 STRIDE = 15
 PW = os.environ.get("E133_PROMPT", "1")  # E134: "2" (E126's wording), E135: "3" (E127's); own files …_p2 / …_p3
-SUF = "" if PW == "1" else f"_p{PW}"
-EXP = {"1": "E154", "2": "E154b"}.get(PW, "E154c")
+SIG = os.environ.get("E154_ENC") == "siglip2"  # E160: SigLIP 2 (frames and text) for the retrieval, not Qwen3-VL-Embedding
+SUF = ("" if PW == "1" else f"_p{PW}") + ("_sig" if SIG else "")
+EXP = "E160a" if SIG else {"1": "E154", "2": "E154b"}.get(PW, "E154c")
 OUT = RUNS / f"e154_when_retrieve{SUF}.json"
 TOP = 5
 ASK = {"1": ("These 3 frames, in time order, are from an egocentric cooking video. "
@@ -48,11 +50,11 @@ ASK = {"1": ("These 3 frames, in time order, are from an egocentric cooking vide
 
 
 def retrieved(miss, step):
-    z = np.load("data/e104_text.npz")
+    z = np.load("data/e160_siglip_text.npz" if SIG else "data/e104_text.npz")
     tx = {str(t): e for t, e in zip(z["texts"], z["e"])}
     out = {}
     for q in miss:
-        f = np.load(f"data/emb1/qwen3vl_emb2b/{q['video']}.npz")
+        f = np.load(f"data/emb1/{'siglip2_so400m' if SIG else 'qwen3vl_emb2b'}/{q['video']}.npz")
         t, e = f["t"], f["e"].astype(np.float32)
         e /= np.linalg.norm(e, axis=1, keepdims=True) + 1e-8
         c = e @ tx[step[q["qid"]]]

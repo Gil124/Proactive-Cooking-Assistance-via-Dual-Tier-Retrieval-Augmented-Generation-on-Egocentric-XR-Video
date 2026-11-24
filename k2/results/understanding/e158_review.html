@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Is this step happening here? (E158)</title>
+<style>
+:root { --bg:#fbfbf9; --fg:#1b1b19; --muted:#6b6a65; --line:#e3e2dc; --acc:#2a78d6; --card:#fff }
+@media (prefers-color-scheme: dark) { :root { --bg:#161614; --fg:#ecebe5; --muted:#9a998f;
+  --line:#33322d; --acc:#6aa5ee; --card:#1f1f1c } }
+body { background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,sans-serif; margin:0 }
+main { max-width:1100px; margin:0 auto; padding:16px }
+.sub { color:var(--muted) } .card { background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:12px; margin:14px 0 }
+.row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px }
+@media (max-width:760px) { .row { grid-template-columns:1fr } }
+video { width:100%; border-radius:6px; background:#000 }
+.opt { border-top:1px solid var(--line); padding:8px 0 } .opt b { color:var(--acc) }
+.src { color:var(--muted); display:none } body.reveal .src { display:inline }
+label { cursor:pointer } textarea { width:100%; font:inherit; box-sizing:border-box }
+button,input { font:inherit }
+</style></head><body><main>
+<h1>Is this step happening here? (E158)</h1>
+<p class=sub>Each clip is a few seconds around where a step the live log missed was found by retrieval and a look. Tick the option that is right (the video clock is shown on the player). 16 clips. Progress saves in this browser; press <b>Download my labels</b>
+when done and send me the file. <span id=prog></span></p>
+<p><label><input type=checkbox id=rev> Reveal sources (only after labelling)</label>
+<button id=dl>Download my labels</button></p>
+<div id=list></div></main>
+<script>
+const C=[{"id": "16_10|Chop 1/4 medium onion", "video": "16_10", "t0": 62, "t1": 71, "question": "Is the person doing this step in the clip: \"Chop 1/4 medium onion\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 01:05"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_10|Add 1/3 tsp salt to the pan", "video": "16_10", "t0": 451, "t1": 460, "question": "Is the person doing this step in the clip: \"Add 1/3 tsp salt to the pan\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 07:34"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_10|Slowly pour the whisked eggs into the pan", "video": "16_10", "t0": 475, "t1": 484, "question": "Is the person doing this step in the clip: \"Slowly pour the whisked eggs into the pan\"?", "options": [{"src": "(the alternative)", "text": "no"}, {"src": "4B look on a retrieved window (E158)", "text": "yes, around 07:58"}]}, {"id": "16_17|Add 1/3 tsp salt to the pan", "video": "16_17", "t0": 156, "t1": 165, "question": "Is the person doing this step in the clip: \"Add 1/3 tsp salt to the pan\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 02:39"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_17|Add chilli to the pan", "video": "16_17", "t0": 1407, "t1": 1416, "question": "Is the person doing this step in the clip: \"Add chilli to the pan\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 23:30"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_40|Add tomatoes to the pan", "video": "16_40", "t0": 1147, "t1": 1156, "question": "Is the person doing this step in the clip: \"Add tomatoes to the pan\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 19:10"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_44|Mince peeled garlic cloves", "video": "16_44", "t0": 108, "t1": 117, "question": "Is the person doing this step in the clip: \"Mince peeled garlic cloves\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 01:51"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_44|Add 1/3 tsp salt to the pan", "video": "16_44", "t0": 262, "t1": 271, "question": "Is the person doing this step in the clip: \"Add 1/3 tsp salt to the pan\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 04:25"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "16_44|Add garlic to the pan", "video": "16_44", "t0": 664, "t1": 673, "question": "Is the person doing this step in the clip: \"Add garlic to the pan\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 11:07"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "22_21|Put tomatoes on a serving plate", "video": "22_21", "t0": 591, "t1": 600, "question": "Is the person doing this step in the clip: \"Put tomatoes on a serving plate\"?", "options": [{"src": "(the alternative)", "text": "no"}, {"src": "4B look on a retrieved window (E158)", "text": "yes, around 09:54"}]}, {"id": "22_30|Add the chopped cilantro to the bowl", "video": "22_30", "t0": 92, "t1": 101, "question": "Is the person doing this step in the clip: \"Add the chopped cilantro to the bowl\"?", "options": [{"src": "(the alternative)", "text": "no"}, {"src": "4B look on a retrieved window (E158)", "text": "yes, around 01:35"}]}, {"id": "22_30|Cut tomato into two pieces", "video": "22_30", "t0": 113, "t1": 122, "question": "Is the person doing this step in the clip: \"Cut tomato into two pieces\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 01:56"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "22_30|Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space", "video": "22_30", "t0": 454, "t1": 463, "question": "Is the person doing this step in the clip: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?", "options": [{"src": "(the alternative)", "text": "no"}, {"src": "4B look on a retrieved window (E158)", "text": "yes, around 07:37"}]}, {"id": "22_37|Put tomatoes on a serving plate", "video": "22_37", "t0": 350, "t1": 359, "question": "Is the person doing this step in the clip: \"Put tomatoes on a serving plate\"?", "options": [{"src": "(the alternative)", "text": "no"}, {"src": "4B look on a retrieved window (E158)", "text": "yes, around 05:53"}]}, {"id": "22_41|Stop stirring when it's nearly cooked to allow it to set into an omelette", "video": "22_41", "t0": 184, "t1": 193, "question": "Is the person doing this step in the clip: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?", "options": [{"src": "4B look on a retrieved window (E158)", "text": "yes, around 03:07"}, {"src": "(the alternative)", "text": "no"}]}, {"id": "22_41|Add the chopped cilantro to the bowl", "video": "22_41", "t0": 288, "t1": 297, "question": "Is the person doing this step in the clip: \"Add the chopped cilantro to the bowl\"?", "options": [{"src": "(the alternative)", "text": "no"}, {"src": "4B look on a retrieved window (E158)", "text": "yes, around 04:51"}]}], KEY="e158_review"; let S={};
+try { S=JSON.parse(localStorage.getItem(KEY)||'{}') } catch(e){}
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} prog() }
+function prog(){ const n=C.filter(c=>S[c.id]&&(Object.values(S[c.id].ok||{}).some(x=>x)||S[c.id].none||S[c.id].unsure)).length;
+  document.getElementById('prog').textContent=' Labelled '+n+' / '+C.length+'.' }
+const L='ABC';
+document.getElementById('list').innerHTML=C.map((c,i)=>`<div class=card>
+<b>Clip ${i+1}</b> <span class=sub>· video ${c.video} · ${mm(c.t0)}–${mm(c.t1)}</span>
+<div class=row><div><video preload=none controls playsinline
+ src="../../data/review_video/${c.video}.mp4#t=${c.t0},${c.t1}"></video></div><div>
+<p><b>${esc(c.question)}</b></p>
+${c.options.map((o,j)=>`<div class=opt><label><input type=checkbox class=ok data-i=${i} data-s="${o.src}">
+<b>${L[j]}</b> ${esc(o.text)}</label> <span class=src>(${esc(o.src)})</span></div>`).join('')}
+<div class=opt><label><input type=checkbox class=none data-i=${i}> none of these is right</label>
+&nbsp; <label><input type=checkbox class=uns data-i=${i}> can't tell from the clip</label></div>
+<textarea data-i=${i} class=nt rows=1 placeholder="Note (optional)"></textarea></div></div></div>`).join('');
+document.querySelectorAll('.card').forEach((el,i)=>{
+  const c=C[i], v=el.querySelector('video'); S[c.id]=S[c.id]||{ok:{},none:false,unsure:false,note:''};
+  v.addEventListener('timeupdate',()=>{ if(v.currentTime>c.t1) v.pause() });
+  el.querySelectorAll('.ok').forEach(b=>{ b.checked=!!S[c.id].ok[b.dataset.s];
+    b.onchange=()=>{S[c.id].ok[b.dataset.s]=b.checked; save()} });
+  const n=el.querySelector('.none'), u=el.querySelector('.uns'), t=el.querySelector('.nt');
+  n.checked=S[c.id].none; u.checked=S[c.id].unsure; t.value=S[c.id].note||'';
+  n.onchange=()=>{S[c.id].none=n.checked; save()}; u.onchange=()=>{S[c.id].unsure=u.checked; save()};
+  t.oninput=()=>{S[c.id].note=t.value; save()};
+});
+document.getElementById('rev').onchange=e=>document.body.classList.toggle('reveal',e.target.checked);
+document.getElementById('dl').onclick=()=>{
+  const b=new Blob([JSON.stringify({page:KEY,clips:C.map(c=>({id:c.id,video:c.video,t0:c.t0,t1:c.t1,
+    order:c.options.map(o=>o.src)})),labels:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=KEY+'.json'; a.click() };
+prog();
+</script></body></html>
