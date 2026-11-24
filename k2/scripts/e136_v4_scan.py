@@ -2,7 +2,8 @@
 
 As E128 below, then the 33 *when* questions whose log lacks the asked step take E133's scan answer (data/runs/
 e133_when_scan.json: the yes window nearest the reader's time). Against E128 (primary). Writes
-results/understanding/e136_v4_scan.md. Usage: uv run python scripts/e136_v4_scan.py
+results/understanding/e136_v4_scan.md. E155: E136_SRC=retrieve: E154's retrieved looks instead of the scan (outputs …_ret).
+Usage: [E136_SRC=retrieve] uv run python scripts/e136_v4_scan.py
 
 E128's description:
 E128: K2 v4 (with E110's error look) plus E125's onset look for *when* (k2/EXPERIMENTS.md E128). CPU; no new calls.
@@ -26,17 +27,21 @@ from e106_v4 import DEV, merged, v4  # noqa: E402
 from e125_onset_look import OUT, SUF  # noqa: E402 (reads E125_PROMPT)
 from k2_bench.understanding import parse_mmss, questions, summarise  # noqa: E402
 import e133_when_scan as sc33  # noqa: E402
+RET = os.environ.get("E136_SRC") == "retrieve"  # E155: E154's retrieved looks (wording 1) instead of E133's scan
 
 
 def scan_times(qs, rd):
     """qid → E133's answer for the questions whose log lacks the step (as E133's scoring)."""
-    ans = json.loads(sc33.OUT.read_text())
+    ans = json.loads((Path("data/runs/e154_when_retrieve.json") if RET else sc33.OUT).read_text())
+    if RET:
+        import e154_when_retrieve as r54
+        step = {q["qid"]: r54.re.search(r'"(.+)"', q["question"])[1] for q in qs if q["qid"] in ans}
+        rw = r54.retrieved([q for q in qs if q["qid"] in ans], step)
     out = {}
     for q in qs:
         if q["qid"] not in ans:
             continue
-        L_ = sc33.length(q["video"])
-        wins = [(t, t + 3) for t in range(0, max(0, L_ - 3), sc33.STRIDE)]
+        wins = rw[q["qid"]] if RET else [(t, t + 3) for t in range(0, max(0, sc33.length(q["video"]) - 3), sc33.STRIDE)]
         a = rd[q["video"]]["answers"].get(q["qid"]) or {}
         tr = parse_mmss(a.get("time")) or parse_mmss(a.get("answer"))
         yes = [w[0] for w, s in zip(wins, ans[q["qid"]]["said"]) if s.lower().startswith("yes")]
@@ -92,7 +97,8 @@ def main():
         s = summarise(rq, rr)
         return float(np.mean([s["when_10s"] or 0, s["order"] or 0, s["error"] or 0])) if obj else s["understanding"]
     keys = ("understanding", "now", "when_10s", "order", "presence", "error")
-    L = ["# E136 — K2 v4 (E128: + error look + onset look) plus E133's scan for the *when* questions the log lacks", "",
+    L = ["# E136 — K2 v4 (E128: + error look + onset look) plus E133's scan for the *when* questions the log lacks"
+         + (" — E155: E154's retrieved looks in place of the scan (rows say “scan”)" if RET else ""), "",
          f"{len(DEV)} dev videos ({len(qs)} questions); *now* judged by the 9B (model-judged), the rest objective.", "",
          "| Answers | " + " | ".join(keys) + " |", "|---|" + "---|" * len(keys)]
     for r in res:
@@ -108,9 +114,9 @@ def main():
             out[b, obj] = (sc("+ scan", DEV, obj) - sc(b, DEV, obj), lo, hi)
             L.append(f"| + scan − {b} | {'objective w/o presence' if obj else 'understanding'} | {out[b, obj][0] * 100:+.1f} | {lo * 100:+.1f} … {hi * 100:+.1f} |")
     d, lo, hi = out["v4 + error look + onset look", False]
-    L += ["", f"Rule (EXPERIMENTS.md E136, fixed before): the scan adds to K2 v4 if (+ scan) − E128 on understanding is > 0 with "
+    L += ["", f"Rule (EXPERIMENTS.md {'E155' if RET else 'E136'}, fixed before): the {'retrieved looks add' if RET else 'scan adds'} to K2 v4 if (+ scan) − E128 on understanding is > 0 with "
           f"the interval excluding 0: {'met' if d > 0 and lo > 0 else 'not met'} ({d * 100:+.1f}, {lo * 100:+.1f} … {hi * 100:+.1f})."]
-    Path("results/understanding/e136_v4_scan.md").write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/e136_v4_scan{'_ret' if RET else ''}.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

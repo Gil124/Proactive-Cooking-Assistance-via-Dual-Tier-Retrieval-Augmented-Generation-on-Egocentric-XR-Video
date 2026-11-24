@@ -1934,6 +1934,30 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E156 — The error look where the log lacks the step, on a retrieved window (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P1. E154 / E155: retrieving windows by the step text's embedding, then looking, works for *when* (two of three
+wordings). E108's error look has no window for the 28 of 94 error questions whose log lacks the step and falls back to
+the 9B reader there (the reader is near chance on errors).
+**Design** (`scripts/e156_error_retrieve.py`, `scripts/queue_week95.sh`). For those questions only: per second, cosine of
+the cached Qwen3-VL-Embedding frame feature with the step text's embedding (E104's), averaged over each 12 s window; the
+best window; the 4B answers E108's question on 6 frames evenly spaced over it (wording 1, 448 px). The rest keep E108's
+answers. Only the fallback questions' source changes (retrieved look instead of the reader). Balanced accuracy; paired
+video bootstrap (10,000, seed 0) against E108. The 12 s width is fixed here, not tuned.
+**Rule (fixed before).** E156 − E108 ≥ +4 points with the interval excluding 0. If met, two more wordings decide. E156b / E156c
+(E119's / E121's wordings, `E107_PROMPT=2|3`) run in the same queue and count only if E156 meets the rule.
+
+## E155 — K2 v4 with E154's retrieved looks for the *when* questions the log lacks (pre-registered 2026-11-24, before running; CPU)
+
+**Why.** E154 met its rule on two of three wordings (E154 +3.6, E154c +3.6; E154b +2.7 with the interval reaching 0),
+so the retrieved look is adopted for these 33 questions, at 5 looks per question instead of E133's ~80 s of looks.
+**Design** (`E136_SRC=retrieve` in `scripts/e136_v4_scan.py`; CPU, no new calls; outputs `…_ret`). As E136 (E128 plus a
+look answer for the 33 questions), with E154's answers (wording 1) in place of E133's scan.
+**Rule (fixed before).** E136's: (+ retrieved looks) − E128 on understanding > 0 with the interval excluding 0.
+**Result (2026-11-24, `results/understanding/e136_v4_scan_ret.md`): met.** Understanding 64.9 vs 64.1 % (+0.7, +0.2 …
++1.4); *when* 37.8 vs 34.2 %; objective parts without presence +1.2 (+0.3 … +2.4). The same total as E136's scan, at 5
+looks per question. K2 v4 candidate: E128 + E154's retrieved looks, 64.9 %. Blind page `e154_review.html` (4 clips).
+
 ## E154 — *When* where the log lacks the step: retrieve 5 windows, then look (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** P2. E133's scan (3 s windows every 15 s) met its rule (+3.6) but cost ~80 s of looks per question and failed
@@ -1947,6 +1971,11 @@ windows change (5 retrieved vs every 15 s). 165 looks in all, ≈ 5 s per questi
 **Rule (fixed before).** E133's: retrieved looks − reader ≥ +2 points of the 111 with the interval excluding 0. If met,
 two more wordings decide adoption (E133 failed there). E154b / E154c (E126's / E127's wordings, `E133_PROMPT=2|3`,
 `scripts/queue_week94.sh`) are run in advance, chained after E154, and count only if E154 meets the rule.
+**Result (2026-11-24, `results/understanding/e154_when_retrieve{,_p2,_p3}.md`): met, two of three wordings.** E154: 5 of 33
+within 10 s vs the reader's 1 (+3.6 of 111, +0.9 … +6.3); E154c: 5 / 33 (+3.6, +0.9 … +6.3); E154b: 4 / 33 (+2.7,
++0.0 … +5.4, not met). The 4B said yes to 42–54 % of the retrieved windows. 165 looks per wording in about 5 min
+(≈ 10 s per question, against E133's ~80 s). Same gain as E133's scan, now robust to wording (E133: one of three).
+Adopted for the 33 questions (E155). Objective.
 
 ## E153 — The error look over the step's longest segment, not its first (pre-registered 2026-11-24, before running; GPU)
 

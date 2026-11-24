@@ -1,0 +1,86 @@
+[
+ {
+  "id": "16_44/when/2",
+  "video": "16_44",
+  "t0": 239.6,
+  "t1": 271,
+  "question": "When does this start: \"Add 1/3 tsp salt to the pan\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 04:18"
+   },
+   {
+    "src": "retrieved looks (E154)",
+    "text": "starts at 04:25"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 04:06"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/4",
+  "video": "22_13",
+  "t0": 676.38,
+  "t1": 720,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 11:54"
+   },
+   {
+    "src": "retrieved looks (E154)",
+    "text": "starts at 11:35"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 11:22"
+   }
+  ]
+ },
+ {
+  "id": "22_13/when/6",
+  "video": "22_13",
+  "t0": 751.5,
+  "t1": 807,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 13:21"
+   },
+   {
+    "src": "retrieved looks (E154)",
+    "text": "starts at 13:15"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 12:38"
+   }
+  ]
+ },
+ {
+  "id": "22_41/when/7",
+  "video": "22_41",
+  "t0": 440,
+  "t1": 490.49,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "options": [
+   {
+    "src": "reader (K2 v4's fallback)",
+    "text": "starts at 07:34"
+   },
+   {
+    "src": "retrieved looks (E154)",
+    "text": "starts at 07:26"
+   },
+   {
+    "src": "dataset annotation",
+    "text": "starts at 08:04"
+   }
+  ]
+ }
+]

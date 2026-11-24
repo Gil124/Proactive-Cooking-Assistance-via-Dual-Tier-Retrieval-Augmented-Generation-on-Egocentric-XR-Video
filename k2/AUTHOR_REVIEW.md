@@ -247,6 +247,7 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e108_review.html` (21 pairs) | E108: the same question over where the live fine step log put the step (not the annotated window). The 4B VLM scored 57.4 % balanced (with the reader's answers where the log lacks the step); its answers are in `e108_review_clips.json` | – |
 | `results/understanding/e125_review.html` (34 clips) | E125: when does the step start? The live fine log's first segment vs that start moved back by the 4B's onset look vs the annotation; within 10 s 34.2 % vs 27.9 % (objective) | – |
 | `results/understanding/e133_review.html` (7 clips) | E133: when does the step start, for steps the live log never shows? The reader's guess vs the 4B's scan of the video vs the annotation; within 10 s 5 / 33 vs 1 / 33 (objective) | – |
+| `results/understanding/e154_review.html` (4 clips) | E154: when does the step start, for steps the live log never shows? The reader's guess vs the 4B's look at the 5 retrieved windows vs the annotation; within 10 s 5 / 33 vs 1 / 33 (objective) | – |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
@@ -275,3 +276,4 @@ Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `resu
   of 2026-11-11/12; author vs metrics comparison.
 - 2026-11-23: §9 blind page `e125_review.html` (E125: start times, log's first segment vs the onset look vs the annotation).
 - 2026-11-23: §9 blind page `e133_review.html` (E133: start times, reader vs scan vs annotation).
+- 2026-11-24: §9 blind page `e154_review.html` (E154: start times, reader vs retrieved looks vs annotation).

@@ -44,8 +44,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E115** latency of K2 v4's looks on the Mac: **met** — error look 2.5 s, *when* look 1.4 s median; 3.8 GB peak (4B)
 - [x] **E135** E133's scan under a third wording: **not met** — +2.7 [+0.0, +7.2]; one of three: the scan is not adopted
 - [x] **FU13b** FU13 under E126's wording: **not met** — 24 of 32 true kept (75 %), 0.17 false / 10 min
-- [ ] **E154b / E154c** E154 under the other two wordings (count only if E154 meets its rule) — chained after E154
-- [ ] **E154** *when* where the log lacks the step: 5 windows retrieved by embedding, then the 4B looks — pre-registered, running
+- [ ] **E156 / E156b / E156c** the error look on a retrieved window where the log lacks the step (28 of 94) — pre-registered, running
+- [ ] **Author:** blind check `results/understanding/e154_review.html` (E154: start times, reader vs retrieved looks vs annotation)
+- [x] **E155** K2 v4 + E154's retrieved looks (CPU): **met** — 64.9 vs 64.1 % (+0.7 [+0.2, +1.4]); the K2 v4 candidate
+- [x] **E154 / E154b / E154c** *when* where the log lacks the step: 5 windows retrieved by embedding, then the 4B looks: **met on 2 of 3 wordings** — 5 / 33 vs 1 / 33 (+3.6 [+0.9, +6.3]); E154b +2.7 [+0.0, +5.4]; adopted
 - [x] **E153** the error look over the step's longest segment: **not met** — 60.6 vs 57.4 % balanced (+3.2 [−1.6, +10.0])
 - [x] **E152** *when* from the step's longest segment, not its first (with E125's onset look): **not met** — 38.7 vs 34.2 % (+4.5 [−0.9, +9.9])
 - [x] **E151** the live reader's cut replies read for their choice (CPU): **not met by the letter** — +0.8 [−1.2, +3.2] (bound passed on the gain side); short limit + parse proposed for the live reader (author's call)
