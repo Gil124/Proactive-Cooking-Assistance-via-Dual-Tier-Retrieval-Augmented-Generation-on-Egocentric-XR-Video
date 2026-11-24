@@ -1934,6 +1934,34 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E154 — *When* where the log lacks the step: retrieve 5 windows, then look (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P2. E133's scan (3 s windows every 15 s) met its rule (+3.6) but cost ~80 s of looks per question and failed
+two of three wordings. The thesis's dual tier suggests retrieving first: the cached Qwen3-VL-Embedding frame features
+ranked against the step text (zero-shot, E104: weak as a log, 31 % per second, but possibly enough to shortlist).
+**Design** (`scripts/e154_when_retrieve.py`, a copy of E133's script, `scripts/queue_week93.sh`, chained after E153). For
+the 33 *when* questions whose live log lacks the step: per second, cosine of the frame feature with the step text's
+embedding (E104's), averaged over each 3 s window; the top 5 windows, each start ≥ 15 s from those taken. The 4B asks
+E133's question on those 5 only; answer rule as E133 (the yes nearest the reader's time, else the reader). Only the
+windows change (5 retrieved vs every 15 s). 165 looks in all, ≈ 5 s per question.
+**Rule (fixed before).** E133's: retrieved looks − reader ≥ +2 points of the 111 with the interval excluding 0. If met,
+two more wordings decide adoption (E133 failed there). E154b / E154c (E126's / E127's wordings, `E133_PROMPT=2|3`,
+`scripts/queue_week94.sh`) are run in advance, chained after E154, and count only if E154 meets the rule.
+
+## E153 — The error look over the step's longest segment, not its first (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** P1 (errors). E108 looks at the first segment of the asked step in the live log; E152's analysis found the
+first segment is often a short early false detection (20 of 78 *when* answers > 2 min early). Looking at the step's
+longest segment may show the step itself more often. (E140, all segments joined: −1.1.)
+**Design** (`scripts/e153_error_longest.py`, a copy of E140's script, `scripts/queue_week92.sh`). As E108 (6 frames
+evenly over the window, wording 1, 448 px; reader where the log lacks the step), with the window the step's longest
+segment (ties: the first). Only the window changes; where the longest is the first, E108's answer stands. Balanced
+accuracy; paired video bootstrap (10,000, seed 0) against E108.
+**Rule (fixed before).** As E140: E153 − E108 ≥ +4 points with the interval excluding 0. If met, two more wordings
+decide adoption.
+**Result (2026-11-24, `results/understanding/e153_error_longest.md`).** Not met: balanced 60.6 vs 57.4 %, +3.2 (−1.6 …
++10.0); 36 of 66 looked-at questions changed window. Against the reader +10.6 (+5.6 … +16.3).
+
 ## E152 — *When* from the step's longest segment, not its first (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** P2 (*when*). In E128, of the 78 *when* answers whose log has the step, 37 are within 10 s, but 20 are more than
@@ -1948,6 +1976,10 @@ Paired video bootstrap (10,000, seed 0) against E125 (K2 v4's *when*).
 interval excluding 0. If met, two more wordings decide adoption (as E126 / E127).
 **Disclosed before the run:** the stub test (no yes anywhere) printed the longest segment without the look: 29.7 % within
 10 s (first segment 27.9 %), and its exploratory 4 s shift 37.8 %. Neither is part of the rule.
+**Result (2026-11-24, `results/understanding/e125_onset_look_long.md`).** Not met: 38.7 % within 10 s against E125's
+34.2 %, +4.5 (−0.9 … +9.9; 53 of 78 onsets moved). The run's first printout said +0.0: my E152 edit started the E125 arm
+from the longest segment, not E125's own first segment. Fixed in the script (the E125 arm now starts at E125's s) and
+rescored on the stored replies, no new looks; E132's comparison is unchanged by the fix (−3.6).
 
 ## E151 — The live reader's cut replies read for their choice (pre-registered 2026-11-23, before running; CPU)
 

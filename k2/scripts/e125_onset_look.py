@@ -111,6 +111,7 @@ def main(dry, stub):
             moved += tl != t4
         te = t4
         if old and q["qid"] in old:
+            te = old[q["qid"]]["windows"][0][1] if old[q["qid"]]["windows"] else t4  # E125's s (its first segment's start); E152 fix
             for w, said in zip(old[q["qid"]]["windows"], old[q["qid"]]["said"]):
                 if not said.lower().startswith("yes"):
                     break
