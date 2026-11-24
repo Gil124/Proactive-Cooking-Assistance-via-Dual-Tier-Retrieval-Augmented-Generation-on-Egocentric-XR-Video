@@ -353,6 +353,7 @@ T206. Author's library, "fix motion blur at capture first" (2026-11-20) — *blu
 T207. TaskGuard (arXiv:2609.08011) — *via the author's library: deblurring before a detector does not reliably improve the downstream result; measure the downstream score, gate per frame or crop.* Not tested (no deblurring). 2026-11-22.
 T208. Artificial Analysis Decision Index v2 — *a Decision Score that rewards calibrated confidence as well as accuracy.* Loosely related: a way to score *when* answers that carry a confidence, and a reminder to check the 9B judge's calibration. 2026-11-22.
 T209. Evolving Infra (MIT Han Lab) — *cluster system; the transferable lesson is evicting KV-cache entries by their likelihood of reuse.* Only relevant if E43's rolling KV cache of frames returns. 2026-11-22.
+T210. Loginova, PhD thesis (Univ. Trento, 38th cycle; iris.unitn.it) — *post-completion mistake detection on CaptainCook4D and others; argues end-to-end VLMs are limited for procedural verification and proposes structure first (a hidden Markov model) [read from the search summary only].* 2026-11-24.
 
 ## Quick lookup by system role
 
@@ -386,3 +387,4 @@ T209. Evolving Infra (MIT Han Lab) — *cluster system; the transferable lesson 
 | Step tracking from frame posteriors, CaptainCook4D alerts (FU9, FU10) | [T163] Interactive Cooking, [T164] PROVIA, [T165] STORM-PSR, [T166] HiERO, [T167] TAS survey, [T168] set-constrained Viterbi |
 | Verb heads, hands, doneness, truth probes (E39–E42) | [T169] X-MIC, [T170] V-JEPA 2 probes, [T171] EgoHOIBench, [T172]–[T176] state change / progress, [T177]–[T179] hallucination probes, [T180] [T181] hands |
 | Online action start (E125–E135) | [T182] ODAS, [T183] StartNet |
+| Structure before the VLM: retrieve-then-look, longest-segment order (E154–E166) | [T103] AEM, [T210] Loginova (structure first) |

@@ -1945,6 +1945,9 @@ right after the step's first log segment ends. Only the window changes. Balanced
 (10,000, seed 0) against E108 (wording 1). The 12 s is fixed here, as E156's.
 **Rule (fixed before).** E166 − E108 ≥ +4 points with the interval excluding 0, per wording; adopted if two of three
 meet it.
+**Result (2026-11-24, `results/understanding/e166_error_after{,_p2,_p3}.md`).** Not met, none of three: 56.4 % (−1.1,
+−7.8 … +6.7), 46.8 % (−10.6, −21.5 … +0.0), 55.3 % (−2.1, −10.0 … +7.0) against E108's 57.4 %. The 12 s after the step
+do not show the errors better than the step itself.
 
 ## E165 — K2 v4 with E164's *presence* answers (pre-registered 2026-11-24, before running; CPU)
 
