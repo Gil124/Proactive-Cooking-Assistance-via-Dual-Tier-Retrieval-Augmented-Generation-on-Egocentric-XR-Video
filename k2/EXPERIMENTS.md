@@ -1934,6 +1934,18 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E168 — Do the retrieved looks tell a done recipe step from a really missing one? (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** E164 / E165: presence for the recipe's own steps the log lacks rose mostly by the prior (yes for all 20: +7.1),
+and with 3 gold-no questions the looks' discrimination could not be shown. CaptainCook4D annotates 18 recipe steps as
+missing in the 14 dev videos (really not done; 13 of them are absent from the live log too).
+**Design** (`scripts/e168_missing_probe.py`, `E133_PROMPT=1|2|3`, `scripts/queue_week102.sh`). Negatives: the 18 missing
+steps, each looked for with E164's procedure (5 retrieved windows, E133's question; yes if any window says yes).
+Positives: E164's 17 gold-yes questions with that wording's replies. Balanced accuracy over the 35 (yes for all: 50 %);
+video bootstrap (10,000, seed 0).
+**Rule (fixed before).** The looks discriminate if the balanced accuracy is ≥ 70 % with the interval's lower end > 50 %,
+per wording; two of three for a verdict. If not, presence should use the recipe prior, not the looks.
+
 ## E167 — *Now* by rule: a time between segments takes the next segment if it starts within 12 s (pre-registered 2026-11-24, before running; GPU judge)
 
 **Why.** P4. 32 of 161 *now* times fall between the live log's segments, where E102's rule takes the last segment
