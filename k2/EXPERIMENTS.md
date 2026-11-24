@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E171 — *When*: where a look rejects the log's first segment, date the step by retrieve-then-look (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** E170's diagnosis (post hoc): its check says no on most first segments that start > 10 s early, but the step's
+later log segments are rarely within 10 s. E154's retrieve-then-look dates steps the log lacks; here it replaces a
+rejected first segment. Motivated by E170's data, so disclosed as such; the rule is fixed before any new look runs.
+**Design** (`scripts/e171_when_reject_retrieve.py`, `E125_PROMPT=1|2|3`, `scripts/queue_week104.sh`). For each logged
+*when* question whose first-segment check (E170's stored reply, same wording) said no (30, 38, 28 of 78): the step text's
+5 best-matching 3 s windows by Qwen3-VL-Embedding (E154's retrieval), the 4B asks the same question on each; the answer
+is the earliest yes window's start; none says yes: E125's answer. Others: E125's answers. Within 10 s over all 111;
+paired video bootstrap (10,000, seed 0) against the same wording's E125. Stub (no yes) reproduces E125 on all three
+wordings (+0.0).
+**Rule (fixed before).** E171 − E125 ≥ +4 points with the interval excluding 0, per wording; adopted for K2 v4 if two of
+three meet it.
+
 ## E170 — *When*: check the log's first segment with a look, else take the next (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** K2 v4's weakest objective type is *when* (37.8 % within 10 s). E125 starts from the asked step's first segment
