@@ -1934,6 +1934,19 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E173 — Done vs annotated-missing recipe steps, the looks scored by first-token P(yes) (pre-registered 2026-11-24, before running; GPU)
+
+**Why.** E168: the retrieved looks' yes / no text does not tell a done recipe step from a really missing one (balanced
+63.9–69.4 %; yes on 56–72 % of missing steps), so presence uses the recipe prior (pending the author). E172 showed
+P(yes) ranks better than chance (AUROC 0.67–0.79) on errors; a held-out threshold might separate the steps where the
+text cannot. This bears on the author's presence decision.
+**Design** (`scripts/e173_missing_pyes.py`, `E133_PROMPT=1|2|3`, `scripts/queue_week106.sh`). E168's 35 items, the
+same 5 retrieved windows and question; each window's first-token P(yes) (E172's), the item's score the maximum. Per
+video, the threshold maximising balanced accuracy on the other videos' items (ties: nearest 0.5). Balanced accuracy
+over the 35; video bootstrap (10,000, seed 0). Stub (P from the stored text) reproduces E168 exactly.
+**Rule (fixed before; E168's).** Balanced accuracy ≥ 70 % with the interval's lower end > 50 %, per wording; two of
+three for a verdict. If met, the looks (scored by P(yes)) are a candidate for presence; if not, the prior stands.
+
 ## E172 — The error look scored by first-token P(yes), with a held-out threshold (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** T211 (Huang et al. 2026, arXiv 2608.08315): frozen 7–8B VLMs that cannot state timestamps ground well when
