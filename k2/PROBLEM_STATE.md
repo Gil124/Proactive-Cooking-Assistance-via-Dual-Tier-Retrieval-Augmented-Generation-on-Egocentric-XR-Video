@@ -64,6 +64,7 @@ stopped, not solved).
 | The error look scored by first-token P(yes), threshold held out by video (T211); E119's loss was reply format (first-word reading 61.7 %) | P1 | 0.3 | 0.03 | ~15 min | not met (E172: +1.1, +0.0, +6.4 [+0.0, +12.7]; AUROC 0.67–0.79) |
 | Done vs missing recipe steps by first-token P(yes) (E168's test) | P1 | 0.3 | 0.02 | ~10 min | not met (E173: 1 of 3; 69.0 / 80.2 / 51.8 %, AUROC 0.71–0.80) |
 | Fusion: the omission-alert look by first-token P(yes), held-out threshold (FU13 keeps 66–78 % of true alerts) | Fusion | 0.3 | 0.02 | ~5 h | running (FU16) |
+| Past *when* / gate / log decisions against the author's onsets (protocol 2026-11-25) | P2 / P5 | – | – | CPU | done (E174: decisions not supported at n = 26; log tracks onsets 52 vs 9 %; the reader loses the time) |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
 | The error look on the 12 s after the step (its effects; AEM, T103) | P1 | 0.3 | 0.02 | ~10 min | not met (E166: −1.1, −10.6, −2.1) |

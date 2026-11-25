@@ -1968,6 +1968,24 @@ counts (Part B within 10 s: K2 v3 `bitsw` 9 / 26, fine log in memory 8 / 26; gat
 decision for a confirmatory test on new onsets, not settle it. The verb classes were written after seeing the 42 step
 texts but before any L1 count.
 
+**Result (2026-11-25, `results/understanding/e174_onset_rescore.md`): no past decision is supported or reversed at this n;
+the recipe-free log has the onsets, the reader does not use them; the gate's lift is not distinguishable from random.**
+- *When*, Part B (26): within 10 s — annotation 14, K2 v3 recipe-free never-unknown 9 (median signed +0.6 s), fine log
+  in the memory 8 (−26.4 s), K2 v4 by rule 7 (−40.1 s), E125 7, live triggered 5. Within 3 s all arms 2–4.
+- Decisions (sign-flip over 13 videos, 10 s): (1) K2 v4 by rule vs K2 v3 reader 7 vs 9, p = 0.75; (2) never-unknown
+  vs unknown allowed 9 vs 7, p = 0.50; (3) E125 vs first segment 7 vs 7, p = 1.0: all **not supported**. Their
+  gains against the annotation (+12.6, +12.6, +6.3) do not appear against onsets; with 26 onsets over 13 videos (10–11
+  videos tied) only very large differences are detectable.
+- Gate (42): an event forward within ±2 s of 38 onsets (90 %, Wilson 78–96 %) vs 79 % at random times (+11 points);
+  the interval reaches the random rate, so by the rule it does **not** show that the gate tracks onsets (at annotated
+  starts: 42 / 42). The gate stays as a cost decision (87 % of frames dropped).
+- **L1, the log itself:** an ACTION entry of the step's verb class starts within 5 s of the onset for 17 of 33
+  observable onsets (52 %, Wilson 35–67 %) vs 9 % at random times: **tracks onsets** (+43 points); 13 / 33 within 3 s.
+  The reader then dates only 9 of 26 (Part B): the memory holds the action, the reader fails to map the step's words to
+  it. That is the reader/question side (L2–L3), not perception; the next test is the reader on the log with the step
+  text matched by verb class (an L2-style rule).
+- Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
+
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of
