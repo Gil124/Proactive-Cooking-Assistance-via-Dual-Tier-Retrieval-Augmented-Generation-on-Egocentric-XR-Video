@@ -1955,6 +1955,18 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E180 — The 9B reads K2-alone's live log (E179) (pre-registered 2026-11-25, before running; GPU, ≈ 5.5 h)
+
+**Why.** E179 showed K2 alone keeps up live but had no reader pass; its L1 at 5 s was 3 lower than E178's. Does the
+real-time log still answer questions as well?
+**Design** (`scripts/queue_week112.sh`, `scripts/e180_read_k2only.py`). The 9B reads run `e179_live` one question per
+call (`bits`), then *when* with never-unknown (`bitsw`), as E178. Compared with E178 (and `dev38_clean`, reported):
+legacy understanding (paired video bootstrap, 2,000) and *when* against the author's onsets (Part B, τ sweep).
+Questions are answered on the whole log (as E178), not truncated at the question time.
+**Rule (fixed before).** K2 alone's live log reads as well as E178's if (i) its understanding is ≥ E178's − 8 points and
+(ii) its *when* answers within 10 s of the onset (Part B) are ≥ E178's − 3 of 26. Both needed.
+**Disclosure.** E178's scores are known (44.2 %; 9 / 26).
+
 ## E179 — K2 alone, live: does the memory keep up with the wall clock without the tracker? (pre-registered 2026-11-25, before running; GPU, ≈ 4.5 h)
 
 **Why.** E178 met on content but not in time: with the recipe tracker's three encoders and the observer sharing the
