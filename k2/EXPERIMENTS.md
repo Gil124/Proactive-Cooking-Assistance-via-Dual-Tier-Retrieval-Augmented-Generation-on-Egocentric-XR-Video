@@ -1934,6 +1934,40 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E174 — Past K2 decisions re-scored against the author's step onsets, by the 2026-11-25 protocol (pre-registered 2026-11-25, before the scripted run; CPU, stored outputs)
+
+**Why.** Author 2026-11-25: K2 must be recipe-free, and CaptainCook4D's step starts date the preparation (the paper puts
+"pre-conditional actions" inside each step, arXiv 2312.14556; author's Part B: median −9 s). Almost every K2 decision
+rested on step texts or annotated starts (decision audit, Obsidian `Thesis/K2 Evaluation/03 Decision audit`). The new
+protocol (`Thesis/K2 Evaluation/01 Evaluation protocol`) scores times against onsets over a tolerance curve, by video.
+**Design** (`scripts/e174_onset_rescore.py`; no model). Reference: the author's 42 usable onsets
+(`data/author/onset_annotation.json`, 2 excluded by the author's notes); Part B (26, unfiltered) is primary, all 42 secondary;
+the dataset annotation is reported as "preparation start".
+(a) *When* answers (stored): K2 v3 recipe-free (`dev38_clean`, 9B one question per call, never-unknown `bitsw`; unknown
+allowed `bits`), the live triggered memory (`e93_live bitsw`; its schedule uses the recipe-trained tracker, so Fusion),
+the fine log in the memory (`e100c_fine bitsw`, Fusion), K2 v4's *when* by rule (log's first segment, else reader;
+Fusion), E125 (Fusion). Hits within τ ∈ {1, 2, 3, 5, 10} s (unanswered = miss), median signed error.
+(b) Gate (`data/runs/dev38/gate`): an event-driven forward (depth / settle / first) within ±1 / 2 / 3 s of each onset vs
+of the annotated start vs of random times (200 per onset, uniform over the video, seed 0).
+(c) L1, the recipe-free log itself, no reader: an ACTION entry of `dev38_clean`'s memory whose verb is in the onset
+step's verb class, starting within τ of the onset; vs the same at random times (as b). Verb classes, fixed here: cut
+{chop, cut, mince, slice, dice}; whisk {whisk, beat}; stir {stir, mix, saute, scramble, keep mixing}; add {add, put,
+sprinkle, season, scoop}; pour {pour}; crack; peel; wash {wash, rinse}; take {take, grab}; steps with no observable
+verb in the observer's list (cook, heat, transfer, stop) are counted apart. Lenient level: whisk = stir; add = pour.
+Statistics: per video, paired; exact sign-flip test over videos (all 2^n sign patterns) of the per-video mean hit
+difference; wins / losses / ties.
+**Comparisons and reading rule (fixed before).** Three past decisions: (1) K2 v4 *when* by rule (E100 / E106) vs the
+recipe-free K2 v3 reader; (2) never-unknown (E88): `bitsw` vs `bits`; (3) E125's onset look vs K2 v4's first segment.
+On Part B at τ = 3 and 10 s: **supported** if the decided arm has more hits at both with sign-flip p < 0.05 at 10 s;
+**reversed** if the other arm has more at both with p < 0.05 at 10 s; otherwise **not supported** (no detectable
+difference at this n). Gate and L1: the lift over random at ±2 s (gate) and τ = 5 s (L1) with its 95 % interval
+(Wilson on the 42) is reported; a lift whose interval excludes 0 means the component tracks onsets.
+**Disclosure.** Not blind: the decision audit's spot checks (2026-11-25, same files) already printed several of these
+counts (Part B within 10 s: K2 v3 `bitsw` 9 / 26, fine log in memory 8 / 26; gate ±1 / 2 s: 31 / 38 of 42), and
+`onset_author_check.md` printed K2 v4 and E125. So this is exploratory (n = 26 / 42, one annotator); it can flag a
+decision for a confirmatory test on new onsets, not settle it. The verb classes were written after seeing the 42 step
+texts but before any L1 count.
+
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of
