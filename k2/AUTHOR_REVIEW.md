@@ -360,7 +360,31 @@ annotator; Part A was seen before, so Part B is the clean test).
   objective gain against the annotation (+6.3) is not a gain against the onset (within 3 s: 5 vs 7 of 16).
 - **Limits.** One annotator, 42 usable clips (20 logged in Part B); medians and counts only, no test.
 
+## 11. Blind checks returned
+
+### E102 author check (42 clips; `data/author/e102_review.json`, 2026-11-25)
+
+The page asked, at a time in the clip, which descriptions of what the person is doing are right: the fine log's sub-step
+by rule (K2 v4's *now*), the 9B reader's answer on the memory, and the dataset's annotation (identical texts shown as
+one option).
+
+- **Ticks:** log 20 / 42, reader 10 / 42, annotation 33 / 42; none 4, unsure 3. Log right and reader wrong 13, the
+  reverse 3. E102's judged result (62.4 vs 31.4 % on all 161) keeps its direction by eye, at a lower level.
+- **Where the log's credit comes from.** In 21 clips the log's text equals the annotation's (one option); 19 of the log's
+  20 ticks are there. Where the log named another sub-step it was right in 1 of 21. The rule's strength is naming the
+  annotated sub-step (objective companion 57.8 %); when it is off, it is off. The annotation itself is wrong to the author
+  in 9 of 42.
+- **Judges vs the author** (judge score ≥ 1 = right; unsure clips left out): 9B on the log's answers 33 / 39 agree,
+  4B on the log's 29 / 39, 4B on the reader's 19 / 38.
+- **Author's notes** (summarised): several clips are between steps (`16_10/now/5` finished washing, moving to the board;
+  `22_30/now/4` "just organising himself, there's no real action"; `22_41/now/7` holding a measuring spoon); some answers
+  are right "a few seconds after" (`22_2/now/6`, `22_137/now/2`); camera problems on `22_30/now/3` and `/10`;
+  `22_26/now/1` "take a tomato is a weird verb but it's the most correct".
+- **Limits.** One annotator, 42 clips; the merged option means the log and the annotation cannot be told apart in half
+  the clips, as the page's listing warned.
+
 ## Change log
+- 2026-11-25: §11 E102 author check (log 20, reader 10, annotation 33 of 42).
 - 2026-11-24: §10 onset annotation (44 clips) read against K2 v4, E125 and the annotation.
 - 2026-11-24: §10 step onset defined (glossary: step onset, preparation, guessable moment, lead time); E125 author check read against it.
 - 2026-11-22: §9 blind pages `e100c_review.html` (E100c: start times on the live memory with vs without the fine log) and `e102_review.html` (E102: *now* by rule vs reader vs annotation).

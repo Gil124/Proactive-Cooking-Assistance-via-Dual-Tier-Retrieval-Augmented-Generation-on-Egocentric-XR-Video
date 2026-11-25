@@ -1,0 +1,782 @@
+{
+ "page": "e102_review",
+ "clips": [
+  {
+   "id": "16_3/now/2",
+   "video": "16_3",
+   "t0": 494.92,
+   "t1": 506.92,
+   "order": [
+    "fine step log by rule",
+    "dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_3/now/9",
+   "video": "16_3",
+   "t0": 1945.35,
+   "t1": 1957.35,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "16_3/now/10",
+   "video": "16_3",
+   "t0": 1991,
+   "t1": 2003,
+   "order": [
+    "fine step log by rule",
+    "dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_40/now/4",
+   "video": "16_40",
+   "t0": 702.72,
+   "t1": 714.72,
+   "order": [
+    "fine step log by rule",
+    "dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_40/now/6",
+   "video": "16_40",
+   "t0": 994.22,
+   "t1": 1006.22,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_40/now/11",
+   "video": "16_40",
+   "t0": 1313.62,
+   "t1": 1325.62,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_2/now/6",
+   "video": "22_2",
+   "t0": 402.02,
+   "t1": 414.02,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_2/now/8",
+   "video": "22_2",
+   "t0": 841.34,
+   "t1": 853.34,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_2/now/9",
+   "video": "22_2",
+   "t0": 905.94,
+   "t1": 917.94,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_31/now/1",
+   "video": "22_31",
+   "t0": 142.63,
+   "t1": 154.63,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_31/now/2",
+   "video": "22_31",
+   "t0": 167.26,
+   "t1": 179.26,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_31/now/3",
+   "video": "22_31",
+   "t0": 215.83,
+   "t1": 227.83,
+   "order": [
+    "fine step log by rule",
+    "reader on the memory",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_37/now/3",
+   "video": "22_37",
+   "t0": 132.43,
+   "t1": 144.43,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_37/now/4",
+   "video": "22_37",
+   "t0": 231.6,
+   "t1": 243.6,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_37/now/6",
+   "video": "22_37",
+   "t0": 271.87,
+   "t1": 283.87,
+   "order": [
+    "reader on the memory",
+    "dataset annotation",
+    "fine step log by rule"
+   ]
+  },
+  {
+   "id": "22_137/now/0",
+   "video": "22_137",
+   "t0": 102.61,
+   "t1": 114.61,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_137/now/2",
+   "video": "22_137",
+   "t0": 291.45,
+   "t1": 303.45,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_137/now/4",
+   "video": "22_137",
+   "t0": 527.98,
+   "t1": 539.98,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "16_17/now/3",
+   "video": "16_17",
+   "t0": 388.5,
+   "t1": 400.5,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_17/now/6",
+   "video": "16_17",
+   "t0": 753.49,
+   "t1": 765.49,
+   "order": [
+    "fine step log by rule",
+    "dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_17/now/10",
+   "video": "16_17",
+   "t0": 1292.86,
+   "t1": 1304.86,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "16_10/now/1",
+   "video": "16_10",
+   "t0": 224.51,
+   "t1": 236.51,
+   "order": [
+    "fine step log by rule",
+    "reader on the memory",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "16_10/now/5",
+   "video": "16_10",
+   "t0": 557.13,
+   "t1": 569.13,
+   "order": [
+    "fine step log by rule",
+    "dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "16_10/now/6",
+   "video": "16_10",
+   "t0": 629.68,
+   "t1": 641.68,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "16_44/now/1",
+   "video": "16_44",
+   "t0": 128.12,
+   "t1": 140.12,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "16_44/now/6",
+   "video": "16_44",
+   "t0": 576.32,
+   "t1": 588.32,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "16_44/now/7",
+   "video": "16_44",
+   "t0": 684.41,
+   "t1": 696.41,
+   "order": [
+    "fine step log by rule",
+    "reader on the memory",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_13/now/1",
+   "video": "22_13",
+   "t0": 47.11,
+   "t1": 59.11,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_13/now/6",
+   "video": "22_13",
+   "t0": 323.9,
+   "t1": 335.9,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_13/now/9",
+   "video": "22_13",
+   "t0": 702.32,
+   "t1": 714.32,
+   "order": [
+    "dataset annotation",
+    "fine step log by rule",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_21/now/1",
+   "video": "22_21",
+   "t0": 90.31,
+   "t1": 102.31,
+   "order": [
+    "fine step log by rule + dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_21/now/5",
+   "video": "22_21",
+   "t0": 360.52,
+   "t1": 372.52,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_21/now/7",
+   "video": "22_21",
+   "t0": 580.47,
+   "t1": 592.47,
+   "order": [
+    "reader on the memory",
+    "dataset annotation",
+    "fine step log by rule"
+   ]
+  },
+  {
+   "id": "22_26/now/1",
+   "video": "22_26",
+   "t0": 92.69,
+   "t1": 104.69,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_26/now/4",
+   "video": "22_26",
+   "t0": 227.42,
+   "t1": 239.42,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule + dataset annotation"
+   ]
+  },
+  {
+   "id": "22_26/now/11",
+   "video": "22_26",
+   "t0": 553,
+   "t1": 565,
+   "order": [
+    "fine step log by rule",
+    "reader on the memory",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_30/now/3",
+   "video": "22_30",
+   "t0": 108.99,
+   "t1": 120.99,
+   "order": [
+    "reader on the memory",
+    "dataset annotation",
+    "fine step log by rule"
+   ]
+  },
+  {
+   "id": "22_30/now/4",
+   "video": "22_30",
+   "t0": 147.52,
+   "t1": 159.52,
+   "order": [
+    "fine step log by rule",
+    "dataset annotation",
+    "reader on the memory"
+   ]
+  },
+  {
+   "id": "22_30/now/10",
+   "video": "22_30",
+   "t0": 428.66,
+   "t1": 440.66,
+   "order": [
+    "dataset annotation",
+    "reader on the memory",
+    "fine step log by rule"
+   ]
+  },
+  {
+   "id": "22_41/now/4",
+   "video": "22_41",
+   "t0": 282.6,
+   "t1": 294.6,
+   "order": [
+    "fine step log by rule",
+    "reader on the memory",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_41/now/6",
+   "video": "22_41",
+   "t0": 345.43,
+   "t1": 357.43,
+   "order": [
+    "reader on the memory",
+    "fine step log by rule",
+    "dataset annotation"
+   ]
+  },
+  {
+   "id": "22_41/now/7",
+   "video": "22_41",
+   "t0": 375.37,
+   "t1": 387.37,
+   "order": [
+    "fine step log by rule",
+    "reader on the memory",
+    "dataset annotation"
+   ]
+  }
+ ],
+ "labels": {
+  "16_3/now/2": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_3/now/9": {
+   "ok": {
+    "reader on the memory": true,
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_3/now/10": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_40/now/4": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_40/now/6": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_40/now/11": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_2/now/6": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "but only some seconds after"
+  },
+  "22_2/now/8": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_2/now/9": {
+   "ok": {
+    "reader on the memory": true,
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_31/now/1": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_31/now/2": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_31/now/3": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_37/now/3": {
+   "ok": {
+    "reader on the memory": true,
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_37/now/4": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_37/now/6": {
+   "ok": {
+    "reader on the memory": true,
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_137/now/0": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true,
+    "reader on the memory": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "A is better B works too"
+  },
+  "22_137/now/2": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "both are correct a bit after but for the time stamp you said none is correct"
+  },
+  "22_137/now/4": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "It's taking the gas from fridge"
+  },
+  "16_17/now/3": {
+   "ok": {
+    "reader on the memory": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "at 36 was just holding some herbs on his hand so b sinter totally correct also"
+  },
+  "16_17/now/6": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_17/now/10": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_10/now/1": {
+   "ok": {
+    "fine step log by rule": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_10/now/5": {
+   "ok": {
+    "dataset annotation": false
+   },
+   "none": true,
+   "unsure": false,
+   "note": "He was between options B and C so he just finished washing the vegetable/plant and was putting it on the cutting board to cut it"
+  },
+  "16_10/now/6": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_44/now/1": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_44/now/6": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true,
+    "reader on the memory": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "16_44/now/7": {
+   "ok": {},
+   "none": true,
+   "unsure": false,
+   "note": "is just mixing some kind of green vegatblle in the pan"
+  },
+  "22_13/now/1": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_13/now/6": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_13/now/9": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_21/now/1": {
+   "ok": {
+    "reader on the memory": true,
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_21/now/5": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true,
+    "reader on the memory": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_21/now/7": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_26/now/1": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "take a tomato is a weird verb but it's the most correct."
+  },
+  "22_26/now/4": {
+   "ok": {
+    "fine step log by rule + dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_26/now/11": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_30/now/3": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": true,
+   "note": "Seems to be B chop cilantro but camera is not correct"
+  },
+  "22_30/now/4": {
+   "ok": {},
+   "none": false,
+   "unsure": true,
+   "note": "he's just doing random stuff oragnizing himself, there's not real an action for this moment in the clip"
+  },
+  "22_30/now/10": {
+   "ok": {},
+   "none": false,
+   "unsure": true,
+   "note": "camera looks weird"
+  },
+  "22_41/now/4": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_41/now/6": {
+   "ok": {
+    "dataset annotation": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": ""
+  },
+  "22_41/now/7": {
+   "ok": {
+    "reader on the memory": true
+   },
+   "none": false,
+   "unsure": false,
+   "note": "he's just holding  a measuring spoon at that exact moment"
+  }
+ }
+}
