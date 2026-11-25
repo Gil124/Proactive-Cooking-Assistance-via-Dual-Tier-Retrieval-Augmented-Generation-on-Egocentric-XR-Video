@@ -1969,6 +1969,7 @@ counting only entries written ≤ 10 s after the onset (reported).
 **Rule (fixed before).** K2 alone keeps up live if (i) its note delay p95 is ≤ 8 s on every video and (ii) its L1 hits at
 5 s are ≥ E178's − 3 of 33. Both needed.
 **Disclosure.** E178's and `dev38_clean`'s L1 counts are known (15 and 17 of 33 at 5 s).
+**Result (2026-11-25, `results/understanding/e179_live_k2only.md`): met.** (i) Note delay p95 3.7–3.8 s on every video (median 3.2–3.6 s, max 4.8 s; E178: p95 135–855 s, growing with video length). (ii) L1 at 5 s 12 / 33 vs E178's 15 (margin exactly used; 1 / 2 / 3 / 10 s: 8 / 10 / 11 / 19 vs 2 / 7 / 10 / 20; simulation 6 / 9 / 13 / 17 / 22). Counting only entries written ≤ 10 s after the onset: **12 / 33 vs 0 / 33**. So K2 alone is real-time on the Mac; the tracker's encoders were what made E178 fall behind. The 5 s count is 3 lower than E178's and 5 lower than the simulation's (n = 33, not tested); the 1 s count is the best of the three. Objective (timings, and one annotator's onsets); no blind page (no model-judged claim).
 
 ## E178 — A recipe-free live K2 memory: the observer on a fixed 4 s clock, no step track (pre-registered 2026-11-25, before running; GPU, ≈ 6 h)
 
