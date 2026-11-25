@@ -1,0 +1,206 @@
+[
+ {
+  "id": "16_3@1980.011|Slowly pour the whisked eggs into the pan",
+  "video": "16_3",
+  "t0": 803,
+  "t1": 815,
+  "question": "Does this clip show \"Slowly pour the whisked eggs into the pan\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look",
+    "text": "Yes: \"Slowly pour the whisked eggs into the pan\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes) + dataset annotation",
+    "text": "No: this clip does not show \"Slowly pour the whisked eggs into the pan\" done."
+   }
+  ]
+ },
+ {
+  "id": "16_3@1263.028|Add garlic to the pan",
+  "video": "16_3",
+  "t0": 1256,
+  "t1": 1268,
+  "question": "Does this clip show \"Add garlic to the pan\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look",
+    "text": "Yes: \"Add garlic to the pan\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes) + dataset annotation",
+    "text": "No: this clip does not show \"Add garlic to the pan\" done."
+   }
+  ]
+ },
+ {
+  "id": "16_40@429.029|Whisk the egg mixture in the bowl",
+  "video": "16_40",
+  "t0": 77,
+  "t1": 89,
+  "question": "Does this clip show \"Whisk the egg mixture in the bowl\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look",
+    "text": "Yes: \"Whisk the egg mixture in the bowl\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes) + dataset annotation",
+    "text": "No: this clip does not show \"Whisk the egg mixture in the bowl\" done."
+   }
+  ]
+ },
+ {
+  "id": "16_40@974.006|Cook covered for 1 minute or until the tomatoes soften",
+  "video": "16_40",
+  "t0": 652,
+  "t1": 664,
+  "question": "Does this clip show \"Cook covered for 1 minute or until the tomatoes soften\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look",
+    "text": "Yes: \"Cook covered for 1 minute or until the tomatoes soften\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes) + dataset annotation",
+    "text": "No: this clip does not show \"Cook covered for 1 minute or until the tomatoes soften\" done."
+   }
+  ]
+ },
+ {
+  "id": "16_40@1374.006|Add tomatoes to the pan",
+  "video": "16_40",
+  "t0": 737,
+  "t1": 749,
+  "question": "Does this clip show \"Add tomatoes to the pan\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look + dataset annotation",
+    "text": "Yes: \"Add tomatoes to the pan\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes)",
+    "text": "No: this clip does not show \"Add tomatoes to the pan\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_2@295.028|Put tomatoes on a serving plate",
+  "video": "22_2",
+  "t0": 18,
+  "t1": 30,
+  "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look",
+    "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes) + dataset annotation",
+    "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_2@809.008|Put tomatoes on a serving plate",
+  "video": "22_2",
+  "t0": 382,
+  "t1": 394,
+  "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look + dataset annotation",
+    "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes)",
+    "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_21@615.014|Put tomatoes on a serving plate",
+  "video": "22_21",
+  "t0": 53,
+  "t1": 65,
+  "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look + dataset annotation",
+    "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes)",
+    "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_26@478.011|Pour the egg mixture into the pan",
+  "video": "22_26",
+  "t0": 471,
+  "t1": 483,
+  "question": "Does this clip show \"Pour the egg mixture into the pan\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look + dataset annotation",
+    "text": "Yes: \"Pour the egg mixture into the pan\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes)",
+    "text": "No: this clip does not show \"Pour the egg mixture into the pan\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_30@288.021|Beat the contents of the bowl",
+  "video": "22_30",
+  "t0": 71,
+  "t1": 83,
+  "question": "Does this clip show \"Beat the contents of the bowl\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look",
+    "text": "Yes: \"Beat the contents of the bowl\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes) + dataset annotation",
+    "text": "No: this clip does not show \"Beat the contents of the bowl\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_30@438.004|Beat the contents of the bowl",
+  "video": "22_30",
+  "t0": 71,
+  "t1": 83,
+  "question": "Does this clip show \"Beat the contents of the bowl\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look + dataset annotation",
+    "text": "Yes: \"Beat the contents of the bowl\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes)",
+    "text": "No: this clip does not show \"Beat the contents of the bowl\" done."
+   }
+  ]
+ },
+ {
+  "id": "22_37@406.006|Put tomatoes on a serving plate",
+  "video": "22_37",
+  "t0": 384,
+  "t1": 396,
+  "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?",
+  "options": [
+   {
+    "src": "FU13 text look + dataset annotation",
+    "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."
+   },
+   {
+    "src": "FU16 P(yes)",
+    "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."
+   }
+  ]
+ }
+]

@@ -251,6 +251,7 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e158_review.html` (16 clips) | E158: is a step the live log missed really happening where the 4B's look on a retrieved window dated it? (*order* 87.5 vs 79.5 %, objective) | – |
 | `results/understanding/e162_review.html` (12 clips) | E162b: is each step happening at the start of its longest segment in the live log? (*order* 93.8 vs 87.5 %, objective) | – |
 | `results/understanding/e164_review.html` (18 clips) | E164: is a recipe step the live log missed happening in the window the 4B's look said yes to? (presence 95.7 vs 87.1 %; yes-for-all gives 94.3 %, objective) | – |
+| `results/fusion/fu16_review.html` (12 clips) | FU16: where the P(yes) look keeps an omission alert that FU13's text look dropped, was the step already done in the clip the look said yes to? (true alerts kept 81 vs 66 %, objective against early annotated starts) | – |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
 
@@ -384,6 +385,7 @@ one option).
   the clips, as the page's listing warned.
 
 ## Change log
+- 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).
 - 2026-11-25: §11 E102 author check (log 20, reader 10, annotation 33 of 42).
 - 2026-11-24: §10 onset annotation (44 clips) read against K2 v4, E125 and the annotation.
 - 2026-11-24: §10 step onset defined (glossary: step onset, preparation, guessable moment, lead time); E125 author check read against it.

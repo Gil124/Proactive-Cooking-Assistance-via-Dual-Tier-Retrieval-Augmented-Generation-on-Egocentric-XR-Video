@@ -49,7 +49,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E171 / E171b / E171c** *when*: a rejected first segment → retrieve-then-look (`scripts/e171_when_reject_retrieve.py`, `queue_week104.sh`): **not met** — −1.8 [−6.3, +2.7], −2.7 [−7.1, +1.8], −0.9 [−5.5, +3.6]
 - [x] **E172 / E172b / E172c** the error look scored by first-token P(yes), held-out threshold (`scripts/e172_error_pyes.py`, `queue_week105.sh`; T211): **not met** — +1.1 [−7.4, +9.6], +0.0, +6.4 [+0.0, +12.7]; by-product: E119's drop was reply format (first word: 61.7 %)
 - [x] **E173 / E173b / E173c** done vs annotated-missing recipe steps by first-token P(yes) (`scripts/e173_missing_pyes.py`, `queue_week106.sh`): **not met** (1 of 3) — 69.0 %, 80.2 % [65.9, 90.0] met, 51.8 %; prior stands
-- [ ] **FU16 / FU16b / FU16c** FU13's omission-alert look by first-token P(yes), held-out threshold (`scripts/fusion/fu16_alert_pyes.py`, `queue_week107.sh`; running)
+- [x] **FU16 / FU16b / FU16c** FU13's omission-alert look by first-token P(yes), held-out threshold (`scripts/fusion/fu16_alert_pyes.py`, `queue_week107.sh`): met 2 of 3 (true kept 81 / 69 / 81 %, 0.22 / 0.26 / 0.13 false per 10 min); adopted; blind page `fu16_review.html`
 - [x] **E174** past K2 decisions re-scored against the author's onsets (`scripts/e174_onset_rescore.py`; CPU): not supported / log tracks onsets / gate within noise
 - [x] **E175** *when* by a recipe-free matching rule on the ACTION log (`scripts/e175_when_match.py`; CPU): not met (6 vs 9 of 26 within 10 s)
 - [ ] **E176** the *now* judges against the author's E102 ticks; Gemma 4 E4B as an other-family judge (`scripts/e176_judge_check.py`, `queue_week108.sh`; queued after FU16)

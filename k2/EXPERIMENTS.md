@@ -2034,6 +2034,22 @@ alerts (ties: nearest 0.5). 4,066 looks per wording. Stub (P from FU13's text) r
 **Rule (fixed before; FU13's).** False alerts / 10 min at most half the raw detector's and ≥ 80 % of true alerts kept,
 per wording; adopted if two of three meet it.
 
+**Result (2026-11-25, `results/fusion/fu16_alert_pyes{,_p2,_p3}.md`): met on 2 of 3 wordings — adopted (claimed gain; blind
+page `results/fusion/fu16_review.html`).** Raw detector: 65 alerts, 32 true, 1.43 false / 10 min.
+
+| Wording | kept | true kept (of 32) | false / 10 min | precision | AUROC | text look (FU13 / b / c): true, false / 10 min | rule |
+|---|---|---|---|---|---|---|---|
+| 1 (FU16) | 31 | 26 (81 %) | 0.22 | 84 % | 0.93 | 21, 0.09 | met |
+| 2 (FU16b) | 28 | 22 (69 %) | 0.26 | 79 % | 0.90 | 22, 0.13 | not met |
+| 3 (FU16c) | 29 | 26 (81 %) | 0.13 | 90 % | 0.93 | 20, 0.04 | met |
+
+Held-out thresholds 0.24–0.31 / 0.41–0.55 / 0.34–0.36: a surer yes is needed to drop an alert. P(yes) keeps 4–6 more true
+alerts than the text look for 0.1 more false alerts per 10 min. (The stub's text-look rows differ by one alert from
+FU13's own table because the stub reads the stored replies by their first word.) **Caveat (protocol 2026-11-25):** an
+alert's truth is "a named parent has no annotated segment before it"; annotated starts date the preparation, so some
+alerts counted false may be true (the parent's annotated start precedes its visible onset). The blind page checks the
+13 alerts FU16 keeps and FU13 dropped. Objective (annotations); Fusion component.
+
 ## E173 — Done vs annotated-missing recipe steps, the looks scored by first-token P(yes) (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** E168: the retrieved looks' yes / no text does not tell a done recipe step from a really missing one (balanced

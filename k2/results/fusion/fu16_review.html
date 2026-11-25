@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Omission alerts: was the step already done?</title>
+<style>
+:root { --bg:#fbfbf9; --fg:#1b1b19; --muted:#6b6a65; --line:#e3e2dc; --acc:#2a78d6; --card:#fff }
+@media (prefers-color-scheme: dark) { :root { --bg:#161614; --fg:#ecebe5; --muted:#9a998f;
+  --line:#33322d; --acc:#6aa5ee; --card:#1f1f1c } }
+body { background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,sans-serif; margin:0 }
+main { max-width:1100px; margin:0 auto; padding:16px }
+.sub { color:var(--muted) } .card { background:var(--card); border:1px solid var(--line);
+  border-radius:8px; padding:12px; margin:14px 0 }
+.row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px }
+@media (max-width:760px) { .row { grid-template-columns:1fr } }
+video { width:100%; border-radius:6px; background:#000 }
+.opt { border-top:1px solid var(--line); padding:8px 0 } .opt b { color:var(--acc) }
+.src { color:var(--muted); display:none } body.reveal .src { display:inline }
+label { cursor:pointer } textarea { width:100%; font:inherit; box-sizing:border-box }
+button,input { font:inherit }
+</style></head><body><main>
+<h1>Omission alerts: was the step already done?</h1>
+<p class=sub>An assistant would warn that a recipe step has not been done yet. A look at this clip decided whether the step was already done. Watch the clip and tick the answer that is right; if you cannot tell, tick unsure. Note anything odd. 12 clips. Progress saves in this browser; press <b>Download my labels</b>
+when done and send me the file. <span id=prog></span></p>
+<p><label><input type=checkbox id=rev> Reveal sources (only after labelling)</label>
+<button id=dl>Download my labels</button></p>
+<div id=list></div></main>
+<script>
+const C=[{"id": "16_3@1980.011|Slowly pour the whisked eggs into the pan", "video": "16_3", "t0": 803, "t1": 815, "question": "Does this clip show \"Slowly pour the whisked eggs into the pan\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look", "text": "Yes: \"Slowly pour the whisked eggs into the pan\" is being done or is already done here."}, {"src": "FU16 P(yes) + dataset annotation", "text": "No: this clip does not show \"Slowly pour the whisked eggs into the pan\" done."}]}, {"id": "16_3@1263.028|Add garlic to the pan", "video": "16_3", "t0": 1256, "t1": 1268, "question": "Does this clip show \"Add garlic to the pan\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look", "text": "Yes: \"Add garlic to the pan\" is being done or is already done here."}, {"src": "FU16 P(yes) + dataset annotation", "text": "No: this clip does not show \"Add garlic to the pan\" done."}]}, {"id": "16_40@429.029|Whisk the egg mixture in the bowl", "video": "16_40", "t0": 77, "t1": 89, "question": "Does this clip show \"Whisk the egg mixture in the bowl\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU16 P(yes) + dataset annotation", "text": "No: this clip does not show \"Whisk the egg mixture in the bowl\" done."}, {"src": "FU13 text look", "text": "Yes: \"Whisk the egg mixture in the bowl\" is being done or is already done here."}]}, {"id": "16_40@974.006|Cook covered for 1 minute or until the tomatoes soften", "video": "16_40", "t0": 652, "t1": 664, "question": "Does this clip show \"Cook covered for 1 minute or until the tomatoes soften\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look", "text": "Yes: \"Cook covered for 1 minute or until the tomatoes soften\" is being done or is already done here."}, {"src": "FU16 P(yes) + dataset annotation", "text": "No: this clip does not show \"Cook covered for 1 minute or until the tomatoes soften\" done."}]}, {"id": "16_40@1374.006|Add tomatoes to the pan", "video": "16_40", "t0": 737, "t1": 749, "question": "Does this clip show \"Add tomatoes to the pan\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look + dataset annotation", "text": "Yes: \"Add tomatoes to the pan\" is being done or is already done here."}, {"src": "FU16 P(yes)", "text": "No: this clip does not show \"Add tomatoes to the pan\" done."}]}, {"id": "22_2@295.028|Put tomatoes on a serving plate", "video": "22_2", "t0": 18, "t1": 30, "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look", "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."}, {"src": "FU16 P(yes) + dataset annotation", "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."}]}, {"id": "22_2@809.008|Put tomatoes on a serving plate", "video": "22_2", "t0": 382, "t1": 394, "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look + dataset annotation", "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."}, {"src": "FU16 P(yes)", "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."}]}, {"id": "22_21@615.014|Put tomatoes on a serving plate", "video": "22_21", "t0": 53, "t1": 65, "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look + dataset annotation", "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."}, {"src": "FU16 P(yes)", "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."}]}, {"id": "22_26@478.011|Pour the egg mixture into the pan", "video": "22_26", "t0": 471, "t1": 483, "question": "Does this clip show \"Pour the egg mixture into the pan\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look + dataset annotation", "text": "Yes: \"Pour the egg mixture into the pan\" is being done or is already done here."}, {"src": "FU16 P(yes)", "text": "No: this clip does not show \"Pour the egg mixture into the pan\" done."}]}, {"id": "22_30@288.021|Beat the contents of the bowl", "video": "22_30", "t0": 71, "t1": 83, "question": "Does this clip show \"Beat the contents of the bowl\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU16 P(yes) + dataset annotation", "text": "No: this clip does not show \"Beat the contents of the bowl\" done."}, {"src": "FU13 text look", "text": "Yes: \"Beat the contents of the bowl\" is being done or is already done here."}]}, {"id": "22_30@438.004|Beat the contents of the bowl", "video": "22_30", "t0": 71, "t1": 83, "question": "Does this clip show \"Beat the contents of the bowl\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU16 P(yes)", "text": "No: this clip does not show \"Beat the contents of the bowl\" done."}, {"src": "FU13 text look + dataset annotation", "text": "Yes: \"Beat the contents of the bowl\" is being done or is already done here."}]}, {"id": "22_37@406.006|Put tomatoes on a serving plate", "video": "22_37", "t0": 384, "t1": 396, "question": "Does this clip show \"Put tomatoes on a serving plate\" being done, or already done (e.g. the result is visible)?", "options": [{"src": "FU13 text look + dataset annotation", "text": "Yes: \"Put tomatoes on a serving plate\" is being done or is already done here."}, {"src": "FU16 P(yes)", "text": "No: this clip does not show \"Put tomatoes on a serving plate\" done."}]}], KEY="fu16_review"; let S={};
+try { S=JSON.parse(localStorage.getItem(KEY)||'{}') } catch(e){}
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} prog() }
+function prog(){ const n=C.filter(c=>S[c.id]&&(Object.values(S[c.id].ok||{}).some(x=>x)||S[c.id].none||S[c.id].unsure)).length;
+  document.getElementById('prog').textContent=' Labelled '+n+' / '+C.length+'.' }
+const L='ABC';
+document.getElementById('list').innerHTML=C.map((c,i)=>`<div class=card>
+<b>Clip ${i+1}</b> <span class=sub>· video ${c.video} · ${mm(c.t0)}–${mm(c.t1)}</span>
+<div class=row><div><video preload=none controls playsinline
+ src="../../data/review_video/${c.video}.mp4#t=${c.t0},${c.t1}"></video></div><div>
+<p><b>${esc(c.question)}</b></p>
+${c.options.map((o,j)=>`<div class=opt><label><input type=checkbox class=ok data-i=${i} data-s="${o.src}">
+<b>${L[j]}</b> ${esc(o.text)}</label> <span class=src>(${esc(o.src)})</span></div>`).join('')}
+<div class=opt><label><input type=checkbox class=none data-i=${i}> none of these is right</label>
+&nbsp; <label><input type=checkbox class=uns data-i=${i}> can't tell from the clip</label></div>
+<textarea data-i=${i} class=nt rows=1 placeholder="Note (optional)"></textarea></div></div></div>`).join('');
+document.querySelectorAll('.card').forEach((el,i)=>{
+  const c=C[i], v=el.querySelector('video'); S[c.id]=S[c.id]||{ok:{},none:false,unsure:false,note:''};
+  v.addEventListener('timeupdate',()=>{ if(v.currentTime>c.t1) v.pause() });
+  el.querySelectorAll('.ok').forEach(b=>{ b.checked=!!S[c.id].ok[b.dataset.s];
+    b.onchange=()=>{S[c.id].ok[b.dataset.s]=b.checked; save()} });
+  const n=el.querySelector('.none'), u=el.querySelector('.uns'), t=el.querySelector('.nt');
+  n.checked=S[c.id].none; u.checked=S[c.id].unsure; t.value=S[c.id].note||'';
+  n.onchange=()=>{S[c.id].none=n.checked; save()}; u.onchange=()=>{S[c.id].unsure=u.checked; save()};
+  t.oninput=()=>{S[c.id].note=t.value; save()};
+});
+document.getElementById('rev').onchange=e=>document.body.classList.toggle('reveal',e.target.checked);
+document.getElementById('dl').onclick=()=>{
+  const b=new Blob([JSON.stringify({page:KEY,clips:C.map(c=>({id:c.id,video:c.video,t0:c.t0,t1:c.t1,
+    order:c.options.map(o=>o.src)})),labels:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=KEY+'.json'; a.click() };
+prog();
+</script></body></html>
