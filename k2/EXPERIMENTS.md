@@ -1955,6 +1955,21 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E177 — The note-truth judges against the author's 56 labels, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
+
+**Why.** Protocol 2026-11-25: note truth (E20 / E31: is what the observer's ACTION note says true of the frames) is the
+only recipe-free, start-free quality score on file (decision audit), and its local 9B judge is the observer's family
+(Qwen3.5). E20b checked the API judge against the author (true-vs-wrong 86 %); the local 9B was not re-checked with a
+chance-corrected agreement.
+**Design** (`scripts/e20_note_truth.py --judge local:lmstudio-community/gemma-4-E4B-it-MLX-4bit --run dev06b --standard
+author --only-author-keys`, then `scripts/e177_note_judge_check.py`; `scripts/queue_week109.sh`). Gemma 4 E4B judges the
+56 author-labelled `dev06b` segments (3 frames each, author's standard prompt). Each judge (9B: its cached verdicts;
+Gemma: new; the 2026-11-12 API judge: historical, reported only) vs the author: exact agreement, true-or-partly vs wrong,
+linear-weighted κ over correct / partly / wrong.
+**Rule (fixed before).** Gemma replaces the 9B as the note-truth judge if its weighted κ is at least the 9B's and ≥ 0.40.
+**Disclosure.** The 9B's verdicts on these 56 are cached and may have been summarised before (E31); its κ has not been
+computed in this session. The 56 are three videos only.
+
 ## E176 — The *now* judges against the author's E102 ticks, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
 
 **Why.** Protocol 2026-11-25 (judges): *now* was judged by the 9B, the reader's own family, where LLM judges favour
