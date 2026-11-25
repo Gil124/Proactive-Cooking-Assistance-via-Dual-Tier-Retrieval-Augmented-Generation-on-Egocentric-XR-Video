@@ -1955,6 +1955,23 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E178 — A recipe-free live K2 memory: the observer on a fixed 4 s clock, no step track (pre-registered 2026-11-25, before running; GPU, ≈ 6 h)
+
+**Why.** Decision audit (2026-11-25): every live memory on file (`e93_live`, `e9x`) calls the observer at the
+recipe-trained tracker's step changes, and carries its step track, so it is Fusion; there is no recipe-free live K2
+memory, which is what the protocol (Notes/24) scores, with the time each entry was written.
+**Design** (`scripts/queue_week110.sh`, `scripts/e178_live_free.py`). `proto_live.py` as E93 (`PROTO_HEADS=3
+PROTO_DEGRADE=1`) but `PROTO_TRIG=0`: the observer (Qwen3.5 4B, `food_any`) on the latest frame every 4 s whatever the
+tracker says, all 14 dev videos paced to the wall clock (the tracker still runs, as in the deployed system, but nothing
+of it enters the memory). Memory as E75 builds it (K2 v3) with the step track removed → run `e178_live`; the 9B reads it
+one question per call (`bits`), then *when* with never-unknown (`bitsw`). Compared with the recipe-free simulation
+`dev38_clean` (same reads): (a) L1 against the author's onsets (E174's verb classes; hits at τ ∈ {1, 2, 3, 5, 10} s;
+median delay from the onset to when the matching entry was written = observed time + the note's delay); (b) *when*
+answers against onsets (Part B); (c) the legacy understanding score, paired video bootstrap.
+**Rule (fixed before).** The recipe-free live memory is as good as the simulation if (i) its L1 hits at 5 s are ≥ the
+simulation's − 3 of 33 and (ii) its legacy understanding is ≥ the simulation's − 8 points (E75's margin). Both needed.
+**Disclosure.** `dev38_clean`'s L1 count (17 / 33 at 5 s) and *when* hits are known (E174).
+
 ## E177 — The note-truth judges against the author's 56 labels, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
 
 **Why.** Protocol 2026-11-25: note truth (E20 / E31: is what the observer's ACTION note says true of the frames) is the
