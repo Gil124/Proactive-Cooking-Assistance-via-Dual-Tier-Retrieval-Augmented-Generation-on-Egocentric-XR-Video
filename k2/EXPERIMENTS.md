@@ -1970,6 +1970,14 @@ linear-weighted κ over correct / partly / wrong.
 **Disclosure.** The 9B's verdicts on these 56 are cached and may have been summarised before (E31); its κ has not been
 computed in this session. The 56 are three videos only.
 
+**Result (2026-11-25, `results/understanding/e177_note_judge_check.md`): not met — and no note-truth judge is a good
+instrument.** Author: correct 34, partly 18, wrong 4. 9B: exact 59 %, true-or-partly vs wrong 88 %, weighted κ 0.22;
+Gemma 4 E4B: 64 %, 95 %, κ 0.29; API judge (2026-11-12, historical): 48 %, 86 %, κ 0.26. Gemma is closer but below 0.40.
+The judges separate "wrong" from the rest fairly well (86–95 %) but not "correct" from "partly" (the 9B uses "partly" 2
+times, the author 18). Reading: note-truth percentages (E20b, E31, E34, E36b, E38) are fit for ranking variants only
+coarsely; the decisions that rest on them (`food_any`, claims; audit class H) rest on the true-vs-wrong split, which
+agrees best. A recipe-free K2 score needs author labels (≈ 100) with PPI, as the protocol says.
+
 ## E176 — The *now* judges against the author's E102 ticks, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
 
 **Why.** Protocol 2026-11-25 (judges): *now* was judged by the 9B, the reader's own family, where LLM judges favour

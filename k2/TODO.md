@@ -53,7 +53,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E174** past K2 decisions re-scored against the author's onsets (`scripts/e174_onset_rescore.py`; CPU): not supported / log tracks onsets / gate within noise
 - [x] **E175** *when* by a recipe-free matching rule on the ACTION log (`scripts/e175_when_match.py`; CPU): not met (6 vs 9 of 26 within 10 s)
 - [x] **E176** the *now* judges against the author's E102 ticks; Gemma 4 E4B as an other-family judge (`scripts/e176_judge_check.py`, `queue_week108.sh`): not met (κ 0.51 vs the 9B's 0.59); ranking holds (+37.3)
-- [ ] **E177** note-truth judges against the author's 56 labels; Gemma 4 E4B as an other-family judge (`scripts/e177_note_judge_check.py`, `queue_week109.sh`; running)
+- [x] **E177** note-truth judges against the author's 56 labels; Gemma 4 E4B as an other-family judge (`scripts/e177_note_judge_check.py`, `queue_week109.sh`): not met (κ 0.29 vs 0.22; all judges weak on correct vs partly)
 - [ ] **Protocol (author 2026-11-25)**: K2 recipe-free (L1 log vs onsets, L2 reader on oracle log, L3 system); Fusion ablation F0 / F1 / shuffled / oracle; dataset pick (HD-EPIC recommended) — waiting for the author
 - [x] **E168** do the retrieved looks tell a done recipe step from one annotated missing (18)? **not met** — balanced 63.9 / 66.3 / 69.4 %; presence should use the recipe prior (K2 v4 69.1 %)
 - [x] **E167** *now* by rule: a time between segments takes the next segment if it starts within 12 s: **not met** — +1.6 [−2.6, +6.0] (judged); exact 60.9 vs 57.8 %

@@ -66,6 +66,7 @@ stopped, not solved).
 | Fusion: the omission-alert look by first-token P(yes), held-out threshold (FU13 keeps 66–78 % of true alerts) | Fusion | 0.3 | 0.02 | ~5 h | met 2 of 3 (FU16: 81 / 69 / 81 % true kept, 0.13–0.26 false / 10 min); adopted, pending the author's blind page |
 | Past *when* / gate / log decisions against the author's onsets (protocol 2026-11-25) | P2 / P5 | – | – | CPU | done (E174: decisions not supported at n = 26; log has the step's verb near onsets 52 vs 9 %; E175: choosing the entry is the hard part) |
 | An other-family judge for *now*, checked against the author (protocol 2026-11-25) | P4 | – | – | ~10 min | not met (E176: Gemma κ 0.51 vs 9B 0.59; ranking holds) |
+| The note-truth judge checked against the author (protocol 2026-11-25) | P5 | – | – | ~5 min | not met (E177: weighted κ 0.22–0.29 for all judges) |
 | *When* from the step's segment best matching the step text | P2 | – | – | – | withdrawn (E157 stub: 23.4 % alone vs 27.9 %) |
 | The error look on a retrieved window where the log lacks the step (28 of 94 fall back to the reader) | P1 | 0.4 | 0.03 | ~5 min | not met (E156 +5.3 [−0.8, +11.8]; −1.1; +3.2) |
 | The error look on the 12 s after the step (its effects; AEM, T103) | P1 | 0.3 | 0.02 | ~10 min | not met (E166: −1.1, −10.6, −2.1) |
