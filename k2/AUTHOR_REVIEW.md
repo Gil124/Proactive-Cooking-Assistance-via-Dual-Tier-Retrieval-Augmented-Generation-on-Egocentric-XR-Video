@@ -361,6 +361,13 @@ annotator; Part A was seen before, so Part B is the clean test).
   objective gain against the annotation (+6.3) is not a gain against the onset (within 3 s: 5 vs 7 of 16).
 - **Limits.** One annotator, 42 usable clips (20 logged in Part B); medians and counts only, no test.
 
+### More onsets (Part C) and a second annotator (pages ready 2026-11-25)
+
+Protocol (Notes/24 §2) asks for ≈ 100 onsets and a second annotator on ≈ 30 for the human floor. Pages:
+`results/understanding/onset_annotation_c.html` (49 clips, every remaining dev *when* question, up to 7 per video;
+same rule and page as before; labels download as `onset_annotation_c.json`) and `onset_annotation_c2.html` (30 of those
+clips, 2–3 per video, for a second person; its own storage key, nothing of the author's shown). Dev videos only.
+
 ## 11. Blind checks returned
 
 ### E102 author check (42 clips; `data/author/e102_review.json`, 2026-11-25)
@@ -385,6 +392,7 @@ one option).
   the clips, as the page's listing warned.
 
 ## Change log
+- 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
 - 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).
 - 2026-11-25: §11 E102 author check (log 20, reader 10, annotation 33 of 42).
 - 2026-11-24: §10 onset annotation (44 clips) read against K2 v4, E125 and the annotation.

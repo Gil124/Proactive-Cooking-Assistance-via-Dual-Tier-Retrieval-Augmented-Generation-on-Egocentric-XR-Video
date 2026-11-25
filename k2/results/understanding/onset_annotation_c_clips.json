@@ -1,0 +1,443 @@
+[
+ {
+  "id": "16_3/when/2",
+  "part": "C",
+  "video": "16_3",
+  "t0": 1364.3,
+  "t1": 1454.3,
+  "question": "When does this start: \"Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat\"?",
+  "second": true
+ },
+ {
+  "id": "16_3/when/6",
+  "part": "C",
+  "video": "16_3",
+  "t0": 2103.1,
+  "t1": 2193.1,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "second": true
+ },
+ {
+  "id": "16_3/when/7",
+  "part": "C",
+  "video": "16_3",
+  "t0": 2288.4,
+  "t1": 2378.4,
+  "question": "When does this start: \"Garnish with 1 tbsp chopped cilantro and serve\"?",
+  "second": true
+ },
+ {
+  "id": "16_40/when/3",
+  "part": "C",
+  "video": "16_40",
+  "t0": 1136.7,
+  "t1": 1226.7,
+  "question": "When does this start: \"Add 1 tbsp milk to the bowl\"?",
+  "second": true
+ },
+ {
+  "id": "16_40/when/4",
+  "part": "C",
+  "video": "16_40",
+  "t0": 1210.9,
+  "t1": 1300.9,
+  "question": "When does this start: \"Cook for 1 minute, mixing everything\"?",
+  "second": true
+ },
+ {
+  "id": "16_40/when/5",
+  "part": "C",
+  "video": "16_40",
+  "t0": 1346.0,
+  "t1": 1436.0,
+  "question": "When does this start: \"Slowly pour the whisked eggs into the pan\"?",
+  "second": true
+ },
+ {
+  "id": "16_40/when/6",
+  "part": "C",
+  "video": "16_40",
+  "t0": 1356.9,
+  "t1": 1446.9,
+  "question": "When does this start: \"Keep mixing with a spatula for 3 minutes or until the eggs are almost cooked\"?",
+  "second": false
+ },
+ {
+  "id": "22_2/when/0",
+  "part": "C",
+  "video": "22_2",
+  "t0": 39.7,
+  "t1": 129.7,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "second": true
+ },
+ {
+  "id": "22_2/when/5",
+  "part": "C",
+  "video": "22_2",
+  "t0": 771.0,
+  "t1": 861.0,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?",
+  "second": true
+ },
+ {
+  "id": "22_2/when/4",
+  "part": "C",
+  "video": "22_2",
+  "t0": 766.8,
+  "t1": 856.8,
+  "question": "When does this start: \"Scoop the tomatoes from the pan\"?",
+  "second": false
+ },
+ {
+  "id": "22_31/when/4",
+  "part": "C",
+  "video": "22_31",
+  "t0": 563.8,
+  "t1": 653.8,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?",
+  "second": true
+ },
+ {
+  "id": "22_31/when/5",
+  "part": "C",
+  "video": "22_31",
+  "t0": 574.3,
+  "t1": 664.3,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?",
+  "second": true
+ },
+ {
+  "id": "22_31/when/7",
+  "part": "C",
+  "video": "22_31",
+  "t0": 681.0,
+  "t1": 771.0,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "second": false
+ },
+ {
+  "id": "22_37/when/3",
+  "part": "C",
+  "video": "22_37",
+  "t0": 172.7,
+  "t1": 262.7,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "second": true
+ },
+ {
+  "id": "22_37/when/5",
+  "part": "C",
+  "video": "22_37",
+  "t0": 369.3,
+  "t1": 459.3,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?",
+  "second": true
+ },
+ {
+  "id": "22_37/when/7",
+  "part": "C",
+  "video": "22_37",
+  "t0": 490.6,
+  "t1": 580.6,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "second": false
+ },
+ {
+  "id": "22_137/when/0",
+  "part": "C",
+  "video": "22_137",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "second": true
+ },
+ {
+  "id": "22_137/when/3",
+  "part": "C",
+  "video": "22_137",
+  "t0": 311.8,
+  "t1": 401.8,
+  "question": "When does this start: \"Take a tomato\"?",
+  "second": true
+ },
+ {
+  "id": "22_137/when/4",
+  "part": "C",
+  "video": "22_137",
+  "t0": 348.2,
+  "t1": 438.2,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "second": false
+ },
+ {
+  "id": "22_137/when/6",
+  "part": "C",
+  "video": "22_137",
+  "t0": 508.5,
+  "t1": 598.5,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "second": false
+ },
+ {
+  "id": "16_17/when/1",
+  "part": "C",
+  "video": "16_17",
+  "t0": 532.7,
+  "t1": 622.7,
+  "question": "When does this start: \"Peel 2 garlic cloves\"?",
+  "second": true
+ },
+ {
+  "id": "16_17/when/2",
+  "part": "C",
+  "video": "16_17",
+  "t0": 703.8,
+  "t1": 793.8,
+  "question": "When does this start: \"Mince peeled garlic cloves\"?",
+  "second": true
+ },
+ {
+  "id": "16_17/when/3",
+  "part": "C",
+  "video": "16_17",
+  "t0": 1177.9,
+  "t1": 1267.9,
+  "question": "When does this start: \"Add chilli to the pan\"?",
+  "second": false
+ },
+ {
+  "id": "16_17/when/7",
+  "part": "C",
+  "video": "16_17",
+  "t0": 1592.6,
+  "t1": 1682.6,
+  "question": "When does this start: \"Garnish with 1 tbsp chopped cilantro and serve\"?",
+  "second": false
+ },
+ {
+  "id": "16_10/when/1",
+  "part": "C",
+  "video": "16_10",
+  "t0": 376.3,
+  "t1": 466.3,
+  "question": "When does this start: \"Crack one egg in the bowl\"?",
+  "second": true
+ },
+ {
+  "id": "16_10/when/2",
+  "part": "C",
+  "video": "16_10",
+  "t0": 508.1,
+  "t1": 598.1,
+  "question": "When does this start: \"Chop 1 tsp cilantro\"?",
+  "second": true
+ },
+ {
+  "id": "16_10/when/4",
+  "part": "C",
+  "video": "16_10",
+  "t0": 665.6,
+  "t1": 755.6,
+  "question": "When does this start: \"Add chopped onions to the pan\"?",
+  "second": false
+ },
+ {
+  "id": "16_10/when/6",
+  "part": "C",
+  "video": "16_10",
+  "t0": 976.5,
+  "t1": 1066.5,
+  "question": "When does this start: \"Cook covered for 1 minute or until the tomatoes soften\"?",
+  "second": false
+ },
+ {
+  "id": "16_44/when/0",
+  "part": "C",
+  "video": "16_44",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Heat 2 tbsp oil in a heavy-bottomed or nonstick pan on medium heat\"?",
+  "second": true
+ },
+ {
+  "id": "16_44/when/3",
+  "part": "C",
+  "video": "16_44",
+  "t0": 501.2,
+  "t1": 591.2,
+  "question": "When does this start: \"Chop 1/4 medium onion\"?",
+  "second": true
+ },
+ {
+  "id": "16_44/when/4",
+  "part": "C",
+  "video": "16_44",
+  "t0": 599.6,
+  "t1": 689.6,
+  "question": "When does this start: \"Add chilli to the pan\"?",
+  "second": false
+ },
+ {
+  "id": "16_44/when/6",
+  "part": "C",
+  "video": "16_44",
+  "t0": 765.4,
+  "t1": 855.4,
+  "question": "When does this start: \"Saute the onions on medium heat until they are soft and translucent\"?",
+  "second": false
+ },
+ {
+  "id": "22_13/when/4",
+  "part": "C",
+  "video": "22_13",
+  "t0": 649.7,
+  "t1": 739.7,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?",
+  "second": true
+ },
+ {
+  "id": "22_13/when/3",
+  "part": "C",
+  "video": "22_13",
+  "t0": 660.0,
+  "t1": 750.0,
+  "question": "When does this start: \"Scoop the tomatoes from the pan\"?",
+  "second": true
+ },
+ {
+  "id": "22_13/when/6",
+  "part": "C",
+  "video": "22_13",
+  "t0": 733.0,
+  "t1": 823.0,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "second": false
+ },
+ {
+  "id": "22_13/when/7",
+  "part": "C",
+  "video": "22_13",
+  "t0": 773.0,
+  "t1": 863.0,
+  "question": "When does this start: \"Transfer omelette to the plate and serve with the tomatoes\"?",
+  "second": false
+ },
+ {
+  "id": "22_21/when/2",
+  "part": "C",
+  "video": "22_21",
+  "t0": 173.7,
+  "t1": 263.7,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "second": true
+ },
+ {
+  "id": "22_21/when/5",
+  "part": "C",
+  "video": "22_21",
+  "t0": 538.7,
+  "t1": 628.7,
+  "question": "When does this start: \"Scoop the tomatoes from the pan\"?",
+  "second": true
+ },
+ {
+  "id": "22_21/when/6",
+  "part": "C",
+  "video": "22_21",
+  "t0": 584.8,
+  "t1": 674.8,
+  "question": "When does this start: \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\"?",
+  "second": false
+ },
+ {
+  "id": "22_26/when/4",
+  "part": "C",
+  "video": "22_26",
+  "t0": 301.7,
+  "t1": 391.7,
+  "question": "When does this start: \"Cook the tomatoes cut-side down until they start to soften and colour\"?",
+  "second": true
+ },
+ {
+  "id": "22_26/when/5",
+  "part": "C",
+  "video": "22_26",
+  "t0": 347.6,
+  "t1": 437.6,
+  "question": "When does this start: \"Put tomatoes on a serving plate\"?",
+  "second": true
+ },
+ {
+  "id": "22_26/when/7",
+  "part": "C",
+  "video": "22_26",
+  "t0": 515.9,
+  "t1": 605.9,
+  "question": "When does this start: \"Transfer omelette to the plate and serve with the tomatoes\"?",
+  "second": false
+ },
+ {
+  "id": "22_30/when/0",
+  "part": "C",
+  "video": "22_30",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Cut tomato into two pieces\"?",
+  "second": true
+ },
+ {
+  "id": "22_30/when/2",
+  "part": "C",
+  "video": "22_30",
+  "t0": 56.8,
+  "t1": 146.8,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "second": true
+ },
+ {
+  "id": "22_30/when/4",
+  "part": "C",
+  "video": "22_30",
+  "t0": 308.7,
+  "t1": 398.7,
+  "question": "When does this start: \"Crack one egg in a bowl\"?",
+  "second": false
+ },
+ {
+  "id": "22_30/when/6",
+  "part": "C",
+  "video": "22_30",
+  "t0": 386.0,
+  "t1": 476.0,
+  "question": "When does this start: \"Pour the egg mixture into the pan\"?",
+  "second": false
+ },
+ {
+  "id": "22_41/when/0",
+  "part": "C",
+  "video": "22_41",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Take a tomato\"?",
+  "second": true
+ },
+ {
+  "id": "22_41/when/1",
+  "part": "C",
+  "video": "22_41",
+  "t0": 0.0,
+  "t1": 90.0,
+  "question": "When does this start: \"Chop 2 tbsp cilantro\"?",
+  "second": true
+ },
+ {
+  "id": "22_41/when/7",
+  "part": "C",
+  "video": "22_41",
+  "t0": 461.4,
+  "t1": 551.4,
+  "question": "When does this start: \"Stop stirring when it's nearly cooked to allow it to set into an omelette\"?",
+  "second": false
+ }
+]
