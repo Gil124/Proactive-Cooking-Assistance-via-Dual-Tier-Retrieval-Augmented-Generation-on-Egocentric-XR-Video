@@ -1969,6 +1969,12 @@ bootstrap); PPI estimates (reported). Stub (new judge = the 9B's stored scores) 
 **Disclosure.** The stub printed the 9B's and 4B's agreement with the author (κ 0.59 and 0.30) before this was written;
 Gemma's scores are not yet known. The 39 clips are the E102 page's sample, not a uniform draw.
 
+**Result (2026-11-25, `results/understanding/e176_judge_check.md`): not met — the 9B stays the *now* judge.** Against the
+author's 78 sure answers (right = score ≥ 1): 9B 79 % agreement, κ 0.59; 4B 62 %, κ 0.30; Gemma 4 E4B 76 %, κ 0.51
+(strict = 2: κ 0.79 / 0.70 / 0.61). All three are lenient (judge right 39–53 vs author 30). Rule − reader on all 161:
+9B +31.1, 4B +23.3, Gemma +37.3 (+29.1 … +46.0): the ranking holds under an other-family judge, so E102's direction is
+not the reader-family bias. PPI (Gemma; the review page's sample, so indicative only): rule 54.5 %, reader 12.5 %.
+
 ## E174 — Past K2 decisions re-scored against the author's step onsets, by the 2026-11-25 protocol (pre-registered 2026-11-25, before the scripted run; CPU, stored outputs)
 
 **Why.** Author 2026-11-25: K2 must be recipe-free, and CaptainCook4D's step starts date the preparation (the paper puts
