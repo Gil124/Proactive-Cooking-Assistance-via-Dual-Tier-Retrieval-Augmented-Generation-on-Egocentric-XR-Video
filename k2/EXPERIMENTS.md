@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E175 — *When* by a recipe-free rule on the log: the step's verb class and nouns matched to the ACTION entries (pre-registered 2026-11-25, before running; CPU)
+
+**Why.** E174: the recipe-free ACTION log has an entry of the step's verb class within 5 s of 17 of 33 onsets, but the
+9B reader dates only 9 of 26 (Part B). If the loss is the reader mapping the step's words to the log, a plain matching
+rule should date more of them (an L2-style check of the reader).
+**Design** (`scripts/e175_when_match.py`; no model). For each *when* question: the step text's verb class (E174's
+classes) and its nouns (words of ≥ 3 letters, no numbers or stop words); among `dev38_clean`'s ACTION entries of that
+class, the one sharing the most nouns with the step (ties: the earliest); its start is the answer. No class entry, or a
+step verb outside the classes: the K2 v3 reader's answer (`bitsw`). Recipe-free: it uses the question's words and
+generic verb classes, no step list. Scored as E174 against the author's onsets (Part B primary).
+**Rule (fixed before).** The rule dates better than the reader if it has more hits at both 3 and 10 s on Part B with
+sign-flip p < 0.05 at 10 s (E174's reading); otherwise not shown.
+**Disclosure.** E174's L1 counts (entries near onsets) are known; which entry this rule picks is not.
+
 ## E176 — The *now* judges against the author's E102 ticks, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
 
 **Why.** Protocol 2026-11-25 (judges): *now* was judged by the 9B, the reader's own family, where LLM judges favour
