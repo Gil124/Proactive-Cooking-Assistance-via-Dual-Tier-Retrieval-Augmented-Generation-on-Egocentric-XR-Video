@@ -1948,6 +1948,13 @@ generic verb classes, no step list. Scored as E174 against the author's onsets (
 sign-flip p < 0.05 at 10 s (E174's reading); otherwise not shown.
 **Disclosure.** E174's L1 counts (entries near onsets) are known; which entry this rule picks is not.
 
+**Result (2026-11-25, `results/understanding/e175_when_match.md`): not met.** The rule answered from the log for 30 of 42
+(the reader for the rest). Part B: within 3 s 2 vs the reader's 4, within 10 s 6 vs 9 (median signed −7.3 s vs +0.6 s);
+videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several entries of the same verb class per step
+(cutting, stirring), and the best noun match is often an earlier one: the reader chooses better than this rule. So
+E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
+the open part, for the recipe-free log as for the fine log.
+
 ## E176 — The *now* judges against the author's E102 ticks, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
 
 **Why.** Protocol 2026-11-25 (judges): *now* was judged by the 9B, the reader's own family, where LLM judges favour
@@ -1997,7 +2004,7 @@ decision for a confirmatory test on new onsets, not settle it. The verb classes 
 texts but before any L1 count.
 
 **Result (2026-11-25, `results/understanding/e174_onset_rescore.md`): no past decision is supported or reversed at this n;
-the recipe-free log has the onsets, the reader does not use them; the gate's lift is not distinguishable from random.**
+the recipe-free log has entries of the step's action near most onsets; the gate's lift is not distinguishable from random.**
 - *When*, Part B (26): within 10 s — annotation 14, K2 v3 recipe-free never-unknown 9 (median signed +0.6 s), fine log
   in the memory 8 (−26.4 s), K2 v4 by rule 7 (−40.1 s), E125 7, live triggered 5. Within 3 s all arms 2–4.
 - Decisions (sign-flip over 13 videos, 10 s): (1) K2 v4 by rule vs K2 v3 reader 7 vs 9, p = 0.75; (2) never-unknown
@@ -2009,9 +2016,9 @@ the recipe-free log has the onsets, the reader does not use them; the gate's lif
   starts: 42 / 42). The gate stays as a cost decision (87 % of frames dropped).
 - **L1, the log itself:** an ACTION entry of the step's verb class starts within 5 s of the onset for 17 of 33
   observable onsets (52 %, Wilson 35–67 %) vs 9 % at random times: **tracks onsets** (+43 points); 13 / 33 within 3 s.
-  The reader then dates only 9 of 26 (Part B): the memory holds the action, the reader fails to map the step's words to
-  it. That is the reader/question side (L2–L3), not perception; the next test is the reader on the log with the step
-  text matched by verb class (an L2-style rule).
+  The reader dates only 9 of 26 (Part B). *Correction (E175):* a plain verb-and-noun matching rule on the same log
+  dates fewer (6 of 26), so the log's many same-verb entries, not only the reader, make the choice hard; which entry
+  starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
