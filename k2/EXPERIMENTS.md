@@ -1955,6 +1955,21 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E179 — K2 alone, live: does the memory keep up with the wall clock without the tracker? (pre-registered 2026-11-25, before running; GPU, ≈ 4.5 h)
+
+**Why.** E178 met on content but not in time: with the recipe tracker's three encoders and the observer sharing the
+Mac's GPU, the loop fell steadily behind the video (lag up to 15 min), so under the protocol's L3 rule (only entries
+written before the question) most recent facts would be missing. The tracker is Fusion; K2 alone is the observer.
+**Design** (`scripts/e179_live_k2only.py`, `scripts/queue_week111.sh`). 1 fps frames of each of the 14 dev videos decoded
+as the loop goes, paced to the wall clock; the observer (Qwen3.5 4B MLX, `food_any`, K2 v3) in a thread on the latest
+frame every 4 s (missed slots skipped), no encoders, no tracker. Memory as E75 builds it, step track removed → run
+`e179_live`. No reader pass (L1 is K2's score in the protocol). Compared with E178 and `dev38_clean`: L1 against the
+author's onsets (E174's verb classes, τ ∈ {1, 2, 3, 5, 10} s); the note delay (written − observed) per video; L1 at 5 s
+counting only entries written ≤ 10 s after the onset (reported).
+**Rule (fixed before).** K2 alone keeps up live if (i) its note delay p95 is ≤ 8 s on every video and (ii) its L1 hits at
+5 s are ≥ E178's − 3 of 33. Both needed.
+**Disclosure.** E178's and `dev38_clean`'s L1 counts are known (15 and 17 of 33 at 5 s).
+
 ## E178 — A recipe-free live K2 memory: the observer on a fixed 4 s clock, no step track (pre-registered 2026-11-25, before running; GPU, ≈ 6 h)
 
 **Why.** Decision audit (2026-11-25): every live memory on file (`e93_live`, `e9x`) calls the observer at the
