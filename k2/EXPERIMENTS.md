@@ -1971,6 +1971,7 @@ answers against onsets (Part B); (c) the legacy understanding score, paired vide
 **Rule (fixed before).** The recipe-free live memory is as good as the simulation if (i) its L1 hits at 5 s are ≥ the
 simulation's − 3 of 33 and (ii) its legacy understanding is ≥ the simulation's − 8 points (E75's margin). Both needed.
 **Disclosure.** `dev38_clean`'s L1 count (17 / 33 at 5 s) and *when* hits are known (E174).
+**Result (2026-11-25, `results/understanding/e178_live_free.md`): met.** (i) L1 at 5 s 15 / 33 vs 17 / 33 (1 / 2 / 3 / 10 s: 2 / 7 / 10 / 20 vs 6 / 9 / 13 / 22); (ii) understanding 44.2 % vs 45.0 %, −0.9 (−2.6 … +0.7). *When* against onsets (Part B) 9 vs 9 of 26 within 10 s. So the content of a recipe-free live log is as good as the simulation's, slightly less precise at 1–3 s. **Not real-time:** the Mac does not keep up: each video's processing falls behind the wall clock steadily (median lag 69–450 s per video, up to 15 min at the end of the longest), so the median onset → entry-written delay of the 5 s hits is +123 s. Under the protocol's L3 rule (only entries written before the question) this log would lose most recent facts; the latency is a hardware / scheduling problem (the observer every 4 s plus three encoder heads on one Mac GPU), to be measured on the 5090 or with a lighter observer clock, not a content problem.
 
 ## E177 — The note-truth judges against the author's 56 labels, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
 
