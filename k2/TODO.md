@@ -51,6 +51,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E173 / E173b / E173c** done vs annotated-missing recipe steps by first-token P(yes) (`scripts/e173_missing_pyes.py`, `queue_week106.sh`): **not met** (1 of 3) — 69.0 %, 80.2 % [65.9, 90.0] met, 51.8 %; prior stands
 - [ ] **FU16 / FU16b / FU16c** FU13's omission-alert look by first-token P(yes), held-out threshold (`scripts/fusion/fu16_alert_pyes.py`, `queue_week107.sh`; running)
 - [x] **E174** past K2 decisions re-scored against the author's onsets (`scripts/e174_onset_rescore.py`; CPU): not supported / log tracks onsets / gate within noise
+- [ ] **E176** the *now* judges against the author's E102 ticks; Gemma 4 E4B as an other-family judge (`scripts/e176_judge_check.py`, `queue_week108.sh`; queued after FU16)
 - [ ] **Protocol (author 2026-11-25)**: K2 recipe-free (L1 log vs onsets, L2 reader on oracle log, L3 system); Fusion ablation F0 / F1 / shuffled / oracle; dataset pick (HD-EPIC recommended) — waiting for the author
 - [x] **E168** do the retrieved looks tell a done recipe step from one annotated missing (18)? **not met** — balanced 63.9 / 66.3 / 69.4 %; presence should use the recipe prior (K2 v4 69.1 %)
 - [x] **E167** *now* by rule: a time between segments takes the next segment if it starts within 12 s: **not met** — +1.6 [−2.6, +6.0] (judged); exact 60.9 vs 57.8 %

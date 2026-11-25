@@ -1934,6 +1934,20 @@ child never becomes confident in 8; of 21 swaps, 13 have the parent's evidence a
 predicted steps; the alert rule is not the bottleneck.
 
 
+## E176 — The *now* judges against the author's E102 ticks, and a judge from another model family (pre-registered 2026-11-25, before running; GPU)
+
+**Why.** Protocol 2026-11-25 (judges): *now* was judged by the 9B, the reader's own family, where LLM judges favour
+their own family's outputs (Zheng et al. 2023); judges must be checked against human labels with chance-corrected
+agreement (Thakur et al. 2024) and their scores corrected with them (prediction-powered inference, Angelopoulos et al. 2023).
+**Design** (`scripts/e176_judge_check.py`, `scripts/queue_week108.sh`, chained after FU16). Gemma 4 E4B (MLX 4-bit, local)
+judges E102's answers (the fine log's sub-step by rule; the 9B reader on `e100c_fine`) with E102's `JUDGE` prompt, per
+video. Each judge (9B: E102's stored scores; 4B: E102b's; Gemma) against the author's 39 sure E102 clips × 2 answers:
+right = score ≥ 1 (strict = 2), percent agreement and Cohen's κ; rule − reader on all 161 under each judge (video
+bootstrap); PPI estimates (reported). Stub (new judge = the 9B's stored scores) reproduces E102 (62.4 / 31.4 %).
+**Rule (fixed before).** The other-family judge replaces the 9B for *now* if its κ (≥ 1) is at least the 9B's and ≥ 0.40.
+**Disclosure.** The stub printed the 9B's and 4B's agreement with the author (κ 0.59 and 0.30) before this was written;
+Gemma's scores are not yet known. The 39 clips are the E102 page's sample, not a uniform draw.
+
 ## E174 — Past K2 decisions re-scored against the author's step onsets, by the 2026-11-25 protocol (pre-registered 2026-11-25, before the scripted run; CPU, stored outputs)
 
 **Why.** Author 2026-11-25: K2 must be recipe-free, and CaptainCook4D's step starts date the preparation (the paper puts
