@@ -51,6 +51,7 @@ decisions.
 - **E174** `scripts/e174_onset_rescore.py` (past *when* / gate / L1 log decisions re-scored against the author's onsets; CPU): decisions not supported at this n; the log has the step's verb near onsets (52 vs 9 % at 5 s); E175: choosing the entry is the hard part.
 - **E175** `scripts/e175_when_match.py` (*when* by verb-and-noun matching on the recipe-free log; CPU): not met (6 vs the reader's 9 of 26).
 - **E176** `scripts/e176_judge_check.py`, `queue_week108.sh` (*now* judges vs the author's E102 ticks): not met; 9B κ 0.59, 4B 0.30, Gemma 4 E4B 0.51; the 9B stays; rule > reader under all three.
+- **E181** `scripts/e181_repeat.py`, `queue_week113.sh`; `e179_live_k2only.py` takes `E179_TAG` (E179 repeated): met; 14 vs 12 / 33 at 5 s, 8 onsets flip; live L1 to be averaged over ≥ 2 runs.
 - **E180** `scripts/e180_read_k2only.py`, `queue_week112.sh` (the 9B reads E179's live log): met; understanding 43.7 vs 44.2 %; *when* vs onsets 8 vs 9 / 26. E179 + E180 = the recipe-free live K2 reference.
 - **E179** `scripts/e179_live_k2only.py`, `queue_week111.sh` (K2 alone live: observer every 4 s, no tracker / encoders): met; note delay p95 ≤ 3.8 s on every video; L1 at 5 s 12 / 33 (E178 15); written within 10 s of the onset 12 vs 0.
 - **E178** `scripts/e178_live_free.py`, `queue_week110.sh` (recipe-free live K2: observer every 4 s, no step track): met on content (L1 at 5 s 15 vs 17 / 33; understanding 44.2 vs 45.0 %); the Mac lags the wall clock (median 69–450 s per video).

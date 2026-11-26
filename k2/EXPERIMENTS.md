@@ -1964,6 +1964,7 @@ run `e179_live_r2`; the script's only change is that tag), L1 against the author
 **Rule (fixed before).** The E178 − E179 gap (3 of 33) is within run-to-run noise if the repeat differs from E179 by
 ≥ 3 at 5 s, or ≥ 3 onsets are hit in only one of the two runs.
 **Disclosure.** E179's counts are known.
+**Result (2026-11-26, `results/understanding/e181_repeat.md`): met.** The repeat hits 14 / 33 at 5 s (E179 12; 1 / 2 / 3 s identical, 10 s 20 vs 19), same note count and delays. But **8 of 33 onsets are hit in only one of the two runs** (9 in both, 16 in neither). So the E178 − E179 gap is within run-to-run noise, and a single live run's L1 count moves by about ± 2–3 of 33. Protocol consequence: live L1 is reported as the mean of ≥ 2 runs, and a live-vs-live rule needs a margin above that noise (or the per-onset hit rate over repeats).
 
 ## E180 — The 9B reads K2-alone's live log (E179) (pre-registered 2026-11-25, before running; GPU, ≈ 5.5 h)
 

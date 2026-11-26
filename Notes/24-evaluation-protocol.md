@@ -104,6 +104,8 @@ and perception limits it.
 - **The unit is the video.** Paired per-video differences; **exact sign-flip test** over all 2^n sign patterns (n = 14
   → 16,384, exact and free) and a t / BCa interval; wins / losses / ties. (The plain percentile bootstrap is ≈ 13 % too
   narrow at n = 14 **[R]**.)
+- **Live runs are not deterministic** (which frame the observer gets depends on timing): E181 found 8 of 33 onsets hit in
+  only one of two identical runs (totals 12 vs 14). Live L1 is the mean of ≥ 2 runs.
 - **Compute the smallest detectable effect before a run** and set rules above it (≈ 5 points overall, ≈ 12 per type
   at 14 videos), or use continuous scores (signed seconds, P(yes)) that need fewer videos **[V]** (Miller 2024).
 - **Dev = exploratory**: every rule still written before the run, and the report says how many rules were tried and met.
