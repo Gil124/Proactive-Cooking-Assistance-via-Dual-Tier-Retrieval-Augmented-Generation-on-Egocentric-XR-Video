@@ -391,6 +391,15 @@ one option).
 - **Limits.** One annotator, 42 clips; the merged option means the log and the annotation cannot be told apart in half
   the clips, as the page's listing warned.
 
+## 12. K2 architecture document: the author's view on open decisions (2026-11-26 →)
+
+The author (2026-11-26): "throughout the creation of this pdf I will give you input and ask you questions about the
+architecture and therefore you can use this pdf as a tool to understand my opinion in some of the decisions that need to
+be made." The document is `results/report/K2_architecture.pdf` (`scripts/k2_architecture_pdf.py`); its §11 table
+reads `data/author/k2_architecture_input.json`, where each answer is recorded with its date (D1–D8 open as of
+2026-11-26). Questions asked while building it: what the reader is vs K2; what the judge does and how the judge is
+itself evaluated (answered in §9 of the document).
+
 ## Change log
 - 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
 - 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).

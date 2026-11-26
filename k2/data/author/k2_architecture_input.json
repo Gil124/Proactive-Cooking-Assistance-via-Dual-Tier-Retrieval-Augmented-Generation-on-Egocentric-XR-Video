@@ -1,0 +1,77 @@
+{
+ "_about": "The author's input on K2 architecture decisions, collected while building results/report/K2_architecture.pdf (2026-11-26-). Each decision: options, recommendation, author's view (null = not given yet), date.",
+ "decisions": [
+  {
+   "id": "D1",
+   "part": "When to look",
+   "question": "Live schedule: plain 4 s clock, or the gate (needs an image model beside the observer)?",
+   "options": "clock / gate / gate only on the 5090",
+   "recommendation": "clock on the Mac; re-test the gate on the 5090",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D2",
+   "part": "Light model",
+   "question": "Keep the boundary model out of the live system until there is a second GPU?",
+   "options": "out / in at lower rate",
+   "recommendation": "out until the 5090",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D3",
+   "part": "Item registry",
+   "question": "Accept look-alike container errors, or add appearance re-identification?",
+   "options": "accept / add re-ID (cost: an image model)",
+   "recommendation": "accept unless Fusion needs it",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D4",
+   "part": "Observer",
+   "question": "Fine-tune the observer (LoRA) on recipe-free action labels?",
+   "options": "yes on HD-EPIC / no",
+   "recommendation": "yes, after the dataset is chosen; test on unseen kitchens",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D5",
+   "part": "Evaluation",
+   "question": "Dataset for the K2 architecture choice",
+   "options": "HD-EPIC subset / EPIC-KITCHENS-100 / stay on CaptainCook4D",
+   "recommendation": "HD-EPIC, 2–3 participants",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D6",
+   "part": "Evaluation",
+   "question": "Headline tolerance for the log score (L1)",
+   "options": "2 s / 3 s / 5 s",
+   "recommendation": "3 s (curve 1–10 s also reported)",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D7",
+   "part": "Judge",
+   "question": "Try a Jev-style judge (fixed options + probabilities, local) — E182?",
+   "options": "yes / no",
+   "recommendation": "yes (≈ 1 h, no new labels)",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D8",
+   "part": "Evaluation",
+   "question": "Who is the second annotator (≈ 30 onsets)?",
+   "options": "name",
+   "recommendation": "anyone who cooks; 1–2 h",
+   "author": null,
+   "date": null
+  }
+ ]
+}
