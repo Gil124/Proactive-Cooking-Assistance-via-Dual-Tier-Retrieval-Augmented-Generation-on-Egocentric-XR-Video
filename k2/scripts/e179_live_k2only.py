@@ -25,7 +25,7 @@ sys.path.insert(0, "src")
 sys.path.insert(0, "scripts")
 from k2_bench.paths import RUNS  # noqa: E402
 
-M, OBS_EVERY, TAG = "qwen35_4b_mlx4", 4.0, "_k2only"
+M, OBS_EVERY, TAG = "qwen35_4b_mlx4", 4.0, os.environ.get("E179_TAG", "_k2only")  # E181: "_k2only_r2", a repeat
 VIDS = ["22_30", "22_41", "22_37", "22_26", "22_31", "22_21", "22_137", "22_13", "22_2", "16_44", "16_10", "16_40", "16_17", "16_3"]
 
 
@@ -79,11 +79,11 @@ def live(v):
 
 
 def build():
-    os.environ["E75_OUT"], os.environ["E75_SRC"] = "e179_live", TAG
+    os.environ["E75_OUT"], os.environ["E75_SRC"] = "e179_live" + TAG.removeprefix("_k2only"), TAG
     import e75_live_memory as e75
     e75.build(VIDS)
     for v in VIDS:
-        p = RUNS / "e179_live" / M / f"{v}.memory.json"
+        p = RUNS / ("e179_live" + TAG.removeprefix("_k2only")) / M / f"{v}.memory.json"
         mem = json.loads(p.read_text())
         mem["tracks"].pop("step", None)
         p.write_text(json.dumps(mem, indent=1))

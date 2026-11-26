@@ -1955,6 +1955,16 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E181 — K2 alone live, repeated: is a 3-onset gap run-to-run noise? (pre-registered 2026-11-26, before running; GPU, ≈ 4 h)
+
+**Why.** E179's L1 at 5 s (12 / 33) was 3 below E178's (15) and 5 below the simulation's; live runs are not
+deterministic (which frame the observer gets depends on timing). The protocol asks for the noise floor before reading
+a gap. **Design** (`scripts/queue_week113.sh`, `scripts/e181_repeat.py`): E179 exactly again (`E179_TAG=_k2only_r2` →
+run `e179_live_r2`; the script's only change is that tag), L1 against the author's onsets, per-onset agreement at 5 s.
+**Rule (fixed before).** The E178 − E179 gap (3 of 33) is within run-to-run noise if the repeat differs from E179 by
+≥ 3 at 5 s, or ≥ 3 onsets are hit in only one of the two runs.
+**Disclosure.** E179's counts are known.
+
 ## E180 — The 9B reads K2-alone's live log (E179) (pre-registered 2026-11-25, before running; GPU, ≈ 5.5 h)
 
 **Why.** E179 showed K2 alone keeps up live but had no reader pass; its L1 at 5 s was 3 lower than E178's. Does the
