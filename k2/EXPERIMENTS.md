@@ -1966,6 +1966,7 @@ Questions are answered on the whole log (as E178), not truncated at the question
 **Rule (fixed before).** K2 alone's live log reads as well as E178's if (i) its understanding is ≥ E178's − 8 points and
 (ii) its *when* answers within 10 s of the onset (Part B) are ≥ E178's − 3 of 26. Both needed.
 **Disclosure.** E178's scores are known (44.2 %; 9 / 26).
+**Result (2026-11-26, `results/understanding/e180_read_k2only.md`): met.** Understanding 43.7 % vs E178 44.2 % (−0.5, −2.3 … +1.4; simulation 45.0 %); *when* within 10 s of the onset 8 vs 9 of 26 (5 s: 5 vs 8). *Now* 36.0 vs 39.4 %, order 68.8 vs 72.3 %, presence 52.9 vs 49.3 % (types not tested). So the real-time K2-alone log reads about as well as the lagging one; with E179 it is the recipe-free live K2 reference. Whole-log reading, not truncated at question time; *now* is model-judged (9B).
 
 ## E179 — K2 alone, live: does the memory keep up with the wall clock without the tracker? (pre-registered 2026-11-25, before running; GPU, ≈ 4.5 h)
 
