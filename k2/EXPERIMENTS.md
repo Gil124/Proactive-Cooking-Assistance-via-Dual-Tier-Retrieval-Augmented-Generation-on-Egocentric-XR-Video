@@ -1955,6 +1955,20 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E182 — Observer models re-compared under the final K2 v3 setup (pre-registered 2026-11-26, before running; GPU, ≈ 9 h)
+
+**Why.** The author (2026-11-26) asked whether the smaller / larger models were ever compared again after the memory
+changes. They were not on the final setup: the 12-model comparison (E08) used the first memory rule and prompt; the
+lighter-model screen (E23) used the 6 s rule on 3 videos; only the 8B was re-run with the 3 s rule (E24: 4B 48 vs 8B 44 %)
+and only MiniCPM-V on all of dev later. K2 v3 (`food_any` + `anchor_names2` + claims + pointer strip) was never run with
+another observer.
+**Design** (`scripts/queue_week114.sh`, `scripts/e182_models.py`). `k2 run --observe food_any` (gate + cap 0.25/s, as
+`dev38`) with Qwen3.5 2B and Qwen3-VL 8B (MLX 4-bit) on all 14 dev videos → run `e182_models`; memory by `k2 eval`
+(K2 v3 memory); the local 9B reader, one question per call; against the 4B's `dev38_clean` (same reader mode).
+**Rule (fixed before).** The 8B replaces the 4B if its understanding is ≥ 8 points higher (the local reader's noise
+bar); the 2B replaces it if it is no more than 3 points lower (it is ≈ 1.7 × faster). Otherwise the 4B stays.
+**Disclosure.** The 4B's `dev38_clean` score (45.0 %) is known.
+
 ## E181 — K2 alone live, repeated: is a 3-onset gap run-to-run noise? (pre-registered 2026-11-26, before running; GPU, ≈ 4 h)
 
 **Why.** E179's L1 at 5 s (12 / 33) was 3 below E178's (15) and 5 below the simulation's; live runs are not

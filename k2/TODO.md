@@ -54,6 +54,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E175** *when* by a recipe-free matching rule on the ACTION log (`scripts/e175_when_match.py`; CPU): not met (6 vs 9 of 26 within 10 s)
 - [x] **E176** the *now* judges against the author's E102 ticks; Gemma 4 E4B as an other-family judge (`scripts/e176_judge_check.py`, `queue_week108.sh`): not met (κ 0.51 vs the 9B's 0.59); ranking holds (+37.3)
 - [x] **E177** note-truth judges against the author's 56 labels; Gemma 4 E4B as an other-family judge (`scripts/e177_note_judge_check.py`, `queue_week109.sh`): not met (κ 0.29 vs 0.22; all judges weak on correct vs partly)
+- [ ] **E182** observer models re-compared under the final K2 v3 setup (2B, Qwen3-VL 8B vs 4B) (`scripts/e182_models.py`, `queue_week114.sh`; running, ≈ 9 h)
 - [x] **E181** E179 repeated: run-to-run noise of a live K2 run (`scripts/e181_repeat.py`, `queue_week113.sh`): met (repeat 14 vs 12 / 33 at 5 s; 8 onsets flip between runs → gap to E178 is noise)
 - [x] **E180** the 9B reads K2-alone's live log (E179) vs E178 (`scripts/e180_read_k2only.py`, `queue_week112.sh`): met (understanding 43.7 vs 44.2 %; *when* vs onsets 8 vs 9 / 26)
 - [x] **E179** K2 alone, live (observer every 4 s, no tracker / encoders): does it keep up with the wall clock? (`scripts/e179_live_k2only.py`, `queue_week111.sh`): met (note delay p95 ≤ 3.8 s on every video; L1 5 s 12 vs 15 / 33; written within 10 s of the onset 12 vs 0)
