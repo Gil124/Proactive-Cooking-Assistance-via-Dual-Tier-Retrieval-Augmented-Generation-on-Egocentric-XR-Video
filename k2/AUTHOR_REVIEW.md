@@ -400,6 +400,13 @@ reads `data/author/k2_architecture_input.json`, where each answer is recorded wi
 2026-11-26). Questions asked while building it: what the reader is vs K2; what the judge does and how the judge is
 itself evaluated (answered in §9 of the document).
 
+Author's input on the document (2026-11-26): no dates in it; write for a reader without context (no experiment ids or
+"author's onset" in the text — explain in words); every decision backed by a comparison table or chart; a chart showing
+that bigger models are not the answer and the memory is the bottleneck; "head-mounted camera" only; audio not ruled
+out ("might be something I explore in the future"); the merge rule must be formalised for the thesis; questioned whether
+the light model is needed (→ moved to "tried and left out", D2 = remove, pending the author); asked about multi-frame
+input, stored embeddings for anchoring (→ D9) and the real-time delay (→ §7 of the document).
+
 ## Change log
 - 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
 - 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).
