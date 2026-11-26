@@ -6,16 +6,16 @@
    "part": "When to look",
    "question": "Live schedule: plain 4 s clock, or the gate (needs an image model beside the observer)?",
    "options": "clock / gate / gate only on the 5090",
-   "recommendation": "clock on the Mac; re-test the gate on the 5090",
+   "recommendation": "plain 4 s clock (equal content, only real-time option)",
    "author": null,
    "date": null
   },
   {
    "id": "D2",
    "part": "Light model",
-   "question": "Keep the boundary model out of the live system until there is a second GPU?",
-   "options": "out / in at lower rate",
-   "recommendation": "out until the 5090",
+   "question": "Remove the light boundary model from K2 altogether?",
+   "options": "remove / keep as an option for a second GPU",
+   "recommendation": "remove: it never improved the memory (44 → 33–41 %)",
    "author": null,
    "date": null
   },
@@ -70,6 +70,15 @@
    "question": "Who is the second annotator (≈ 30 onsets)?",
    "options": "name",
    "recommendation": "anyone who cooks; 1–2 h",
+   "author": null,
+   "date": null
+  },
+  {
+   "id": "D9",
+   "part": "Item registry",
+   "question": "Test appearance matching: store an image embedding of each thing with its description?",
+   "options": "test now on dev / test on a dataset with object-movement labels / no",
+   "recommendation": "test it with object-movement labels (HD-EPIC has 20K)",
    "author": null,
    "date": null
   }
