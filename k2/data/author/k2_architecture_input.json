@@ -43,8 +43,8 @@
    "question": "Dataset for the K2 architecture choice",
    "options": "HD-EPIC subset / EPIC-KITCHENS-100 / stay on CaptainCook4D",
    "recommendation": "HD-EPIC, 2–3 participants",
-   "author": null,
-   "date": null
+   "author": "use HD-EPIC unless it has a serious downside (none found for K2)",
+   "date": "2026-11-27"
   },
   {
    "id": "D6",
@@ -78,9 +78,9 @@
    "part": "Item registry",
    "question": "Test appearance matching: store an image embedding of each thing with its description?",
    "options": "test now on dev / test on a dataset with object-movement labels / no",
-   "recommendation": "test it with object-movement labels (HD-EPIC has 20K)",
-   "author": null,
-   "date": null
+   "recommendation": "build it into the registry (met on the author's labels: AUROC 0.87, 9 of 11 wrong links blocked with the code rules)",
+   "author": "asked to test it",
+   "date": "2026-11-27"
   },
   {
    "id": "D10",
@@ -90,6 +90,24 @@
    "recommendation": "test: cheap, and motion is what one frame lacks",
    "author": "proposed by the author (averaging the embeddings of the last 4+ frames)",
    "date": "2026-11-27"
+  },
+  {
+   "id": "D11",
+   "part": "Observer",
+   "question": "Make each look cheaper: fewer image tokens (resolution budget, token pruning)?",
+   "options": "budget sweep / pruning / no",
+   "recommendation": "budget sweep first (no code), on HD-EPIC",
+   "author": "asked to study using only parts of a model",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "D12",
+   "part": "Item registry",
+   "question": "Keep each thing's appearance as a running average of its embeddings (online clustering, e-means style)?",
+   "options": "yes / no",
+   "recommendation": "yes, with D9",
+   "author": null,
+   "date": null
   }
  ]
 }

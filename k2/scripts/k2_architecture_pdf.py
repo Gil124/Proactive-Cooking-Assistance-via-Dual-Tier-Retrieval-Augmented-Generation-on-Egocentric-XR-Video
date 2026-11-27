@@ -256,6 +256,27 @@ def bars(groups, series, unit="", hi=None, fmt="{:g}"):
     return d
 
 
+QUOTE = ParagraphStyle("quote", parent=P, fontName="Body-Italic", leftIndent=14, rightIndent=10, textColor=colors.HexColor("#3b4350"),
+                       borderColor=colors.HexColor("#2a78d6"), borderWidth=0, spaceBefore=2, spaceAfter=6)
+FRAMES = "data/cache/k2_arch_frames"  # extracted from the dataset; not committed (the PDF is not committed either)
+
+
+def quote(text, source):
+    return Paragraph(f"\u201c{text}\u201d <font name='Body' size='7.6' color='#57606a'>(the author, {source})</font>", QUOTE)
+
+
+def frames(items, width=None):
+    """Side-by-side frames with captions: items = [(file, caption)]."""
+    from reportlab.platypus import Image
+    n = len(items)
+    w = (width or W) / n - 6
+    cells = [[Image(f"{FRAMES}/{f}.jpg", width=w, height=w * 270 / 480) for f, _ in items],
+             [Paragraph(cap, ParagraphStyle("cap", parent=SMALL, alignment=1)) for _, cap in items]]
+    t = Table(cells, colWidths=[w + 6] * n)
+    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3)]))
+    return KeepTogether([t])
+
+
 PROBLEM = ParagraphStyle("prob", parent=P, backColor=colors.HexColor("#eef4fc"), borderPadding=6, leftIndent=6, rightIndent=6,
                          spaceBefore=4, spaceAfter=10)
 
@@ -363,7 +384,30 @@ def build(out="results/report/K2_architecture.pdf"):
                "Against 42 start times marked by hand at the visible action, the gate's looks were near a start 90 % of the time "
                "vs 79 % for random times. That is a hint in the gate's favour, but within uncertainty at this size. The choice needs a "
                f"dataset with precisely timed actions {c('hdepic')}, and a live test of \"look when something changes, else every "
-               "4 s\" against the plain clock.")]
+               "4 s\" against the plain clock."),
+          para("Why the development dataset can mislead (in the author's words)", H2),
+          para("The author checked the dataset's step start times against the video and marked, for 42 steps, the instant the "
+               "action becomes visible. Their conclusion about the dataset:"),
+          quote("the annotations do not seem that right, and the videos are not perfect", "on choosing a new dataset"),
+          quote("I'm not totally sold on the idea of looking just based on the heartbeat instead of something crucial happens, this "
+                "is some decision where I think the CaptainCook dataset might have told us to go in the wrong direction",
+                "on the schedule of looks"),
+          para("One of the steps they checked, \"Chop 1 green chilli\": the dataset says it starts at 0:06, when the fridge is opened; "
+               "the chopping starts at 0:57."),
+          frames([("prep_fridge", "0:06: the dataset's start (opening the fridge)"),
+                  ("prep_board", "0:31: enough context (the chopping board)"),
+                  ("prep_cut", "0:57: the action is visible (start marked by the author)")]),
+          quote("the opening of the fridge to fetch the green chili is at 06, but when we as observer get enough context to understand "
+                "he's going to chop it it is at 31 when he gets the chopping board. but the action starts actually only in 00:57",
+                "note on this step"),
+          quote("It seems to me that these moments of measuring stuff to add are the most difficult to get right when it starts",
+                "note while marking start times"),
+          quote("the user is almost doing 2 steps at the same time, so he only finishes pouring the eggs at 17:53 but he started "
+                "mixing at 17:44", "note while marking start times"),
+          para("These notes shaped the definition now used for a step's start (the first instant its defining action is visibly in "
+               f"progress, the \"actional phase\" of {c('rubicon')}), the rule to exclude steps the camera does not show (\"it "
+               "happens but the camera does not catch it so I wouldn't count this one\"), and the move to a dataset whose actions "
+               "are timed by several people.", SMALL)]
 
     S += [para("3. The observer: the one model that looks", H1),
           problem("a frame is millions of pixels; a memory needs a few words. The observer turns one frame into a short, "
@@ -383,6 +427,11 @@ def build(out="results/report/K2_architecture.pdf"):
                "Action: adding, butter, to the pan.\n"
                "Thing:  bowl: small, light blue, with butter = 5"),
           para("The observer never writes times: the clock stamps every note with its frame's time, so a model cannot invent one."),
+          para("What a mistake looks like. The author, comparing two memories at one moment: both described a \"small frying "
+               "pan\" that was not there:"),
+          frames([("cup_pan", "the measuring cup (black, in the hand) next to the pan")], width=W * 0.45),
+          quote("they see the person holding something black which was a measuring cup and see at the same time a frying pan so "
+                "they join those 2 information into a false small frying pan", "blind comparison of two memories"),
           para("Which model", H2),
           evidence("Figure 1 (bigger is not better). A screen of smaller models for speed, on 3 videos:"),
           bars([("Qwen3.5 4B (chosen) · 1.63 s / look", [44]), ("Qwen3.5 2B · 0.97 s", [44]), ("MiniCPM-V 4.7 (1B) · 0.93 s", [42]),
@@ -404,6 +453,7 @@ def build(out="results/report/K2_architecture.pdf"):
           para("Rows 1–3: asking for \"the food the hands work with\" instead of all food. Rows 4–5: the fixed verb list. Row 6: "
                "giving the observer a list of expected items (worse). A person checking 56 final notes against the frames found 93 % "
                "true or partly true.", SMALL),
+          quote("take a tomato is a weird verb but it's the most correct", "checking the log's \"what is happening now\" answers"),
           para("One frame or several", H2),
           para("A single frame cannot show motion: \"stirring\" and \"holding a spoon\" can look the same. Keeping the last 1–3 looks "
                "in the observer's context was tested and was worse and twice as slow:"),
@@ -438,9 +488,22 @@ def build(out="results/report/K2_architecture.pdf"):
           code("2:07–2:15  bowl-1 (bowl): small, light blue, with butter\n"
                "2:15–2:19  bowl-2 (bowl): small with butter, on the counter      <- same bowl, split\n"
                "2:19–2:23  bowl-1 (bowl): small, light blue, with butter"),
-          para(f"<b>Not yet tested: an image embedding stored with each thing.</b> Matching by appearance (saving an embedding of the "
-               f"object with its description, and comparing new sightings to it) is how egocentric object memories keep identity "
-               f"{c('amego', 'osnom')}; it was designed for K2 but never run. It targets exactly the split above (decision D9).", SMALL)]
+          frames([("bowl_a", "2:07: \"bowl-1, small, light blue, with butter\""), ("bowl_b", "2:15: the same bowl, logged as a new \"bowl-2\"")],
+                 width=W * 0.8),
+          para("Remembering what each thing looks like", H2),
+          para(f"Egocentric object memories keep identity by appearance: an embedding of the object, averaged over its sightings, "
+               f"compared with each new sighting {c('amego', 'osnom')}. This was tested on the 89 later sightings the author had "
+               "labelled as the same object (78) or a wrong link (11): the similarity between how a thing looks now and its average "
+               "look so far."),
+          bars([("Hand-object crop (DINOv2)", [0.87]), ("Whole frame (DINOv2)", [0.88]), ("Whole frame (SigLIP 2)", [0.91])],
+               [("how well similarity separates right from wrong links (AUROC; 0.5 = chance, 1 = perfect)", BAR_HI)], hi=1.1,
+               fmt="{:.2f}"),
+          dumbbell([("Wrong links blocked (of 11)", 7, 9, True), ("Right links kept (of 78)", 74, 70, True)],
+                   before="code rules alone", after="+ appearance", hi=80),
+          para("Added to the code rules, appearance blocks 9 instead of 7 of the 11 wrong links, at the cost of 4 right links. The "
+               "whole frame works as well as the object crop, so part of the signal is the place, not the object. With only 11 wrong "
+               "links this is a candidate to build into the registry and re-check on a dataset with labelled object movements "
+               f"{c('hdepic')}, not yet a result (decision D9).", SMALL)]
 
     S += [para("5. From notes to memory entries: the merge rule", H1),
           problem("the observer writes a note every ~4 s, so one action becomes many near-identical notes, and one odd look "
@@ -481,6 +544,10 @@ def build(out="results/report/K2_architecture.pdf"):
                "event, so short actions survive. It helped with every schedule and observer tried. The 8B row is there to show "
                "that the gain belongs to the rule, not to the 4B. A person comparing the two memories on 18 clips, names hidden, "
                "preferred the 3 s rule on 15.", SMALL),
+          para("The author's notes from that blind comparison show what the shorter rule kept:"),
+          quote("A lot more detail in A which can be useful", "A = the 3 s rule"),
+          quote("A was never wrong and it ended up understanding what the person was peeling", "A = the 3 s rule"),
+          quote("A describes the herb as chopped which is not true yet", "A = the 3 s rule: a single early look can be wrong"),
           dumbbell([("Understanding (local reader)", 43, 50, True), ("Later notes: food wrong", 35, 6, False),
                     ("Later notes: action wrong", 14, 7, False)], before="first note only", after="with claims"),
           para("Keeping up to two later, different notes in each entry raised the score by 7 points; later notes are more often "
@@ -543,6 +610,19 @@ def build(out="results/report/K2_architecture.pdf"):
                  ["Mistake and doneness judgements in K2", "section 6", "at chance; Fusion's job"],
                  ["Bigger observers", "Figure 1", "no better, slower"]], [0.3, 0.42, 0.28])]
 
+    S += [para("Directions from recent research", H2),
+          table([["Idea", "What the literature says", "Fit for K2"],
+                 ["<b>Fewer image tokens</b> (lower resolution, or drop / merge similar visual tokens before the language model)",
+                  "most of a look's time is reading the image; training-free pruning keeps about 95 % of quality at a fraction of the "
+                  "tokens (VisionZip, DivPrune)", "best fit: a budget sweep needs no code; pruning about 50 lines (D11)"],
+                 ["Use only part of the model (nested models such as Gemma's E2B / E4B, layer skipping, mixture-of-experts)",
+                  "saves memory or decoding time; K2's cost is reading the image, and its answers are only ~40 tokens",
+                  "small gain; most methods need retraining or do not fit 16 GB"],
+                 ["<b>Clustering</b> (e-means: k-means with running averages)", "e-means is built for billions of vectors offline; the "
+                  "running-average update is the same idea as an object memory that averages each thing's look (AMEGO)",
+                  "the registry's appearance test above is online clustering; a running average per thing is the natural next step (D12)"]],
+                [0.27, 0.43, 0.30])]
+
     S += [para("10. What is not K2: the reader, the judge and Fusion", H1),
           table([["", "What it does", "Part of the assistant?"],
                  ["<b>Reader</b> (Qwen3.5 9B)", "answers a question (\"when did whisking start?\") from K2's log as text; never sees the video",
@@ -568,8 +648,19 @@ def build(out="results/report/K2_architecture.pdf"):
                     "nor a word-matching rule (6 of 26) reliably picks the first right one.",
                     "<b>When to look</b> (section 2) and <b>motion</b> (section 3) are open.",
                     "<b>Look-alike containers</b> are split or merged (section 4); appearance matching is untested.",
-                    f"<b>Data.</b> The development dataset dates steps from their preparation; a dataset with precisely timed, "
-                    f"multiply-annotated actions {c('hdepic')} is needed for a firm evaluation."])]
+                    f"<b>Data.</b> The development dataset dates steps from their preparation (section 2)."]),
+          para("The next dataset: HD-EPIC", H2),
+          para(f"K2's design is now re-tested on HD-EPIC {c('hdepic')}: unscripted cooking in 9 home kitchens, filmed with smart "
+               "glasses, 59,000 actions each timed by at least 3 people, 20,000 tracked object movements, and egg recipes. Two "
+               "participants with the most egg recipes are used for development and a third is held out for the test. CaptainCook4D "
+               "stays for what HD-EPIC lacks: labelled mistakes."),
+          table([["Downside", "How it is handled"],
+                 ["No mistake labels", "mistakes stay on CaptainCook4D (Fusion's job anyway)"],
+                 ["Fisheye glasses camera, unlike the study headset", "report on raw frames; a centre crop or undistortion as a check"],
+                 ["Very fine actions (about 24 per minute)", "score at coarser verb classes and with a tolerance curve"],
+                 ["Only 9 people and kitchens", "results per kitchen; hold one participant out"],
+                 ["Licence stated as CC BY 4.0 on the data page, non-commercial on the site", "academic use only"],
+                 ["Most objects move only a few times", "identity scored on objects moved at least twice"]], [0.45, 0.55])]
 
     D = json.load(open("data/author/k2_architecture_input.json"))["decisions"]
     S += [para("12. Decisions and the author's view", H1),
