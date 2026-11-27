@@ -22,3 +22,13 @@ own_rayban:
   public: false                # never sent to API models
   camera: Ray-Ban Meta glasses (egocentric)
   path: data/datasets/own_rayban
+
+hd_epic:
+  status: downloading          # author's pick 2026-11-27 (K2 evaluation); mp4 videos only, scripts/hd_epic_fetch.sh
+  public: true
+  license: CC BY 4.0 on data.bris; the project site says CC BY-NC 4.0 (treated as non-commercial, academic use)
+  source: https://hd-epic.github.io/site/ (data.bris DOI 10.5523/bris.3cqb5b81wk2dc2379fx1mrxh47)
+  annotations: data/datasets/hd_epic/annotations (github.com/hd-epic/hd-epic-annotations)
+  camera: Aria glasses (Gen 1), RGB fisheye 1408 x 1408, 30 fps
+  participants: {dev: [P03, P04], test: [P08]}   # most egg recipes; P08 not downloaded yet
+  # K2 only (actions timed by >= 3 annotators, object movements); CaptainCook4D stays for mistakes (Fusion).
