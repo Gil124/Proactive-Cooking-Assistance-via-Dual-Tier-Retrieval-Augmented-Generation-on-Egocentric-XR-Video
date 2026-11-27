@@ -428,6 +428,7 @@ has been chosen (no: waiting for the author's pick).
 - At ±2 s on all 41 clips: K2 v4 8, E125 8, the dataset annotation 6 (`results/understanding/onset_author_check.md`).
 
 ## Change log
+- 2026-11-27: §12 XR device for the user test: the author will ask the professors which devices are available (Notes/25; PDF §6 ends with that question).
 - 2026-11-27: §10 the author's answers: first real attempt, ±2 s headline with a tolerance sweep, `22_41/when/3` out, a second annotator.
 - 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
 - 2026-11-27: §9 blind page `e182_review.html` (E182: 2B vs 4B memory).

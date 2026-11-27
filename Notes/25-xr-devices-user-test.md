@@ -49,6 +49,8 @@ Marks: **[U]** = not verified in a source. Device facts change fast; recheck bef
 2. **Fallback at no cost: the owned Ray-Ban Meta** with DAT camera access and spoken hints.
 3. **If a screen is required on a budget: Quest 3S** with the Passthrough Camera API, with a safety protocol for the stove.
 
+**Author (2026-11-27):** will ask the professors which devices the lab can lend before choosing; nothing bought.
+
 ## Sources
 
 Meta DAT overview https://wearables.developer.meta.com/docs/build-overview/ ; DAT streaming resolution

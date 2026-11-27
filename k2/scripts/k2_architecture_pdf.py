@@ -558,7 +558,10 @@ def build(out="results/report/K2_architecture.pdf"):
                "can run on the phone and forward only useful frames over Wi-Fi to a laptop or a GPU server that runs the observer, "
                f"which saves bandwidth and model calls. An open-source smart-glasses system with the model on a nearby laptop "
                f"answered in about 1 s {c('openglass')}. To make the assistant feel faster, a short sound can acknowledge an event "
-               "immediately, and Fusion can prepare the likely next hint from the recipe so that it only has to confirm it.")]
+               "immediately, and Fusion can prepare the likely next hint from the recipe so that it only has to confirm it."),
+          para("<b>A question for you:</b> which of these devices could the lab lend for the user test? Any device that passes "
+               "the live camera to a phone or computer works with K2, because all the models run on a laptop or the lab's GPU "
+               "server; until then, my own Ray-Ban Meta with spoken hints is the fallback.")]
 
     S += [para("References", H1)] + [Paragraph(f"[{i + 1}] {REFS[REF[k] - 1]}", ParagraphStyle("ref", parent=SMALL, leftIndent=14,
                                                                                                 firstLineIndent=-14, spaceAfter=2))
