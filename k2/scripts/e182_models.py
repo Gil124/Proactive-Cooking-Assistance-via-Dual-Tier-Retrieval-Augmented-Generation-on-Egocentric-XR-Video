@@ -17,7 +17,7 @@ from k2_bench.understanding import questions, summarise  # noqa: E402
 
 VIDS = ["22_30", "22_41", "22_37", "22_26", "22_31", "22_21", "22_137", "22_13", "22_2", "16_44", "16_10", "16_40", "16_17", "16_3"]
 ARMS = {"Qwen3.5 4B (K2 v3, dev38_clean)": ("dev38_clean", "qwen35_4b_mlx4"),
-        "Qwen3.5 2B": ("e182_models", "qwen35_2b_mlx4"), "Qwen3-VL 8B": ("e182_models", "qwen3vl_8b_mlx4")}
+        "Qwen3.5 2B": ("e182_models", "qwen35_2b_mlx4")}  # Qwen3-VL 8B dropped before its run (author: the aim is less latency)
 SUF = "understanding.Lqwen359bmlx4bits.json"
 
 
@@ -44,9 +44,8 @@ def main():
             ci = "–"
         L.append(f"| {a} | {s['understanding']:.1%} | {s['now']:.1%} | {s['when_10s']:.1%} | {s['order']:.1%} | {s['presence']:.1%} | "
                  f"{s['error']:.1%} | {ms[a] / 1000:.2f} | {ci} |")
-    big, small = d["Qwen3-VL 8B"], d["Qwen3.5 2B"]
-    L += ["", "Rule (EXPERIMENTS.md E182, fixed before): the 8B replaces the 4B if it scores ≥ 8 points higher "
-          f"({big * 100:+.1f}: {'yes' if big >= 0.08 else 'no'}); the 2B replaces it if it scores no more than 3 points lower "
+    small = d["Qwen3.5 2B"]
+    L += ["", "Rule (EXPERIMENTS.md E182, fixed before; the 8B arm dropped before it ran): the 2B replaces the 4B if it scores no more than 3 points lower "
           f"({small * 100:+.1f}: {'yes' if small >= -0.03 else 'no'}). Otherwise the 4B stays."]
     Path("results/understanding/e182_models.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

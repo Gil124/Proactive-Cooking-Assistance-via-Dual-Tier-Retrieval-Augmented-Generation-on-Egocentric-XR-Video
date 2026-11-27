@@ -1955,6 +1955,51 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E187 — Smaller images per look, for speed (pre-registered 2026-11-27, before running; GPU; queued after E185)
+
+**Why.** The author (2026-11-27): focus on what lowers the delay to the user. Most of a look's time is reading the
+image (research summary, architecture PDF §6); the image's token count scales with its pixel count.
+**Design** (`scripts/e185_hd_epic.py look qwen35_4b_mlx4 V SIZE 4`, `score187`; `queue_week116.sh`). 12 HD-EPIC dev
+videos (random, seed 0); the 4B every 4 s with the frame resized to 320 × 320 and 224 × 224, against E185's 448 × 448
+looks (every other one). Scoring as E185 (verb-class entries vs narrated action starts).
+**Rule (fixed before).** A smaller image replaces 448 × 448 if its median time per look is ≥ 25 % lower and the lower
+end of the per-video F1-at-3-s difference interval is ≥ −0.02.
+
+## E185 — K2 on HD-EPIC: 2B vs 4B, clock vs gate, and how late actions reach the memory (pre-registered 2026-11-27, before running; GPU, ≈ 13 h + transcode)
+
+**Why.** The author picked HD-EPIC (2026-11-27). Its actions are timed by ≥ 3 annotators, so the open schedule question
+(D1: clock vs look-when-something-changes, which the author doubts CaptainCook4D answered right) and the 2B question
+(faster looks) can be settled on thousands of actions instead of 33 hand marks.
+**Design** (`scripts/e185_hd_epic.py`, `scripts/hd_epic_small.sh`, `queue_week116.sh`). P03 + P04 (39 videos), re-encoded
+448 × 448 at 4 fps. The observer (K2 v3 prompt with the item list) on the frame every 2 s, 4B and 2B. Schedules from the
+same looks: every 2 s; the clock (every 4 s = every other look); the gate (config/gate.yaml on the 4 fps stream + 4 s
+cap, each gate look snapped to the nearest 2 s look). K2 v3 merge rule on the action notes. Against narrated action
+starts of the 11 verb classes the observer's verbs map to (`VMAP`): recall, precision, F1 at τ ∈ {1, 2, 3, 5, 10} s;
+chance by random shifts; median delay from the action start to the matching entry being written (entry time + look
+time); per-video paired differences, sign-flip test, bootstrap interval.
+**Rules (fixed before).** (a) The 2B replaces the 4B if the lower end of the per-video 2B − 4B F1-at-3-s interval
+(clock) is ≥ −0.02. (b) The gate replaces the clock if gate − clock F1 at 3 s (4B) has an interval above 0; the clock
+stays if the interval is below 0; otherwise the schedule with fewer looks is kept.
+**Notes.** Item-list dynamics differ between schedules subsampled from 2 s looks (identity is not scored here). HD-EPIC's
+actions are very fine (median 1.25 s), so absolute F1 is low; the comparisons are what count. Nothing seen before.
+
+## E183 — withdrawn (2026-11-27) before it ran
+Superseded by E185 (2B vs 4B on HD-EPIC's thousands of timed actions instead of 33 hand marks; the live delay of the
+2B can be measured afterwards if it wins). **E182 amended** before its second arm ran: the Qwen3-VL 8B arm was dropped
+at the author's request ("the focus is lowering the inference time"); the 2B arm and its rule are unchanged.
+
+## E186 — Each thing's appearance as an e-means running average (pre-registered 2026-11-27, before running; CPU, minutes)
+
+**Why.** The author (2026-11-27) asked to test the e-means clustering idea (arXiv:2611.09501). The item list is an online
+clustering of sightings (each thing = a cluster); e-means updates each cluster with exponential moving averages of its
+count and sum, so the prototype follows the recent look (a bowl that fills up, a pan that heats) instead of a flat mean.
+**Design** (`scripts/e186_emeans_proto.py`): E184's replay and labels, primary encoder; prototypes: plain mean (E184),
+last sighting, e-means γ 0.8 (primary) and γ 0.5.
+**Rule (fixed before).** The e-means running average (γ 0.8) replaces the plain mean if its AUROC is at least the
+mean's and it blocks at least as many wrong links that the storage rule keeps (at 95 % of right links kept).
+**Disclosure.** The plain mean's numbers are known (E184: 0.87; 2 extra blocked). 11 wrong links: a small test.
+**Result (2026-11-27, `results/understanding/e186_emeans_proto.md`): not met.** AUROC: plain mean 0.87, e-means γ 0.8 0.86, γ 0.5 0.84, last sighting 0.82; each blocks 3 to 4 of 11 wrong links, 2 of them kept by the storage rule. The running average does no better than the plain mean on these short sequences (things are seen a few times); the mean stays.
+
 ## E184 — An image embedding stored with each thing: does appearance separate right and wrong links? (pre-registered 2026-11-27, before running; CPU, minutes)
 
 **Why.** The author (2026-11-27) asked to test "saving an embedding with each thing for anchoring". It was designed
