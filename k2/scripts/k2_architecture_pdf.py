@@ -355,7 +355,8 @@ def build(out="results/report/K2_architecture.pdf"):
                "recipe knowledge adds."),
           para("<b>What I did.</b> Over about 180 small experiments on 14 recorded cooking videos, I built K2 part by part, "
                "compared alternatives for each part, and kept a change only when it beat the current version on a rule I wrote down "
-               "before running it. I ran everything locally on a laptop (no cloud services), checked the automatic scores against my "
+               "before running it. Early on I used commercial models through an online service as a reference and to grade answers; "
+               "since then everything runs locally on a laptop. I checked the automatic scores against my "
                "own labels, and in the last weeks reviewed how K2 itself is evaluated, which led me to change dataset.")]
 
     # 2. What K2 is
@@ -401,7 +402,8 @@ def build(out="results/report/K2_architecture.pdf"):
                "618 fixed questions about the videos (\"what is happening now?\", \"when did this start?\", \"in which order?\") that a "
                "separate text-only model answers correctly using only K2's record. It measures how much of the kitchen the record "
                "captured. Differences below about 5 points are noise."),
-          para("Figure 1. Score by observer model (the top five are within each other's uncertainty). *7 of the 14 videos.", SMALL),
+          para("Figure 1. Score by observer model (the top five are within each other's uncertainty), with the first memory rule and "
+               "prompt. *7 of the 14 videos. The 2B was re-checked on the final setup (section 5).", SMALL),
           fig_models(), Spacer(1, 4),
           para("What did move the score was how the notes become memory (Figure 2): the merge rule alone added 11 points, while "
                "changing the model or how often to look moved it less, and often made it worse. The rule's gain also held with an "
@@ -499,7 +501,25 @@ def build(out="results/report/K2_architecture.pdf"):
                   "4 or more frames", "test on HD-EPIC"],
                  ["Remember each object's appearance?", "promising (3.3)", "build into the item list; check on HD-EPIC's tracked objects"],
                  ["Make each look cheaper with fewer image tokens?", "worth testing", "resolution sweep on HD-EPIC"]],
-                [0.36, 0.38, 0.26])]
+                [0.36, 0.38, 0.26]),
+          para("4.1 What changed since my last report", H2),
+          para("Some conclusions in the results report I sent before have changed. Each change came from a new measurement:"),
+          table([["Then", "Now", "Why"],
+                 ["Look at key moments (the gate) rather than on a fixed clock", "a plain 4 s clock for now; the question is open",
+                  "with the new merge rule the clock scored as well as the gate (48 vs 45 %); the gate's advantage in catching "
+                  "step starts was measured against the dataset's starts, which are early (3.5)"],
+                 ["No lighter model replaces the 4B", "the 2B matches the 4B on the final setup; confirming before switching",
+                  "the earlier check used the first memory rule and 3 videos; re-run on all 14 with the final setup (5)"],
+                 ["CaptainCook4D for everything; HD-EPIC an option", "HD-EPIC for K2; CaptainCook4D for mistakes",
+                  "its start times include the preparation (3.5)"],
+                 ["Commercial models as reference and grader", "everything local",
+                  "my own recordings must not leave the laptop, and local runs are repeatable; local graders are checked "
+                  "against my labels (3.6)"],
+                 ["Question score 42 to 48 %", "45 %",
+                  "a different grading model (now local); scores are only compared under the same grader"]],
+                [0.3, 0.3, 0.4]),
+          para("What has not changed: bigger models do not help, the memory matters most, names-only item lists, "
+               "K2 cannot judge mistakes on its own, and 93 % of the 4B's notes are true or partly true.")]
 
     # 5. Current state
     S += [para("5. Where things stand", H1),
@@ -517,7 +537,7 @@ def build(out="results/report/K2_architecture.pdf"):
                  ["Qwen3.5 4B (current)", "45.0 %", "2.54"],
                  ["Qwen3.5 2B", "44.8 %", "1.30"]], [0.4, 0.34, 0.26]),
           para("Questions answered right: the same score as in 3.1 (618 questions, 14 development videos). Seconds per look: "
-               "measured on my laptop.", SMALL),
+               "measured on my laptop, model time only. Live, from the frame to the written note, the 4B takes about 3.5 s (2).", SMALL),
           para("<b>Running now.</b>"),
           para("The focus now is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant."),
           *bullets(["The development videos are downloaded and connected to K2's scoring: every K2 event is matched against the "
