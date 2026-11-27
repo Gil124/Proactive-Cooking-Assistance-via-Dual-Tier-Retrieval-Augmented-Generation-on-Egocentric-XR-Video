@@ -494,7 +494,7 @@ def build(out="results/report/K2_architecture.pdf"):
           table([["Question", "My view", "How it will be settled"],
                  ["Look every 4 s, or look when something changes?", "I am not convinced by the fixed clock; the old dataset may have "
                   "pointed the wrong way", "both schedules on HD-EPIC"],
-                 ["Replace the 4B observer with the faster 2B?", "could be a big win", "running now; then on HD-EPIC"],
+                 ["Replace the 4B observer with the faster 2B?", "could be a big win; on the old dataset it matched the 4B at half the time per look (5)", "confirm on HD-EPIC's timed actions"],
                  ["Give the observer motion by merging the last few frames?", "my idea: average the image information of the last "
                   "4 or more frames", "test on HD-EPIC"],
                  ["Remember each object's appearance?", "promising (3.3)", "build into the item list; check on HD-EPIC's tracked objects"],
@@ -508,13 +508,21 @@ def build(out="results/report/K2_architecture.pdf"):
                "participants with the most egg recipes for development (39 videos) and hold a third out for the final test. Its "
                "downsides are manageable: no labelled mistakes (those stay on CaptainCook4D), a fisheye camera unlike my glasses, "
                "and very fine actions (about 24 per minute), which I score at coarser verb classes."),
+          para("<b>A smaller observer is enough so far.</b> On the final K2 setup, the 2-billion-parameter version of the observer "
+               "answered the memory questions as well as the 4-billion one, in half the time per look. I had fixed beforehand that "
+               "the 2B would replace the 4B if it scored no more than 3 points lower; it scored 0.3 lower. Before switching I am "
+               "checking it again on HD-EPIC, where the score needs no model to judge it. A look every 1.3 s instead of 2.5 s "
+               "means a fresher frame and less waiting for the person cooking."),
+          table([["Observer", "Questions answered right", "Seconds per look"],
+                 ["Qwen3.5 4B (current)", "45.0 %", "2.54"],
+                 ["Qwen3.5 2B", "44.8 %", "1.30"]], [0.4, 0.34, 0.26]),
+          para("Questions answered right: the same score as in 3.1 (618 questions, 14 development videos). Seconds per look: "
+               "measured on my laptop.", SMALL),
           para("<b>Running now.</b>"),
           para("The focus now is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant."),
           *bullets(["The development videos are downloaded and connected to K2's scoring: every K2 event is matched against the "
                     "dataset's timed actions, with no model involved in the score.",
-                    "Re-checking whether the faster 2-billion-parameter observer is as good as the 4B on the final K2 setup "
-                    "(a larger 8B model was dropped from this check: the goal is less delay, not more).",
-                    "Queued on HD-EPIC: the 4B against the 2B, the fixed clock against looking when something changes, and how many "
+"Running on HD-EPIC (about 13 hours): the 4B against the 2B, the fixed clock against looking when something changes, and how many "
                     "seconds pass between an action starting and K2 writing it down; then smaller images per look (448, 320 and "
                     "224 pixels a side), since reading the image is most of a look's time."])]
 

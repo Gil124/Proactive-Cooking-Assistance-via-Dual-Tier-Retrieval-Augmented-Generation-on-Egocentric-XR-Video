@@ -2044,6 +2044,7 @@ another observer.
 **Rule (fixed before).** The 8B replaces the 4B if its understanding is ≥ 8 points higher (the local reader's noise
 bar); the 2B replaces it if it is no more than 3 points lower (it is ≈ 1.7 × faster). Otherwise the 4B stays.
 **Disclosure.** The 4B's `dev38_clean` score (45.0 %) is known.
+**Result (2026-11-27, `results/understanding/e182_models.md`): met.** Understanding 44.8 % vs the 4B's 45.0 % (−0.3, −2.3 … +1.6; model-judged); 1.30 vs 2.54 s per look (objective: about 2 × faster). By type: *now* 36.6 vs 34.5 %, *order* 70.5 vs 75.9 %, presence 52.1 vs 53.6 %, error 56.4 vs 53.2 %, *when* ±10 s 8.1 % both (types not tested; *order* is the largest drop). Under the rule the 2B replaces the 4B as K2's observer; E185 (a), fixed before this result, checks the same choice on HD-EPIC's timed actions, and the 4B comes back if (a) fails. Blind page `results/understanding/e182_review.html` (`scripts/e182_review.py`: 28 moments where the two memories differ, names hidden).
 
 ## E181 — K2 alone live, repeated: is a 3-onset gap run-to-run noise? (pre-registered 2026-11-26, before running; GPU, ≈ 4 h)
 

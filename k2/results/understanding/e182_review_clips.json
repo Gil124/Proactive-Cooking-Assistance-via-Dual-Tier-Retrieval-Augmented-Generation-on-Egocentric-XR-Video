@@ -1,0 +1,478 @@
+[
+ {
+  "id": "16_10|230",
+  "video": "16_10",
+  "t0": 227,
+  "t1": 233,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: dough, pale and soft, being shaped by hands.\nAction: holding, dough / then: shaping dough."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: white onion: peeled, being held / then: garlic: raw, white, and sliced,.\nAction: peeling / then: peeling, garlic."
+   }
+  ]
+ },
+ {
+  "id": "16_10|835",
+  "video": "16_10",
+  "t0": 832,
+  "t1": 838,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: white minced food in pan, being stirred with orange spatula / then: chopped onions, white and small, in a pan / then: chopped onions in a pan, being stirred with an orange spatula.\nAction: stirring, the food in the pan / then: stirring, onions in a pan / then: stirring."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: garlic, chopped, white, raw, on cutting board / then: garlic, chopped, raw, in a pan.\nAction: stirring, in a pan = [5] / then: stirring, in a red bowl = [6] / then: stirring, egg, in a bowl."
+   }
+  ]
+ },
+ {
+  "id": "16_17|450",
+  "video": "16_17",
+  "t0": 447,
+  "t1": 453,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: green herbs being chopped, red tomato slices nearby, yellow liquid in bowl / then: chopped tomatoes, pink and juicy, on the board.\nAction: cutting, sprig of herbs."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: green leafy vegetables: chopped, on the cutting board = [2] / then: chopped tomatoes: red, diced, on the cutting board.\nAction: adding: green leafy vegetables, to a spoon = [2] / then: cutting: cutting, the green leafy vegetables."
+   }
+  ]
+ },
+ {
+  "id": "16_17|930",
+  "video": "16_17",
+  "t0": 927,
+  "t1": 933,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: clear liquid being poured from bottle into pan / then: clear liquid in a glass jar, being poured into a pan.\nAction: pouring."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: green leafy vegetables: raw, uncooked, whole, on a spoon.\nAction: pouring: oil, from a bottle into a pan."
+   }
+  ]
+ },
+ {
+  "id": "16_3|2035",
+  "video": "16_3",
+  "t0": 2032,
+  "t1": 2038,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: raw chicken in a small saucepan, pink and uncooked.\nAction: holding."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: raw chicken breast: raw, pinkish, whole, on the cutting board.\nAction: stirring."
+   }
+  ]
+ },
+ {
+  "id": "16_3|2310",
+  "video": "16_3",
+  "t0": 2307,
+  "t1": 2313,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: holding: pot / then: holding."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: raw chicken breast: raw, white, cut into pieces, on the cutting board = [3] / then: raw chicken breast: raw, pinkish-white, uncooked, whole.\nAction: cutting, raw chicken breast, on the cutting board = [3]."
+   }
+  ]
+ },
+ {
+  "id": "16_40|480",
+  "video": "16_40",
+  "t0": 477,
+  "t1": 483,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: white egg, round and smooth, held in hand / then: white egg being cracked into a dark bowl, raw and uncooked / then: raw egg, yellow yolk in clear white, in a bowl.\nAction: holding egg / then: cracking, egg / then: holding, bowl."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: egg: white, round, whole, held in hand / then: egg: cracked open, on the bowl / then: egg: cracked shell, on the counter.\nAction: holding = [1] / then: holding: egg, in the hand."
+   }
+  ]
+ },
+ {
+  "id": "16_40|905",
+  "video": "16_40",
+  "t0": 902,
+  "t1": 908,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: reaching for."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: potato: white, sliced, on the cutting board = [2] / then: potato: raw, uncut, whole.\nAction: cutting / then: cutting, garlic, on the cutting board / then: cutting, potato."
+   }
+  ]
+ },
+ {
+  "id": "16_44|180",
+  "video": "16_44",
+  "t0": 177,
+  "t1": 183,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: holding / then: holding meat."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: garlic: peeled, white, small, round, held in left hand = [1] / then: garlic: raw, white, chopped, on the counter / then: garlic: a small piece on the cutting board.\nAction: cutting / then: cutting, garlic, on the cutting board."
+   }
+  ]
+ },
+ {
+  "id": "16_44|885",
+  "video": "16_44",
+  "t0": 882,
+  "t1": 888,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: chopped red onions being stirred in a pan, yellow egg mixture in a bowl / then: chopped onions in pan, yellow egg mixture in bowl, tomatoes on board / then: chopped onions, purple and finely diced, being stirred in the pan.\nAction: stirring, the onions in the frying pan / then: stirring."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: chopped onions: purple, diced, on the cutting board = [5] / then: chopped onions and garlic, raw, in a frying pan / then: chopped onions and tomato: purple and red, raw, in a frying pan.\nAction: cutting, tomato, on the cutting board = [4]."
+   }
+  ]
+ },
+ {
+  "id": "22_13|145",
+  "video": "22_13",
+  "t0": 142,
+  "t1": 148,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: sliced red tomatoes, cut into wedges, on a wooden board / then: green herbs, chopped finely on the board / then: green herbs, finely chopped, and red tomato slices, cut into wedges.\nAction: cutting, vegetables / then: cutting, the herbs / then: cutting, the tomatoes."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: chopped green herbs, on the cutting board = [3] / then: chopped green vegetables, on the cutting board = [1].\nAction: cutting = [1] / then: cutting / then: cutting, the herbs = [3]."
+   }
+  ]
+ },
+ {
+  "id": "22_13|200",
+  "video": "22_13",
+  "t0": 197,
+  "t1": 203,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: egg, brown and whole, held in hand.\nAction: holding, egg."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: brown egg: in hand.\nAction: holding."
+   }
+  ]
+ },
+ {
+  "id": "22_137|355",
+  "video": "22_137",
+  "t0": 352,
+  "t1": 358,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: none."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: broccoli: green, raw, in a clear plastic bag / then: broccoli: white, raw, cut into florets = [1].\nAction: cutting = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_137|575",
+  "video": "22_137",
+  "t0": 572,
+  "t1": 578,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: two raw egg yolks in a pan, one raw egg in hand / then: two orange eggs in a pan, being stirred with a wooden spoon.\nAction: stirring, eggs / then: cracking, eggs / then: holding: an egg in the left hand."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: eggs: two raw yolks in a frying pan.\nAction: cracking / then: cracking: cracking an egg."
+   }
+  ]
+ },
+ {
+  "id": "22_2|605",
+  "video": "22_2",
+  "t0": 602,
+  "t1": 608,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: holding."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: black pan: empty, on the counter = [1].\nAction: holding: pan, in the hands = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_2|950",
+  "video": "22_2",
+  "t0": 947,
+  "t1": 953,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: yellow scrambled eggs with green herbs, cooked in a pan / then: yellow liquid with green herbs, being stirred in a small pot.\nAction: stirring, the eggs in the frying pan / then: stirring."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: scrambled eggs: yellowish, fluffy, in a pan / then: omelette: golden brown, fluffy, slightly overcooked, in the pan / then: egg: raw, uncooked, whole, on the cutting board.\nAction: stirring / then: stirring, eggs, in the pan / then: stirring, the omelette, in the pan."
+   }
+  ]
+ },
+ {
+  "id": "22_21|105",
+  "video": "22_21",
+  "t0": 102,
+  "t1": 108,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: green leafy herbs, fresh and vibrant green, being held / then: green herbs, small leaves, being picked from stems / then: chopped green herbs, small pieces, on white board.\nAction: cutting / then: cutting, herbs / then: chopping, the herbs, on the cutting board."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: cilantro: green, leafy, whole bunch / then: cilantro: green leaves, being held / then: chopped cilantro: green, finely chopped, on the cutting board = [1].\nAction: cutting, cilantro, on the cutting board = [1] / then: cutting = [4] / then: chopping = [4]."
+   }
+  ]
+ },
+ {
+  "id": "22_21|635",
+  "video": "22_21",
+  "t0": 632,
+  "t1": 638,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: scrambled eggs in pan, yellow-green and fluffy / then: green omelet in pan, looks cooked and fluffy.\nAction: stirring / then: stirring, the omelet in the frying pan."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: omelette: green, yellow, and white, partially cooked, in a pan / then: omelette: golden brown, slightly crispy edges, with visible green onions = [1] / then: omelette: golden brown, with a white block in the center, in a pan.\nAction: stirring / then: stirring the omelette = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_26|50",
+  "video": "22_26",
+  "t0": 47,
+  "t1": 53,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: taking."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: vegetables: green, raw, in a plastic bag / then: green leafy vegetables: fresh, raw, and whole, = [1] / then: cilantro: green, leafy, uncooked, held in hands = [1].\nAction: cutting = cutting / then: cutting = [1] / then: cutting, cilantro, on cutting board = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_26|335",
+  "video": "22_26",
+  "t0": 332,
+  "t1": 338,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: chopped green herbs and yellow egg in a small bowl / then: chopped green herbs and red tomato pieces on cutting board, plus egg in bowl / then: raw egg yolk in white bowl, with chopped green herbs.\nAction: cutting / then: cutting, adding / then: cutting, the herbs on the cutting board."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: chopped vegetables (green and red), on the cutting board / then: chopped carrots and green herbs, raw, on the cutting board.\nAction: cutting, the knife, on the cutting board."
+   }
+  ]
+ },
+ {
+  "id": "22_30|40",
+  "video": "22_30",
+  "t0": 37,
+  "t1": 43,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: yellow butter in a small bowl, soft and solid.\nAction: adding."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: butter: yellowish solid, on a small blue plate.\nAction: holding = butter / then: holding: butter, on a plate = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_30|325",
+  "video": "22_30",
+  "t0": 322,
+  "t1": 328,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: none visible.\nAction: none."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: avocado: green, soft, whole, = [1].\nAction: cutting, avocado, = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_31|345",
+  "video": "22_31",
+  "t0": 342,
+  "t1": 348,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: egg, raw and yellow in a strainer / then: raw egg, yellow yolk in a speckled bowl.\nAction: cracking, egg / then: cracking / then: holding, egg."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: egg: raw, yellow yolk in a metal bowl.\nAction: cracking."
+   }
+  ]
+ },
+ {
+  "id": "22_31|355",
+  "video": "22_31",
+  "t0": 352,
+  "t1": 358,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: egg, raw and yellow in a strainer / then: raw egg, yellow yolk in a speckled bowl.\nAction: cracking, egg / then: cracking / then: holding, egg."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: egg: raw, yellow yolk in a metal bowl.\nAction: cracking."
+   }
+  ]
+ },
+ {
+  "id": "22_37|375",
+  "video": "22_37",
+  "t0": 372,
+  "t1": 378,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: chopped green herbs on cutting board, fresh and finely diced.\nAction: cutting, herbs, cutting board."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: chopped green herbs, on the cutting board.\nAction: cutting, the herbs on the board / then: chopping: the hands are working on the cutting board = [2] / then: adding: chopped green herbs, = [7]."
+   }
+  ]
+ },
+ {
+  "id": "22_37|495",
+  "video": "22_37",
+  "t0": 492,
+  "t1": 498,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: scrambled eggs, yellow and fluffy, being stirred in the pan.\nAction: stirring, the food in the pan / then: stirring, eggs / then: stirring."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: scrambled eggs with green herbs, golden brown and fluffy, being poured from a bowl into a frying pan / then: scrambled eggs with green herbs: yellowish, fluffy, slightly cooked / then: scrambled eggs: pale yellow, fluffy, on the cutting board.\nAction: stirring / then: stirring = [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_41|360",
+  "video": "22_41",
+  "t0": 357,
+  "t1": 363,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: yellow egg pieces in white bowl, garnished with green herbs / then: scrambled eggs with herbs, yellow yolks, green herbs, in a white bowl.\nAction: adding."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: eggs: brown, whole, in a plastic bag / then: eggs: raw, whole, in a white bowl / then: eggs: raw, yellow, cracked, in a white bowl = [6].\nAction: adding: tomatoes, green herbs, and other ingredients to the bowl = [3], [4], [1]."
+   }
+  ]
+ },
+ {
+  "id": "22_41|500",
+  "video": "22_41",
+  "t0": 497,
+  "t1": 503,
+  "question": "Which memory entry describes what is happening in the middle of this clip?",
+  "options": [
+   {
+    "src": "4B observer (dev38_clean)",
+    "text": "Food: yellow butter in a white bowl, smooth and melted.\nAction: adding: butter to the pan."
+   },
+   {
+    "src": "2B observer (e182_models)",
+    "text": "Food: eggs and green herbs: yellow, liquid, and chopped, in a white pan / then: food in a white pan: yellowish, greasy, with bits of green herbs = [2] / then: eggs: scrambled, yellowish, mixed with other ingredients, in a white pan = [1].\nAction: pouring: pouring scrambled eggs from a pan onto a plate / then: pouring: eggs, into a white pan = [2]."
+   }
+  ]
+ }
+]

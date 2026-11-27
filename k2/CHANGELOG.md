@@ -51,6 +51,8 @@ decisions.
 - **E174** `scripts/e174_onset_rescore.py` (past *when* / gate / L1 log decisions re-scored against the author's onsets; CPU): decisions not supported at this n; the log has the step's verb near onsets (52 vs 9 % at 5 s); E175: choosing the entry is the hard part.
 - **E175** `scripts/e175_when_match.py` (*when* by verb-and-noun matching on the recipe-free log; CPU): not met (6 vs the reader's 9 of 26).
 - **E176** `scripts/e176_judge_check.py`, `queue_week108.sh` (*now* judges vs the author's E102 ticks): not met; 9B κ 0.59, 4B 0.30, Gemma 4 E4B 0.51; the 9B stays; rule > reader under all three.
+- **E182** result: met; Qwen3.5 2B 44.8 vs 4B 45.0 % understanding (−0.3, −2.3 … +1.6), 1.30 vs 2.54 s per look. Decision: the 2B becomes K2's observer, pending E185 (a) on HD-EPIC. `scripts/e182_review.py` (blind page, 28 moments).
+- **E186** `scripts/e186_emeans_proto.py` (e-means running average per thing): not met; AUROC 0.86 vs the plain mean's 0.87; the plain mean stays.
 - **E184** `scripts/e184_anchor_embedding.py` (appearance per thing vs the author's link labels): met; AUROC 0.87 (hand crop), 0.91 (SigLIP 2); wrong links blocked 7 → 9 of 11 with the storage rule, right links kept 74 → 70.
 - **E183** `scripts/e183_live_2b.py`, `queue_week115.sh`; `e179_live_k2only.py` takes `E179_MODEL` (2B live; queued). **E182** `scripts/e182_models.py`, `queue_week114.sh` (running).
 - **E181** `scripts/e181_repeat.py`, `queue_week113.sh`; `e179_live_k2only.py` takes `E179_TAG` (E179 repeated): met; 14 vs 12 / 33 at 5 s, 8 onsets flip; live L1 to be averaged over ≥ 2 runs.

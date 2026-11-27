@@ -35,3 +35,6 @@ data/e55/
 data/e61/
 data/e62/
 results/report/K2_architecture.pdf   # contains dataset frames (not committed)
+
+# Per-look model outputs on HD-EPIC (re-producible by scripts/e185_hd_epic.py)
+data/e185/

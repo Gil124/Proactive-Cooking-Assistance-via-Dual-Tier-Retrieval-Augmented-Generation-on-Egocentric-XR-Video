@@ -251,6 +251,7 @@ revived (not storage), storage things link only with a shared colour / material 
 | `results/understanding/e158_review.html` (16 clips) | E158: is a step the live log missed really happening where the 4B's look on a retrieved window dated it? (*order* 87.5 vs 79.5 %, objective) | – |
 | `results/understanding/e162_review.html` (12 clips) | E162b: is each step happening at the start of its longest segment in the live log? (*order* 93.8 vs 87.5 %, objective) | – |
 | `results/understanding/e164_review.html` (18 clips) | E164: is a recipe step the live log missed happening in the window the 4B's look said yes to? (presence 95.7 vs 87.1 %; yes-for-all gives 94.3 %, objective) | – |
+| `results/understanding/e182_review.html` (28 clips) | E182: at moments where the 2B's and the 4B's memories differ, which entry describes the clip? (2B met the rule: 44.8 vs 45.0 % understanding, model-judged; 1.30 vs 2.54 s per look, objective) | – |
 | `results/fusion/fu16_review.html` (12 clips) | FU16: where the P(yes) look keeps an omission alert that FU13's text look dropped, was the step already done in the clip the look said yes to? (true alerts kept 81 vs 66 %, objective against early annotated starts) | – |
 
 Open at `http://127.0.0.1:8765/results/fusion/<page>` (E70, E77, E79, E88: `results/understanding/<page>`) while `scripts/serve_review.py` runs.
@@ -417,6 +418,7 @@ has been chosen (no: waiting for the author's pick).
 
 ## Change log
 - 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
+- 2026-11-27: §9 blind page `e182_review.html` (E182: 2B vs 4B memory).
 - 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).
 - 2026-11-25: §11 E102 author check (log 20, reader 10, annotation 33 of 42).
 - 2026-11-24: §10 onset annotation (44 clips) read against K2 v4, E125 and the annotation.
