@@ -25,7 +25,9 @@ sys.path.insert(0, "src")
 sys.path.insert(0, "scripts")
 from k2_bench.paths import RUNS  # noqa: E402
 
-M, OBS_EVERY, TAG = "qwen35_4b_mlx4", 4.0, os.environ.get("E179_TAG", "_k2only")  # E181: "_k2only_r2", a repeat
+OBS_EVERY, TAG = 4.0, os.environ.get("E179_TAG", "_k2only")  # E181: "_k2only_r2", a repeat
+OBS = os.environ.get("E179_MODEL", "qwen35_4b_mlx4")  # E183: the 2B observer
+M = "qwen35_4b_mlx4"  # memory folder name (E75 build convention), whatever the observer
 VIDS = ["22_30", "22_41", "22_37", "22_26", "22_31", "22_21", "22_137", "22_13", "22_2", "16_44", "16_10", "16_40", "16_17", "16_3"]
 
 
@@ -33,7 +35,7 @@ def live(v):
     from k2_bench.datasets import captaincook4d
     from k2_bench.models import load_model
     from k2_bench.video import sample_frames
-    obs = load_model(M, "mps")
+    obs = load_model(OBS, "mps")
     obs.reset()
     frames = sample_frames(captaincook4d.video_path(v), 1.0, 100000.0)
     first = next(frames)

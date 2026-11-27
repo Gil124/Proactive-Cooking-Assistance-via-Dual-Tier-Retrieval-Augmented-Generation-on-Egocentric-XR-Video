@@ -1955,6 +1955,20 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E183 — K2 alone live with the Qwen3.5 2B observer (pre-registered 2026-11-27, before running; GPU, ≈ 11 h; queued after E182)
+
+**Why.** The author (2026-11-27): the 2B "could be a huge win". It tied the 4B on the 3-video screen (E23, 44 vs 44 %) at
+≈ 1.7 × the speed; E182 tests it offline on the final setup; live, a faster look means a fresher frame per look and less
+delay.
+**Design** (`scripts/queue_week115.sh`, `scripts/e183_live_2b.py`; `e179_live_k2only.py` now takes `E179_MODEL`). E179's
+live K2-alone loop with the 2B (observer every 4 s, latest frame), two runs (`_k2only_2b`, `_k2only_2b_r2` → runs
+`e179_live_2b`, `e179_live_2b_r2`); the 9B reader (one question per call) on run 1. Against the 4B's two live runs
+(E179, E181) and E180's read.
+**Rule (fixed before).** The 2B can replace the 4B live if (i) its note delay p95 is ≤ 8 s on every video in both runs,
+(ii) its mean L1 hits at 5 s over the two runs are ≥ the 4B's mean (13 of 33) − 3, and (iii) its understanding is ≥ the
+4B's (E180 run 1) − 8 points. All three needed.
+**Disclosure.** The 4B's live numbers are known (E179–E181).
+
 ## E182 — Observer models re-compared under the final K2 v3 setup (pre-registered 2026-11-26, before running; GPU, ≈ 9 h)
 
 **Why.** The author (2026-11-26) asked whether the smaller / larger models were ever compared again after the memory
