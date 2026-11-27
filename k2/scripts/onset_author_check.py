@@ -23,7 +23,9 @@ from e106_v4 import DEV, fine_logs, merged  # noqa: E402
 from k2_bench.understanding import parse_mmss, questions  # noqa: E402
 
 LAB = json.loads(Path("data/author/onset_annotation.json").read_text())
-EXCLUDE = {"22_30/when/5", "22_30/when/7"}  # author: "the camera does not catch it", "camera is pointing too upward"
+# author: "the camera does not catch it", "camera is pointing too upward"; and (2026-11-27) 22_41/when/3, "more like just
+# shaking the bowl a bit with the hand", not the step
+EXCLUDE = {"22_30/when/5", "22_30/when/7", "22_41/when/3"}
 
 
 def starts():
@@ -51,14 +53,17 @@ def starts():
     return out
 
 
+TOLS = (1, 2, 3, 5, 10, 20)  # author 2026-11-27: ±2 s is the headline, the rest show how it loosens
+
+
 def table(ids, S, au):
-    L = ["| Start time | n | median \\|error\\| s | median signed s | within 3 s | within 10 s | early > 3 s / late > 3 s |",
-         "|---|---|---|---|---|---|---|"]
+    L = ["| Start time | n | median \\|error\\| s | median signed s | " + " | ".join(f"≤ {t} s" for t in TOLS) + " | early > 2 s / late > 2 s |",
+         "|---|---|---|---|" + "---|" * (len(TOLS) + 1)]
     for arm in [a for a in next(iter(S.values())) if a != "logged"]:
         e = np.array([S[i][arm] - au[i] for i in ids if S[i][arm] is not None])
         miss = sum(S[i][arm] is None for i in ids)
         L.append(f"| {arm} | {len(e)}{f' (+{miss} no time)' if miss else ''} | {np.median(abs(e)):.1f} | {np.median(e):+.1f} | "
-                 f"{(abs(e) <= 3).sum()} / {len(ids)} | {(abs(e) <= 10).sum()} / {len(ids)} | {(e < -3).sum()} / {(e > 3).sum()} |")
+                 + " | ".join(f"{(abs(e) <= t).sum()} / {len(ids)}" for t in TOLS) + f" | {(e < -2).sum()} / {(e > 2).sum()} |")
     return L
 
 

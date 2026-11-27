@@ -1,38 +1,38 @@
 # The author's step onsets vs K2 v4, E125 and the annotation
 
-`data/author/onset_annotation.json` (2026-11-24): 44 clips labelled, 0 marked absent, 2 excluded by the author's notes (camera does not show the action). Error = start time − the author's onset. Objective against the author's labels (one annotator, AUTHOR_REVIEW.md §10's definition).
+`data/author/onset_annotation.json` (2026-11-24): 44 clips labelled, 0 marked absent, 3 excluded by the author's notes (camera does not show the action). Error = start time − the author's onset. Objective against the author's labels (one annotator, AUTHOR_REVIEW.md §10's definition).
 
 ## Part A: clips picked from the E125 review (seen before): 16 clips (16 with the step in the live log)
 
-| Start time | n | median \|error\| s | median signed s | within 3 s | within 10 s | early > 3 s / late > 3 s |
-|---|---|---|---|---|---|---|
-| K2 v4 (log's first segment, else reader) | 16 | 3.2 | +1.8 | 7 / 16 | 12 / 16 | 3 / 6 |
-| E125 (onset look, else reader) | 16 | 5.0 | -4.5 | 5 / 16 | 14 / 16 | 9 / 2 |
-| dataset annotation | 16 | 3.6 | -3.6 | 6 / 16 | 14 / 16 | 10 / 0 |
+| Start time | n | median \|error\| s | median signed s | ≤ 1 s | ≤ 2 s | ≤ 3 s | ≤ 5 s | ≤ 10 s | ≤ 20 s | early > 2 s / late > 2 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K2 v4 (log's first segment, else reader) | 16 | 3.2 | +1.8 | 4 / 16 | 5 / 16 | 7 / 16 | 10 / 16 | 12 / 16 | 16 / 16 | 3 / 8 |
+| E125 (onset look, else reader) | 16 | 5.0 | -4.5 | 5 / 16 | 5 / 16 | 5 / 16 | 8 / 16 | 14 / 16 | 15 / 16 | 9 / 2 |
+| dataset annotation | 16 | 3.6 | -3.6 | 1 / 16 | 3 / 16 | 6 / 16 | 11 / 16 | 14 / 16 | 15 / 16 | 13 / 0 |
 
-## Part B: unfiltered sample (up to 2 per video, seed 0): 26 clips (20 with the step in the live log)
+## Part B: unfiltered sample (up to 2 per video, seed 0): 25 clips (20 with the step in the live log)
 
-| Start time | n | median \|error\| s | median signed s | within 3 s | within 10 s | early > 3 s / late > 3 s |
-|---|---|---|---|---|---|---|
-| K2 v4 (log's first segment, else reader) | 24 (+2 no time) | 66.1 | -40.1 | 3 / 26 | 7 / 26 | 20 / 1 |
-| E125 (onset look, else reader) | 24 (+2 no time) | 66.1 | -40.1 | 3 / 26 | 7 / 26 | 20 / 1 |
-| dataset annotation | 26 | 9.2 | -9.1 | 3 / 26 | 14 / 26 | 22 / 1 |
+| Start time | n | median \|error\| s | median signed s | ≤ 1 s | ≤ 2 s | ≤ 3 s | ≤ 5 s | ≤ 10 s | ≤ 20 s | early > 2 s / late > 2 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K2 v4 (log's first segment, else reader) | 23 (+2 no time) | 85.5 | -46.7 | 2 / 25 | 3 / 25 | 3 / 25 | 4 / 25 | 7 / 25 | 7 / 25 | 19 / 1 |
+| E125 (onset look, else reader) | 23 (+2 no time) | 85.5 | -46.7 | 2 / 25 | 3 / 25 | 3 / 25 | 4 / 25 | 7 / 25 | 7 / 25 | 19 / 1 |
+| dataset annotation | 25 | 9.1 | -8.9 | 2 / 25 | 3 / 25 | 3 / 25 | 6 / 25 | 14 / 25 | 17 / 25 | 21 / 1 |
 
-## All: 42 clips (36 with the step in the live log)
+## All: 41 clips (36 with the step in the live log)
 
-| Start time | n | median \|error\| s | median signed s | within 3 s | within 10 s | early > 3 s / late > 3 s |
-|---|---|---|---|---|---|---|
-| K2 v4 (log's first segment, else reader) | 40 (+2 no time) | 13.3 | -5.0 | 10 / 42 | 19 / 42 | 23 / 7 |
-| E125 (onset look, else reader) | 40 (+2 no time) | 8.7 | -7.0 | 8 / 42 | 21 / 42 | 29 / 3 |
-| dataset annotation | 42 | 7.1 | -6.6 | 9 / 42 | 28 / 42 | 32 / 1 |
+| Start time | n | median \|error\| s | median signed s | ≤ 1 s | ≤ 2 s | ≤ 3 s | ≤ 5 s | ≤ 10 s | ≤ 20 s | early > 2 s / late > 2 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K2 v4 (log's first segment, else reader) | 39 (+2 no time) | 11.5 | -4.4 | 6 / 41 | 8 / 41 | 10 / 41 | 14 / 41 | 19 / 41 | 23 / 41 | 22 / 9 |
+| E125 (onset look, else reader) | 39 (+2 no time) | 8.6 | -6.9 | 7 / 41 | 8 / 41 | 8 / 41 | 12 / 41 | 21 / 41 | 22 / 41 | 28 / 3 |
+| dataset annotation | 41 | 6.7 | -6.6 | 3 / 41 | 6 / 41 | 9 / 41 | 17 / 41 | 28 / 41 | 32 / 41 | 34 / 1 |
 
 ## Part B, steps in the live log only: 20 clips (where K2 v4 and E125 use the log, not the reader)
 
-| Start time | n | median \|error\| s | median signed s | within 3 s | within 10 s | early > 3 s / late > 3 s |
-|---|---|---|---|---|---|---|
-| K2 v4 (log's first segment, else reader) | 20 | 66.1 | -66.1 | 3 / 20 | 6 / 20 | 17 / 0 |
-| E125 (onset look, else reader) | 20 | 66.1 | -66.1 | 3 / 20 | 6 / 20 | 17 / 0 |
-| dataset annotation | 20 | 9.2 | -9.1 | 2 / 20 | 11 / 20 | 17 / 1 |
+| Start time | n | median \|error\| s | median signed s | ≤ 1 s | ≤ 2 s | ≤ 3 s | ≤ 5 s | ≤ 10 s | ≤ 20 s | early > 2 s / late > 2 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K2 v4 (log's first segment, else reader) | 20 | 66.1 | -66.1 | 2 / 20 | 3 / 20 | 3 / 20 | 4 / 20 | 6 / 20 | 6 / 20 | 17 / 0 |
+| E125 (onset look, else reader) | 20 | 66.1 | -66.1 | 2 / 20 | 3 / 20 | 3 / 20 | 4 / 20 | 6 / 20 | 6 / 20 | 17 / 0 |
+| dataset annotation | 20 | 9.2 | -9.1 | 1 / 20 | 2 / 20 | 2 / 20 | 4 / 20 | 11 / 20 | 13 / 20 | 17 / 1 |
 
 Per clip (s): author, K2 v4, E125, annotation.
 
@@ -80,5 +80,5 @@ Per clip (s): author, K2 v4, E125, annotation.
 | 22_26/when/6 | B | 526.4 | 365.0 | 359.0 | 519.8 |  |
 | 22_30/when/5 | B | 397.1 (excl.) | – | – | 389.0 | it happens but the camera does not catch it so I wouldnt count this one |
 | 22_30/when/7 | B | 456.7 (excl.) | – | – | 453.0 | camera almost not catches it, I don't love this one , camera is pointing too upward |
-| 22_41/when/3 | B | 405.9 | 389.0 | 389.0 | 294.5 | this wasn't really beat the contents it was more like just shaking the bowl a bit with the hand |
+| 22_41/when/3 | B | 405.9 (excl.) | 389.0 | 389.0 | 294.5 | this wasn't really beat the contents it was more like just shaking the bowl a bit with the hand |
 | 22_41/when/4 | B | 323.4 | – | – | 323.0 |  |

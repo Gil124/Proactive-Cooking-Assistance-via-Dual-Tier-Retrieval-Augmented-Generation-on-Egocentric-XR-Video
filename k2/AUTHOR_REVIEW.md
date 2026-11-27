@@ -284,9 +284,10 @@ does not count as a lead). Retrospective start times (the E125 files) cannot giv
 the time a **live** run first detected the step.
 
 **Edge rules, from the author's notes.**
-- *Interrupted start* (`22_37/when/2`, `16_44/when/7`): cuts, stops, resumes → the onset is where the sustained
-  action begins (02:20, 15:26), not the first attempt. **Open:** `22_2/when/1` took the first crack attempt
-  (03:05); decide one rule.
+- *Interrupted start* (`22_37/when/2`, `16_44/when/7`, `22_2/when/1`): the notes said the sustained action
+  (02:20, 15:26), but the times marked on the onset page are the first genuine attempt (02:18.7, 15:08.8, and
+  03:05 for the crack). **The onset is the first genuine attempt, even if interrupted and resumed** (confirmed by
+  the author 2026-11-27: "first real attempt").
 - *Several items* (`22_30/when/3`, `22_41/when/2`): the first item going in is the onset; the later ones are the same step.
 - *Overlapping steps* (`16_10/when/7`): the earlier of the two actions starts at its own onset (mixing 17:44; pouring ends 17:53).
 - *Ambiguous objects* (`22_21/when/0`): onset waits until the action can be identified (tomato at 00:14, not 00:11).
@@ -416,7 +417,18 @@ setup → E182 running); "not totally sold" on the heartbeat-only look and suspe
 (→ D1 reopened; the gate's cost was overstated in the first draft: 17 ms per frame on CPU); asked whether the dataset
 has been chosen (no: waiting for the author's pick).
 
+### Author's answers on scoring onsets (2026-11-27)
+
+- **Interrupted start:** the first real attempt counts (edge rule above).
+- **Tolerance:** ±2 s is the headline ("2 seconds"), always reported with the looser ones (1, 3, 5, 10, 20 s), "to
+  understand how metrics improve and are for less strict environments" (`scripts/onset_author_check.py`, `TOLS`).
+- **`22_41/when/3` left out** ("just shaking the bowl a bit with the hand", not the step), with the two camera clips.
+- **Second annotator:** the author has someone. Page `results/understanding/onset_annotation_c2.html` (30 clips, the
+  one-sentence rule only); agreement within ±2 s to be reported.
+- At ±2 s on all 41 clips: K2 v4 8, E125 8, the dataset annotation 6 (`results/understanding/onset_author_check.md`).
+
 ## Change log
+- 2026-11-27: §10 the author's answers: first real attempt, ±2 s headline with a tolerance sweep, `22_41/when/3` out, a second annotator.
 - 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
 - 2026-11-27: §9 blind page `e182_review.html` (E182: 2B vs 4B memory).
 - 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).
