@@ -509,10 +509,14 @@ def build(out="results/report/K2_architecture.pdf"):
                "downsides are manageable: no labelled mistakes (those stay on CaptainCook4D), a fisheye camera unlike my glasses, "
                "and very fine actions (about 24 per minute), which I score at coarser verb classes."),
           para("<b>Running now.</b>"),
-          *bullets(["Downloading the development videos (32 GB) and connecting the dataset's action times to K2's scoring.",
-                    "Re-checking the observer choice: the 2-billion and 8-billion-parameter models on the final K2 setup, against the 4B.",
-                    "Next on the machine: K2 on the HD-EPIC videos with both the 4B and the 2B observers, looking every 2 s, so "
-                    "that the fixed clock and the look-when-something-changes schedule can both be scored on precisely timed actions."])]
+          para("The focus now is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant."),
+          *bullets(["The development videos are downloaded and connected to K2's scoring: every K2 event is matched against the "
+                    "dataset's timed actions, with no model involved in the score.",
+                    "Re-checking whether the faster 2-billion-parameter observer is as good as the 4B on the final K2 setup "
+                    "(a larger 8B model was dropped from this check: the goal is less delay, not more).",
+                    "Queued on HD-EPIC: the 4B against the 2B, the fixed clock against looking when something changes, and how many "
+                    "seconds pass between an action starting and K2 writing it down; then smaller images per look (448, 320 and "
+                    "224 pixels a side), since reading the image is most of a look's time."])]
 
     # 6. Next
     S += [para("6. What comes next", H1),
@@ -523,8 +527,9 @@ def build(out="results/report/K2_architecture.pdf"):
                     f"{c('visionzip', 'divprune')}; reducing the image resolution needs no code at all. Methods that use only part of "
                     "a model's weights mostly save memory or the time spent writing the answer, which is small for K2 (about 40 words).",
                     f"<b>Objects as clusters.</b> Remembering each object's appearance is a form of online clustering: each object is "
-                    f"a group of sightings. Updating each object's average look with a running average, as the recent e-means method "
-                    f"does for large-scale clustering {c('emeans')}, is the natural next step.",
+                    f"a group of sightings. I tested the update rule of the recent e-means clustering method {c('emeans')} (a running "
+                    "average that follows the object's recent look); on my labels it did no better than a plain average (0.86 vs 0.87), "
+                    "so the plain average stays. Clustering may still help choose which frames are worth a look.",
                     "<b>Fusion.</b> Measure what recipe knowledge adds on top of the same frozen K2 records: with the right recipe, "
                     "with no recipe, and with a shuffled one (the last checks that it is the knowledge, not just more text, that helps).",
                     "<b>User test.</b> Cooking an egg recipe with live hints, then designing how the hints should look and sound."]),
