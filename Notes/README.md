@@ -35,6 +35,7 @@ They exist so people and coding agents can work from the plan without reopening 
 | Fusion (K1 + K2): literature, design, offline plan FU1–FU8 | [`22-fusion-research.md`](22-fusion-research.md) |
 | Deployment in theory: the system the results support, budget, what it can alert on, study options | [`23-deployment.md`](23-deployment.md) |
 | Evaluation protocol (proposed 2026-11-25): K2 recipe-free, scored against onsets; Fusion ablation; statistics; datasets | [`24-evaluation-protocol.md`](24-evaluation-protocol.md), research in [`research-2026-11-25/`](research-2026-11-25/) |
+| XR devices for the user test and splitting computation between device and computer (research 2026-11-27) | [`25-xr-devices-user-test.md`](25-xr-devices-user-test.md) |
 | Notation and terms | [`glossary.md`](glossary.md) |
 
 **Coding agents should start with `00-agent-briefing.md`, then `04-architecture.md`.** Do not invent a dialogue interface, a cloud-every-frame topology, or a multi-recipe scope. Those are out of spec.
