@@ -386,10 +386,14 @@ def build(out="results/report/K2_architecture.pdf"):
                "[2:07–2:15] ACTION: adding, butter, to the pan.\n"
                "[2:07–2:15] ITEMS:  bowl-1 (bowl): small, light blue, with butter"),
           para("<b>The merge rule, formally.</b> Each note's text is turned into a vector by a sentence encoder "
-               f"{c('minilm', 'sbert')}, so that the similarity of two notes is a number between −1 and 1. Going through the notes in "
-               "time order, a note joins the current event if its similarity to the event's <i>first</i> note is at least 0.5; "
+               f"(all-MiniLM-L6-v2 {c('minilm', 'sbert')}: small and fast on a laptop, and trained to give similar sentences similar vectors), so that the similarity of two notes is a number between −1 and 1. Going through the notes in "
+               "time order, a note joins the current event if its similarity to the event's <i>first</i> note is at least 0.5 "
+               "(a value set on the development videos); "
                "otherwise it starts a new event. An event lasts until the next one starts. An event shorter than 3 s is absorbed into "
-               "the previous one, so a single odd look does not become an event. Each event keeps its first note plus up to two later "
+               "the previous one whatever it says (it is already a different event, or it would not have started), and so is an "
+               "event whose text repeats the previous one. The 3 s minimum replaced 6 s: at 6 s every event seen by a single look "
+               "(4 s) was absorbed, which hid real short changes; lowering it added 11 points (Figure 2). With a look every 4 s, "
+               "every event lasts at least 4 s, so the minimum only acts when looks come closer together. Each event keeps its first note plus up to two later "
                "notes that say something new (\"… / then: …\"). Comparing with the first note, not the previous one, stops an event "
                "from drifting slowly into something else.")]
 
@@ -402,15 +406,17 @@ def build(out="results/report/K2_architecture.pdf"):
                "618 fixed questions about the videos (\"what is happening now?\", \"when did this start?\", \"in which order?\") that a "
                "separate text-only model answers correctly using only K2's record. It measures how much of the kitchen the record "
                "captured. Differences below about 5 points are noise."),
-          para("Figure 1. Score by observer model (the top five are within each other's uncertainty), with the first memory rule and "
-               "prompt. *7 of the 14 videos. The 2B was re-checked on the final setup (section 5).", SMALL),
+          para("Figure 1. Score by observer model. How it was measured: each model was the observer on the same 14 videos, looking "
+               "at a frame every 4 s with the same prompt and the first memory rule; a separate text model then answered the 618 "
+               "questions from each memory alone, once. The top five are within each other's uncertainty. *7 of the 14 videos. "
+               "The 2B was re-checked on the final setup (section 5).", SMALL),
           fig_models(), Spacer(1, 4),
           para("What did move the score was how the notes become memory (Figure 2): the merge rule alone added 11 points, while "
                "changing the model or how often to look moved it less, and often made it worse. The rule's gain also held with an "
                "8-billion-parameter observer and with another looking schedule, so it belongs to the rule, not to one model."),
           para("Figure 2. Change in the score when one part of K2 is changed (each bar against its own starting point). Blue: the "
                "memory. Orange: the model or the looking schedule. †Scored with the local question-answering model.", SMALL),
-          fig_levers(),
+          fig_levers(), Spacer(1, 14),
           para("When I compared the two merge rules blind, on 18 short clips, I preferred the 3 s rule on 15. My notes from that "
                "comparison:"),
           quote("A lot more detail in A which can be useful", "A = the 3 s rule"),
@@ -425,7 +431,7 @@ def build(out="results/report/K2_architecture.pdf"):
                     ("Actions naming a verb (verb list)", 45, 64, True), ("Wrong actions outside recipe work (verb list)", 35, 22, False),
                     ("Score with a list of expected items", 44, 35, True)]),
           para("Its typical mistake is combining two things it sees into one. Comparing two memories, I noted:"),
-          frames([("cup_pan", "a black measuring cup in the hand, next to the pan")], width=W * 0.42),
+          frames([("cup_pan", "K2 wrote \"frying pan: small and empty, in hand\"; it is a black measuring cup next to the pan")], width=W * 0.42),
           quote("they see the person holding something black which was a measuring cup and see at the same time a frying pan so "
                 "they join those 2 information into a false small frying pan", "blind comparison"),
 
@@ -446,7 +452,7 @@ def build(out="results/report/K2_architecture.pdf"):
           para(f"What counts is what the memory holds at the moment it is needed {c('streaming')}. Run live on the laptop, K2 wrote "
                "every note within 3.8 s of its frame, and an action reached the memory about 4 s after it visibly began (8 s at "
                "worst). When I ran the recipe tracker (a Fusion component with three large image models) on the same laptop, the "
-               "loop fell minutes behind. So K2 is real-time on its own, and Fusion's heavier parts will need their own hardware."),
+               "loop fell minutes behind. So K2 is real-time on its own; where Fusion runs depends on its design, which is not settled yet."),
           bars([("Action logged within 5 s of its start (% of 33)", [39, 45]),
                 ("… and written within 10 s of it (% of 33)", [36, 0]), ("Question score (%)", [43.7, 44.2])],
                [("K2 alone", BAR_HI), ("K2 + recipe tracker on the same laptop", BAR_OTHER)], unit=" %", hi=60),
@@ -561,8 +567,9 @@ def build(out="results/report/K2_architecture.pdf"):
                     "so the plain average stays. Clustering may still help choose which frames are worth a look.",
                     "<b>Fusion.</b> Measure what recipe knowledge adds on top of the same frozen K2 records: with the right recipe, "
                     "with no recipe, and with a shuffled one (the last checks that it is the knowledge, not just more text, that helps).",
-                    "<b>User test.</b> Cooking an egg recipe with live hints, then designing how the hints should look and sound."]),
-          para("Devices for the user test", H2),
+                    "<b>Then the whole assistant.</b> A user test (cooking with live hints) needs Fusion finished and K1, K2 and Fusion "
+                    "working together, so it comes after that. What I can do now is look at which hardware could carry it."]),
+          para("Possible hardware for a later user test", H2),
           para(f"The glasses I record with today (Ray-Ban Meta) now give developers the live camera stream through a phone app "
                f"{c('dat')}, at up to 720 × 1280 pixels and up to 30 frames per second, but they have no screen: hints would be "
                "spoken. The Meta Ray-Ban Display adds a small screen and a wristband for gestures, with the same camera access "
