@@ -84,8 +84,8 @@ BAR, BAR_HI, BAR_OTHER = colors.HexColor("#a9c8ef"), colors.HexColor("#2a78d6"),
 
 def fig_modules():
     d = Drawing(W, 120)
-    box(d, 10, 70, 120, 40, "K1 — recipe knowledge", K1C, ["steps, ingredients, task graph", "from the written recipe, offline"])
-    box(d, 10, 10, 120, 40, "K2 — real-time memory", K2C, ["what is visibly happening, when", "from the camera, no recipe"])
+    box(d, 10, 70, 120, 40, "K1: recipe knowledge", K1C, ["steps, ingredients, task graph", "from the written recipe, offline"])
+    box(d, 10, 10, 120, 40, "K2: real-time memory", K2C, ["what is visibly happening, when", "from the camera, no recipe"])
     box(d, 200, 40, 120, 40, "Fusion", FUC, ["compares the two", "skipped step, wrong order, next step"])
     box(d, 380, 40, 95, 40, "Assistant", colors.white, ["speaks to the cook", "(glasses)"])
     arrow(d, 130, 90, 200, 66)
@@ -96,7 +96,7 @@ def fig_modules():
 
 def fig_models():
     """Understanding score by observer model, same setup for all (one reading pass, 14 development videos)."""
-    rows = [("Gemini Flash (commercial)", "size not disclosed", 41), ("Qwen3-VL 8B", "8B", 40), ("Qwen3.5 4B — chosen", "4B", 37),
+    rows = [("Gemini Flash (commercial)", "size not disclosed", 41), ("Qwen3-VL 8B", "8B", 40), ("Qwen3.5 4B (chosen)", "4B", 37),
             ("Gemini 3.1 Pro (commercial)*", "size not disclosed", 36), ("Gemma 4 26B", "26B (4B active)", 36), ("Qwen3.5 9B", "9B", 33),
             ("Qwen3.6 27B", "27B", 30), ("Molmo2 8B", "8B", 29), ("Gemma 4 E2B", "≈ 2B effective", 28), ("Gemma 4 31B", "31B", 28),
             ("Gemma 4 E4B", "≈ 4B effective", 27), ("Qwen3.5 2B", "2B", 25)]
@@ -303,7 +303,7 @@ def c(*keys):
 
 def build(out="results/report/K2_architecture.pdf"):
     S = []
-    S += [para("K2 — the real-time kitchen memory, part by part", ParagraphStyle("t", parent=H1, fontSize=20, leading=24)),
+    S += [para("K2: the real-time kitchen memory, part by part", ParagraphStyle("t", parent=H1, fontSize=20, leading=24)),
           para("Method explainer, part 1: K2. Draft. Numbers come from 14 development cooking videos of a public dataset "
                f"(CaptainCook4D {c('cc4d')}); the test videos have not been used.", SMALL), Spacer(1, 6)]
 
@@ -315,7 +315,7 @@ def build(out="results/report/K2_architecture.pdf"):
           fig_modules(), Spacer(1, 4),
           problem("an assistant cannot help with what it did not notice. K2 is the part that notices: it turns a live video "
                   "into a short written record of what happened and when, small enough to search and to reason over."),
-          para("<b>The rule that defines K2:</b> K2 uses <b>no recipe</b> — no step list, no task graph, and no component trained on "
+          para("<b>The rule that defines K2:</b> K2 uses <b>no recipe</b>: no step list, no task graph, and no component trained on "
                "recipe-step labels. It records what anyone could see: actions as a verb and an object, the food in the hands, the "
                "things being used and their states, and when each changed. Anything that uses the recipe belongs to Fusion. This "
                "keeps K2 reusable for any recipe and lets Fusion's gain from recipe knowledge be measured on its own."),
@@ -344,10 +344,10 @@ def build(out="results/report/K2_architecture.pdf"):
 
     S += [para("2. When to look", H1),
           problem("the model that understands a frame needs about 3.5 s per look on a laptop, so it cannot look at every frame. "
-                  "K2 must choose which moments are worth a look — and a look that comes late, or misses a short action, loses it."),
+                  "K2 must choose which moments are worth a look. A look that comes late, or misses a short action, loses it."),
           para("Two schedules were built. The <b>clock</b> looks at the latest frame every 4 s. The <b>gate</b> uses a small image "
-               f"model (DINOv2-small {c('dinov2')}) to notice when the picture changes — a new object, or the view settling after "
-               "the head moves — and looks then, with a 3 s heartbeat so nothing is skipped for long. The gate follows the idea "
+               f"model (DINOv2-small {c('dinov2')}) to notice when the picture changes (a new object, or the view settling after "
+               "the head moves) and looks then, with a 3 s heartbeat so nothing is skipped for long. The gate follows the idea "
                f"that people perceive activity as events separated by moments where what they see stops being predictable "
                f"{c('zacks')}; recent online systems detect such boundaries the same way {c('gebd', 'vidparse')}."),
           evidence("on the development data the two tie:"),
@@ -358,10 +358,10 @@ def build(out="results/report/K2_architecture.pdf"):
                "soon changes appear by only 2 points.", SMALL),
           para("<b>Status: open.</b> The live system currently uses the plain clock; the gate has not yet been run live. The "
                "evidence for either is weak, because the development dataset dates each step from its <i>preparation</i> "
-               "(fetching the tomato), not from when the action is visible (cutting it) — on 26 checked moments its start times "
+               "(fetching the tomato), not from when the action is visible (cutting it). On 26 checked moments its start times "
                f"were a median 9 s early. A schedule that reacts to change is judged unfairly against such labels {c('rubicon')}. "
                "Against 42 start times marked by hand at the visible action, the gate's looks were near a start 90 % of the time "
-               "vs 79 % for random times — a hint in the gate's favour, but within uncertainty at this size. The choice needs a "
+               "vs 79 % for random times. That is a hint in the gate's favour, but within uncertainty at this size. The choice needs a "
                f"dataset with precisely timed actions {c('hdepic')}, and a live test of \"look when something changes, else every "
                "4 s\" against the plain clock.")]
 
@@ -373,8 +373,8 @@ def build(out="results/report/K2_architecture.pdf"):
                "exactly three lines:"),
           table([["Line", "What it asks", "Limit"],
                  ["<b>Food</b>", "the food the hands work with, else the food in the pan or bowl, and how it looks (colour, texture, how cut or cooked)", "≤ 12 words"],
-                 ["<b>Action</b>", "what the hands are doing: one verb from a fixed list of 13 — cutting, peeling, cracking, stirring, whisking, "
-                  "pouring, adding, taking, putting, opening, washing, holding, other — then the object", "≤ 8 words"],
+                 ["<b>Action</b>", "what the hands are doing: one verb from a fixed list of 13 (cutting, peeling, cracking, stirring, whisking, "
+                  "pouring, adding, taking, putting, opening, washing, holding, other), then the object", "≤ 8 words"],
                  ["<b>Thing</b>", "the main food or container in use, how it looks or where it is, and whether it is one already in the list (its number) or new", "≤ 6 words"]],
                 [0.12, 0.73, 0.15]),
           Spacer(1, 4),
@@ -396,7 +396,7 @@ def build(out="results/report/K2_architecture.pdf"):
                "with the 2B and with Qwen3-VL 8B on all 14 videos</b>; the 4B stays only if neither does clearly better.", SMALL),
           para("What it is asked", H2),
           evidence(f"each change to the three lines, measured before and after. Short closed lists help vision-language models and "
-                   f"long ones hurt {c('labels', 'cands')} — the 13-verb list helped, a long list of expected items did not:"),
+                   f"long ones hurt {c('labels', 'cands')}. The 13-verb list helped, a long list of expected items did not:"),
           dumbbell([("Food descriptions correct", 57, 77, True), ("\"What is happening now?\" right", 34, 50, True),
                     ("Notes saying \"no food visible\"", 46, 20, False), ("Actions naming a verb (verb list)", 45, 64, True),
                     ("Wrong actions outside recipe work (verb list)", 35, 22, False),
@@ -438,8 +438,8 @@ def build(out="results/report/K2_architecture.pdf"):
           code("2:07–2:15  bowl-1 (bowl): small, light blue, with butter\n"
                "2:15–2:19  bowl-2 (bowl): small with butter, on the counter      <- same bowl, split\n"
                "2:19–2:23  bowl-1 (bowl): small, light blue, with butter"),
-          para(f"<b>Not yet tested: an image embedding stored with each thing.</b> Matching by appearance — saving an embedding of the "
-               f"object with its description, and comparing new sightings to it — is how egocentric object memories keep identity "
+          para(f"<b>Not yet tested: an image embedding stored with each thing.</b> Matching by appearance (saving an embedding of the "
+               f"object with its description, and comparing new sightings to it) is how egocentric object memories keep identity "
                f"{c('amego', 'osnom')}; it was designed for K2 but never run. It targets exactly the split above (decision D9).", SMALL)]
 
     S += [para("5. From notes to memory entries: the merge rule", H1),
@@ -453,21 +453,21 @@ def build(out="results/report/K2_architecture.pdf"):
                "normalised: <i>e</i><sub>k</sub> = <i>f</i>(<i>x</i><sub>k</sub>) / ‖<i>f</i>(<i>x</i><sub>k</sub>)‖, so "
                "<i>e</i><sub>i</sub> · <i>e</i><sub>k</sub> is the cosine similarity. Parameters: <i>θ</i> = 0.50 (new-entry "
                "threshold), <i>m</i> = 3 s (minimum duration), <i>δ</i> = 0.80 (claim distinctness), <i>C</i> = 3 (claims per entry)."),
-          para("<b>Step 1 — grouping.</b> Open entry <i>S</i><sub>1</sub> = {1} with anchor <i>a</i> = <i>e</i><sub>1</sub>. For "
+          para("<b>Step 1: grouping.</b> Open entry <i>S</i><sub>1</sub> = {1} with anchor <i>a</i> = <i>e</i><sub>1</sub>. For "
                "<i>k</i> = 2 … N: if <i>e</i><sub>k</sub> · <i>a</i> ≥ <i>θ</i>, add note <i>k</i> to the current entry; otherwise "
                "open a new entry {<i>k</i>} and set <i>a</i> = <i>e</i><sub>k</sub>. The anchor is the entry's <i>first</i> note, so "
                "slow drift cannot carry an entry away from what it started as."),
-          para("<b>Step 2 — times.</b> start(<i>S</i><sub>j</sub>) = time of its first note; end(<i>S</i><sub>j</sub>) = "
+          para("<b>Step 2: times.</b> start(<i>S</i><sub>j</sub>) = time of its first note; end(<i>S</i><sub>j</sub>) = "
                "start(<i>S</i><sub>j+1</sub>); the last entry ends at the present moment."),
-          para("<b>Step 3 — absorbing short entries.</b> In order, <i>S</i><sub>j</sub> is absorbed into the previous kept entry "
+          para("<b>Step 3: absorbing short entries.</b> In order, <i>S</i><sub>j</sub> is absorbed into the previous kept entry "
                "(its end extended, its notes added) if end(<i>S</i><sub>j</sub>) − start(<i>S</i><sub>j</sub>) &lt; <i>m</i>, or "
                "if its first text is identical to the previous entry's."),
-          para("<b>Step 4 — the entry's text (claims).</b> Keep the first note <i>c</i><sub>1</sub>; then each later note of the "
+          para("<b>Step 4: the entry's text (claims).</b> Keep the first note <i>c</i><sub>1</sub>; then each later note of the "
                "entry, in order, is kept if its similarity to every kept claim is below <i>δ</i>, until <i>C</i> claims. The text "
                "is \"<i>c</i><sub>1</sub> / then: <i>c</i><sub>2</sub> / then: <i>c</i><sub>3</sub>\"."),
           para("<b>Items</b> use a simpler rule: a new entry whenever the registry's name for the thing in focus changes. "
                "<b>Transitions</b>: at each boundary between food entries, K2 records (time, food before, food after, action "
-               "entry active at that time) — the \"state, event, new state\" chain."),
+               "entry active at that time): the \"state, event, new state\" chain."),
           para("<b>Live property.</b> A new note can only extend the last entry or open a new one, so every entry except the last "
                "is final. The last entry is confirmed when the next note arrives (≈ 4 s later), which decides step 3."),
           para("Example (two looks at 2:07 and 2:11 form one entry; the next looks start new ones):"),
@@ -478,14 +478,14 @@ def build(out="results/report/K2_architecture.pdf"):
           dumbbell([("Understanding, 4 s clock", 37, 48, True), ("Understanding, gate schedule", 42, 45, True),
                     ("Understanding, 8B observer", 40, 44, True)], before="absorb entries < 6 s", after="< 3 s"),
           para("The previous setting (6 s) absorbed every entry backed by a single look; at 3 s a single look can stand as an "
-               "event, so short actions survive. It helped with every schedule and observer tried — the 8B row is there to show "
+               "event, so short actions survive. It helped with every schedule and observer tried. The 8B row is there to show "
                "that the gain belongs to the rule, not to the 4B. A person comparing the two memories on 18 clips, names hidden, "
                "preferred the 3 s rule on 15.", SMALL),
           dumbbell([("Understanding (local reader)", 43, 50, True), ("Later notes: food wrong", 35, 6, False),
                     ("Later notes: action wrong", 14, 7, False)], before="first note only", after="with claims"),
           para("Keeping up to two later, different notes in each entry raised the score by 7 points; later notes are more often "
-               "right than the first one (rows 2–3: the first note vs later ones, each judged alone). With no merging at all — the "
-               "reader given every note — the score fell (44 → 42 %) and false \"yes, it happened\" answers rose from about 20 % to "
+               "right than the first one (rows 2–3: the first note vs later ones, each judged alone). With no merging at all (the "
+               "reader given every note), the score fell (44 → 42 %) and false \"yes, it happened\" answers rose from about 20 % to "
                "about 32 %. θ and <i>m</i> were set on the development videos and are to be confirmed on the test videos.", SMALL)]
 
     S += [para("6. What K2 outputs: the memory record", H1),
@@ -547,7 +547,7 @@ def build(out="results/report/K2_architecture.pdf"):
           table([["", "What it does", "Part of the assistant?"],
                  ["<b>Reader</b> (Qwen3.5 9B)", "answers a question (\"when did whisking start?\") from K2's log as text; never sees the video",
                   "a testing instrument; in the assistant the same kind of reading sits inside Fusion"],
-                 ["<b>Judge</b>", "<b>grades an answer when a script cannot</b> — free text such as \"what is happening now?\" "
+                 ["<b>Judge</b>", "<b>grades an answer when a script cannot</b>: free text such as \"what is happening now?\" "
                   "(2 right, 1 partly, 0 wrong). Times, yes / no and order are graded by a script instead",
                   "no: only a measuring tool, used when testing"],
                  ["<b>Fusion</b>", "uses K1's recipe knowledge on K2's log: steps, skipped steps, order, errors, alerts", "yes: the next module"]],
@@ -605,7 +605,7 @@ def build(out="results/report/K2_architecture.pdf"):
         cv.saveState()
         cv.setFont("Body", 7.5)
         cv.setFillColor(MUTED)
-        cv.drawString(18 * mm, 10 * mm, "K2 architecture — draft")
+        cv.drawString(18 * mm, 10 * mm, "K2 architecture, draft")
         cv.drawRightString(A4[0] - 18 * mm, 10 * mm, str(doc.page))
         cv.restoreState()
     SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm,

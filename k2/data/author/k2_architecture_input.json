@@ -58,7 +58,7 @@
   {
    "id": "D7",
    "part": "Judge",
-   "question": "Try a Jev-style judge (fixed options + probabilities, local) — E182?",
+   "question": "Try a Jev-style judge (fixed options + probabilities, local)?",
    "options": "yes / no",
    "recommendation": "yes (≈ 1 h, no new labels)",
    "author": null,
