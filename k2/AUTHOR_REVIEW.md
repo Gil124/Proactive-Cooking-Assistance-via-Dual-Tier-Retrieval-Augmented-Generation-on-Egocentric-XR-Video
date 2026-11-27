@@ -407,6 +407,14 @@ out ("might be something I explore in the future"); the merge rule must be forma
 the light model is needed (→ moved to "tried and left out", D2 = remove, pending the author); asked about multi-frame
 input, stored embeddings for anchoring (→ D9) and the real-time delay (→ §7 of the document).
 
+Author's input, second pass (2026-11-27): remove the "How to read the evidence" box; the 2 × 2 grid test is not what
+they meant by several frames — their idea is merging the last 4+ frames, e.g. averaging their embeddings (→ D10); add
+research references; explain why the 8B row is shown; use charts where tables are hard to read; state for each part the
+problem it solves; asked whether model comparisons were repeated after the memory changes (they were not on the final
+setup → E182 running); "not totally sold" on the heartbeat-only look and suspects CaptainCook4D pointed the wrong way
+(→ D1 reopened; the gate's cost was overstated in the first draft: 17 ms per frame on CPU); asked whether the dataset
+has been chosen (no: waiting for the author's pick).
+
 ## Change log
 - 2026-11-25: §10 onset pages Part C (49 clips) and second annotator (30 clips).
 - 2026-11-25: §9 blind page `fu16_review.html` (FU16: was the step already done where the look said yes?).

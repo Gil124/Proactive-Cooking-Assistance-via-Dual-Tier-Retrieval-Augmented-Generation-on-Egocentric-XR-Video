@@ -4,11 +4,11 @@
   {
    "id": "D1",
    "part": "When to look",
-   "question": "Live schedule: plain 4 s clock, or the gate (needs an image model beside the observer)?",
-   "options": "clock / gate / gate only on the 5090",
-   "recommendation": "plain 4 s clock (equal content, only real-time option)",
-   "author": null,
-   "date": null
+   "question": "When to look: plain 4 s clock, or look when something changes (gate) with a heartbeat?",
+   "options": "clock / gate + heartbeat / decide on a dataset with precisely timed actions",
+   "recommendation": "test the gate live and on a precisely timed dataset before choosing",
+   "author": "not sold on the heartbeat alone; suspects CaptainCook4D pointed the wrong way",
+   "date": "2026-11-27"
   },
   {
    "id": "D2",
@@ -81,6 +81,15 @@
    "recommendation": "test it with object-movement labels (HD-EPIC has 20K)",
    "author": null,
    "date": null
+  },
+  {
+   "id": "D10",
+   "part": "Observer",
+   "question": "Give the observer motion: merge the last few frames into one input (video tokens or averaged embeddings)?",
+   "options": "test now / after the dataset / no",
+   "recommendation": "test: cheap, and motion is what one frame lacks",
+   "author": "proposed by the author (averaging the embeddings of the last 4+ frames)",
+   "date": "2026-11-27"
   }
  ]
 }
