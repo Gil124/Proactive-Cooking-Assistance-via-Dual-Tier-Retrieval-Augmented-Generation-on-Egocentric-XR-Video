@@ -1955,6 +1955,23 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E184 — An image embedding stored with each thing: does appearance separate right and wrong links? (pre-registered 2026-11-27, before running; CPU, minutes)
+
+**Why.** The author (2026-11-27) asked to test "saving an embedding with each thing for anchoring". It was designed
+(E35, Notes/21) and pre-registered once (E21 arm b) but never run. The registry's remaining errors are look-alike
+storage things and splits (the butter bowl in the architecture PDF).
+**Design** (`scripts/e184_anchor_embedding.py`). Replay `dev21n`'s registry on the 3 audited videos (as
+`e21c_counterfactual.py`); each thing keeps the embeddings of the seconds it was seen in; at each author-labelled
+sighting (78 same, 11 different), similarity = cosine of that second's embedding to the mean of the thing's earlier
+sightings (AMEGO-style averaging, T75). Primary encoder `dinov2_l14_hand` (E41's hand-object crop, the whole frame when
+no hand box); `dinov2_l14` and `siglip2_so400m` reported. AUROC; at the threshold keeping 95 % of same links, wrong links
+blocked, and how many of those the storage rule (E21c) kept.
+**Rule (fixed before).** Appearance matching is worth adding to the registry if, with the primary encoder, AUROC ≥ 0.75
+and it blocks ≥ 2 wrong links that the storage rule keeps (at 95 % of right links kept).
+**Disclosure.** E21c's counts against these labels are known (storage rule blocks 7 of 11, wrongly blocks 4 of 78); the
+embeddings' similarities on these sightings have not been looked at. Only 11 wrong links: a small test.
+**Result (2026-11-27, `results/understanding/e184_anchor_embedding.md`): met.** Primary (hand-object crop, DINOv2-L): AUROC 0.87 (median similarity same 0.75 vs different 0.38); at 95 % of right links kept it blocks 3 of 11 wrong links, 2 of them among the 4 the storage rule keeps. Whole frame DINOv2 0.88, SigLIP 2 0.91 (blocks 6 of 11). Together with the storage rule: wrong links blocked 7 → 9 of 11, right links kept 74 → 70 of 78. The whole frame is as good as the crop, so part of the signal is the place, not the object. Candidate for the registry (an encoder at look times only, ≈ 0.25 frames / s); next: put it in the registry, test splits too (the bowl), and confirm on a dataset with object-movement labels.
+
 ## E183 — K2 alone live with the Qwen3.5 2B observer (pre-registered 2026-11-27, before running; GPU, ≈ 11 h; queued after E182)
 
 **Why.** The author (2026-11-27): the 2B "could be a huge win". It tied the 4B on the 3-video screen (E23, 44 vs 44 %) at

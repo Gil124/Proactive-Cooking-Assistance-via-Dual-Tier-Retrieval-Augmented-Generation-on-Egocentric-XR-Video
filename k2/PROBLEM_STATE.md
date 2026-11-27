@@ -66,6 +66,7 @@ stopped, not solved).
 | Fusion: the omission-alert look by first-token P(yes), held-out threshold (FU13 keeps 66–78 % of true alerts) | Fusion | 0.3 | 0.02 | ~5 h | met 2 of 3 (FU16: 81 / 69 / 81 % true kept, 0.13–0.26 false / 10 min); adopted, pending the author's blind page |
 | Past *when* / gate / log decisions against the author's onsets (protocol 2026-11-25) | P2 / P5 | – | – | CPU | done (E174: decisions not supported at n = 26; log has the step's verb near onsets 52 vs 9 %; E175: choosing the entry is the hard part) |
 | An other-family judge for *now*, checked against the author (protocol 2026-11-25) | P4 | – | – | ~10 min | not met (E176: Gemma κ 0.51 vs 9B 0.59; ranking holds) |
+| Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |
 | The 9B reads K2-alone's live log (E179) | P5 | – | – | ~5.5 h | met (E180: understanding 43.7 vs 44.2 %; *when* vs onsets 8 vs 9 / 26) |
 | K2 alone live (no tracker / encoders): does it keep up with the wall clock? | P5 | – | – | ~4.5 h | met (E179: note delay p95 ≤ 3.8 s; L1 5 s 12 vs 15 / 33; in time 12 vs 0) |
