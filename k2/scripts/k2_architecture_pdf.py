@@ -483,14 +483,15 @@ def build(out="results/report/K2_architecture.pdf"):
     # 4. Decisions
     D = {d["id"]: d for d in json.load(open("data/author/k2_architecture_input.json"))["decisions"]}
     S += [para("4. Decisions", H1),
-          para("Taken, with the evidence above:"),
-          *bullets(["The observer is a small local model (4 billion parameters); bigger did not help (3.1).",
+          para("Taken, with the evidence above. Most were measured on CaptainCook4D, whose start times I no longer trust "
+               "(3.5), so every decision marked <b>*</b> will be re-evaluated on HD-EPIC before I treat it as final:"),
+          *bullets(["The observer is a small local model (4 billion parameters); bigger did not help (3.1). <b>*</b>",
                     "K2 contains no recipe knowledge; recipe knowledge lives in Fusion.",
-                    "The merge rule (first-note anchor, 3 s minimum, up to 3 notes per event) (3.1).",
-                    "The observer's three lines with a 13-verb list, and no list of expected items (3.2).",
-                    "The item list shows names only; code decides links (3.3).",
+                    "The merge rule (first-note anchor, 3 s minimum, up to 3 notes per event) (3.1). <b>*</b>",
+                    "The observer's three lines with a 13-verb list, and no list of expected items (3.2). <b>*</b>",
+                    "The item list shows names only; code decides links (3.3). <b>*</b> (against HD-EPIC's tracked objects)",
                     "K2 does not judge mistakes or doneness: asked to, it was at chance. It writes facts; Fusion compares them with "
-                    "the recipe.",
+                    "the recipe. (Stays on CaptainCook4D, the only one of the two with labelled mistakes.)",
                     "K2's evaluation moves to HD-EPIC; CaptainCook4D stays for mistakes (3.5)."]),
           para("Open, with my current view:"),
           table([["Question", "My view", "How it will be settled"],
@@ -505,10 +506,10 @@ def build(out="results/report/K2_architecture.pdf"):
           para("4.1 What changed since my last report", H2),
           para("Some conclusions in the results report I sent before have changed. Each change came from a new measurement:"),
           table([["Then", "Now", "Why"],
-                 ["Look at key moments (the gate) rather than on a fixed clock", "a plain 4 s clock for now; the question is open",
+                 ["Look at key moments (the gate) rather than on a fixed clock", "a plain 4 s clock for now; re-evaluated on HD-EPIC",
                   "with the new merge rule the clock scored as well as the gate (48 vs 45 %); the gate's advantage in catching "
                   "step starts was measured against the dataset's starts, which are early (3.5)"],
-                 ["No lighter model replaces the 4B", "the 2B matches the 4B on the final setup; confirming before switching",
+                 ["No lighter model replaces the 4B", "the 2B matches the 4B on the final setup; re-evaluated on HD-EPIC before switching",
                   "the earlier check used the first memory rule and 3 videos; re-run on all 14 with the final setup (5)"],
                  ["CaptainCook4D for everything; HD-EPIC an option", "HD-EPIC for K2; CaptainCook4D for mistakes",
                   "its start times include the preparation (3.5)"],
