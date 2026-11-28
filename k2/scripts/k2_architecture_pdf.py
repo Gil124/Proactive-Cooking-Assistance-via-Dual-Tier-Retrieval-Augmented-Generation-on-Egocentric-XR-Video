@@ -409,7 +409,7 @@ def build(out="results/report/K2_architecture.pdf"):
           para("Figure 1. Score by observer model. How it was measured: each model was the observer on the same 14 videos, looking "
                "at a frame every 4 s with the same prompt and the first memory rule; a separate text model then answered the 618 "
                "questions from each memory alone, once. The top five are within each other's uncertainty. *7 of the 14 videos. "
-               "The 2B was re-checked on the final setup (section 5).", SMALL),
+               "The 2B was re-checked on HD-EPIC (section 5).", SMALL),
           fig_models(), Spacer(1, 4),
           para("What did move the score was how the notes become memory (Figure 2): the merge rule alone added 11 points, while "
                "changing the model or how often to look moved it less, and often made it worse. The rule's gain also held with an "
@@ -491,7 +491,10 @@ def build(out="results/report/K2_architecture.pdf"):
     S += [para("4. Decisions", H1),
           para("Taken, with the evidence above. Most were measured on CaptainCook4D, whose start times I no longer trust "
                "(3.5), so every decision marked <b>*</b> will be re-evaluated on HD-EPIC before I treat it as final:"),
-          *bullets(["The observer is a small local model (4 billion parameters); bigger did not help (3.1). <b>*</b>",
+          *bullets(["The observer is a small local model (4 billion parameters); bigger did not help (3.1) <b>*</b>, and on HD-EPIC the "
+                    "smaller 2B caught fewer actions (5).",
+                    "The observer looks on a fixed 4 s clock; on HD-EPIC this caught more actions than looking when something "
+                    "changes (5).",
                     "K2 contains no recipe knowledge; recipe knowledge lives in Fusion.",
                     "The merge rule (first-note anchor, 3 s minimum, up to 3 notes per event) (3.1). <b>*</b>",
                     "The observer's three lines with a 13-verb list, and no list of expected items (3.2). <b>*</b>",
@@ -501,9 +504,6 @@ def build(out="results/report/K2_architecture.pdf"):
                     "K2's evaluation moves to HD-EPIC; CaptainCook4D stays for mistakes (3.5)."]),
           para("Open, with my current view:"),
           table([["Question", "My view", "How it will be settled"],
-                 ["Look every 4 s, or look when something changes?", "I am not convinced by the fixed clock; the old dataset may have "
-                  "pointed the wrong way", "both schedules on HD-EPIC"],
-                 ["Replace the 4B observer with the faster 2B?", "could be a big win; on the old dataset it matched the 4B at half the time per look (5)", "confirm on HD-EPIC's timed actions"],
                  ["Give the observer motion by merging the last few frames?", "my idea: average the image information of the last "
                   "4 or more frames", "test on HD-EPIC"],
                  ["Remember each object's appearance?", "promising (3.3)", "build into the item list; check on HD-EPIC's tracked objects"],
@@ -512,11 +512,10 @@ def build(out="results/report/K2_architecture.pdf"):
           para("4.1 What changed since my last report", H2),
           para("Some conclusions in the results report I sent before have changed. Each change came from a new measurement:"),
           table([["Then", "Now", "Why"],
-                 ["Look at key moments (the gate) rather than on a fixed clock", "a plain 4 s clock for now; re-evaluated on HD-EPIC",
+                 ["Look at key moments (the gate) rather than on a fixed clock", "a plain 4 s clock, confirmed on HD-EPIC",
                   "with the new merge rule the clock scored as well as the gate (48 vs 45 %); the gate's advantage in catching "
-                  "step starts was measured against the dataset's starts, which are early (3.5)"],
-                 ["No lighter model replaces the 4B", "the 2B matches the 4B on the final setup; re-evaluated on HD-EPIC before switching",
-                  "the earlier check used the first memory rule and 3 videos; re-run on all 14 with the final setup (5)"],
+                  "step starts was measured against the dataset's starts, which are early (3.5); on HD-EPIC's timed actions the "
+                  "clock caught more (5)"],
                  ["CaptainCook4D for everything; HD-EPIC an option", "HD-EPIC for K2; CaptainCook4D for mistakes",
                   "its start times include the preparation (3.5)"],
                  ["Commercial models as reference and grader", "everything local",
@@ -525,7 +524,8 @@ def build(out="results/report/K2_architecture.pdf"):
                  ["Question score 42 to 48 %", "45 %",
                   "a different grading model (now local); scores are only compared under the same grader"]],
                 [0.3, 0.3, 0.4]),
-          para("What has not changed: bigger models do not help, the memory matters most, names-only item lists, "
+          para("What has not changed: bigger models do not help, the 4B observer stays (the 2B matched it on the old dataset's "
+               "questions but caught fewer actions on HD-EPIC, section 5), the memory matters most, names-only item lists, "
                "K2 cannot judge mistakes on its own, and 93 % of the 4B's notes are true or partly true.")]
 
     # 5. Current state
@@ -535,23 +535,31 @@ def build(out="results/report/K2_architecture.pdf"):
                "participants with the most egg recipes for development (39 videos) and hold a third out for the final test. Its "
                "downsides are manageable: no labelled mistakes (those stay on CaptainCook4D), a fisheye camera unlike my glasses, "
                "and very fine actions (about 24 per minute), which I score at coarser verb classes."),
-          para("<b>A smaller observer is enough so far.</b> On the final K2 setup, the 2-billion-parameter version of the observer "
-               "answered the memory questions as well as the 4-billion one, in half the time per look. I had fixed beforehand that "
-               "the 2B would replace the 4B if it scored no more than 3 points lower; it scored 0.3 lower. Before switching I am "
-               "checking it again on HD-EPIC, where the score needs no model to judge it. A look every 1.3 s instead of 2.5 s "
-               "means a fresher frame and less waiting for the person cooking."),
-          table([["Observer", "Questions answered right", "Seconds per look"],
-                 ["Qwen3.5 4B (current)", "45.0 %", "2.54"],
-                 ["Qwen3.5 2B", "44.8 %", "1.30"]], [0.4, 0.34, 0.26]),
-          para("Questions answered right: the same score as in 3.1 (618 questions, 14 development videos). Seconds per look: "
-               "measured on my laptop, model time only. Live, from the frame to the written note, the 4B takes about 3.5 s (2).", SMALL),
-          para("<b>Running now.</b>"),
-          para("The focus now is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant."),
-          *bullets(["The development videos are downloaded and connected to K2's scoring: every K2 event is matched against the "
-                    "dataset's timed actions, with no model involved in the score.",
-"Running on HD-EPIC (about 13 hours): the 4B against the 2B, the fixed clock against looking when something changes, and how many "
-                    "seconds pass between an action starting and K2 writing it down; then smaller images per look (448, 320 and "
-                    "224 pixels a side), since reading the image is most of a look's time."])]
+          para("<b>First results on HD-EPIC.</b> I ran the observer on all 39 development videos, about 9,900 timed actions of the "
+               "kinds K2's verb list covers, and matched every K2 event against the actions' start times. No model judges this score. "
+               "Before running I fixed two rules: the 2B replaces the 4B unless it is clearly worse (per video, the lower end of "
+               "the difference's 95 % range more than 0.02 below), and looking when something changes replaces the clock only if "
+               "it is clearly better."),
+          table([["Observer", "When it looks", "Looks per video", "Score (within 3 s)", "Action start to note"],
+                 ["Qwen3.5 4B", "every 4 s (current)", "272", "0.146", "2.4 s"],
+                 ["Qwen3.5 4B", "when something changes", "214", "0.129", "2.5 s"],
+                 ["Qwen3.5 4B", "every 2 s", "544", "0.103", "2.1 s"],
+                 ["Qwen3.5 2B", "every 4 s", "272", "0.115", "1.4 s"]], [0.2, 0.27, 0.15, 0.19, 0.19]),
+          para("Score: the balance between the share of actions K2 caught within 3 s of their start and the share of K2's events "
+               "that match an action (F1; 1 is perfect). Events at random times would score 0.035. Action start to note: median "
+               "time until the matching note is written, including the look itself, for events within 5 s of an action. "
+               "Seconds per look on my laptop: 4B 2.34, 2B 1.24.", SMALL),
+          para("<b>The 4B stays.</b> The 2B writes its notes about 1 s sooner but catches fewer actions: per video it scored "
+               "0.019 to 0.040 lower, beyond the margin I had allowed. On the old dataset it had matched the 4B (44.8 vs 45.0 % of "
+               "the questions, graded by a model); timed actions are a stricter test. <b>The clock stays.</b> I doubted it, but "
+               "looking when something changes caught fewer actions (0.018 lower per video, 0.006 to 0.029), although it saves a "
+               "fifth of the looks. Looking every 2 s did worse still, so more looks do not help with the current merge rule. "
+               "Scores are low in absolute terms because HD-EPIC's actions are very short (median 1.25 s), while K2 writes an "
+               "event every few seconds; the comparisons are what count."),
+          para("<b>Running now.</b> The focus is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant. "
+               "Since reading the image is most of a look's time, I am testing smaller images per look (320 and 224 pixels a side "
+               "against 448). A smaller image is adopted if a look gets at least 25 % faster and the score drops by no more than "
+               "0.02, a rule fixed before the run.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

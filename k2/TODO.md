@@ -56,10 +56,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E177** note-truth judges against the author's 56 labels; Gemma 4 E4B as an other-family judge (`scripts/e177_note_judge_check.py`, `queue_week109.sh`): not met (κ 0.29 vs 0.22; all judges weak on correct vs partly)
 - [x] **E184** an image embedding per thing (anchoring) against the author's 89 link labels (`scripts/e184_anchor_embedding.py`): met (AUROC 0.87; with the storage rule wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78)
 - [x] **E183** withdrawn before running: superseded by E185 (2B vs 4B on HD-EPIC)
-- [ ] **E185** K2 on HD-EPIC: 2B vs 4B, clock vs gate, delay (`scripts/e185_hd_epic.py`, `queue_week116.sh`)
-- [ ] **E187** smaller images per look (`e185_hd_epic.py score187`; after E185)
+- [x] **E185** K2 on HD-EPIC: 2B vs 4B, clock vs gate, delay: (a) not met, the 4B stays (2B −0.029 F1 at 3 s, −0.040 … −0.019); (b) the clock stays (gate −0.018, −0.029 … −0.006); delay 4B +2.4 s, 2B +1.4 s
+- [ ] **E187** smaller images per look (`e185_hd_epic.py score187`): running since 2026-11-28 03:51
 - [x] **E186** e-means running average for each thing's appearance: not met (0.86 vs mean 0.87)
-- [x] **E182** observer models re-compared under the final K2 v3 setup (2B vs 4B; 8B dropped before its run): met (2B 44.8 vs 4B 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B, pending E185 (a)
+- [x] **E182** observer models re-compared under the final K2 v3 setup (2B vs 4B; 8B dropped before its run): met (2B 44.8 vs 4B 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B, pending E185 (a); reversed by E185 (4B stays)
 - [ ] **Author**: blind page `results/understanding/e182_review.html` (2B vs 4B memory, 28 moments)
 - [x] **E181** E179 repeated: run-to-run noise of a live K2 run (`scripts/e181_repeat.py`, `queue_week113.sh`): met (repeat 14 vs 12 / 33 at 5 s; 8 onsets flip between runs → gap to E178 is noise)
 - [x] **E180** the 9B reads K2-alone's live log (E179) vs E178 (`scripts/e180_read_k2only.py`, `queue_week112.sh`): met (understanding 43.7 vs 44.2 %; *when* vs onsets 8 vs 9 / 26)

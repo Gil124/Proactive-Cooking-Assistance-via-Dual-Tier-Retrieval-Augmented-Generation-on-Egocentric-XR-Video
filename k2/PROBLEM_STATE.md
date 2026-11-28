@@ -66,7 +66,8 @@ stopped, not solved).
 | Fusion: the omission-alert look by first-token P(yes), held-out threshold (FU13 keeps 66–78 % of true alerts) | Fusion | 0.3 | 0.02 | ~5 h | met 2 of 3 (FU16: 81 / 69 / 81 % true kept, 0.13–0.26 false / 10 min); adopted, pending the author's blind page |
 | Past *when* / gate / log decisions against the author's onsets (protocol 2026-11-25) | P2 / P5 | – | – | CPU | done (E174: decisions not supported at n = 26; log has the step's verb near onsets 52 vs 9 %; E175: choosing the entry is the hard part) |
 | An other-family judge for *now*, checked against the author (protocol 2026-11-25) | P4 | – | – | ~10 min | not met (E176: Gemma κ 0.51 vs 9B 0.59; ranking holds) |
-| Observer size on the final K2 v3 setup: the 2B (faster looks) | P5 | – | – | ~9 h | met (E182: 44.8 vs 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B pending E185 (a); blind page e182_review |
+| Observer size on the final K2 v3 setup: the 2B (faster looks) | P5 | – | – | ~9 h | met (E182: 44.8 vs 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B pending E185 (a); blind page e182_review. **Reversed by E185**: on HD-EPIC's timed actions the 2B catches fewer (F1 at 3 s −0.029, −0.040 … −0.019); the 4B stays |
+| Clock vs gate and 2B vs 4B on HD-EPIC's timed actions (objective) | P5 | – | – | ~13 h | done (E185): 4B stays; clock stays (gate −0.018, −0.029 … −0.006); delay action start → entry 4B +2.4 s, 2B +1.4 s |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |
