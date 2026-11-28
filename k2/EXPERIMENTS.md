@@ -1955,6 +1955,33 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E189 — Reuse the fixed part of the prompt between looks (pre-registered 2026-11-28, before running; GPU, ≈ 3 h)
+
+**Why.** E188's rule: reading the prompt is 77 % of a look (1.44 of 1.88 s at 448), so the next speed test is caching
+the fixed prompt text. In K2 v3 the item list comes before the instructions, so nothing can be reused; mlx-vlm's own
+prompt cache only reuses a prefix when the rest is text, and cannot trim Qwen3.5's linear-attention state.
+**Design** (`scripts/e189_prefix_cache.py`, `data/runs/queue_week117.sh`). The same instructions moved first, then the item
+list, then the image and a closing line ("Answer now for this image, in exactly three lines."). The model's state after
+the instructions (263 tokens) is computed once and copied into each look, with the full prompt's image positions. Check
+before the run (`check`, first 20 looks of one video, the reordered prompt with and without reuse): 16 / 20 identical;
+the other 4 differ in wording, from splitting the computation in two (4-bit rounding), and the item list then diverges.
+Arms on the 12 E187 videos, 4B every 4 s at 448: **current** (K2 v3 prompt, as is) and **cached** (reordered + reuse),
+timed in the same run. Scoring as E185 (verb-class entries vs narrated action starts). Objective.
+**Rule (fixed before).** The cached prompt replaces K2 v3's if its median time per look is ≥ 25 % lower and the lower end
+of the per-video F1-at-3-s difference interval is ≥ −0.02.
+
+## E188 — Where a look's time goes (pre-registered 2026-11-28, before running; GPU, ≈ 10 min)
+
+**Why.** E187: a quarter of the pixels (224 vs 448) saved only 19 % of a look's time, so reading the image is not most of
+the look, as the progress report assumed. Before the next speed test, measure the parts.
+**Design** (`scripts/e188_look_profile.py`). The 4B (K2 v3 prompt with the item list), 30 looks every 4 s on each of the
+first 3 E187 videos, at 448 and 224. Per look from mlx-vlm's stream stats: prompt tokens and reading time (image + text),
+answer tokens and writing time, and the rest of the wall time. Objective (timings).
+**Rule (fixed before).** At 448: if writing the answer is ≥ 50 % of a look (median share), the next speed test is a
+shorter answer; if reading is ≥ 50 %, caching the fixed text of the prompt; otherwise both, in that order.
+
+**Result (2026-11-28, `results/understanding/e188_look_profile.md`; objective timings): reading.** 3 videos × 30 looks. At 448: 1.88 s per look, 511 prompt tokens read in 1.44 s (77 %), 14 answer tokens written in 0.33 s (18 %), the rest 0.02 s. At 224: 1.29 s, 352 tokens, 0.95 s (74 %), 0.31 s (24 %). The fixed instruction text is about 250 of the 511 tokens (the image about 160 more at 448 than at 224). Next: caching the fixed text (E189). The look here is faster than in E185 / E187 (2.33 s; same 448 images): a different generation call (stream) and fewer competing processes; timings are compared only within one run.
+
 ## E187 — Smaller images per look, for speed (pre-registered 2026-11-27, before running; GPU; queued after E185)
 
 **Why.** The author (2026-11-27): focus on what lowers the delay to the user. Most of a look's time is reading the
@@ -1964,6 +1991,8 @@ videos (random, seed 0); the 4B every 4 s with the frame resized to 320 × 320 a
 looks (every other one). Scoring as E185 (verb-class entries vs narrated action starts).
 **Rule (fixed before).** A smaller image replaces 448 × 448 if its median time per look is ≥ 25 % lower and the lower
 end of the per-video F1-at-3-s difference interval is ≥ −0.02.
+
+**Result (2026-11-28, `results/understanding/e187_image_size.md`; objective): not met for either size.** 12 videos. Median seconds per look 2.33 (448), 2.00 (320, −14 %), 1.88 (224, −19 %); F1 at 3 s 0.148 / 0.143 / 0.131. 320 − 448 −0.004 (−0.018 … +0.008), 224 − 448 −0.010 (−0.023 … +0.005): quality holds at 320 but neither saves 25 %. 448 × 448 stays. A quarter of the pixels saves under a fifth of the time, so most of a look is not the image: E188 measures the parts.
 
 ## E185 — K2 on HD-EPIC: 2B vs 4B, clock vs gate, and how late actions reach the memory (pre-registered 2026-11-27, before running; GPU, ≈ 13 h + transcode)
 

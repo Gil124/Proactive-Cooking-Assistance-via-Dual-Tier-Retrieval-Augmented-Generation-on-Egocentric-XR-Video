@@ -507,7 +507,7 @@ def build(out="results/report/K2_architecture.pdf"):
                  ["Give the observer motion by merging the last few frames?", "my idea: average the image information of the last "
                   "4 or more frames", "test on HD-EPIC"],
                  ["Remember each object's appearance?", "promising (3.3)", "build into the item list; check on HD-EPIC's tracked objects"],
-                 ["Make each look cheaper with fewer image tokens?", "worth testing", "resolution sweep on HD-EPIC"]],
+                 ["Make each look cheaper with fewer image tokens?", "smaller images saved too little (5); merging similar tokens may do better", "after reusing the fixed instructions"]],
                 [0.36, 0.38, 0.26]),
           para("4.1 What changed since my last report", H2),
           para("Some conclusions in the results report I sent before have changed. Each change came from a new measurement:"),
@@ -557,18 +557,21 @@ def build(out="results/report/K2_architecture.pdf"):
                "Scores are low in absolute terms because HD-EPIC's actions are very short (median 1.25 s), while K2 writes an "
                "event every few seconds; the comparisons are what count."),
           para("<b>Running now.</b> The focus is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant. "
-               "Since reading the image is most of a look's time, I am testing smaller images per look (320 and 224 pixels a side "
-               "against 448). A smaller image is adopted if a look gets at least 25 % faster and the score drops by no more than "
-               "0.02, a rule fixed before the run.")]
+               "Smaller images did not help enough: 320 and 224 pixels a side instead of 448 made a look only 14 % and 19 % faster "
+               "(I had required 25 %). Timing the parts of a look showed why: 77 % of it is reading the prompt, and about half of "
+               "the prompt is the same instructions every time; writing the short answer is 18 %. I am now testing computing the "
+               "instructions once and reusing them in every look, which needs them placed before the item list. The same rule "
+               "applies: at least 25 % faster, and the score drops by no more than 0.02.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),
           *bullets(["<b>K2 on HD-EPIC.</b> Settle the open questions above with thousands of timed actions instead of 42 marks; "
                     "then a held-out test on the third participant, with a few hypotheses fixed in advance.",
-                    f"<b>Lighter and faster looks.</b> Most of a look's time is spent reading the image. Removing or merging similar "
-                    f"image tokens before the language model keeps about 95 % of quality at a fraction of the cost "
-                    f"{c('visionzip', 'divprune')}; reducing the image resolution needs no code at all. Methods that use only part of "
-                    "a model's weights mostly save memory or the time spent writing the answer, which is small for K2 (about 40 words).",
+                    f"<b>Lighter and faster looks.</b> Most of a look's time is spent reading the prompt, image and text together. After "
+                    "reusing the fixed instructions, the image is the next largest part: removing or merging similar image tokens "
+                    f"before the language model keeps about 95 % of quality at a fraction of the cost {c('visionzip', 'divprune')}. "
+                    "Methods that use only part of a model's weights mostly save memory or the time spent writing the answer, which "
+                    "is small for K2 (18 % of a look).",
                     f"<b>Objects as clusters.</b> Remembering each object's appearance is a form of online clustering: each object is "
                     f"a group of sightings. I tested the update rule of the recent e-means clustering method {c('emeans')} (a running "
                     "average that follows the object's recent look); on my labels it did no better than a plain average (0.86 vs 0.87), "

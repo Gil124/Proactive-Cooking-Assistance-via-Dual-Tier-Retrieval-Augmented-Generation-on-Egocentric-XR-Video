@@ -68,6 +68,9 @@ stopped, not solved).
 | An other-family judge for *now*, checked against the author (protocol 2026-11-25) | P4 | – | – | ~10 min | not met (E176: Gemma κ 0.51 vs 9B 0.59; ranking holds) |
 | Observer size on the final K2 v3 setup: the 2B (faster looks) | P5 | – | – | ~9 h | met (E182: 44.8 vs 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B pending E185 (a); blind page e182_review. **Reversed by E185**: on HD-EPIC's timed actions the 2B catches fewer (F1 at 3 s −0.029, −0.040 … −0.019); the 4B stays |
 | Clock vs gate and 2B vs 4B on HD-EPIC's timed actions (objective) | P5 | – | – | ~13 h | done (E185): 4B stays; clock stays (gate −0.018, −0.029 … −0.006); delay action start → entry 4B +2.4 s, 2B +1.4 s |
+| Smaller images per look (speed) | P5 | – | – | ~3 h | not met (E187: 320 −14 %, 224 −19 % time, 25 % needed; F1 0.148 / 0.143 / 0.131) |
+| Where a look's time goes: reading vs writing | P5 | – | – | ~10 min | done (E188): reading 77 %, writing 18 % |
+| Reuse the fixed prompt text between looks (speed) | P5 | – | – | ~3 h | running (E189) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |
