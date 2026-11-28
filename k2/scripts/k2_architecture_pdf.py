@@ -562,8 +562,9 @@ def build(out="results/report/K2_architecture.pdf"):
                "the prompt is the same instructions every time; writing the short answer is 18 %. Computing the instructions once "
                "and reusing them in every look (which needs them placed before the item list) made a look 28 % faster, 1.66 s "
                "instead of 2.32 s, but the score fell from 0.145 to 0.131, and the drop could be as large as 0.033, beyond the "
-               "0.02 I allow. So the prompt stays as it is for now. Running now: the same reuse with the answer format "
-               "repeated after the image, on all 39 videos.")]
+               "0.02 I allow. Repeating the answer format after the image fixed the quality (0.139 for both, on all 39 videos) "
+               "but left a look 22 % faster (1.82 s instead of 2.34 s), short of the 25 % I had required. So the prompt stays "
+               "as it is for now.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

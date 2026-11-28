@@ -1968,6 +1968,8 @@ P04), 4B every 4 s at 448; the current arm (K2 v3 prompt) extended from E189's 1
 **Rule (fixed before).** The same as E189: cached2 replaces K2 v3's prompt if its median time per look is ≥ 25 % lower
 and the lower end of the per-video F1-at-3-s difference interval is ≥ −0.02.
 
+**Result (2026-11-28, `results/understanding/e190_prefix_cache.md`; objective): not met (quality yes, speed no).** 39 videos, same run. Median s per look 2.34 (K2 v3) vs 1.82 (reused, format restated): −22 %, short of 25 %; the restated format (about 40 tokens after the image) is read every look. F1 at 3 s 0.139 vs 0.139 (1 s 0.059 vs 0.055, 5 s 0.187 both); per video +0.005 (−0.007 … +0.017), p = 0.46: quality holds. K2 v3's prompt stays under the rule. Note: the report's reuse-check line is E189's check (the E189 prompt), not rerun for this prompt.
+
 ## E189 — Reuse the fixed part of the prompt between looks (pre-registered 2026-11-28, before running; GPU, ≈ 3 h)
 
 **Why.** E188's rule: reading the prompt is 77 % of a look (1.44 of 1.88 s at 448), so the next speed test is caching
