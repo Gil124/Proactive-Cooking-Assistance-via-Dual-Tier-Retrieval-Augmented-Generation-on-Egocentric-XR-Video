@@ -1955,6 +1955,19 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E190 — Reused instructions with the answer format restated after the image, on all 39 videos (pre-registered 2026-11-28, after seeing E189; GPU, ≈ 10 h)
+
+**Why.** E189 saved 28 % of a look but its quality interval reached −0.033. The reuse itself barely changes outputs
+(16 / 20 identical), so the loss is most likely the reorder: the format instructions now sit far from the image. Peek
+disclosed: this design follows E189's result.
+**Design** (`scripts/e189_prefix_cache.py` arm `cached2`, `score190`; `data/runs/queue_week118.sh`). As E189's cached arm,
+with the closing line after the image restating the format in about 40 tokens (not reused, since it follows the image):
+"Answer now for this image, in exactly three lines: / Food: the food and how it looks / Action: one verb from the list,
+then the object / Thing: name: how it looks or where it is = its number in the list, or = new". All 39 dev videos (P03 +
+P04), 4B every 4 s at 448; the current arm (K2 v3 prompt) extended from E189's 12 videos to all 39. Scoring as E185.
+**Rule (fixed before).** The same as E189: cached2 replaces K2 v3's prompt if its median time per look is ≥ 25 % lower
+and the lower end of the per-video F1-at-3-s difference interval is ≥ −0.02.
+
 ## E189 — Reuse the fixed part of the prompt between looks (pre-registered 2026-11-28, before running; GPU, ≈ 3 h)
 
 **Why.** E188's rule: reading the prompt is 77 % of a look (1.44 of 1.88 s at 448), so the next speed test is caching
@@ -1969,6 +1982,8 @@ Arms on the 12 E187 videos, 4B every 4 s at 448: **current** (K2 v3 prompt, as i
 timed in the same run. Scoring as E185 (verb-class entries vs narrated action starts). Objective.
 **Rule (fixed before).** The cached prompt replaces K2 v3's if its median time per look is ≥ 25 % lower and the lower end
 of the per-video F1-at-3-s difference interval is ≥ −0.02.
+
+**Result (2026-11-28, `results/understanding/e189_prefix_cache.md`; objective): not met (speed yes, quality not shown).** 12 videos, same run. Median s per look 2.32 (K2 v3) vs 1.66 (reused): −28 %. F1 at 3 s 0.145 vs 0.131 (1 s 0.062 vs 0.055, 5 s 0.193 vs 0.169); per video −0.012 (−0.033 … +0.010), p = 0.31: the lower end is below −0.02, so K2 v3's prompt stays. The drop is not significant, and the reuse itself changes few outputs (16 / 20), so the reorder is the likely cause; E190 tests a restated format on all 39 videos.
 
 ## E188 — Where a look's time goes (pre-registered 2026-11-28, before running; GPU, ≈ 10 min)
 

@@ -44,6 +44,11 @@ If the hands are not working with any food or container, write: Thing: none
 Things seen earlier in this session:
 
 {menu}""" + IMG + "Answer now for this image, in exactly three lines."
+# E190: the same, with the answer format restated after the image (not reused: it follows the image).
+REORDERED2 = REORDERED.split(IMG)[0] + IMG + ("Answer now for this image, in exactly three lines:\n"
+                                              "Food: the food and how it looks\n"
+                                              "Action: one verb from the list, then the object\n"
+                                              "Thing: name: how it looks or where it is = its number in the list, or = new")
 
 
 class Cached:
@@ -68,8 +73,8 @@ class Cached:
         """Length of the shared prefix (two different item lists) and the model state after it."""
         from mlx_vlm.generate.ar import generate_step
         from mlx_vlm.models import cache as C
-        a = self.inputs(self.template(REORDERED.replace("{menu}", "1 bowl")), img)[0].flatten().tolist()
-        b = self.inputs(self.template(REORDERED.replace("{menu}", "2 knife, 3 pan")), img)[0].flatten().tolist()
+        a = self.inputs(self.template(self.obs.prompt.replace("{menu}", "1 bowl")), img)[0].flatten().tolist()
+        b = self.inputs(self.template(self.obs.prompt.replace("{menu}", "2 knife, 3 pan")), img)[0].flatten().tolist()
         self.L = next(k for k in range(min(len(a), len(b))) if a[k] != b[k])
         import mlx.core as mx
         held = {}
@@ -120,8 +125,8 @@ def observer(arm):
     from k2_bench.models import load_model
     obs = load_model("qwen35_4b_mlx4", "mps")
     if arm != "current":
-        obs.prompt = REORDERED
-        obs._ask = Cached(obs, reuse=arm == "cached")
+        obs.prompt = REORDERED2 if arm == "cached2" else REORDERED
+        obs._ask = Cached(obs, reuse=arm != "plain")
     return obs
 
 
@@ -161,16 +166,16 @@ def check():
     print("identical outputs:", same, "/ 20", flush=True)
 
 
-def score():
+def score(tag="e189", arms=(("current", "K2 v3 (item list first)"), ("cached", "instructions first, reused")), V=None):
     nar = [x for x in hd_epic.narrations() if x["participant_id"] in DEV]
-    V = sorted(json.loads((OUT / "e187_videos.json").read_text()))
+    V = V or sorted(json.loads((OUT / "e187_videos.json").read_text()))
     acts = {v: [{"t": x["start_timestamp"], "c": x["main_action_classes"][0][0]} for x in nar
                 if x["video_id"] == v and x["main_action_classes"] and x["main_action_classes"][0][0] in CLASSES] for v in V}
     vf, msd = {}, {}
-    L = ["# E189: reuse the fixed part of the prompt between looks (4B, every 4 s, 448 × 448, HD-EPIC)", "",
+    L = [f"# {tag.upper()}: reuse the fixed part of the prompt between looks (4B, every 4 s, 448 × 448, HD-EPIC)", "",
          f"{len(V)} videos. Objective (timings and timed actions).", "",
          "| Prompt | s / look (median) | F1 1 s | F1 3 s | F1 5 s |", "|---|---|---|---|---|"]
-    for arm, name in (("current", "K2 v3 (item list first)"), ("cached", "instructions first, reused")):
+    for arm, name in arms:
         rows = {v: [json.loads(x) for x in open(OUT / f"e189_{arm}" / f"{v}.jsonl")] for v in V}
         ents = {v: entries(rows[v], {r["t"] for r in rows[v]}) for v in V}
         cells = [f"{f1(*np.sum([match(ents[v], acts[v], tau) for v in V], 0)):.3f}" for tau in (1, 3, 5)]
@@ -178,15 +183,16 @@ def score():
         msd[arm] = np.median([r["ms"] for v in V for r in rows[v]])
         L.append(f"| {name} | {msd[arm] / 1000:.2f} | " + " | ".join(cells) + " |")
     chk = json.loads((OUT / "e189_check.json").read_text()) if (OUT / "e189_check.json").exists() else None
-    d = [vf["cached"][v] - vf["current"][v] for v in V]
+    new = arms[1][0]
+    d = [vf[new][v] - vf["current"][v] for v in V]
     lo, hi = boot(d)
-    ok = msd["cached"] <= 0.75 * msd["current"] and lo >= -0.02
+    ok = msd[new] <= 0.75 * msd["current"] and lo >= -0.02
     L += ["", (f"Reuse check: {chk['same']} / {chk['n']} looks give identical text with and without the reuse." if chk else ""),
-          "", "Rule (EXPERIMENTS.md E189, fixed before): the reordered, reused prompt replaces K2 v3's if its median time per "
+          "", f"Rule (EXPERIMENTS.md {tag.upper()}, fixed before): the reordered, reused prompt replaces K2 v3's if its median time per "
           "look is ≥ 25 % lower and the lower end of the per-video F1-at-3-s difference interval is ≥ −0.02.",
-          f"- time {msd['cached'] / msd['current'] - 1:+.0%}, F1 {np.mean(d):+.3f} ({lo:+.3f} … {hi:+.3f}), "
+          f"- time {msd[new] / msd['current'] - 1:+.0%}, F1 {np.mean(d):+.3f} ({lo:+.3f} … {hi:+.3f}), "
           f"p = {signflip(d):.3f}: {'met' if ok else 'not met'}"]
-    Path("results/understanding/e189_prefix_cache.md").write_text("\n".join(L) + "\n")
+    Path(f"results/understanding/{tag}_prefix_cache.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
@@ -196,5 +202,9 @@ if __name__ == "__main__":
         look(sys.argv[2], sys.argv[3])
     elif cmd == "check":
         check()
+    elif cmd == "score190":
+        from e185_hd_epic import videos
+        score("e190", (("current", "K2 v3 (item list first)"), ("cached2", "instructions first, reused, format restated")),
+              videos())
     else:
         score()

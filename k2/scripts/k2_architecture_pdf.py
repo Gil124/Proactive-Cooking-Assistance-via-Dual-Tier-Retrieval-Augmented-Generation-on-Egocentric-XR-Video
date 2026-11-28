@@ -559,9 +559,11 @@ def build(out="results/report/K2_architecture.pdf"):
           para("<b>Running now.</b> The focus is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant. "
                "Smaller images did not help enough: 320 and 224 pixels a side instead of 448 made a look only 14 % and 19 % faster "
                "(I had required 25 %). Timing the parts of a look showed why: 77 % of it is reading the prompt, and about half of "
-               "the prompt is the same instructions every time; writing the short answer is 18 %. I am now testing computing the "
-               "instructions once and reusing them in every look, which needs them placed before the item list. The same rule "
-               "applies: at least 25 % faster, and the score drops by no more than 0.02.")]
+               "the prompt is the same instructions every time; writing the short answer is 18 %. Computing the instructions once "
+               "and reusing them in every look (which needs them placed before the item list) made a look 28 % faster, 1.66 s "
+               "instead of 2.32 s, but the score fell from 0.145 to 0.131, and the drop could be as large as 0.033, beyond the "
+               "0.02 I allow. So the prompt stays as it is for now. Running now: the same reuse with the answer format "
+               "repeated after the image, on all 39 videos.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

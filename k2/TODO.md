@@ -59,7 +59,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E185** K2 on HD-EPIC: 2B vs 4B, clock vs gate, delay: (a) not met, the 4B stays (2B −0.029 F1 at 3 s, −0.040 … −0.019); (b) the clock stays (gate −0.018, −0.029 … −0.006); delay 4B +2.4 s, 2B +1.4 s
 - [x] **E187** smaller images per look: not met (320: −14 %, 224: −19 % time; 25 % needed); 448 stays
 - [x] **E188** where a look's time goes: reading 77 %, writing 18 % (448); next: reuse the fixed text
-- [ ] **E189** reuse the fixed prompt text between looks (`scripts/e189_prefix_cache.py`, `queue_week117.sh`): running
+- [x] **E189** reuse the fixed prompt text: not met (−28 % time; F1 −0.012, −0.033 … +0.010)
+- [ ] **E190** reused instructions + format restated after the image, 39 videos (`queue_week118.sh`): running
 - [x] **E186** e-means running average for each thing's appearance: not met (0.86 vs mean 0.87)
 - [x] **E182** observer models re-compared under the final K2 v3 setup (2B vs 4B; 8B dropped before its run): met (2B 44.8 vs 4B 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B, pending E185 (a); reversed by E185 (4B stays)
 - [ ] **Author**: blind page `results/understanding/e182_review.html` (2B vs 4B memory, 28 moments)
