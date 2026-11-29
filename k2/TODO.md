@@ -61,7 +61,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E188** where a look's time goes: reading 77 %, writing 18 % (448); next: reuse the fixed text
 - [x] **E189** reuse the fixed prompt text: not met (−28 % time; F1 −0.012, −0.033 … +0.010)
 - [x] **E190** reused instructions + format restated: not met (−22 % time, 25 % needed; F1 +0.005, −0.007 … +0.017)
-- [ ] Ask the author: run E191 (E190's prompt at 320 × 320) or stop the speed series here?
+- [ ] Ask the author: one more speed test (E190's prompt at 320 × 320) or stop the speed series here?
+- [x] **E191** does the schedule look while things happen (author: the gate must have high recall): not met; the gate sees fewer 2 to 5 s actions than even spacing with the same budget (57 vs 60 %; clock 73 %)
 - [x] **E186** e-means running average for each thing's appearance: not met (0.86 vs mean 0.87)
 - [x] **E182** observer models re-compared under the final K2 v3 setup (2B vs 4B; 8B dropped before its run): met (2B 44.8 vs 4B 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B, pending E185 (a); reversed by E185 (4B stays)
 - [ ] **Author**: blind page `results/understanding/e182_review.html` (2B vs 4B memory, 28 moments)

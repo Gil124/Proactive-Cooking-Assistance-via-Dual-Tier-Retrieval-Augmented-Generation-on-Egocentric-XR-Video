@@ -1955,6 +1955,23 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E191 — Does the gate look while things happen? (pre-registered 2026-11-29, before running; CPU, minutes)
+
+**Why.** The author (2026-11-29): no tuning of the gate for HD-EPIC, but the gate must have high recall of the moments
+that matter, otherwise it leaves little for the rest of K2. E185 scored the whole chain (observer + memory); this scores
+the schedule alone: a moment the schedule never looks at cannot be recovered later.
+**Design** (`scripts/e191_look_coverage.py`). Look times only, 39 dev videos: the clock (every 4 s), the gate (E185's
+gate looks: config/gate.yaml with the 4 s cap, as is), every 2 s, and a clock with the gate's budget (same number of looks
+per video). An action or recipe step is *seen* if a look falls inside it, *seen early* if inside its first 3 s. Units:
+narrated actions of the 11 mapped verb classes, by length (< 2 s, 2 to 5 s, ≥ 5 s), and recipe steps (step_times).
+Objective, no model. Limits: the gate's own looks before the 4 s cap are not stored, so the uncapped gate is not measured.
+**Rules (fixed before)**, share seen per video, on actions ≥ 2 s and on recipe steps: (a) the gate places looks better than
+evenly spaced ones if gate − (clock with the gate's budget) has an interval above 0 on both; (b) the gate's recall can
+stand in for the clock's if gate − clock (every 4 s) has a lower end ≥ −0.05 on both. Neither met: the clock stays as
+E185 found, and the gate's design (not its thresholds) is what would need changing.
+
+**Result (2026-11-29, `results/understanding/e191_look_coverage.md`; objective): (a) not met, (b) not met.** Share seen (a look inside the action): actions 2 to 5 s: clock 73 %, gate 57 %, the clock with the gate's budget 60 %, every 2 s 100 %; actions ≥ 5 s: 100 / 99 / 100 / 100 %; actions < 2 s (75 % of all): 26 / 22 / 20 / 51 %; recipe steps: 93 / 92 / 90 / 95 %. Seen early (first 3 s) of recipe steps: clock 71 %, gate 52 %. Per video, actions ≥ 2 s: gate − equal-budget clock −0.036 (−0.067 … −0.005), gate − clock −0.132 (−0.162 … −0.102); recipe steps: +0.021 (−0.019 … +0.063) and −0.017 (−0.045 … +0.009). The gate as configured does not find the moments: with the same number of looks, evenly spaced looks see more of the 2 to 5 s actions, and its saving comes from skipping, mostly at the starts. Steps are long enough that every schedule sees about 92 %, but the gate sees them later. The schedule also sets K2's ceiling: even the 4 s clock never looks at 27 % of 2 to 5 s actions and 74 % of actions under 2 s; only faster looks raise it. The clock stays.
+
 ## E190 — Reused instructions with the answer format restated after the image, on all 39 videos (pre-registered 2026-11-28, after seeing E189; GPU, ≈ 10 h)
 
 **Why.** E189 saved 28 % of a look but its quality interval reached −0.033. The reuse itself barely changes outputs
