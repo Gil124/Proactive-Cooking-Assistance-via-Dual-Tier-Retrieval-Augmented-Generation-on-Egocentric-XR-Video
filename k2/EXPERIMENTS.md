@@ -1955,6 +1955,38 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E192 — Which rule picks the right moments to look? (pre-registered 2026-11-29, before running; signals ≈ 40 min GPU, rules CPU)
+
+**Why.** E191: the gate (with its 4 s cap) sees fewer actions than evenly spaced looks at the same budget. The author
+(2026-11-29): the gate must not be restricted by a clock; test all the possible algorithms for picking the right moments
+first, and only afterwards think about heartbeats; keep the model's efficiency and as much of the information as possible;
+no tuning to HD-EPIC.
+**Signals** (`scripts/e192_frame_signals.py`): every frame at 4 fps of the 39 dev videos: SSIM to the previous frame,
+DINOv2-small CLS embedding, Farneback optical-flow magnitude. Stored, so rules are compared offline without the observer.
+**Rules** (`scripts/e192_moments.py`), each causal and on its own (no heartbeat, no maximum gap, no clock): evenly spaced
+(reference) and random (sanity) at the same rate; SSIM drop vs the previous frame; embedding change vs the previous frame;
+embedding novelty vs the last look; StreamRAG depth peaks (the current gate's signal); the settle rule; motion onset
+(flow rising); motion stop (flow falling); and any rule the literature search adds before the P03 sweep ends.
+**Added before the sweep ran (2026-11-29, from the literature search; its sources are unverified):** prediction error
+(the next embedding predicted by a moving average, α 0.3; after Aakur and Sarkar 2019, STREAMER) in place of CUSUM, and
+a third form for every rule, a **rate controller** (the quantile steered after every frame toward a target looks per
+minute, after event-triggered sampling under a rate constraint): the budget is held without a clock. Window rules (one
+look per 4 s window) and early-firing clocks are clock designs and wait for the heartbeat phase, as the author asked.
+A smoke test on 2 P03 videos (looked at before the sweep, disclosed) showed change-driven rules looking in bursts
+(median gap 2.5 s, longest 48 s). Each in two forms: a fixed threshold, and a running quantile (fires when its score exceeds the
+(1 − r) quantile of its own past scores, so the rate is set by r with no dataset tuning). The observer is busy for 2 s per
+look: triggers while busy are either dropped or deferred to when it is free (both tried).
+**Measures** (E191's): an action is *seen* if a look falls inside it, *seen early* if inside its first 3 s; units: actions
+of the 11 mapped verb classes by length, and recipe steps. Every rule is swept over its parameter and compared at equal
+budget (looks per minute) with evenly spaced looks, at 1 look per 3, 4 and 6 s.
+**Protocol (fixed before).** Exploration on P03 only (20 videos). The best rule on P03 (primary measure: actions ≥ 2 s
+seen, at 1 look per 4 s) and its parameter are frozen, then checked once on P04 (19 videos). P08 is not touched.
+**Rule (fixed before), on P04.** The frozen rule becomes K2's moment selector if, per video at the same budget, (a) its
+share of actions ≥ 2 s seen beats evenly spaced looks with an interval above 0, and (b) the lower end of its difference
+in recipe steps seen early is ≥ −0.05. If met, an observer run (separately pre-registered) checks the whole chain;
+heartbeats and maximum gaps come after that. If no rule beats even spacing, the finding is that evenly spaced looks are the
+moment selector to beat, and faster looks are what raise recall.
+
 ## E191 — Does the gate look while things happen? (pre-registered 2026-11-29, before running; CPU, minutes)
 
 **Why.** The author (2026-11-29): no tuning of the gate for HD-EPIC, but the gate must have high recall of the moments
