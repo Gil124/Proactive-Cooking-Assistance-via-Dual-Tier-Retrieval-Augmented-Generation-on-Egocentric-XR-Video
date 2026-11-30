@@ -1955,6 +1955,21 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E203: Two frames per look, 1 s apart, at the same image budget (pre-registered 2026-11-30, before running; GPU, ≈ 11 h)
+
+**Why.** E201: the observer loses 75 % of the actions. Take and put (78 % of them) are named on 10 % and 0 % of the looks
+made during them: one frame shows a hand holding, not taking or putting. E202's look-to-look rule added nothing above
+chance. A look that sees motion may name them.
+**Design** (`scripts/e203_two_frames.py`, `data/runs/queue_week121.sh`). Each look sees the frame 1 s earlier and the
+frame now, each 320 × 320 (about 100 image tokens each, against 196 for one 448 frame), with one sentence in the prompt
+saying so ("the view 1 second ago", "the view now"); verb list and everything else unchanged: E190's cached2 prompt with
+the instructions reused, a look every 2 s, merge rule with no minimum. All 39 dev videos. Comparison: E197's dense run
+(one frame at 448, same schedule). Smoke test (60 s of one video): 1.66 s per look. Variable changed: the image budget
+spent on two moments instead of one (resolution falls with it; disclosed).
+**Rule (fixed before; E202's amendment).** Met if (a) the per-video difference in F1 above chance at 3 s (two − one
+frame) has an interval above 0, and (b) the median look is ≤ 2.0 s. Reported: at 1 s, plain F1, the share of looks
+during take / put that name them, and during any action.
+
 ## E202: Take and put from what the hands work with, look to look (pre-registered 2026-11-30, before running; CPU)
 
 **Why.** E201: the observer is the bottleneck (75.5 % of actions lost there in the dense run). Take and put are 78 % of
@@ -1969,6 +1984,18 @@ reported but not decisive. All 39 videos.
 **Rule (fixed before).** Met if the per-video F1-at-3-s difference (with transitions − K2 live) has an interval above 0.
 Reported: recall and precision, take and put recall.
 
+**Result (2026-11-30, `results/understanding/e202_hand_transitions.md`, `e202_chance.md`; objective): met by the rule,
+but no real gain; a flaw in the score found.** F1 at 3 s 0.174 → 0.507 (+0.329, +0.304 … +0.354); take recall 0.148 →
+0.819, put 0.003 → 0.772. But take and put are about 11 actions a minute, so frequent take / put events hit by chance:
+the same events shifted to random times score 0.417, and "taking" / "putting" written at every look scores 0.515.
+Above chance (F1 minus the mean of 20 random shifts), the transitions add +0.005 (−0.010 … +0.020) at 3 s and +0.002 at
+1 s: nothing. So the gain is not real, and plain F1 rewards frequent classes. **Amendment (fixed now, before any later
+run): rules from E203 on use F1 above chance; plain F1 is reported beside it.** Re-checked under it: E197 dense − K2 v3
++0.030 (+0.020 … +0.040) at 3 s and +0.023 at 1 s; E199 live − K2 v3 +0.022 (+0.012 … +0.033) and +0.020 (+0.011 …
++0.030): both hold. E198 (P04, 50 %) +0.008 (−0.004 … +0.020) at 3 s, +0.007 (+0.001 … +0.013) at 1 s; E200 (P04, G 4)
++0.003 (−0.005 … +0.012) at 3 s, +0.015 (+0.006 … +0.026) at 1 s: the skip rules' gains over even dropping are small
+and hold only at 1 s.
+
 ## E201: Where K2 loses the actions, stage by stage (pre-registered 2026-11-30, before running; CPU, diagnostic, after E199)
 
 **Why.** The author (2026-11-30): make K2 the best possible by improving the bottlenecks of the whole pipeline. E191 to
@@ -1979,6 +2006,14 @@ look there names its class), memory (named, but no event of its class starts wit
 matched, verb confused (another class within 3 s) and no action within 3 s. Per class: the observer's verb on looks made
 during an action. Ceilings at the same looks: every look its own event.
 **Rule.** None: diagnostic. The next experiments target the largest stage (problem-state routine), each pre-registered.
+
+**Result (2026-11-30, `results/understanding/e201_bottlenecks.md`; objective, diagnostic).** The observer is the
+bottleneck. Dense run: of 9,879 actions, schedule 0 %, observer 75.5 %, memory 8.0 %, hit 16.6 % (K2 v3: 0.0 / 82.5 / 6.5
+/ 11.0 %). Take (4,132) and put (3,550) are 78 % of the actions; the observer names them on 10 % and 0 % of the looks
+made during them, saying "holding" (6,002 of 21,207 looks). Classes it sees: cut 95 %, mix 90 %, wash 70 %, open 62 %,
+pour 66 %, peel 64 % of looks during them right; for these the memory is the next loss (cut: 65 % of actions named but
+no event starts, as one long cutting event covers repeated cuts). Of K2's events, 61 % have another class's action
+within 3 s (verb confused or co-occurring), 21 % no action within 3 s.
 
 ## E200: Skip unchanged dense looks, but never leave a gap longer than G s (pre-registered 2026-11-30, before running; CPU, after E199)
 
@@ -1991,6 +2026,13 @@ seen and actions ≥ 2 s seen are not more than 2 points below even dropping, th
 once on P04 (P04's third use for these looks: E197, E198). Runs after E199, so no CPU job disturbs E199's timing.
 **Rule (fixed before).** Met if on P04 the per-video F1-at-3-s difference has an interval above 0 and the lower ends for
 steps seen and actions ≥ 2 s seen are ≥ −0.05 (E193's coverage rule).
+
+**Result (2026-11-30, `results/understanding/e200_select_p03.md`, `e200_confirm_p04.md`; objective): met.** P03 froze
+G 4 s (the only G keeping coverage within 2 points). P04, 70 % of dense looks kept: F1 at 3 s 0.145 vs 0.133 for even
+dropping (+0.012, +0.002 … +0.023); actions ≥ 2 s seen +0.013 (−0.022 … +0.043), steps seen −0.004 (−0.040 … +0.028),
+actions seen early +0.035; steps seen early −0.079 (−0.159 … +0.001). Above chance (E202's amendment, after the fact):
++0.003 (−0.005 … +0.012) at 3 s, +0.015 (+0.006 … +0.026) at 1 s. So a 4 s longest gap keeps the step coverage that
+E198 lost and saves 30 % of looks with no loss; the gain over even dropping is small.
 
 ## E199: Looking whenever the observer is free, in real time, with the frame signals beside it (pre-registered 2026-11-30, before running; GPU, ≈ 12 h)
 
@@ -2005,6 +2047,12 @@ against E190's `current` arm (K2 v3) and E197's dense grid. Objective.
 **Rule (fixed before).** The live schedule is the deployable form of E197 if (a) the per-video F1-at-3-s difference live −
 K2 v3 has an interval above 0, and (b) the median look time with the signals running is ≤ 2.0 s and the signals keep up
 (median ≤ 250 ms per frame, ≥ 99 % of frames done within 0.25 s of arriving). Adoption goes to the author (K2 v3 closed).
+
+**Result (2026-11-30, `results/understanding/e199_live.md`; objective): met.** 584 looks per video (median gap 1.75 s, p90
+2.00), median look 1.83 s (p90 2.10), frame age at look start 0.13 s. F1 at 3 s 0.174 vs K2 v3 0.139 (+0.038, +0.025 …
++0.051); against E197's 2 s grid −0.001 (−0.012 … +0.010). Signals beside the observer: 2.1 ms per frame (p99 8.2), 100 %
+of frames on time. Above chance: +0.022 (+0.012 … +0.033) over K2 v3 (E202). Disclosed: two PDF builds (seconds) ran
+during the first video. So looking whenever free is the live form of E197, and the frame checks cost nothing measurable.
 
 ## E198: Skip dense looks when the view has not changed (pre-registered 2026-11-30, before running; CPU)
 
