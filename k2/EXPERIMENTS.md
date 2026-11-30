@@ -1955,6 +1955,28 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E193 — Moments plus spreading (pre-registered 2026-11-30, before running; CPU, look times only)
+
+**Why.** E192: motion stop finds action starts better than even spacing (+6 points seen early on P04, replicated) but
+change-driven rules look in bursts and lose whole steps. The author's phase 2: after the moment rules, think about
+heartbeats; the gate must not be restricted by a clock.
+**Designs** (`scripts/e193_spread.py`), observer busy 2 s, triggers while busy dropped: **hazard** (fire when the score's
+recent percentile × seconds since the last look passes a threshold steered to the target rate: no clock, no fixed
+period), with motion stop and, for comparison, ssim drop, depth peak and novelty vs last look; **maxgap** (E192's frozen
+motion-stop controller plus a forced look after G = 5 / 6 / 8 / 10 / 12 s of silence; the controller counts all looks);
+**window** (one look per 60 / rate s window at the first frame ≥ the median of past window maxima, else the window's last
+frame; from the literature search, unverified source). Targets 10 / 15 / 20 looks/min.
+**Protocol (fixed before).** Sweep on P03 (21 videos). Freeze the design with the largest gain in actions seen early at
+15/min among those whose actions ≥ 2 s seen and steps seen are no more than 2 points below evenly spaced looks (if none
+qualifies: the one with the smallest coverage loss). Check once on P04. Disclosed: P04 is used a second time here
+(E192 confirmed a different rule on it); a design that passes is then checked once more, end to end, before adoption.
+**Rule (fixed before), on P04, per video against evenly spaced looks with the same count:** (a) actions seen early, interval
+above 0; (b) lower end ≥ −0.05 for actions ≥ 2 s seen and for steps seen. If met: an observer run of the design
+(separately pre-registered) and a measurement of the signal's cost beside the observer.
+**P03 sweep and freeze (2026-11-30, `results/understanding/e193_sweep_p03.md`), before P04 was scored.** At 15/min, qualifying designs (coverage within 2 points): hazard + ssim drop (early −0.2) and **hazard + novelty vs last look (early +2.6; actions ≥ 2 s −1.5, steps −2.0): frozen**. Not qualifying: maxgap G 8 (early +7.2 but steps −4.8), maxgap G 6 (+5.0, steps −4.0), hazard + motion stop (+2.9, steps −5.2), window (+1.7, steps −4.0). Every design loses 7 to 24 points on steps seen early (not part of the freeze criterion).
+
+**Result (2026-11-30, `results/understanding/e193_confirm_p04.md`; objective, look times only): not met (by (b) on steps).** P04, 18 videos, hazard + novelty at 14.5 looks/min vs evenly spaced looks with the same count (and the 4 s clock at 15.0): actions seen early 38.1 vs 35.1 % (clock 37.9), **+0.032 (+0.015 … +0.049), p = 0.003**; actions ≥ 2 s seen 76.3 vs 75.6 % (clock 79.5), +0.026 (−0.017 … +0.069); steps seen 87.7 vs 89.0 % (clock 90.9), −0.006 (−0.058 … +0.045): lower end below −0.05; steps seen early 57.8 vs 63.0 % (clock 70.1), −0.030 (−0.132 … +0.073). With only about 10 steps per video the step intervals are wide; the threshold stays as registered. Against the clock the design is level on starts with 3 % fewer looks but 3 points less coverage, and clearly worse on step starts. The clock stays.
+
 ## E192 — Which rule picks the right moments to look? (pre-registered 2026-11-29, before running; signals ≈ 40 min GPU, rules CPU)
 
 **Why.** E191: the gate (with its 4 s cap) sees fewer actions than evenly spaced looks at the same budget. The author
@@ -1973,7 +1995,8 @@ a third form for every rule, a **rate controller** (the quantile steered after e
 minute, after event-triggered sampling under a rate constraint): the budget is held without a clock. Window rules (one
 look per 4 s window) and early-firing clocks are clock designs and wait for the heartbeat phase, as the author asked.
 A smoke test on 2 P03 videos (looked at before the sweep, disclosed) showed change-driven rules looking in bursts
-(median gap 2.5 s, longest 48 s). Each in two forms: a fixed threshold, and a running quantile (fires when its score exceeds the
+(median gap 2.5 s, longest 48 s).
+**P03 sweep (2026-11-30, `results/understanding/e192_sweep_p03.md`) and freeze, before P04 was scored.** No rule beats evenly spaced looks on the primary measure: at 15 looks/min, actions ≥ 2 s seen 81.4 % evenly spaced; best rules motion stop −4.2 points (controller and threshold, drop), random −5.1, motion onset −7.5, the gate's depth peaks −14.0, novelty −19 to −25. Change-driven rules do land on starts: actions seen early +0 to +4 points for most, motion stop +7 to +9 (10 to 15/min); but they look in bursts and leave long blind spells (steps seen −5 to −37). Frozen for P04: **motion stop, controller form (rate held without a clock or tuning), drop, target 16 looks/min** (≈ 15/min realised on P03; the controller form chosen over the tied threshold form because it needs no dataset-specific threshold). Each in two forms: a fixed threshold, and a running quantile (fires when its score exceeds the
 (1 − r) quantile of its own past scores, so the rate is set by r with no dataset tuning). The observer is busy for 2 s per
 look: triggers while busy are either dropped or deferred to when it is free (both tried).
 **Measures** (E191's): an action is *seen* if a look falls inside it, *seen early* if inside its first 3 s; units: actions
@@ -1986,6 +2009,8 @@ share of actions ≥ 2 s seen beats evenly spaced looks with an interval above 0
 in recipe steps seen early is ≥ −0.05. If met, an observer run (separately pre-registered) checks the whole chain;
 heartbeats and maximum gaps come after that. If no rule beats even spacing, the finding is that evenly spaced looks are the
 moment selector to beat, and faster looks are what raise recall.
+
+**Result (2026-11-30, `results/understanding/e192_confirm_p04.md`; objective, look times only): not met.** P04 (18 videos; P03 has 21, not 20 / 19 as written above), 14.9 looks/min, against evenly spaced looks with the same count per video: actions ≥ 2 s seen 73.3 vs 76.6 % (−0.026, −0.072 … +0.020); **actions seen early 41.1 vs 36.6 % (+0.060, +0.034 … +0.089, p < 0.001)**; steps seen 77.9 vs 90.3 % (−0.140, −0.247 … −0.055); steps seen early −0.058 (−0.244 … +0.105). Finding, replicated on a held-out participant: when hand / camera motion stops, an action is starting more often than chance, so motion stop finds starts; but rules driven by change alone look in bursts and leave blind spells, which cost whole steps. No moment rule on its own beats even spacing for coverage; phase 2 (E193) adds spreading.
 
 ## E191 — Does the gate look while things happen? (pre-registered 2026-11-29, before running; CPU, minutes)
 

@@ -73,6 +73,8 @@ stopped, not solved).
 | Reuse the fixed prompt text between looks (speed) | P5 | – | – | ~3 h | not met (E189: −28 % time, F1 −0.012, −0.033 … +0.010) |
 | Reused instructions + format restated after the image (speed) | P5 | – | – | ~10 h | not met (E190: −22 % time, 25 % needed; F1 +0.005, −0.007 … +0.017) |
 | Does the gate look while things happen (recall of the schedule alone) | P5 | – | – | CPU | not met (E191: actions 2 to 5 s seen: clock 73 %, gate 57 %, equal-budget clock 60 %; steps 93 / 92 / 90 %) |
+| Which rule picks the right moments (rules alone, no clock) | P5 | – | – | GPU 40 min + CPU | not met (E192: none beats even spacing for coverage; motion stop +6 points on starts, P04) |
+| Moments plus spreading (hazard / max gap / window) | P5 | – | – | CPU | not met (E193: hazard + novelty +3.2 points on starts, steps lower end −0.058 vs −0.05) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |
