@@ -64,7 +64,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Ask the author: one more speed test (E190's prompt at 320 × 320) or stop the speed series here?
 - [x] **E192** which rule picks the right moments (moment rules alone): not met; motion stop finds starts (+6 points) but looks in bursts
 - [x] **E193** moments plus spreading: not met by a hair (hazard + novelty: starts +3.2 points, steps lower end −0.058 vs −0.05)
-- [ ] **E194** new signals (ego-motion-compensated flow, hand-zone motion, local change vs the last look)
+- [x] **E194** hand-oriented signals: no candidate inside P03 (P04 not touched)
+- [x] **E195** grid looks nudged toward stop moments: not met (no effect)
+- [x] **E196** the 3 s minimum event confounded denser looks: met (every 2 s, no minimum: F1 0.183 vs clock 0.146)
+- [ ] **E197** dense looks end to end with the fast prompt (`queue_week119.sh`): running
+- [ ] Author: express K2's minimum event in looks, not seconds (E196)?
 - [x] **E191** does the schedule look while things happen (author: the gate must have high recall): not met; the gate sees fewer 2 to 5 s actions than even spacing with the same budget (57 vs 60 %; clock 73 %)
 - [x] **E186** e-means running average for each thing's appearance: not met (0.86 vs mean 0.87)
 - [x] **E182** observer models re-compared under the final K2 v3 setup (2B vs 4B; 8B dropped before its run): met (2B 44.8 vs 4B 45.0 %, −0.3 [−2.3, +1.6]; 1.30 vs 2.54 s per look); the 2B replaces the 4B, pending E185 (a); reversed by E185 (4B stays)

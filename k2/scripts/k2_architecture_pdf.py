@@ -553,7 +553,8 @@ def build(out="results/report/K2_architecture.pdf"):
                "0.019 to 0.040 lower, beyond the margin I had allowed. On the old dataset it had matched the 4B (44.8 vs 45.0 % of "
                "the questions, graded by a model); timed actions are a stricter test. <b>The clock stays.</b> I doubted it, but "
                "looking when something changes caught fewer actions (0.018 lower per video, 0.006 to 0.029), although it saves a "
-               "fifth of the looks. Looking every 2 s did worse still, so more looks do not help with the current merge rule. "
+               "fifth of the looks. Looking every 2 s first seemed worse, but that was the memory's 3 s minimum event swallowing "
+               "every one-look event; without it, a look every 2 s beats the clock (0.183 vs 0.146), so more looks do help. "
                "Scores are low in absolute terms because HD-EPIC's actions are very short (median 1.25 s), while K2 writes an "
                "event every few seconds; the comparisons are what count."),
           para("<b>Running now.</b> The focus is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant. "

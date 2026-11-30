@@ -1955,6 +1955,67 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E197 — Denser looks end to end, at a speed the laptop can keep up with (pre-registered 2026-11-30, before running; GPU, ≈ 11 h)
+
+**Why.** E196: without the 3 s minimum, looking every 2 s beats the clock (F1 0.183 vs 0.146), but those looks were taken
+at 2.3 s each (cannot keep up live) and with the item list of a 2 s run. E190's reused-instructions prompt takes 1.82 s
+with quality held, so a look every 2 s becomes about feasible.
+**Design** (`scripts/e189_prefix_cache.py` arm `cached2_2s`, `scripts/e197_dense.py`, `data/runs/queue_week119.sh`). 4B at
+448, E190's cached2 prompt, a look every 2 s, all 39 dev videos; merge rule with no minimum event length. Against E190's
+`current` arm (K2 v3 prompt, every 4 s, K2 v3 merge rule), same 39 videos. Also every other look of the dense run, to
+separate the rate from the prompt. Objective.
+**Rule (fixed before).** Dense replaces K2 v3's schedule if (a) the per-video F1-at-3-s difference dense − K2 v3 has an
+interval above 0, and (b) the dense run's median look time is ≤ 2.0 s. Adoption still goes to the author (K2 v3 closed).
+
+## E196 — Is the 3 s minimum event what made denser looks score worse? (pre-registered 2026-11-30, before running; CPU)
+
+**Why.** E185: looking every 2 s scored worse end to end (F1 0.103 vs the clock's 0.146) although it looks inside far more
+actions (E191: 100 vs 73 % of 2 to 5 s actions). K2 v3's merge rule absorbs events shorter than 3 s; with a look every
+2 s, every one-look event lasts 2 s and is absorbed, so new events cannot start. On the 4 s clock the minimum never acts
+(the reason it was lowered to 3 s in E24). So the schedule comparison may be confounded by a time-based minimum.
+**Design** (`scripts/e196_min_event.py`). E185's 4B looks re-scored (no new model run; data seen before, disclosed): clock,
+every 2 s and the gate, each with the 3 s minimum and with none. F1 at 3 s, per-video paired differences.
+**Rule (fixed before).** If every 2 s without the minimum beats every 2 s with it (interval above 0), the minimum is
+confounding schedule comparisons, and K2's minimum should be expressed in looks, not seconds (proposed to the author, not
+changed here: K2 v3 is closed). The schedule question is then re-asked with that rule: every 2 s (no minimum) − clock
+(K2 v3), interval above 0 = denser looks win end to end.
+
+**Result (2026-11-30, `results/understanding/e196_min_event.md`; objective): met.** Every 2 s with no minimum: 255 events per video, recall 0.185, precision 0.180, **F1 0.183**, against 0.103 with the 3 s minimum (+0.094, +0.078 … +0.111) and **the clock's 0.146 (+0.043, +0.033 … +0.054, p < 0.001)**. On the clock and the gate the minimum never acts (143 and 119 events either way). So E185's "every 2 s is worse" was the 3 s minimum absorbing every one-look event: denser looks do help end to end. Proposal for the author: express K2's minimum in looks (one look), not seconds, since it was set for a 4 s clock. E197 checks a dense schedule live-feasibly (real run, not subsampled).
+
+## E195 — Even grid, each look nudged toward a stop moment (pre-registered 2026-11-30, before running; CPU, look times only)
+
+**Why.** E192 to E194: stop signals find action starts; moving looks off an even grid costs step coverage. A look that may
+move only a little keeps the grid's coverage and may still land on starts.
+**Design** (`scripts/e195_snap.py`). Grid every 4 s (15 looks/min). For each grid time g, the look fires at the first frame
+in [g − Δ, g + Δ] whose stop score is ≥ the median of the past windows' maxima, else at g + Δ; observer busy 2 s. Δ = 0.5,
+1.0, 1.5 s; stop signals: motion stop (E192), residual stop and hand stop (E194). 9 designs. The plain grid (Δ = 0) is the
+reference, which is the 4 s clock itself.
+**Protocol (fixed before).** E194's: P03 odd / even halves; a candidate needs actions seen early > 0 and actions ≥ 2 s seen
+and steps seen ≥ −2 points against the plain grid on both halves; the best candidate by mean early gain is checked once
+on P04 (its third use, disclosed) under E193's rule against the plain grid. No candidate: P04 not touched.
+Note: Δ is a clock-anchored design; the author asked for no clock restriction, so a pass here is reported as a trade-off
+for the author to decide, not adopted.
+
+**Result (2026-11-30, `results/understanding/e195_p03_halves.md`, `e195_confirm_p04.md`; objective, look times only): not met.** P03: Δ 0.5 s qualified for all three signals with about +1 point on starts; frozen hand stop, Δ 0.5. P04 against the plain 4 s grid: actions seen early −0.006 (−0.023 … +0.008), actions ≥ 2 s −0.005, steps seen −0.013 (−0.056 … +0.023): no effect. Small nudges change nothing; large ones (E192 to E194) cost coverage.
+
+## E194 — Hand-oriented signals for picking moments (pre-registered 2026-11-30, before running; CPU)
+
+**Why.** E192 / E193: motion stop and embedding novelty find action starts better than even spacing, but no design kept
+step coverage. The literature search (sources unverified) points to hand motion with camera motion removed, and local
+(patch) change rather than whole-image change.
+**Signals** (`scripts/e194_hand_signals.py`): residual motion (flow minus its median: camera motion removed, roughly),
+residual motion in the hand zone (lower half, middle 60 % of the frame), and a 32 × 32 thumbnail per frame for local
+change against the last look (mean of the top quarter of 4 × 4-pixel cell differences).
+**Designs** (`scripts/e194_moments.py`): each new signal as rising (onset) and falling (stop) scores, and local change vs
+the last look, each alone (controller form, E192) and inside E193's hazard and maxgap (G 6 / 8) designs, at 15 looks/min.
+**Protocol (fixed before).** P04 has been used twice (E192, E193), so selection happens inside P03 first: P03's 21 videos
+split by sorted order into odd and even halves; a design is a candidate only if, chosen on one half, it also beats evenly
+spaced looks on the other half in both directions (actions seen early higher, actions ≥ 2 s seen and steps seen no more
+than 2 points lower). If a candidate exists, the best (by mean gain in actions seen early over both halves) is checked
+once on P04 under E193's rule; if none, P04 is not touched and the result is that these signals do not help.
+
+**Result (2026-11-30, `results/understanding/e194_p03_halves.md`; objective, look times only): no candidate; P04 not touched.** 20 designs × 2 P03 halves at about 14.5 looks/min. Onset signals (residual / hand-zone motion rising) do not find starts (−0.5 to −3.8 points). Stop signals do, on both halves: hazard + residual stop +4.9 / +3.4, hazard + hand stop +5.5 / +3.6, maxgap 6 + hand stop +8.2 / +4.2; alone +7 to +9; but each loses more than 2 points of steps on at least one half (closest: hazard + residual stop, steps −4.7 / 0.0, actions ≥ 2 s +0.1 / −1.0). Local change vs the last look: +1 to +4 on starts, coverage −1 to −21. Note (not a rule change): about 100 steps per half, so 2 points is 2 steps. Across E192 to E194 the stop signals find starts consistently, and moving looks off an even grid consistently costs step coverage. Cost: these signals are CPU only (39 videos, about 170,000 frames, in about 8 minutes: about 3 ms per frame with decoding).
+
 ## E193 — Moments plus spreading (pre-registered 2026-11-30, before running; CPU, look times only)
 
 **Why.** E192: motion stop finds action starts better than even spacing (+6 points seen early on P04, replicated) but

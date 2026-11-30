@@ -135,10 +135,10 @@ def look(arm, v):
     out = OUT / f"e189_{arm}" / f"{v}.jsonl"
     if out.exists() and out.stat().st_size:
         return
-    obs = observer(arm)
+    obs = observer(arm.removesuffix("_2s"))  # E197: arm cached2_2s = cached2 with a look every 2 s
     obs.reset()
     rows = []
-    for t, f in sample_frames(SMALL / f"{v}.mp4", 1.0 / EVERY):
+    for t, f in sample_frames(SMALL / f"{v}.mp4", 1.0 / (2.0 if arm.endswith("_2s") else EVERY)):
         obs.t_now = t
         t0 = time.perf_counter()
         o = obs.observe(f)
