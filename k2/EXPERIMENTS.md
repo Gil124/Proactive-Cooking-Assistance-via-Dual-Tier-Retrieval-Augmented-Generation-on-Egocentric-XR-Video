@@ -1955,6 +1955,18 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E200: Skip unchanged dense looks, but never leave a gap longer than G s (pre-registered 2026-11-30, before running; CPU, after E199)
+
+**Why.** E198: skipping dense looks whose view barely changed beats dropping looks evenly at half the looks, but skips
+through quiet stretches (steps seen 71 vs 90 %). The author's order: moments first, then heartbeats. This is the heartbeat.
+**Design** (`scripts/e200_skip_gap.py`; E197's dense looks re-scored). E198's frozen rule (thumbnail change, 50 % saved
+target), plus a look kept whenever G s have passed since the last kept one; G 4 / 6 / 8 / 12 s. Against evenly dropping
+the same number of looks per video; merge rule with no minimum. G is chosen on P03: among G whose mean per-video steps
+seen and actions ≥ 2 s seen are not more than 2 points below even dropping, the highest mean F1 gain. Frozen G checked
+once on P04 (P04's third use for these looks: E197, E198). Runs after E199, so no CPU job disturbs E199's timing.
+**Rule (fixed before).** Met if on P04 the per-video F1-at-3-s difference has an interval above 0 and the lower ends for
+steps seen and actions ≥ 2 s seen are ≥ −0.05 (E193's coverage rule).
+
 ## E199: Looking whenever the observer is free, in real time, with the frame signals beside it (pre-registered 2026-11-30, before running; GPU, ≈ 12 h)
 
 **Why.** E197's 2 s grid met its rule on the median (1.83 s), but 27 % of its looks take over 2 s, so on a fixed 2 s grid
