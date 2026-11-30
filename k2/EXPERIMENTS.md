@@ -1955,6 +1955,17 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E201: Where K2 loses the actions, stage by stage (pre-registered 2026-11-30, before running; CPU, diagnostic, after E199)
+
+**Why.** The author (2026-11-30): make K2 the best possible by improving the bottlenecks of the whole pipeline. E191 to
+E200 worked on the schedule only. Before choosing the next fixes, measure which stage loses most actions.
+**Design** (`scripts/e201_bottlenecks.py`; E190's K2 v3 run and E197's dense run, re-scored). Each narrated action of the
+11 classes is assigned the first stage that loses it at τ = 3 s: schedule (no look within 3 s of its start), observer (no
+look there names its class), memory (named, but no event of its class starts within 3 s), or hit. K2's events split into
+matched, verb confused (another class within 3 s) and no action within 3 s. Per class: the observer's verb on looks made
+during an action. Ceilings at the same looks: every look its own event.
+**Rule.** None: diagnostic. The next experiments target the largest stage (problem-state routine), each pre-registered.
+
 ## E200: Skip unchanged dense looks, but never leave a gap longer than G s (pre-registered 2026-11-30, before running; CPU, after E199)
 
 **Why.** E198: skipping dense looks whose view barely changed beats dropping looks evenly at half the looks, but skips
