@@ -80,8 +80,11 @@ stopped, not solved).
 | Does the 3 s minimum event confound denser looks? | P5 | – | – | CPU | met (E196: every 2 s without it F1 0.183 vs clock 0.146) |
 | Dense looks with the fast prompt, end to end | P5 | – | – | ~11 h | met (E197: F1 0.172 vs K2 v3 0.139, +0.039; 1.83 s per look) |
 | Skip dense looks when the view has not changed | P5 | – | – | CPU | met narrowly (E198: +0.010 over even dropping at 50 % saved; steps seen 71 vs 90 %) |
-| Look whenever free, live, signals beside the observer | P5 | – | – | ~12 h | running (E199) |
-| Skip rule plus a longest gap (heartbeat) | P5 | – | – | CPU | next (E200) |
+| Look whenever free, live, signals beside the observer | P5 | – | – | ~12 h | met (E199: F1 0.174, above chance +0.022; signals 2 ms/frame) |
+| Skip rule plus a longest gap (heartbeat) | P5 | – | – | CPU | met (E200: G 4 s, 70 % of looks, coverage held) |
+| Where K2 loses actions, stage by stage | P5 | – | – | CPU | done (E201: observer 75 %, memory 8 %, schedule 0 %) |
+| Take / put from changes of the thing in the hands | P5 | – | – | CPU | no gain above chance (E202; metric amended) |
+| Two frames per look, 1 s apart, same image budget (observer sees motion) | P5 | 0.4 | – | ~11 h | running (E203) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |

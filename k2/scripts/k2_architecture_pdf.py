@@ -577,13 +577,27 @@ def build(out="results/report/K2_architecture.pdf"):
                "differ slightly, so each comparison is made within one run), and per video the gain is 0.026 to 0.052. Keeping only every other look of "
                "the same run gives back the current score, so the gain comes from looking more often, not from the prompt. "
                "About a quarter of the looks still take a little over 2 s, so on a fixed 2 s rhythm the laptop would slowly fall "
-               "behind; the form that can run live is to look again as soon as the last look ends. I am now running exactly that, "
-               "in real time, with the cheap frame checks running beside it to see what they cost. I also tried the gate the "
-               "other way round: keep the dense looks, but skip one when the view has hardly changed since the last. At half the "
-               "looks it caught slightly more actions than dropping every other look (0.010 more per video), but it saw fewer of "
-               "the recipe's steps (71 % against 90 %), because it skips through long quiet stretches. A longest allowed gap "
-               "between looks is the next thing to test. The current K2 is closed, so these changes are proposals for me to "
-               "decide on, not yet adopted.")]
+               "behind; the form that can run live is to look again as soon as the last look ends. I ran exactly that in real time, with the "
+               "cheap frame checks running beside it: it scored 0.174, as well as the fixed 2 s rhythm, never fell behind (the "
+               "frame it looks at is 0.13 s old), and the frame checks cost 2 ms per frame. I also tried the gate the other way "
+               "round: keep the dense looks, but skip one when the view has hardly changed since the last, and never wait more "
+               "than 4 s. That saves 30 % of the looks and still sees as many actions and recipe steps. The current K2 is "
+               "closed, so these changes are proposals for me to decide on, not yet adopted."),
+          para("<b>Where K2 loses the actions.</b> To find the next bottleneck I followed every one of the 9,879 timed actions "
+               "through the pipeline and noted the first stage that loses it:"),
+          table([["Stage", "Every 4 s (current)", "Every 2 s"],
+                 ["no look near the action's start", "0 %", "0 %"],
+                 ["looked, but the observer named another verb", "82.5 %", "75.5 %"],
+                 ["named, but the memory started no event", "6.5 %", "8.0 %"],
+                 ["caught", "11.0 %", "16.6 %"]], [0.5, 0.25, 0.25]),
+          para("The observer is the bottleneck. Taking and putting things are 78 % of the actions and last about a second; in "
+               "a single frame a hand that takes or puts looks like a hand holding, so the observer almost never names them "
+               "(10 % and 0 % of the looks made during them). Cutting, stirring and washing it names well (95, 90 and 70 %). "
+               "Turning each change of the thing in the hands into a take or put seemed to lift the score from 0.17 to 0.51, but "
+               "writing take and put at every look scores just as high: these actions happen about 11 times a minute, so they "
+               "match by chance. I now compare every result with the same events moved to random times, and count only the part "
+               "above chance; the gains from looking more often hold under it, the take and put rule adds nothing. Next, the "
+               "observer sees two frames a second apart in each look, at the same image cost, so that it can see the motion.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

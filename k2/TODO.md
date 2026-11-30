@@ -69,8 +69,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E196** the 3 s minimum event confounded denser looks: met (every 2 s, no minimum: F1 0.183 vs clock 0.146)
 - [x] **E197** dense looks end to end with the fast prompt: met (F1 0.172 vs K2 v3 0.139, +0.039; 1.83 s per look; the rate is the lever)
 - [x] **E198** skip dense looks when the view has not changed: met narrowly at 50 % saved (+0.010) but steps seen 71 vs 90 %; 25 % saved nearly free
-- [ ] **E199** look whenever free, live, signals beside (`queue_week120.sh`): running
-- [ ] **E200** skip rule plus a longest gap (heartbeat), after E199 (no CPU job may run beside E199)
+- [x] **E199** look whenever free, live, signals beside: met (F1 0.174; above chance +0.022; signals 2 ms/frame)
+- [x] **E200** skip rule plus a 4 s longest gap: met (30 % fewer looks, coverage held; small gain over even dropping)
+- [x] **E201** where K2 loses actions: the observer (75 %); take / put never named
+- [x] **E202** take / put from hand-thing changes: met by the rule, nothing above chance; rules now use F1 above chance
+- [ ] **E203** two frames per look, 1 s apart (`queue_week121.sh`): running
 - [ ] Author: adopt looks whenever free with E190's prompt (E197 / E199)?
 - [ ] Author: express K2's minimum event in looks, not seconds (E196)?
 - [x] **E191** does the schedule look while things happen (author: the gate must have high recall): not met; the gate sees fewer 2 to 5 s actions than even spacing with the same budget (57 vs 60 %; clock 73 %)
