@@ -557,15 +557,33 @@ def build(out="results/report/K2_architecture.pdf"):
                "every one-look event; without it, a look every 2 s beats the clock (0.183 vs 0.146), so more looks do help. "
                "Scores are low in absolute terms because HD-EPIC's actions are very short (median 1.25 s), while K2 writes an "
                "event every few seconds; the comparisons are what count."),
-          para("<b>Running now.</b> The focus is <b>speed</b>: how quickly what happens in the kitchen reaches the assistant. "
+          para("<b>Faster looks.</b> The next focus was <b>speed</b>: how quickly what happens in the kitchen reaches the assistant. "
                "Smaller images did not help enough: 320 and 224 pixels a side instead of 448 made a look only 14 % and 19 % faster "
                "(I had required 25 %). Timing the parts of a look showed why: 77 % of it is reading the prompt, and about half of "
                "the prompt is the same instructions every time; writing the short answer is 18 %. Computing the instructions once "
                "and reusing them in every look (which needs them placed before the item list) made a look 28 % faster, 1.66 s "
                "instead of 2.32 s, but the score fell from 0.145 to 0.131, and the drop could be as large as 0.033, beyond the "
                "0.02 I allow. Repeating the answer format after the image fixed the quality (0.139 for both, on all 39 videos) "
-               "but left a look 22 % faster (1.82 s instead of 2.34 s), short of the 25 % I had required. So the prompt stays "
-               "as it is for now.")]
+               "but left a look 22 % faster (1.82 s instead of 2.34 s), short of the 25 % I had required. On its own, that was "
+               "not enough to change the prompt."),
+          para("<b>Speed buys more looks.</b> That faster look is just quick enough to look every 2 s. I ran it on all 39 "
+               "videos, with the memory free to start an event at every look, and fixed beforehand that it must beat the current "
+               "K2 and keep a look under 2 s:"),
+          table([["Prompt", "When it looks", "Looks per video", "Seconds per look", "Score (within 3 s)"],
+                 ["current", "every 4 s (current K2)", "272", "2.34", "0.139"],
+                 ["faster", "every 2 s", "544", "1.83", "0.172"],
+                 ["faster", "every other look of the same run", "272", "1.83", "0.140"]], [0.14, 0.34, 0.16, 0.16, 0.2]),
+          para("Both conditions held: 0.033 higher (the current K2 scores 0.139 here and 0.146 in the first table: the two runs "
+               "differ slightly, so each comparison is made within one run), and per video the gain is 0.026 to 0.052. Keeping only every other look of "
+               "the same run gives back the current score, so the gain comes from looking more often, not from the prompt. "
+               "About a quarter of the looks still take a little over 2 s, so on a fixed 2 s rhythm the laptop would slowly fall "
+               "behind; the form that can run live is to look again as soon as the last look ends. I am now running exactly that, "
+               "in real time, with the cheap frame checks running beside it to see what they cost. I also tried the gate the "
+               "other way round: keep the dense looks, but skip one when the view has hardly changed since the last. At half the "
+               "looks it caught slightly more actions than dropping every other look (0.010 more per video), but it saw fewer of "
+               "the recipe's steps (71 % against 90 %), because it skips through long quiet stretches. A longest allowed gap "
+               "between looks is the next thing to test. The current K2 is closed, so these changes are proposals for me to "
+               "decide on, not yet adopted.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

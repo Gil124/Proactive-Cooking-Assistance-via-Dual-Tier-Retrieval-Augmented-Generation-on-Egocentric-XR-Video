@@ -1984,6 +1984,15 @@ once on P04 (P04's second use for these looks: E197 scored it whole).
 difference skip − even has an interval above 0. Reported beside: 25 % saved, the loss against all dense looks, E192's
 coverage measures.
 
+**Result (2026-11-30, `results/understanding/e198_select_p03.md`, `e198_confirm_p04.md`; objective): met, narrowly, with
+a coverage cost.** P03 chose the thumbnail change (+0.010 at 50 % saved, against +0.001 for the embedding). P04 at 50 %
+saved (48 % of looks kept): F1 at 3 s skip 0.130, even dropping 0.123 (per video +0.010, +0.001 … +0.019, p = 0.043):
+met. But skipping leaves long gaps over still scenes: steps seen 70.9 vs 90.4 %, actions ≥ 2 s seen 64.5 vs 75.1 %;
+actions seen early rise 41.2 vs 36.8 %. At 25 % saved, skipping costs almost nothing against all dense looks (−0.003,
+−0.008 … +0.003) and beats even dropping by +0.011 (−0.001 … +0.024), but steps seen fall 93.3 → 89.5 %. So a skip
+rule alone trades step coverage for starts, as the trigger rules did (E192, E193); it needs a longest gap (a heartbeat),
+which comes next in the author's order (E200, after E199, since E199 measures CPU contention and nothing else may run).
+
 ## E197 — Denser looks end to end, at a speed the laptop can keep up with (pre-registered 2026-11-30, before running; GPU, ≈ 11 h)
 
 **Why.** E196: without the 3 s minimum, looking every 2 s beats the clock (F1 0.183 vs 0.146), but those looks were taken
