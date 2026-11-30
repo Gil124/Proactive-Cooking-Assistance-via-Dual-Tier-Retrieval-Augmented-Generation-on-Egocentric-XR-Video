@@ -27,6 +27,7 @@ from e196_min_event import entries  # noqa: E402
 from k2_bench.datasets import hd_epic  # noqa: E402
 
 TAU = 3.0
+STAGES = ("1 schedule: no look within 3 s", "2 observer: no look names the class", "3 memory: named, but no event starts", "4 hit")
 RUNS = {"K2 v3 (every 4 s, 3 s minimum)": ("e189_current", 3.0), "dense (every 2 s, no minimum)": ("e189_cached2_2s", 0.0)}
 
 
@@ -87,7 +88,7 @@ def main():
               f"(recall {np.sum(ceil_all, 0)[0] / n:.3f}). Only the right-verb looks as events (the observer's recall ceiling at "
               f"these looks): recall {np.sum(ceil_right, 0)[0] / n:.3f}.", "",
               f"Actions ({n}), by the first stage that loses them:", "", "| Stage | actions | share |", "|---|---|---|"]
-        L += [f"| {k} | {fate[k]} | {fate[k] / n:.1%} |" for k in sorted(fate)]
+        L += [f"| {k} | {fate[k]} | {fate[k] / n:.1%} |" for k in STAGES]
         m = sum(pfate.values())
         L += ["", f"K2's events with a verb class ({m}):", "", "| Event | count | share |", "|---|---|---|"]
         L += [f"| {k} | {pfate[k]} | {pfate[k] / m:.1%} |" for k in pfate]
@@ -99,7 +100,7 @@ def main():
             p, k = per[c], sum(per[c].values())
             g = {x: conf[(c, x)] for x in ("right", "other class", "none of the list")}
             gl = sum(g.values()) or 1
-            L.append(f"| {names.get(c, c)} | {k} | " + " | ".join(f"{p[s] / k:.0%}" for s in sorted(fate)) +
+            L.append(f"| {names.get(c, c)} | {k} | " + " | ".join(f"{p[s] / k:.0%}" for s in STAGES) +
                      f" | {sum(g.values())} | {g['right'] / gl:.0%} | {g['other class'] / gl:.0%} | {g['none of the list'] / gl:.0%} |")
         L.append("")
         print(name, dict(fate), flush=True)

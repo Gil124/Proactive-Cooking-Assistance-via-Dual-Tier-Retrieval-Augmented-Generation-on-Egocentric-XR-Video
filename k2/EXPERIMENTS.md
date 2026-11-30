@@ -1955,6 +1955,20 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E202: Take and put from what the hands work with, look to look (pre-registered 2026-11-30, before running; CPU)
+
+**Why.** E201: the observer is the bottleneck (75.5 % of actions lost there in the dense run). Take and put are 78 % of
+the actions of the 11 classes (4,132 and 3,550 of 9,879, median about 1 s), and the observer names them on 10 % and 0 %
+of the looks made during them; it says "holding" (a single frame shows a hand holding, not taking). Peek disclosed: I
+counted the observer's verbs during take and put on the dense run before designing this. But each look already names the
+thing the hands work with (the item registry's id).
+**Design** (`scripts/e202_hand_transitions.py`; E199's live run re-scored). A change of that thing between consecutive
+looks gives events: from none or A to B, "taking B" (and "putting A"); from A to none, "putting A". Added to K2's events
+(merge rule with no minimum). One design, no parameters; a "persisting" variant (the new thing also on the next look) is
+reported but not decisive. All 39 videos.
+**Rule (fixed before).** Met if the per-video F1-at-3-s difference (with transitions − K2 live) has an interval above 0.
+Reported: recall and precision, take and put recall.
+
 ## E201: Where K2 loses the actions, stage by stage (pre-registered 2026-11-30, before running; CPU, diagnostic, after E199)
 
 **Why.** The author (2026-11-30): make K2 the best possible by improving the bottlenecks of the whole pipeline. E191 to
