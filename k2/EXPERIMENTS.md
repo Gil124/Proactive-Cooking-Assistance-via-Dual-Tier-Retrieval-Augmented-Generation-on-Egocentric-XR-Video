@@ -1955,6 +1955,35 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E199: Looking whenever the observer is free, in real time, with the frame signals beside it (pre-registered 2026-11-30, before running; GPU, ≈ 12 h)
+
+**Why.** E197's 2 s grid met its rule on the median (1.83 s), but 27 % of its looks take over 2 s, so on a fixed 2 s grid
+a live system would fall behind (simulated backlog: p90 4.5 s, worst 15 s). The deployable form is to look whenever the
+observer is free, at the newest frame. The week plan also asks what the per-frame signals cost beside the observer
+(E192 to E195 measured them alone: about 15 ms per frame).
+**Design** (`scripts/e199_live.py`, `data/runs/queue_week120.sh`). Each of the 39 dev videos plays on the wall clock at
+4 fps in a camera thread, which also computes E194's signals (flow, residual and hand-zone motion, thumbnail) on every
+frame. The 4B with E190's cached2 prompt looks at the newest frame each time it is free. Merge rule with no minimum. Scored
+against E190's `current` arm (K2 v3) and E197's dense grid. Objective.
+**Rule (fixed before).** The live schedule is the deployable form of E197 if (a) the per-video F1-at-3-s difference live −
+K2 v3 has an interval above 0, and (b) the median look time with the signals running is ≤ 2.0 s and the signals keep up
+(median ≤ 250 ms per frame, ≥ 99 % of frames done within 0.25 s of arriving). Adoption goes to the author (K2 v3 closed).
+
+## E198: Skip dense looks when the view has not changed (pre-registered 2026-11-30, before running; CPU)
+
+**Why.** E197: every other look of the dense run only ties K2 v3, so the rate, not the prompt, is the lever. The author
+wants recall without losing efficiency. Turned around, a gate could choose which dense looks to skip rather than when to
+look: a look at an unchanged view probably adds little.
+**Design** (`scripts/e198_skip_static.py`; E197's dense looks re-scored, no new model run). A look is skipped when the
+change between its frame and the last kept look is at or below the running quantile `save` of the change values at the
+last 10 min of candidate looks (first 20 looks kept). Signals: thumbnail local change (E194), DINOv2 CLS change (E192).
+Saves 25 % and 50 %. Against evenly dropping the same number of looks per video. Merge rule with no minimum. The signal
+is chosen on P03 (higher mean per-video F1-at-3-s gain over even dropping at 50 % saved); the frozen signal is checked
+once on P04 (P04's second use for these looks: E197 scored it whole).
+**Rule (fixed before).** Skipping is better than even dropping if, on P04 at 50 % saved, the per-video F1-at-3-s
+difference skip − even has an interval above 0. Reported beside: 25 % saved, the loss against all dense looks, E192's
+coverage measures.
+
 ## E197 — Denser looks end to end, at a speed the laptop can keep up with (pre-registered 2026-11-30, before running; GPU, ≈ 11 h)
 
 **Why.** E196: without the 3 s minimum, looking every 2 s beats the clock (F1 0.183 vs 0.146), but those looks were taken
@@ -1966,6 +1995,15 @@ with quality held, so a look every 2 s becomes about feasible.
 separate the rate from the prompt. Objective.
 **Rule (fixed before).** Dense replaces K2 v3's schedule if (a) the per-video F1-at-3-s difference dense − K2 v3 has an
 interval above 0, and (b) the dense run's median look time is ≤ 2.0 s. Adoption still goes to the author (K2 v3 closed).
+
+**Result (2026-11-30, `results/understanding/e197_dense.md`; objective): met.** Per video 544 looks (K2 v3 272). F1 at
+3 s: dense 0.172, K2 v3 0.139 (per video +0.039, +0.026 … +0.052, p < 0.001); at 1 s 0.087 vs 0.059, at 5 s 0.219 vs
+0.187. Median look 1.83 s (K2 v3 2.34 s): (b) met. Every other look of the dense run (K2 v3's budget, no minimum) ties K2
+v3 (+0.002, −0.012 … +0.017), and dense beats it by +0.037 (+0.025 … +0.049): the gain is the rate, not the prompt.
+Disclosed after the rule: 27 % of dense looks take over 2 s (p90 2.09 s, p99 2.22 s), so a fixed 2 s grid falls behind
+live (simulated backlog p90 4.5 s, worst 15 s); looking whenever free gives a mean spacing of 2.02 s. E199 tests that form.
+Proposal for the author (K2 v3 closed): looks whenever the observer is free, with E190's prompt and the minimum event in
+looks, not seconds.
 
 ## E196 — Is the 3 s minimum event what made denser looks score worse? (pre-registered 2026-11-30, before running; CPU)
 
