@@ -84,7 +84,8 @@ stopped, not solved).
 | Skip rule plus a longest gap (heartbeat) | P5 | – | – | CPU | met (E200: G 4 s, 70 % of looks, coverage held) |
 | Where K2 loses actions, stage by stage | P5 | – | – | CPU | done (E201: observer 75 %, memory 8 %, schedule 0 %) |
 | Take / put from changes of the thing in the hands | P5 | – | – | CPU | no gain above chance (E202; metric amended) |
-| Two frames per look, 1 s apart, same image budget (observer sees motion) | P5 | 0.4 | – | ~11 h | running (E203) |
+| Two frames per look, 1 s apart, same image budget (observer sees motion) | P5 | 0.4 | – | ~11 h | not met narrowly (E203: +0.009, −0.001 … +0.018) |
+| Two frames + motion verbs defined by the change between views | P5 | 0.35 | – | ~11 h | running (E204) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |
