@@ -74,7 +74,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E201** where K2 loses actions: the observer (75 %); take / put never named
 - [x] **E202** take / put from hand-thing changes: met by the rule, nothing above chance; rules now use F1 above chance
 - [x] **E203** two frames per look: not met narrowly (+0.009 above chance, −0.001 … +0.018)
-- [ ] **E204** two frames + motion verbs defined (`queue_week122.sh`): running
+- [x] **E204** two frames + motion verbs defined: met (+0.032 above chance over E203, +0.024 … +0.041; F1 0.268)
+- [ ] **E205** two rewordings of the definitions (`queue_week123.sh`): running
+- [ ] If E205 adopts: does the definition sentence alone help with one frame (attribution), and does it hold live (E199 form)?
 - [ ] Author: adopt looks whenever free with E190's prompt (E197 / E199)?
 - [ ] Author: express K2's minimum event in looks, not seconds (E196)?
 - [x] **E191** does the schedule look while things happen (author: the gate must have high recall): not met; the gate sees fewer 2 to 5 s actions than even spacing with the same budget (57 vs 60 %; clock 73 %)

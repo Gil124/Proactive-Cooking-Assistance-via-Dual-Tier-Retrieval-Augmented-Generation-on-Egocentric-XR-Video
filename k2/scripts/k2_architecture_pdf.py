@@ -596,8 +596,14 @@ def build(out="results/report/K2_architecture.pdf"):
                "Turning each change of the thing in the hands into a take or put seemed to lift the score from 0.17 to 0.51, but "
                "writing take and put at every look scores just as high: these actions happen about 11 times a minute, so they "
                "match by chance. I now compare every result with the same events moved to random times, and count only the part "
-               "above chance; the gains from looking more often hold under it, the take and put rule adds nothing. Next, the "
-               "observer sees two frames a second apart in each look, at the same image cost, so that it can see the motion.")]
+               "above chance; the gains from looking more often hold under it, the take and put rule adds nothing."),
+          para("<b>Seeing the motion.</b> Next the observer saw two frames a second apart in each look, at the same image cost. "
+               "That alone helped little: it still called takes and puts holding. What helped was one sentence telling it how "
+               "the three verbs differ: taking is a hand picking something up between the two views, putting is a hand setting "
+               "it down, holding is the same thing still in both. With that sentence the score above chance rose by a third "
+               "(0.104 to 0.137), and the plain score from 0.17 with one frame to 0.27, at the same 1.8 s per look. Takes are "
+               "now named during 26 % of the looks made during them, up from 10 %. A wording can work by luck, so I am testing "
+               "two other wordings of the same idea before proposing it.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

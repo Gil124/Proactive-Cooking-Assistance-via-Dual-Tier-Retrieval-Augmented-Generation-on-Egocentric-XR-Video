@@ -1955,6 +1955,23 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E205: Two rewordings of the motion-verb definitions (pre-registered 2026-12-01, before running; GPU, ≈ 22 h)
+
+**Why.** E204 met: defining taking, putting and holding by the change between the two views lifts F1 above chance at
+3 s by +0.032 (+0.024 … +0.041) over E203. Adoption needs 2 of 3 wordings.
+**Design** (`scripts/e205_rewordings.py`, `data/runs/queue_week123.sh`). The same sentence slot after the verb list, in
+two other wordings written before any of their looks:
+2. "Look at what changed from the first view to the second: say taking if a hand has just lifted or removed an object,
+   putting if a hand has just placed or released an object, and holding only if the same object stays in the hand
+   without moving."
+3. "Taking, putting and holding differ by motion across the two views: an object going from a surface or container into
+   a hand is taking; an object going from a hand onto a surface or into a container is putting; an object in a hand in
+   both views, not moving, is holding."
+Nothing else changes. All 39 dev videos each. Smoke test (120 s): 1.64 and 1.65 s per look.
+**Rule (fixed before).** A wording is met if its per-video difference in F1 above chance at 3 s against E203 has an
+interval above 0 and its median look is ≤ 2.0 s. Adoption of "two frames + motion-verb definitions" as the proposed
+observer prompt: E204 and at least one of these two met. Reported: at 1 s, raw F1, against E204.
+
 ## E204: The motion verbs defined by what changes between the two views (pre-registered 2026-12-01, before running; GPU, ≈ 11 h)
 
 **Why.** E203: two frames give the observer the motion, but it keeps saying "holding" during takes and puts and never
@@ -1967,6 +1984,11 @@ own verbs; nothing else changes. All 39 dev videos. Smoke test (120 s): 1.64 s p
 **Rule (fixed before).** Met if the per-video difference in F1 above chance at 3 s (definitions − E203) has an interval
 above 0, and the median look is ≤ 2.0 s. Reported: against one frame (E197), at 1 s, take / put named during them.
 Adoption needs 2 of 3 wordings: if met, two rewordings follow.
+**Result (2026-12-01): met.** `results/understanding/e204_verb_defs.md`, objective. Above chance at 3 s: one frame
+0.095, two frames 0.104, two frames + definitions 0.137; definitions − E203 +0.032 (+0.024 … +0.041), at 1 s +0.018
+(+0.008 … +0.027); against one frame +0.041 (+0.028 … +0.054). Raw F1 at 3 s 0.268 (E203 0.189, E197 0.172). Median
+look 1.81 s. Take named during takes 25.6 % (11.4 % without definitions), put during puts 9.0 % (2.5 %); any class
+during its action 41.0 % (37.4 %). One sentence of definitions, not more frames, made the motion usable. Rewordings: E205.
 
 ## E203: Two frames per look, 1 s apart, at the same image budget (pre-registered 2026-11-30, before running; GPU, ≈ 11 h)
 
