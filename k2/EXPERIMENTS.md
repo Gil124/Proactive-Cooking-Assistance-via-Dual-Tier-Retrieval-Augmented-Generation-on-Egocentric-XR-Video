@@ -1955,6 +1955,19 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E204: The motion verbs defined by what changes between the two views (pre-registered 2026-12-01, before running; GPU, ≈ 11 h)
+
+**Why.** E203: two frames give the observer the motion, but it keeps saying "holding" during takes and puts and never
+"putting" (counted on the dev runs before designing this: disclosed). The verb list names taking, putting and holding
+without saying how they differ.
+**Design** (`scripts/e204_verb_defs.py`, `data/runs/queue_week122.sh`). E203's prompt plus one sentence after the verb
+list: "Compare the two views: taking means a hand picks something up or out between them; putting means a hand sets
+something down or in; holding means the hands keep the same thing still in both." General definitions of the observer's
+own verbs; nothing else changes. All 39 dev videos. Smoke test (120 s): 1.64 s per look.
+**Rule (fixed before).** Met if the per-video difference in F1 above chance at 3 s (definitions − E203) has an interval
+above 0, and the median look is ≤ 2.0 s. Reported: against one frame (E197), at 1 s, take / put named during them.
+Adoption needs 2 of 3 wordings: if met, two rewordings follow.
+
 ## E203: Two frames per look, 1 s apart, at the same image budget (pre-registered 2026-11-30, before running; GPU, ≈ 11 h)
 
 **Why.** E201: the observer loses 75 % of the actions. Take and put (78 % of them) are named on 10 % and 0 % of the looks
@@ -1969,6 +1982,12 @@ spent on two moments instead of one (resolution falls with it; disclosed).
 **Rule (fixed before; E202's amendment).** Met if (a) the per-video difference in F1 above chance at 3 s (two − one
 frame) has an interval above 0, and (b) the median look is ≤ 2.0 s. Reported: at 1 s, plain F1, the share of looks
 during take / put that name them, and during any action.
+
+**Result (2026-12-01, `results/understanding/e203_two_frames.md`; objective): not met, narrowly.** Above chance at 3 s:
+two frames 0.104, one frame 0.095 (+0.009, −0.001 … +0.018); at 1 s +0.004 (−0.005 … +0.014). Plain F1 at 3 s 0.189 vs
+0.172. Median look 1.82 s (b met). Looks during take / put naming them: 7.2 vs 5.5 %; during any action 37.4 % both. The
+observer still says "holding" during most takes and puts (761 and 740 looks) and never "putting": seeing the motion
+alone does not make it name the motion.
 
 ## E202: Take and put from what the hands work with, look to look (pre-registered 2026-11-30, before running; CPU)
 

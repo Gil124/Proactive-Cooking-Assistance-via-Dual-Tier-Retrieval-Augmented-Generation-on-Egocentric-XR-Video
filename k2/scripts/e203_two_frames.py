@@ -43,14 +43,14 @@ class TwoFrames(Cached):
         return i, pv, m, kw
 
 
-def look(v, seconds=None):
+def look(v, seconds=None, prompt=None, tag="e203_two"):
     from k2_bench.models import load_model
     from k2_bench.video import sample_frames
-    out = OUT / ("e203_two" if seconds is None else "e203_smoke") / f"{v}.jsonl"
+    out = OUT / (tag if seconds is None else tag + "_smoke") / f"{v}.jsonl"
     if seconds is None and out.exists() and out.stat().st_size:
         return
     obs = load_model("qwen35_4b_mlx4", "mps")
-    obs.prompt = TWO
+    obs.prompt = prompt or TWO
     obs._ask = ask = TwoFrames(obs)
     obs.reset()
     rows, prev = [], None
