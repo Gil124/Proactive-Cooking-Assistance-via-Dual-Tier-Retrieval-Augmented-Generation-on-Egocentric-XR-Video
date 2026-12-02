@@ -602,8 +602,9 @@ def build(out="results/report/K2_architecture.pdf"):
                "the three verbs differ: taking is a hand picking something up between the two views, putting is a hand setting "
                "it down, holding is the same thing still in both. With that sentence the score above chance rose by a third "
                "(0.104 to 0.137), and the plain score from 0.17 with one frame to 0.27, at the same 1.8 s per look. Takes are "
-               "now named during 26 % of the looks made during them, up from 10 %. A wording can work by luck, so I am testing "
-               "two other wordings of the same idea before proposing it.")]
+               "now named during 26 % of the looks made during them, up from 10 %. A wording can work by luck, so I tested "
+               "two other wordings of the same idea; both helped as much, so I propose it. I am now checking whether the "
+               "second frame is needed at all, or only the sentence.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

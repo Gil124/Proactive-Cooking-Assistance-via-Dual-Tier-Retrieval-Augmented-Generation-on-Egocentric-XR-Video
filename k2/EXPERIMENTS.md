@@ -1955,6 +1955,18 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E206: Is the second frame needed, or only the verb definitions? (pre-registered 2026-12-02, before running; GPU, ≈ 11 h)
+
+**Why.** E205 adopted the motion-verb definitions (3 of 3 wordings met), but always with two frames per look. If the
+sentence alone does the work, one frame at 448 is simpler and keeps the full image detail.
+**Design** (`scripts/e206_one_frame_defs.py`, `data/runs/queue_week124.sh`). E197's dense run (one frame at 448, E190's
+cached2 prompt, a look every 2 s, no minimum) plus E204's sentence in a one-image form: "Taking means a hand is picking
+something up or out; putting means a hand is setting something down or in; holding means the hands keep the same thing
+still." All 39 dev videos. Smoke test (120 s): 1.65 s per look.
+**Rule (fixed before).** The second frame is needed if the per-video difference in F1 above chance at 3 s (E204 − one
+frame + definitions) has an interval above 0; otherwise not shown. Reported: one frame + definitions − one frame (E197),
+at 1 s, raw F1, s per look. Later experiments use E204's wording (the first one fixed), not the best of the three.
+
 ## E205: Two rewordings of the motion-verb definitions (pre-registered 2026-12-01, before running; GPU, ≈ 22 h)
 
 **Why.** E204 met: defining taking, putting and holding by the change between the two views lifts F1 above chance at
@@ -1971,6 +1983,11 @@ Nothing else changes. All 39 dev videos each. Smoke test (120 s): 1.64 and 1.65 
 **Rule (fixed before).** A wording is met if its per-video difference in F1 above chance at 3 s against E203 has an
 interval above 0 and its median look is ≤ 2.0 s. Adoption of "two frames + motion-verb definitions" as the proposed
 observer prompt: E204 and at least one of these two met. Reported: at 1 s, raw F1, against E204.
+**Result (2026-12-02): met; adopted as a proposal.** `results/understanding/e205_rewordings.md`, objective. Above chance
+at 3 s against E203 (0.103): wording 1 (E204) +0.031 (+0.023 … +0.040), wording 2 +0.042 (+0.026 … +0.057), wording 3
++0.028 (+0.018 … +0.039); at 1 s all three intervals above 0. Raw F1 at 3 s 0.268 / 0.339 / 0.279 (E203 0.189). Median
+look 1.80 to 1.81 s. 3 of 3 wordings met. Wording 2 scores highest, but picking it would be choosing on the dev set;
+E204's wording stays the reference.
 
 ## E204: The motion verbs defined by what changes between the two views (pre-registered 2026-12-01, before running; GPU, ≈ 11 h)
 
