@@ -1955,6 +1955,18 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E207: The proposed look live, whenever the observer is free (pre-registered 2026-12-03, before running; GPU, ≈ 11 h)
+
+**Why.** E204 to E206 tested two frames + the motion-verb definitions on a 2 s grid. K2 would run live, as E199: the
+video plays on the wall clock and each look takes the newest frame when the last look ends.
+**Design** (`scripts/e207_live_defs.py`, `data/runs/queue_week125.sh`). E199's live loop with E204's prompt: a camera
+thread plays the video at 4 fps and keeps the last second of frames at 320 px; each look sees the frame 1 s (4 frames)
+before the newest and the newest. Merge rule with no minimum. All 39 dev videos. No frame signals beside it (E199
+measured them: 2 ms per frame).
+**Rule (fixed before).** Met if the per-video difference in F1 above chance at 3 s (this − E199 live) has an interval
+above 0, the median look is ≤ 2.0 s and the median age of the newest frame when a look starts is ≤ 0.25 s. Reported:
+against K2 v3, at 1 s, raw F1.
+
 ## E206: Is the second frame needed, or only the verb definitions? (pre-registered 2026-12-02, before running; GPU, ≈ 11 h)
 
 **Why.** E205 adopted the motion-verb definitions (3 of 3 wordings met), but always with two frames per look. If the
@@ -1966,6 +1978,11 @@ still." All 39 dev videos. Smoke test (120 s): 1.65 s per look.
 **Rule (fixed before).** The second frame is needed if the per-video difference in F1 above chance at 3 s (E204 − one
 frame + definitions) has an interval above 0; otherwise not shown. Reported: one frame + definitions − one frame (E197),
 at 1 s, raw F1, s per look. Later experiments use E204's wording (the first one fixed), not the best of the three.
+**Result (2026-12-03): the second frame is needed.** `results/understanding/e206_one_frame_defs.md`, objective. Above
+chance at 3 s: one frame 0.095, one frame + definitions 0.110, two frames + definitions (E204) 0.137. E204 − one frame +
+definitions +0.027 (+0.012 … +0.042), at 1 s +0.014 (+0.003 … +0.024). The definitions alone help a little (+0.014,
++0.007 … +0.023); two frames alone (E203) +0.009. Together +0.041: the parts help each other. Raw F1 at 3 s 0.172 /
+0.218 / 0.268. 1.83 s per look.
 
 ## E205: Two rewordings of the motion-verb definitions (pre-registered 2026-12-01, before running; GPU, ≈ 22 h)
 

@@ -76,8 +76,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E203** two frames per look: not met narrowly (+0.009 above chance, −0.001 … +0.018)
 - [x] **E204** two frames + motion verbs defined: met (+0.032 above chance over E203, +0.024 … +0.041; F1 0.268)
 - [x] **E205** two rewordings of the definitions: met, 3 of 3 wordings
-- [ ] **E206** one frame + definitions: is the second frame needed? (`queue_week124.sh`): running
-- [ ] Then: the adopted look live (E199 form); blind review page for the motion-verb gain
+- [x] **E206** one frame + definitions: the second frame is needed (+0.027, +0.012 … +0.042)
+- [ ] **E207** the proposed look live (`queue_week125.sh`): running
+- [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?
 - [ ] Author: adopt looks whenever free with E190's prompt (E197 / E199)?
 - [ ] Author: express K2's minimum event in looks, not seconds (E196)?
