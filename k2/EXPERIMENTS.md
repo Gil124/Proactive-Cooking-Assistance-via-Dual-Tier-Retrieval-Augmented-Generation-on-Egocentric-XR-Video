@@ -1955,6 +1955,19 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E208: The observer first says what the hands hold in each view (pre-registered 2026-12-03, before running; GPU, ≈ 11 h)
+
+**Why.** The stage audit of E207's live run (`results/understanding/e208_audit_e207.md`, CPU, run before designing
+this: disclosed): the observer still loses 60 % of the actions (memory 13 %, schedule 0 %); puts are named on 8 % of
+the looks during them, and called "holding" (825 looks) or "taking" (573) more often than "putting" (211).
+**Design** (`scripts/e208_hands_line.py`, `data/runs/queue_week126.sh`). E204's prompt (two frames at 320, 1 s apart,
+the definitions) with a first answer line: "Hands: what the hands hold in the first view, then in the second view, in
+at most 10 words, for example: Hands: nothing; then a knife". Read as (before; now): empty before and an object now
+adds an event "taking X"; an object before and empty now adds "putting X" (as E202, but within one look). A look every
+2 s, no minimum, all 39 dev videos. Smoke test (120 s): 1.90 s per look; the line read on 61 of 61 looks.
+**Rule (fixed before).** Met if the per-video difference in F1 above chance at 3 s (the verb and the hands' take / put −
+E204) has an interval above 0 and the median look is ≤ 2.0 s. Reported: the verb alone with the Hands line, at 1 s.
+
 ## E207: The proposed look live, whenever the observer is free (pre-registered 2026-12-03, before running; GPU, ≈ 11 h)
 
 **Why.** E204 to E206 tested two frames + the motion-verb definitions on a 2 s grid. K2 would run live, as E199: the
@@ -1966,6 +1979,12 @@ measured them: 2 ms per frame).
 **Rule (fixed before).** Met if the per-video difference in F1 above chance at 3 s (this − E199 live) has an interval
 above 0, the median look is ≤ 2.0 s and the median age of the newest frame when a look starts is ≤ 0.25 s. Reported:
 against K2 v3, at 1 s, raw F1.
+**Result (2026-12-03): met.** `results/understanding/e207_live_defs.md`, objective. Live, 589 looks per video, 1.81 s per
+look (p90 2.08), newest frame 0.13 s old when a look starts, the two frames 1.00 s apart. Above chance at 3 s: K2 v3
+0.067, live one frame (E199) 0.092, live two frames + definitions 0.135; against E199 +0.044 (+0.031 … +0.057), against
+K2 v3 +0.068 (+0.052 … +0.085); at 1 s +0.033 and +0.053, intervals above 0. Raw F1 at 3 s 0.278 (K2 v3 0.139). The
+first video's looks overlapped a report PDF build (CPU; disclosed). Audit of this run (CPU): observer 60 %, memory 13 %,
+schedule 0 %, hit 27 % (`results/understanding/e208_audit_e207.md`).
 
 ## E206: Is the second frame needed, or only the verb definitions? (pre-registered 2026-12-02, before running; GPU, ≈ 11 h)
 
