@@ -612,18 +612,21 @@ def build(out="results/report/K2_architecture.pdf"):
                "looks twice as fast, but in this form it still scores lower than the 4B, both when both run all the time "
                "(0.105 against 0.134 above chance) and at the same share of GPU time (0.084 against 0.105), so the 4B "
                "stays. The new look at the old pace, every 4 s, uses less GPU than the current K2 and still scores well "
-               "above it. I am now testing the two frames given to the model as one short clip, which halves the image "
-               "work.")]
+               "above it. Giving the two frames to the model as one short clip made a look 17 % faster but lost most of the "
+               "gain, so the two separate images stay. Timing each part of a look shows that half of it is reading the "
+               "prompt, a third is writing the answer and an eighth is the image encoder. I am now testing a way to write "
+               "the answer faster that should leave every answer unchanged: the model drafts a few words ahead with its "
+               "own built-in prediction head and checks them in one step.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),
           *bullets(["<b>K2 on HD-EPIC.</b> Settle the open questions above with thousands of timed actions instead of 42 marks; "
                     "then a held-out test on the third participant, with a few hypotheses fixed in advance.",
-                    f"<b>Lighter and faster looks.</b> Most of a look's time is spent reading the prompt, image and text together. After "
-                    "reusing the fixed instructions, the image is the next largest part: removing or merging similar image tokens "
-                    f"before the language model keeps about 95 % of quality at a fraction of the cost {c('visionzip', 'divprune')}. "
-                    "Methods that use only part of a model's weights mostly save memory or the time spent writing the answer, which "
-                    "is small for K2 (18 % of a look).",
+                    f"<b>Lighter and faster looks.</b> With the fixed instructions reused, half of a look is reading the images and "
+                    "the item list and a third is writing the answer. Writing can be made faster without changing the answer "
+                    "(the model's own draft-ahead head). Reading fewer image tokens has cost quality every time I tried it here; "
+                    f"removing or merging similar image tokens before the language model {c('visionzip', 'divprune')} is the "
+                    "remaining option, and a cascade that calls the 4B only when the 2B is unsure is the other.",
                     f"<b>Objects as clusters.</b> Remembering each object's appearance is a form of online clustering: each object is "
                     f"a group of sightings. I tested the update rule of the recent e-means clustering method {c('emeans')} (a running "
                     "average that follows the object's recent look); on my labels it did no better than a plain average (0.86 vs 0.87), "

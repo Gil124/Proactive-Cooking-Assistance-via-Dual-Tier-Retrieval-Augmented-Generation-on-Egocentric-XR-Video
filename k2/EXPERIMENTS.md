@@ -1955,6 +1955,43 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E212: The 4B writes its answer with its own multi-token-prediction head (pre-registered 2026-12-04, before running; GPU, ≈ 1.5 h)
+
+**Why.** E211: writing the answer is 37 % of the proposed look (23 tokens at 38 per s), reading 51 %, the vision encoder
+12 %. Qwen3.5 ships a multi-token-prediction (MTP) layer that drafts the next tokens; the model checks the drafts in one
+pass and keeps only those it would have written itself, so at temperature 0 the answer should not change (research pass,
+item 2). mlx-vlm 0.7.10 supports it for Qwen3.5. The mlx-community 4-bit weights drop the MTP layer, so it is taken from
+the original checkpoint (`python -m mlx_vlm.split_mtp --model Qwen/Qwen3.5-4B --output data/models/qwen35_4b_mtp`;
+model weights only, not committed); the 4-bit observer is unchanged.
+**Design** (`scripts/e212_mtp.py`). E204's form (two 320 frames 1 s apart, the definitions, the instructions reused, a
+look every 2 s) on the first 300 s of the first 6 dev videos. Each look is answered both ways from the same inputs and
+the same reused instructions, the order alternating look by look; the plain answer feeds the item list. Timed from
+handing the inputs to the model to the last answer token (vision, reading and writing; synchronised before). Nothing
+else on the GPU or heavy on the CPU while it runs.
+**Rule (fixed before).** The MTP head is proposed as a pure speed change if ≥ 99 % of answers are identical character
+for character and the per-video time saved (bootstrap over the 6 videos) has a lower end ≥ 10 %. If answers differ on
+more than 1 %, it is not a pure speed change and would need its own quality test.
+
+## E211: Where the proposed look's time goes (pre-registered 2026-12-04, before running; GPU, ≈ 10 min)
+
+**Why.** The author: keep the results with less computing. E209 (the 2B) and E210 (the clip) both lost quality. E188's
+split (reading 77 %) predates reusing the instructions and the two-frame look, so the next target is unknown.
+**Design** (`scripts/e211_look_parts.py`). The 4B in E204's form (two 320 frames 1 s apart, the definitions, the
+instructions reused) on the first 40 looks (every 2 s) of the first 3 dev videos; the first look of each video, which
+also computes the reused instructions, is left out. Each look is split into preparing the inputs, the vision encoder
+(timed inside and synchronised), reading the rest of the prompt (to the first answer token) and writing the answer.
+Timing only: no other GPU or heavy CPU work while it runs.
+**Rule (fixed before).** Diagnostic. The next less-compute test targets the largest of vision, reading and writing:
+writing → lossless speculative decoding or a shorter answer; vision → reusing a frame's encoding across looks; reading →
+fewer tokens read.
+**Result (2026-12-04): reading is the largest part, writing next.** `results/understanding/e211_look_parts.md`,
+objective, 120 looks. Median look 1.66 s: preparing the inputs 0.01 s (0 %), vision encoder 0.20 s (12 %), reading 332
+tokens after the reused instructions (about 200 of them image tokens) 0.85 s (51 %), writing 23 answer tokens 0.61 s
+(37 %, 38 tokens per s). Deviation from the rule, disclosed: the rule points at reading, but the ways to read fewer
+tokens have been tried and lost quality or saved too little (smaller images E187, the clip E210; the item list is
+already capped), while writing has a saving that should leave the answers unchanged (speculative decoding with the
+model's own MTP head). E212 therefore targets writing; reading stays open.
+
 ## E210: The two frames as one 2-frame video clip (pre-registered 2026-12-04, before running; GPU, ≈ 9 h)
 
 **Why.** The author (2026-12-04): keep the results with less computing. E209: the 2B does not (−0.029 above chance
@@ -1969,6 +2006,10 @@ of two views: the view 1 second ago, then the view now" instead of "two images".
 **Rule (fixed before).** The clip replaces the two images if its median look is ≥ 15 % faster than E204's and the lower
 end of the per-video difference in F1 above chance at 3 s (clip − E204) is ≥ −0.02. Reported: against one frame (E197),
 at 1 s, raw F1.
+**Result (2026-12-04): not met; the two images stay.** `results/understanding/e210_clip.md`, objective. The clip is 17 %
+faster (1.50 against 1.81 s per look) but loses most of the gain: above chance at 3 s 0.083 against 0.132 (−0.049,
+−0.063 … −0.034), and below one frame at 448 (0.097; −0.014, −0.024 … −0.004); raw F1 at 3 s 0.200 against 0.268. Fusing
+the two frames inside the vision encoder hides the change the motion-verb definitions ask about, as feared.
 
 ## E209: The 2B observer in K2's newest form, live, against the 4B (pre-registered 2026-12-04, before running; GPU, ≈ 11 h)
 

@@ -91,7 +91,9 @@ stopped, not solved).
 | The proposed look live, whenever free | P5 | 0.6 | – | ~11 h | met (E207: +0.044 over E199 live, +0.068 over K2 v3) |
 | Hands line (what the hands hold in each view) before the verb; take / put from it | P5 | 0.3 | – | ~11 h | aborted (E208: 2.20 s per look) |
 | The 2B in K2's newest form, live (less compute) | P5 | 0.4 | – | ~11 h | worse (E209: −0.029; −0.020 at equal GPU share) |
-| Two frames as one 2-frame video clip (half the image tokens) | P5 | 0.5 | – | ~9 h | running (E210) |
+| Two frames as one 2-frame video clip (half the image tokens) | P5 | 0.5 | – | ~9 h | not met (E210: 17 % faster, −0.049 above chance) |
+| Where the proposed look's time goes | P5 | – | – | 10 min | done (E211: vision 12 %, reading 51 %, writing 37 %) |
+| The 4B writing with its own MTP head (lossless speculative decoding) | P5 | 0.5 | – | ~1.5 h | pre-registered (E212) |
 | Verb scored from next-token probabilities (decode less, confidence) | P5 | 0.4 | – | ~9 h | proposed |
 | Cascade: 2B first, 4B when unsure | P5 | 0.25 | – | ~11 h | proposed (needs the confidence) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
