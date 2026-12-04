@@ -93,9 +93,9 @@ stopped, not solved).
 | The 2B in K2's newest form, live (less compute) | P5 | 0.4 | – | ~11 h | worse (E209: −0.029; −0.020 at equal GPU share) |
 | Two frames as one 2-frame video clip (half the image tokens) | P5 | 0.5 | – | ~9 h | not met (E210: 17 % faster, −0.049 above chance) |
 | Where the proposed look's time goes | P5 | – | – | 10 min | done (E211: vision 12 %, reading 51 %, writing 37 %) |
-| The 4B writing with its own MTP head (lossless speculative decoding) | P5 | 0.5 | – | ~1.5 h | pre-registered (E212) |
+| The 4B writing with its own MTP head (lossless speculative decoding) | P5 | 0.5 | – | ~1.5 h | not met (E212: 80.9 % identical, 5.2 % faster) |
 | Verb scored from next-token probabilities (decode less, confidence) | P5 | 0.4 | – | ~9 h | proposed |
-| Cascade: 2B first, 4B when unsure | P5 | 0.25 | – | ~11 h | proposed (needs the confidence) |
+| Cascade: 2B first, 4B when unsure | P5 | 0.25 | – | ~6 h | running (E213) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |

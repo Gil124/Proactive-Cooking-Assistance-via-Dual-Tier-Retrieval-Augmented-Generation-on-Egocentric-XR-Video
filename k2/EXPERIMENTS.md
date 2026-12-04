@@ -1990,6 +1990,12 @@ for character and the per-video time saved (bootstrap over the 6 videos) has a l
 more than 1 %, it is not a pure speed change and would need its own quality test.
 Peek disclosed: a smoke test before the run (first 40 s of the first video, 20 looks) gave 75 % identical answers (some
 differ in content, not only blank lines) and 1.54 against 1.63 s; the run goes ahead as registered.
+**Result (2026-12-04): not met; the plain decoding stays.** `results/understanding/e212_mtp.md`, objective, 826 looks.
+Identical answers 80.9 % (83.3 % ignoring blank lines; same Action line 92.4 %, descriptive); time saved 5.2 %
+(4.8 … 5.6 %), reading + writing 1.61 against 1.70 s. With 4-bit weights, checking the drafts in one pass does not give
+exactly the numbers of writing one token at a time, so greedy answers drift (other places and states, not only blank
+lines), and with about 23 answer tokens there is little writing to save. Not lossless here; not worth a quality test
+for 5 %.
 
 ## E211: Where the proposed look's time goes (pre-registered 2026-12-04, before running; GPU, ≈ 10 min)
 
