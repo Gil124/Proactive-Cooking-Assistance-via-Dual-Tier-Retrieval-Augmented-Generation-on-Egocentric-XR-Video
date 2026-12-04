@@ -1955,6 +1955,23 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E213: A cascade: the 2B looks first, the 4B only when the 2B is unsure (pre-registered 2026-12-04, before running; GPU, ≈ 6 h)
+
+**Why.** The author: keep the results with less computing. E209: the 2B alone scores lower (−0.029 above chance). E211:
+half of a look is reading, which only a smaller model shortens. Research pass, item 4 (Gatekeeper, arXiv 2502.19335):
+call the larger model only where the smaller one is unsure.
+**Design** (`scripts/e213_cascade.py`, `data/runs/queue_week130.sh`). The 2B in E204's form on E204's grid (two 320
+frames 1 s apart, the definitions, the instructions reused, a look every 2 s, no minimum), all 39 dev videos, keeping
+each answer token's log probability. Confidence of a look: the lowest token log probability on the Action line (no
+Action line: least sure). The cascade is simulated on the same looks: in each video the least sure fraction q of the
+2B's looks take E204's 4B answer at the same time. Approximation, disclosed: the 4B's answers come from its own run, so
+its item list was built from its own looks, not the cascade's. Compute = (2B look + q × 4B look) ÷ 4B look, from the
+median look times. Arms: 4B alone (E204), 2B alone, q = 20 / 30 / 50 %, and a control giving the 4B a random 30 %.
+q is fixed in advance, not tuned.
+**Rule (fixed before).** The cascade with q = 30 % is proposed if its compute is ≤ 85 % of the 4B's and the lower end of
+the per-video difference in F1 above chance at 3 s (cascade − 4B alone) is ≥ −0.02. Reported: the other q, the random
+control (does the confidence pick the right looks?), 1 s.
+
 ## E212: The 4B writes its answer with its own multi-token-prediction head (pre-registered 2026-12-04, before running; GPU, ≈ 1.5 h)
 
 **Why.** E211: writing the answer is 37 % of the proposed look (23 tokens at 38 per s), reading 51 %, the vision encoder
@@ -1971,6 +1988,8 @@ else on the GPU or heavy on the CPU while it runs.
 **Rule (fixed before).** The MTP head is proposed as a pure speed change if ≥ 99 % of answers are identical character
 for character and the per-video time saved (bootstrap over the 6 videos) has a lower end ≥ 10 %. If answers differ on
 more than 1 %, it is not a pure speed change and would need its own quality test.
+Peek disclosed: a smoke test before the run (first 40 s of the first video, 20 looks) gave 75 % identical answers (some
+differ in content, not only blank lines) and 1.54 against 1.63 s; the run goes ahead as registered.
 
 ## E211: Where the proposed look's time goes (pre-registered 2026-12-04, before running; GPU, ≈ 10 min)
 
