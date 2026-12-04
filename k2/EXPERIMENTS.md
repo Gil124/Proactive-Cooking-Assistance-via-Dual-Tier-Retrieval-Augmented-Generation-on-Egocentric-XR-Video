@@ -1955,6 +1955,21 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E210: The two frames as one 2-frame video clip (pre-registered 2026-12-04, before running; GPU, ≈ 9 h)
+
+**Why.** The author (2026-12-04): keep the results with less computing. E209: the 2B does not (−0.029 above chance
+whenever free, −0.020 at equal GPU share). Research pass (`results/understanding/e210_compute_research.md`): Qwen3.5's
+vision tower has a temporal patch of 2 (checked in its config), so two frames given as one clip are encoded together:
+about 100 image tokens instead of 200 and half the vision work, with no training.
+**Design** (`scripts/e210_clip.py`, `data/runs/queue_week128.sh`). E204 exactly (frames 1 s apart at 320, the motion-verb
+definitions, a look every 2 s, instructions reused, no minimum), but the two frames go in as one 2-frame video through
+mlx-vlm's video path (`pixel_values_videos`, the video grid passed to the position index). The prompt says "a short clip
+of two views: the view 1 second ago, then the view now" instead of "two images". All 39 dev videos. Smoke test (120 s):
+1.33 s per look (two images: 1.64 s on the same 120 s).
+**Rule (fixed before).** The clip replaces the two images if its median look is ≥ 15 % faster than E204's and the lower
+end of the per-video difference in F1 above chance at 3 s (clip − E204) is ≥ −0.02. Reported: against one frame (E197),
+at 1 s, raw F1.
+
 ## E209: The 2B observer in K2's newest form, live, against the 4B (pre-registered 2026-12-04, before running; GPU, ≈ 11 h)
 
 **Why.** The author (2026-12-04): "do the full comparison of the 2B in end version of k2 … see if 2B parameter model
@@ -1970,6 +1985,13 @@ the model saw came from all looks, as E197's subsampling: disclosed). The equal-
 2B − 4B difference in F1 above chance at 3 s is ≥ −0.02 (E185's margin). (b) At the 4B-every-4-s GPU share, the 2B is
 better if its interval is above 0, no worse if its lower end is ≥ −0.02, else worse. Reported: 2B every 4 s, 4B every
 8 s, at 1 s, raw F1.
+**Result (2026-12-04): (a) not met, (b) worse; the 4B stays.** `results/understanding/e209_2b_live.md`, objective. 2B
+look 0.91 s against 1.81 s; live, 1,120 looks per video against 589, newest frame 0.14 s old. Above chance at 3 s: 4B
+whenever free 0.134, 2B whenever free 0.105 (−0.029, −0.043 … −0.017); at the 4B-every-4-s GPU share (about 35 %), 4B
+every 4 s 0.105, 2B every 2.2 s 0.084 (−0.020, −0.043 … −0.002); 2B every 4 s 0.070, 4B every 8 s 0.067. Raw F1 at 3 s
+4B / 2B whenever free 0.278 / 0.276: the 2B's raw score matches, but more of it is chance (twice the looks). At 1 s the
+equal-share difference is +0.003 (−0.009 … +0.015). Thinning live runs leaves gaps of about 5 s for "every 4 s" (the
+next look after 4 s), so the 4B every 4 s here (0.105) is below E204 subsampled (0.117).
 
 ## E208: The observer first says what the hands hold in each view (pre-registered 2026-12-03, before running; GPU, ≈ 11 h)
 

@@ -79,8 +79,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E206** one frame + definitions: the second frame is needed (+0.027, +0.012 … +0.042)
 - [x] **E207** the proposed look live: met (above chance 0.135 vs 0.092 live one frame, 0.067 K2 v3)
 - [x] **E208** Hands line before the verb: aborted (2.20 s per look over 14 videos > 2.0 s)
-- [ ] **E209** the 2B in K2's newest form, live (`queue_week127.sh`): running
-- [ ] Research: keep the results with less computing (author 12-04); pre-register the best idea after E209
+- [x] **E209** the 2B in K2's newest form, live: worse (−0.029 whenever free, −0.020 at equal GPU share); the 4B stays
+- [x] Research: keep the results with less computing (`results/understanding/e210_compute_research.md`)
+- [ ] **E210** two frames as one 2-frame clip (`queue_week128.sh`): running
+- [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?
 - [ ] Author: adopt looks whenever free with E190's prompt (E197 / E199)?

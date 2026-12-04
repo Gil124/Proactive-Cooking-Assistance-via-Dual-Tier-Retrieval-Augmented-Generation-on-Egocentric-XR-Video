@@ -90,7 +90,10 @@ stopped, not solved).
 | One frame + the definitions (is the second frame needed?) | P5 | 0.5 | – | ~11 h | needed (E206: +0.027, +0.012 … +0.042) |
 | The proposed look live, whenever free | P5 | 0.6 | – | ~11 h | met (E207: +0.044 over E199 live, +0.068 over K2 v3) |
 | Hands line (what the hands hold in each view) before the verb; take / put from it | P5 | 0.3 | – | ~11 h | aborted (E208: 2.20 s per look) |
-| The 2B in K2's newest form, live (less compute) | P5 | 0.4 | – | ~11 h | running (E209) |
+| The 2B in K2's newest form, live (less compute) | P5 | 0.4 | – | ~11 h | worse (E209: −0.029; −0.020 at equal GPU share) |
+| Two frames as one 2-frame video clip (half the image tokens) | P5 | 0.5 | – | ~9 h | running (E210) |
+| Verb scored from next-token probabilities (decode less, confidence) | P5 | 0.4 | – | ~9 h | proposed |
+| Cascade: 2B first, 4B when unsure | P5 | 0.25 | – | ~11 h | proposed (needs the confidence) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |
 | Run-to-run noise of a live K2 run (E179 repeated) | P5 | – | – | ~4 h | met (E181: 14 vs 12 / 33 at 5 s; 8 of 33 onsets flip) |

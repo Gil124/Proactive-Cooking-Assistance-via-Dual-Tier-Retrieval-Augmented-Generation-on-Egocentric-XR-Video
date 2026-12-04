@@ -606,8 +606,14 @@ def build(out="results/report/K2_architecture.pdf"):
                "two other wordings of the same idea; both helped as much, so I propose it. With one frame the sentence helps only a "
                "little, and two frames without it help little too: the two parts work together. Run live, taking the newest "
                "frames whenever the observer is free, it doubles the score above chance of the current K2 (0.067 to 0.135; "
-               "the plain score 0.14 to 0.28) at 1.8 s per look. Puts are still mostly called holding or taking, so next the "
-               "observer first says what the hands hold in each of the two views.")]
+               "the plain score 0.14 to 0.28) at 1.8 s per look. Asking the observer first what the "
+               "hands hold in each view made a look too slow (2.2 s), so I stopped that test."),
+          para("<b>Less computing.</b> Looking whenever the observer is free keeps the GPU busy all the time. The 2B model "
+               "looks twice as fast, but in this form it still scores lower than the 4B, both when both run all the time "
+               "(0.105 against 0.134 above chance) and at the same share of GPU time (0.084 against 0.105), so the 4B "
+               "stays. The new look at the old pace, every 4 s, uses less GPU than the current K2 and still scores well "
+               "above it. I am now testing the two frames given to the model as one short clip, which halves the image "
+               "work.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),
