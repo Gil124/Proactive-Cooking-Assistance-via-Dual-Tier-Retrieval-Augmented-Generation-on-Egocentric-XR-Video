@@ -78,7 +78,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E205** two rewordings of the definitions: met, 3 of 3 wordings
 - [x] **E206** one frame + definitions: the second frame is needed (+0.027, +0.012 … +0.042)
 - [x] **E207** the proposed look live: met (above chance 0.135 vs 0.092 live one frame, 0.067 K2 v3)
-- [ ] **E208** Hands line before the verb (`queue_week126.sh`): running
+- [x] **E208** Hands line before the verb: aborted (2.20 s per look over 14 videos > 2.0 s)
+- [ ] **E209** the 2B in K2's newest form, live (`queue_week127.sh`): running
+- [ ] Research: keep the results with less computing (author 12-04); pre-register the best idea after E209
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?
 - [ ] Author: adopt looks whenever free with E190's prompt (E197 / E199)?

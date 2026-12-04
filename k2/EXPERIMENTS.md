@@ -1955,6 +1955,22 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E209: The 2B observer in K2's newest form, live, against the 4B (pre-registered 2026-12-04, before running; GPU, ≈ 11 h)
+
+**Why.** The author (2026-12-04): "do the full comparison of the 2B in end version of k2 … see if 2B parameter model
+could be a benefit … keep the good results but use less computing power". E185 tested the 2B with the old prompt only
+(−0.018 above chance every 2 s, −0.012 every 4 s, re-scored 2026-12-04; looks 1.24 vs 2.34 s).
+**Design** (`scripts/e209_2b_live.py`, `data/runs/queue_week127.sh`). E207's form with Qwen3.5 2B MLX 4-bit: live
+whenever free, two frames at 320 1 s apart, E204's definitions, the instructions reused, no minimum; all 39 dev videos.
+Against E207 (the 4B, same form). Compute is the GPU share (median look time ÷ median spacing between looks); lighter
+schedules are made by thinning each live run (keep a look when ≥ G s have passed since the last kept one; the item list
+the model saw came from all looks, as E197's subsampling: disclosed). The equal-compute spacing for the 2B is
+4 s × (2B look ÷ 4B look), computed from the runs. Smoke test (120 s): 2B 0.91 s per look, newest frame 0.13 s old.
+**Rule (fixed before).** (a) The 2B can replace the 4B when both run whenever free if the lower end of the per-video
+2B − 4B difference in F1 above chance at 3 s is ≥ −0.02 (E185's margin). (b) At the 4B-every-4-s GPU share, the 2B is
+better if its interval is above 0, no worse if its lower end is ≥ −0.02, else worse. Reported: 2B every 4 s, 4B every
+8 s, at 1 s, raw F1.
+
 ## E208: The observer first says what the hands hold in each view (pre-registered 2026-12-03, before running; GPU, ≈ 11 h)
 
 **Why.** The stage audit of E207's live run (`results/understanding/e208_audit_e207.md`, CPU, run before designing
@@ -1967,6 +1983,9 @@ adds an event "taking X"; an object before and empty now adds "putting X" (as E2
 2 s, no minimum, all 39 dev videos. Smoke test (120 s): 1.90 s per look; the line read on 61 of 61 looks.
 **Rule (fixed before).** Met if the per-video difference in F1 above chance at 3 s (the verb and the hands' take / put −
 E204) has an interval above 0 and the median look is ≤ 2.0 s. Reported: the verb alone with the Hands line, at 1 s.
+**Aborted (2026-12-04) after 14 of 39 videos.** The median look was 2.20 s over 8,562 looks, so the fixed ≤ 2.0 s part of
+the rule could not be met; the GPU went to E209 at the author's request. Accuracy was not scored. The extra answer line
+costs about 0.4 s per look.
 
 ## E207: The proposed look live, whenever the observer is free (pre-registered 2026-12-03, before running; GPU, ≈ 11 h)
 
