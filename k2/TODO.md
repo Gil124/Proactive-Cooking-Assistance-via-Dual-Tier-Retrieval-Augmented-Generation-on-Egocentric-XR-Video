@@ -93,6 +93,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **E217** look back (GPU ≈ 15 h), then **E221** yes / no take / put (≈ 12 h), **E220** hand zoom (≈ 14 h), E216, **E222** closing audit
 - [ ] Agent: a breakpoint signal for spoken suggestions (light-model boundary score, head motion, or K1's next-step start)
 - [ ] Agent: author decisions in `Notes/26` "for the author" (voice yes / no reply in the first test; false-alert budget for audio)
+- [ ] Author: tick the AG04 review page (`k2/results/agent/ag04_review.html`); decide whether the cook can answer by voice in the first test, and the cost ratio / budget for spoken hints (`Notes/26` "For the author")
 - [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?

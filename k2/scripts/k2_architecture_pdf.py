@@ -639,7 +639,11 @@ def build(out="results/report/K2_architecture.pdf"):
                     "with no recipe, and with a shuffled one (the last checks that it is the knowledge, not just more text, that helps).",
                     "<b>When the assistant speaks.</b> On the glasses every hint is spoken, so a false hint costs more than on a "
                     "screen. The assistant says each missing step once and keeps a gap between messages. It cannot yet tell when my "
-                    "hands are free: the observer's words do not mark pauses, so hints are spoken as soon as they are ready.",
+                    "hands are free: the observer's words do not mark pauses, so hints are spoken as soon as they are ready. "
+                    "The assistant speaks a hint only when it is fairly sure: I set the bar by what a false hint costs compared "
+                    "with a missed one (twice as much on the glasses), and the observer's yes / no scores are first calibrated on "
+                    "other videos. This keeps false spoken hints to under one per hour on the development videos while naming "
+                    "nearly as many missed steps as before.",
                     "<b>Then the whole assistant.</b> A user test (cooking with live hints) needs Fusion finished and K1, K2 and Fusion "
                     "working together, so it comes after that. What I can do now is look at which hardware could carry it."]),
           para("Possible hardware for a later user test", H2),
