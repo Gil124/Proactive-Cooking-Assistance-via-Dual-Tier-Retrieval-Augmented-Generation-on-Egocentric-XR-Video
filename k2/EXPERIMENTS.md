@@ -2087,6 +2087,7 @@ least every 4 s) decides whether to look; if not, the GPU stays idle until the n
 37 looks, 1.65 s each, GPU share 64 %.
 **Rule (fixed before).** The skip rule live is proposed as K2's schedule if its GPU share is ≤ 70 % and the lower end of
 the per-video difference in F1 above chance at 3 s (skip live − E207 whenever free) is ≥ −0.02.
+**Disclosure (2026-12-05, before scoring).** Other sessions ran CPU work on the Mac during this live run: the Fusion session's FU17 to FU21 (light, about 15:25 to 16:10 WET) and FU23 (MiniLM embeddings of about 50k lines, the heaviest, about 16:19 to 16:45 WET); the Agent session's AG01 / AG02 CPU scoring (times not logged). The P04 videos finished between 15:34 and 16:53 (165333, 170520, 172534, 173337, 175337, 181030, 20240415-175615) overlap these windows; their look times and GPU share may be inflated, and the result reports them separately.
 
 ## E213: A cascade: the 2B looks first, the 4B only when the 2B is unsure (pre-registered 2026-12-04, before running; GPU, ≈ 6 h)
 
