@@ -110,6 +110,23 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG05: the cost threshold on Fusion's three-wording stream (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** Fusion's FU19 averages the look's P(yes) over its three wordings: 84 % of true alerts at 0.30 false / 10 min,
+robust to wording (message from the Fusion session, FU19 / FU21). It costs three looks per window instead of one. Does
+the agent's AG04 rule (say once; speak iff calibrated P(true) ≥ 2/3) gain from it enough to pay for the looks?
+
+**Design.** AG04 exactly, with one change: the per-window P(yes) is the plain mean over the three wordings (FU19's main
+arm, `fu19_ensemble.mean_win`, calib off), so one stream instead of three. Calibration again on the other videos.
+**Metric correction (from FU21):** a wrong alert can fall in a critical moment's window by timing, so from AG05 on a
+moment counts as caught only by a *true* message.
+
+**Rule (fixed before running).** The agent uses the FU19 stream if H1 on it names ≥ 31 distinct true omissions (the
+median of H1 over the three single wordings in AG04: 32, 31, 30) with ≤ 1 false spoken message per hour. Reported: the
+look count against one wording (×3), moments caught by true messages, and H1 on each single wording for the same metric.
+
+**Evidence.** Objective labels; P(yes) from the 4B. Disclosed: I read FU19 / FU21's totals before writing this.
+
 ### AG04: a speak threshold from costs on a calibrated P(yes) (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Fusion's FU16 threshold maximises balanced accuracy on the other videos: it treats a false alert and a missed
@@ -298,6 +315,10 @@ Under wordings 2 and 3, A1: 0.91 and 0.87 messages / 10 min, false 0.22 and 0.04
   in 16_40, 16_44 and 22_13. FU16's alert-level count (26 of 32 true kept) does not show this.
 
 Evidence: objective timing labels; P(yes) is the 4B's (inside Fusion's output). 14 videos: only large effects detectable.
+
+**Correction (2026-12-05, from Fusion's FU21):** the "moments caught" column counts any message in the window, so a
+wrong message can catch a moment by timing (two of the moments raw alerts catch in 16_44 are such). Counting true
+messages only, raw alerts catch 10 of 23 and the confirmed ones 6 or 7. AG05 onwards uses the corrected count.
 
 ## For the author
 
