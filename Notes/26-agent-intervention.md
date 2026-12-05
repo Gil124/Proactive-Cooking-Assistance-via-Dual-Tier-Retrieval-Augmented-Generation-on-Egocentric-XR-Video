@@ -298,3 +298,33 @@ Under wordings 2 and 3, A1: 0.91 and 0.87 messages / 10 min, false 0.22 and 0.04
   in 16_40, 16_44 and 22_13. FU16's alert-level count (26 of 32 true kept) does not show this.
 
 Evidence: objective timing labels; P(yes) is the 4B's (inside Fusion's output). 14 videos: only large effects detectable.
+
+## For the author
+
+### 2026-12-05, first block (Agent session)
+
+**Results, each under its own rule** (CPU replays of saved K2 and Fusion outputs; objective labels):
+
+| Exp. | Question | Rule | Result |
+|---|---|---|---|
+| AG01 | say each missing step once + 120 s gap; wait for a step-log pause | ≥ 90 % of true messages, no more false; −10 points mid-step | **not met** (0 of 3); the "lost" true messages were repeats: every distinct missed step is still named (34 of 34) with 9 fewer messages |
+| AG02 | do K2's action words (none / holding, a verb change) mark moments when the hands are free? | +10 points over speaking at once and +5 over random waits | **not met** (0 of 3): 20 to 22 % free vs 19.8 % |
+| AG04 | speak iff calibrated P(true) ≥ 2/3 (a cost ratio, not a fitted threshold) | ≤ 1 false spoken message per hour and ≥ 90 % of Fusion's distinct omissions | **met** (3 of 3): 30 to 32 omissions at 0.26 to 0.78 false per hour; adopted provisionally |
+| AG03 | does the light model's boundary score mark free moments? | as AG02 | queued on the GPU (K2's queue_week135) |
+
+**What this means for the home test (audio only).** The agent can already decide *whether* to speak an omission
+hint well enough for a budget of about 1 false hint per hour (≈ 5 hints per hour in all), and should say each missing
+step only once. It cannot yet decide *when* within a few seconds: nothing in K2 tells when the hands are free, so hints
+are spoken as soon as they are ready. Safety alerts (D_t = 2) have no vision sensor; only K1 timers can drive them.
+
+**Decisions for you:**
+1. Can the cook answer by voice ("yes", "done", "stop") in the first test? It is the only way to acknowledge or correct
+   a spoken hint; without it the agent reads "resolved" only from K2 seeing the step done.
+2. The cost ratio for a spoken hint: 2 : 1 (a false hint costs twice a missed minor one, p* = 2/3) is what AG04 used.
+   1 : 1 would speak more (p* = 1/2). And the budget: ≤ 1 false hint per hour, ≤ 6 hints per hour in all?
+3. Tick the AG04 review page (4 clips, `k2/results/agent/ag04_review.html`).
+4. Whether AG01's "say once" should be re-tested on new CaptainCook4D videos with the distinct-omission unit, or taken
+   from the literature (repeats are the worst kind of noise) as a design rule.
+
+**Next:** AG03's scoring when the embeddings land; a policy module for the prototype (say once, calibrated cost
+threshold, one audio queue where alerts pre-empt hints, K1 timers for D_t = 2), checked by replay against AG04.
