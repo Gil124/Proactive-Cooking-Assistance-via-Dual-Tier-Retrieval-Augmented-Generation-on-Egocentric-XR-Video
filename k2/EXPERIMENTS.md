@@ -2881,6 +2881,20 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU29: The confirming look must see the parent step in two windows, not one (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** FU21: the confirming look's remaining losses are single confident yeses (P 0.76 to 0.83) on look-alike work
+before the step is done. FU24 (black-frame calibration) and FU25 (contrast) did not fix them. A step really done
+usually spans several of FU16's windows (3 s, every 15 s back from the alert); a look-alike moment may be brief.
+**Design** (`scripts/fusion/fu29_second.py`). FU16's stored per-window P(yes) (no new looks). One change: a parent's
+score is the second-highest window P(yes) instead of the highest (parents with one window keep it). Keep score,
+held-out-by-video threshold and the 65 alerts (32 true) unchanged. Only the number of windows per question was looked
+at before this plan (disclosed); no outcome.
+**Rule (fixed before).** Met if, in at least 2 of 3 wordings, more true alerts are kept than FU16 at no more false
+alerts per 10 min, and the gain beats chance: in each passing wording, the gain is larger than with a random
+non-highest window in place of the second-highest in ≥ 95 % of 500 draws. Reported: AUROC; FU21's moments; the
+three-wording mean against FU19.
+
 ## FU28: Branch-aware omission / order alerts from K1's own rules (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** The author (via the Agent session, 2026-12-05): the cook keeps the decisions; a step skipped or reordered
