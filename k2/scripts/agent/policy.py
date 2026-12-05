@@ -17,6 +17,8 @@ Decisions (adopted or design values, each named):
 - Pan check (D_t = 1): `food(t, text)` with each K2 FOOD line. Food named in a pan / pot in 2 of 3 looks starts the
   state (AG09: catches 73 to 77 % of cooking steps at their start); a 60 s gap ends it. Past `CHECK_AFTER` s one
   spoken check, worded as a check because the state outlives cooking a third of the time (AG10).
+- A valid alternative is not an error (author, 2026-12-05: proactive, not a "meat robot"): steps in `hold` (K1
+  preference-point steps, until Fusion's tracking is branch-aware) are never named in a hint.
 `--check`: replays AG04's wording-1 alerts and asserts the same hints as AG04's H1 arm.
 """
 import math
@@ -45,10 +47,10 @@ def logit(x):
 
 
 class Policy:
-    def __init__(self, costs=COSTS, cal=CAL):
+    def __init__(self, costs=COSTS, cal=CAL, hold=()):
         self.pstar = costs[0] / (costs[0] + costs[1])
         self.cal = cal
-        self.said, self.done = set(), set()
+        self.said, self.done = set(), set(hold)
         self.hints, self.timers, self.out = [], {}, []
         self.busy_until = -1e9
         self.recent, self.pan = [], None  # last 3 FOOD looks; {"start", "last", "said"} while the state is on
