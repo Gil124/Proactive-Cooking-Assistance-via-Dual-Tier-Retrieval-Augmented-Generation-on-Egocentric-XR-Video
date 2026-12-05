@@ -102,7 +102,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] Fusion: FU24 met by the letter, not adopted (shuffled offsets pass as often, p ≈ 0.06); FU19 stays the confirming look
 - [x] Fusion: FU25 not met (0 of 3; worse than yes / no); FU19 stays the confirming look; both fixes for its confident wrong yeses (FU24, FU25) failed
 - [x] Fusion: FU29 not met (seen twice: same trade-off); three fixes for the confident wrong yeses failed (FU24, FU25, FU29); FU19 stays
-- [ ] Fusion: FU27 scoring after its looks
+- [x] Fusion: FU27 not met (error alerts by P(yes) at chance, 0 of 3); unprompted error alerts stay out of Fusion
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
 - [ ] Author: FU16 blind page `results/fusion/fu16_review.html` (12 clips) still waiting
 - [ ] Author: K1 version bump to make the egg recipes' steps atomic (crack as its own node in continente, recipe_tin_eats, the_kitchn, tudo_gostoso; continente's REQUIRES edges and a separate "pour eggs into pan"), so Fusion's branch-aware alerts are exact
