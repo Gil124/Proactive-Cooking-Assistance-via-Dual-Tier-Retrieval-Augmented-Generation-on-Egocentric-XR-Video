@@ -116,6 +116,24 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG08: can K2 start a cooking timer? "Food into a pan or pot" events on HD-EPIC (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** AG06 / AG07: timers driven by the step log fail. The proposed D_t = 2 path starts a timer from an event K2
+sees itself: food going into a pan or pot (the start of heating). HD-EPIC times every such action (objective).
+
+**Design.** HD-EPIC dev (P03, P04; 39 videos). Gold events: narrations whose verbs include pour, add, put, place,
+transfer, tip or empty and whose nouns include pan, pot, wok or saucepan (any form). K2 detections: looks whose ACTION
+verb is pouring, adding or putting and whose action text names a pan, pot, wok or saucepan; consecutive detections
+within 4 s count once. Matching one-to-one, a detection within [−2, +5] s of a gold start. Three wordings
+(`e204_defs`, `e205_A`, `e205_B`), live `e207_live_defs` reported. Chance: K2's detections shifted circularly by a
+random offset per video (100 shifts, seed 0).
+
+**Rule (fixed before running).** K2 can start a cooking timer if, under ≥ 2 of 3 wordings, recall ≥ 50 % and
+precision ≥ 50 % at [−2, +5] s, with recall at least 20 points above chance.
+
+**Evidence.** Objective. Nothing is fitted; the word lists are fixed now. Disclosed: I counted 229 egg narrations in
+P03 / P04 (pick up 53, crack 9) and nothing about pans.
+
 ### AG07: a timer anchored on the step's first sighting, stopped by the next step (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** AG06 failed because the live log's run of a cooking step breaks up. A timer need not follow the run: start it
