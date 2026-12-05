@@ -2857,6 +2857,23 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU27: Unprompted error alerts by first-token P(yes) with a held-out threshold (pre-registered 2026-12-05, before running; GPU ≈ 1.5 h, then CPU)
+
+**Why.** Omissions are half of Fusion's alerts; execution errors (wrong amount, technique, preparation, heat or timing)
+are the other half. E118 asked the 4B at each finished step whether a mistake was made and read its text reply: chance
+(48.5 %). FU16 rescued the omission look by scoring the first token's P(yes) with a threshold held out by video
+(E172 tried this only for *asked* error questions). It has not been tried for unprompted error alerts.
+**Design** (`scripts/fusion/fu27_error_pyes.py`). E118's 413 items (every live fine-log segment ≥ 5 s on the 14
+CaptainCook4D dev videos; 63 overlap an annotated visual error of that step) and 6 frames; E118's question (wording 1)
+and two rewordings. Each item's first-token P(yes); per video, the threshold maximising balanced accuracy on the other
+videos (FU16). One variable against E118: the reading of the reply (P(yes) + held-out threshold instead of the first
+word), plus the wording check.
+**Rule (fixed before).** Per wording: held-out balanced accuracy − 50 ≥ +5 points and AUROC above chance (permutation
+p < 0.05, error labels shuffled within each video, 2,000 shuffles). Met if 2 of 3 wordings pass. Disclosed: the first
+draft of this rule used E118's video-resampled interval; a stub of random scores passed it on one wording (+8.3,
++4.0 … +12.2), because resampling videos cannot see that a fixed score is a fluke. With the permutation test, three
+random stubs pass 1, 0 and 0 wordings (rule: 2). The interval is still reported.
+
 ## FU26: Omission alerts wait until their trigger has lasted k seconds, with the confirming look (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** A raw alert fires at the start of a fine-log segment whose step has an unseen parent. If that segment is a
