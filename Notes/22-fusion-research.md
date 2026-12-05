@@ -477,3 +477,34 @@ stays; a gated model is an option after the author's labels.
 
 - 2026-12-05: FU17 not met: a whole-session check "ingredient X was never named" is at chance for every K2 look (balanced 0.50 to 0.52), because the log names an ingredient while it is handled as often as when it goes in. Naming near the add is above chance (newest look 46 % within 5 s vs 17 % at random times; K2 v3 34 vs 14 %).
 - 2026-12-05: FU18 not met: counting only "adding / pouring / putting / cracking X" lines gives a weak signal (newest look balanced 0.522, 0.507 to 0.541) and the newest look does not beat K2 v3 (+0.003). The live looks see three times as many adds and halve false alerts (41 vs 73 % of ingredients) but detections fall with them. A completeness check over K2's words cannot carry spoken omission alerts; it needs a time anchor and a confirming look.
+- 2026-12-05: FU19 met: the omission-alert look as the mean P(yes) of its three wordings keeps 27 of 32 true alerts (84 %) at 0.30 false alerts per 10 min, and every pair of wordings meets the rule (wording 2 alone did not). The gain is robustness, not ranking (AUROC 0.937 vs 0.933), at three looks per window.
+- 2026-12-05: FU20 not met: a Learn-then-Test threshold holds a stated budget on held-out videos (0.13 false per 10 min, 0.8 per hour) but keeps only 66 % of true alerts (75 % needed).
+- 2026-12-05: FU21 not met (after the Agent session's AG01): counted by critical moment, the confirming look keeps 10 of the 15 moments the raw detector catches (7 of 10 counting true alerts only). Its failures are confident yeses (P 0.76 to 0.83) on look-alike work before the step is really done.
+- 2026-12-05: FU23 not met: on HD-EPIC's recipes, K2's words matched to step texts date about 10 % of steps within 30 s, and the recipe's order adds nothing on the newest look's log (−0.004). K2's words are not a recipe-step sensor on HD-EPIC either.
+- 2026-12-05: FU22 (the newest look on CaptainCook4D, ≈ 4.5 h) and FU24 (a black-frame calibration of the confirming look, ≈ 15 min) queued on the K2 session's GPU queue.
+
+### For the author (2026-12-05, end of the first work block)
+
+**Results under their pre-registered rules** (all objective truth; CaptainCook4D's annotated starts for FU19 to FU21, HD-EPIC's timed adds and steps for FU17, FU18, FU23):
+
+| Exp | Question | Result | Rule |
+|---|---|---|---|
+| FU17 | Ingredient omission ("X never named") with the newest K2 look | at chance for every look (balanced 0.50 to 0.52) | not met |
+| FU18 | The same from "adding / pouring / putting X" lines only | weak signal (0.522, 0.507 to 0.541); newest look = K2 v3 (+0.003) | not met |
+| FU19 | Confirming look as a three-wording P(yes) mean | 84 % of true alerts, 0.30 false / 10 min, all pairs pass | **met** |
+| FU20 | A threshold with a stated false-alert budget | 0.13 false / 10 min held, but 66 % of true alerts | not met |
+| FU21 | The look scored by critical moment | 10 of 15 moments (7 of 10 by true alerts) | not met |
+| FU23 | Recipe order to date steps on frozen K2 logs (F1 vs F0) | about 10 % within 30 s; order adds nothing (−0.004) | not met |
+
+**What this means.**
+1. *Does K2's newest look help Fusion?* Not through its words, so far. It sees three times as many ingredient adds as K2 v3 near the moment they happen (32 vs 11 % within 5 s, chance 5 / 1 %) and halves false ingredient alerts, but no word-based alert or step dating beats K2 v3 on HD-EPIC. The look's gain is in takes and puts; recipe steps and ingredients are named by dish and ingredient, which the words carry only sometimes. FU22 tests the same question on CaptainCook4D, where real omissions exist.
+2. *False alerts.* The confirming look (FU16, now FU19 for robustness) is still the best tool: about 80 % of false alerts removed. Its own weak point is a confident "yes" on look-alike work; FU24 tests whether part of that is the question's own lean to yes.
+3. *FU16's claim needs restating* (FU21): it keeps about 85 % of the distinct missed steps but only about 70 % of the first chances to warn before an order deviation.
+
+**Decisions I need from you.**
+1. **The spoken false-alert budget** (open question 2, now for audio): about 1.8 false warnings per hour while catching 84 % of missed steps (FU19), or 0.8 per hour at 66 % (FU20). The Agent session's calibration (AG05) gets 0.26 to 0.52 per hour with a single wording.
+2. **FU16's blind page** `k2/results/fusion/fu16_review.html` (12 clips, about 10 minutes): it decides whether the look's "already done" answers are right where it and the text look disagree.
+3. **Fusion on HD-EPIC:** recipe steps there are long and multi-ingredient, and K2's words cannot place them (FU23). A pixel step sensor like E56 needs training examples per recipe, which conflicts with "no tuning to HD-EPIC" unless I fit on P03 and confirm on P04. Should I try that (declared split), or keep recipe-level Fusion on CaptainCook4D and use HD-EPIC only for ingredient adds?
+4. Open questions 1, 3 and 4 in §5 still stand.
+
+**What runs next.** FU22 (GPU, ≈ 4.5 h, starts after AG03 on the K2 queue), then FU24 (≈ 15 min). On CPU, meanwhile: kept light while FU22 runs live (its timing depends on the Mac being free); its analysis script is ready and tested (`scripts/fusion/fu22_sensor.py`). Research note: `k2/results/fusion/fu_research_2026-12-05.md` (13 new items, none in Zotero yet; no new omission-specific work since the last pass).
