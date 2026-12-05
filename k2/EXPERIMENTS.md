@@ -2857,6 +2857,20 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU25: The omission-alert look as a contrast with what the fine log shows (pre-registered 2026-12-05, before running; GPU ≈ 25 min, then CPU)
+
+**Why.** FU21: the confirming look's losses are confident yeses on look-alike work before the step is done (P 0.76 to
+0.83). A yes / no question lets a look-alike pass as the step; a choice between the step and the work actually under
+way should not, and the live fine log names that work (the dual tier: memory supplies the alternative, the model
+checks). **Design** (`scripts/fusion/fu25_contrast.py`; `scripts/fusion/fu_cache.py` caches the live fine log once).
+For each of FU16's alerts and each named parent p, at FU16's most-yes window under the same wording: the 4B, on FU16's
+3 frames of that window, chooses "A) p or B) c", c = the fine log's step overlapping the window, or "something else,
+not that step" if the log shows none (23 / 22 / 25 of 97 by wording). Three wordings, matching FU16's. Parent score = P(A) / (P(A) + P(B))
+(first token); keep score = 1 − the minimum over parents; FU16's held-out-by-video threshold. 97 looks per wording.
+One variable: the question (choice instead of yes / no) at the window FU16 found.
+**Rule (fixed before).** Met if, in at least 2 of 3 wordings, the contrast keeps more true alerts than FU16's look at no
+more false alerts per 10 min. Reported: AUROC; FU21's moments caught by true alerts; the three-wording mean.
+
 ## FU24: The omission-alert look calibrated by a content-free pass (pre-registered 2026-12-05, before running; GPU ≈ 15 min, then CPU)
 
 **Why.** FU21 / AG05: the confirming look's remaining losses are confident yeses (P 0.76 to 0.83) on steps not yet
