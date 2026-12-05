@@ -94,6 +94,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Agent: a breakpoint signal for spoken suggestions (light-model boundary score, head motion, or K1's next-step start)
 - [ ] Agent: author decisions in `Notes/26` "for the author" (voice yes / no reply in the first test; false-alert budget for audio)
 - [ ] Author: tick the AG04 review page (`k2/results/agent/ag04_review.html`); decide whether the cook can answer by voice in the first test, and the cost ratio / budget for spoken hints (`Notes/26` "For the author")
+- [ ] Author: set the pan-check delay for the egg test (design value 180 s; K1 "Cook eggs" says 60 s)
+- [ ] Agent: an off-heat signal would let a timer become a real alarm (none today)
 - [ ] Fusion: FU22 analysis when the run ends (does the newest look move K2 toward the step-naming requirement s ≤ 0.25, q ≤ 0.04)
 - [ ] Fusion: FU24 scoring after its looks
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
