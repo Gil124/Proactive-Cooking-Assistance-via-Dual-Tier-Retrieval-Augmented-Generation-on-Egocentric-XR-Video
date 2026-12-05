@@ -2895,6 +2895,19 @@ alerts per 10 min, and the gain beats chance: in each passing wording, the gain 
 non-highest window in place of the second-highest in ≥ 95 % of 500 draws. Reported: AUROC; FU21's moments; the
 three-wording mean against FU19.
 
+**Result (2026-12-05; objective, timed CaptainCook4D labels; `results/fusion/fu29_second.md`). Not met (0 of 3).**
+
+| Wording | FU16: true kept, false / 10 min, AUROC | FU29 (second-highest window) |
+|---|---|---|
+| 1 | 26, 0.22, 0.933 | 26, 0.35, 0.933 |
+| 2 | 22, 0.26, 0.900 | 22, 0.22, 0.912 |
+| 3 | 26, 0.13, 0.934 | 24, 0.30, 0.956 |
+| mean of three | 27, 0.30, 0.937 (FU19) | 31, 0.39, 0.944; moments 12 of 23 (9 by true alerts) against 10 (7) |
+
+No wording keeps more true alerts without more false ones, so the chance control was not needed. The three-wording
+mean moves along the same trade-off (4 more true alerts, about 0.1 more false per 10 min), not past it. Reading: the
+look-alike yeses are not single flukes; they repeat across windows. FU19 stays. Closed.
+
 ## FU28: Branch-aware omission / order alerts from K1's own rules (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** The author (via the Agent session, 2026-12-05): the cook keeps the decisions; a step skipped or reordered
