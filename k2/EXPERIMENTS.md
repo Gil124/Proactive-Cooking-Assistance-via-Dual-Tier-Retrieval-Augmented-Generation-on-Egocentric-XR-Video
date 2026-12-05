@@ -2885,6 +2885,33 @@ frame every 4 s), live one frame (`e199_live`, E199), live two frames + definiti
 above 0. Reported beside it: E207 − E199 (the look itself, same live rate), and whether the gain comes from fewer false
 alerts or more detections. No threshold is fitted, so no participant split is needed.
 
+**Result (2026-12-05, `results/fusion/fu17_ingredients{,_entries}.md`): not met.** Objective. Smoke test on one capture
+first (disclosed: it already showed live logs naming every ingredient somewhere). 19 captures, 112 pairs.
+
+| Arm | GPU share | detected (edited) | false alerts (unedited) | false / 10 min | balanced acc. | named ±5 s of an add | at random times |
+|---|---|---|---|---|---|---|---|
+| K2 v3 (every 4 s) | 57 % | 28 % | 25 % | 0.32 | 0.510 | 34 % | 14 % |
+| live, one frame (E199) | 100 % | 17 % | 16 % | 0.20 | 0.503 | 46 % | 19 % |
+| live, two frames + definitions (E207) | 100 % | 23 % | 21 % | 0.27 | 0.505 | 46 % | 17 % |
+
+E207 − K2 v3, balanced accuracy −0.005 (−0.016 … +0.000). Every arm is at chance: the alert fires as often when X was
+added as when its add was cut out, because the log names an ingredient while it is handled (taken out, chopped, washed)
+as often as when it goes in. The action track alone (secondary) is also at chance (0.511 to 0.517). What does carry
+signal is the local evidence: the newest look names the ingredient within 5 s of its add 46 % of the time against 17 % at
+random times (K2 v3: 34 vs 14 %). **Reading:** "named somewhere" is the wrong evidence for "added"; the alert must rest on
+evidence of the add itself (FU18).
+
+## FU18: Ingredient omission alerts from evidence of adding (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** FU17: "X was named somewhere" is at chance as evidence that X was added; naming near the add moment is well
+above chance. **Design** (`scripts/fusion/fu17_ingredients.py --add`). FU17 with one change, the evidence: a look counts
+only if its *action* line starts with a transfer verb of the observer's vocabulary {adding, pouring, putting, cracking}
+and names X (FU17's matcher on the action line). Same captures, edit (±5 s), alert, arms, measures and interval. E207's
+definitions move adds into putting / pouring ("adding" 570 lines in K2 v3, 263 in E207), hence all four verbs.
+**Rule (fixed before).** (a) The alert carries signal: E207's balanced accuracy has a 95 % interval (bootstrap over
+captures) above 0.5; (b) the newest look helps: E207 − K2 v3 balanced accuracy, interval above 0. Both reported; FU18 is
+met if (a) and (b) hold.
+
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of
