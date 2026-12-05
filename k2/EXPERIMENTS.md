@@ -2877,6 +2877,26 @@ member of its role seen before a later step needing it (a real omission): alerte
 of real-omission deletions. Paths that still alert are listed with the K1 edge responsible (a K1 data gap, for the
 author: K1 changes need a version entry; Fusion does not edit K1).
 
+**Result (2026-12-05, `results/fusion/fu28_branches.md`): not met; the remaining alerts are K1 data gaps.** Oracle
+labels, K1 only (no perception).
+
+| Rule | valid paths with a false alert (of 86) | false alerts | real-omission deletions alerted |
+|---|---|---|---|
+| naive (FU12's: any parent unseen) | 86 | 416 | 463 / 463 |
+| edge groups | 80 | 192 | 463 / 463 |
+| **role groups (any parent under the rule, anywhere in K1)** | 59 | 121 | **463 / 463** |
+
+On K1's 7 recipe paths, role groups are clean for jamie_oliver, love_and_lemons and pingo_doce and raise 9 false alerts
+on the other four. A hypothetical patch checked in memory (K1 untouched) shows the cause: **compound steps in K1.** In
+continente, recipe_tin_eats, the_kitchn and tudo_gostoso, cracking is folded into "whisk eggs" / "pour eggs", so the
+crack rules have no member on those paths; continente also folds pouring the eggs into "cook eggs" and has no REQUIRES
+edges, so "pour oil into pan" fills neither the fat nor the heat role. This is the author's atomic-steps decision
+(2026-10-23: split compound steps) not yet applied to these recipes: a K1 version bump for the author. Of the swapped
+paths' alerts, some are true: the generator swapped nodes that fill two roles (melt butter is both fat and heat; swapping
+it for "move pan to heat" leaves out the fat), a flaw of the test, disclosed. **Reading:** role groups are the
+branch-aware rule (a 71 % cut in false alerts on valid branches, every real omission kept), and they become exact once
+K1's steps are atomic. Until then the agent should treat alerts on crack and fat / heat steps as not speakable.
+
 ## FU27: Unprompted error alerts by first-token P(yes) with a held-out threshold (pre-registered 2026-12-05, before running; GPU ≈ 1.5 h, then CPU)
 
 **Why.** Omissions are half of Fusion's alerts; execution errors (wrong amount, technique, preparation, heat or timing)
