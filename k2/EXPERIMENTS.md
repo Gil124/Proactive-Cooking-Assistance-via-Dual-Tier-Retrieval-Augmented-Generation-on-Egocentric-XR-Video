@@ -2869,6 +2869,35 @@ pairs of wordings, each averaged the same way.
 (1.43) and keeps ≥ 80 % of true alerts, and at least 2 of the 3 pairs meet the same rule. Reported: AUROC of the keep
 score, against each single wording. Caveat: the three wordings' looks triple the look cost per alert window.
 
+**Result (2026-12-05, `results/fusion/fu19_ensemble.md`): met.** Truth objective (annotated starts, FU16's caveat). The
+single-wording rows reproduce FU16 exactly.
+
+| Arm | true kept (of 32) | false / 10 min | precision | AUROC | FU13's rule |
+|---|---|---|---|---|---|
+| wording 1 / 2 / 3 alone (FU16, b, c) | 26 / 22 / 26 | 0.22 / 0.26 / 0.13 | 84 / 79 / 90 % | 0.933 / 0.900 / 0.934 | met / not / met |
+| **mean of the three wordings** | **27 (84 %)** | **0.30** | 79 % | 0.937 | met |
+| B: Batch-Calibrated mean logit (reported) | 29 (91 %) | 0.35 | 78 % | 0.938 | met |
+| pairs 1+2 / 1+3 / 2+3 | 27 / 26 / 29 | 0.30 / 0.17 / 0.48 | 79 / 87 / 72 % | 0.932 / 0.936 / 0.934 | met (3 of 3) |
+
+The ensemble removes the wording risk (every combination meets the rule, wording 2 alone did not) but does not rank
+alerts better (AUROC 0.937 vs 0.933 to 0.934): the wordings fail on the same look-alike windows. Cost: three looks per
+window. Not a blind-page claim of its own (same alerts and clips as FU16's page).
+
+## FU20: A threshold with a stated false-alert budget (Learn-then-Test) for the omission-alert look (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** The first user test is audio only (author 2026-12-05): every alert interrupts, so the number to fix is the false
+alerts per hour, not balanced accuracy. FU16 / FU19 pick the threshold for balanced accuracy and say nothing about the
+false-alert rate a new video will see. Learn-then-Test / conformal risk control (T137, T138) give a threshold with a
+stated bound.
+**Design** (`scripts/fusion/fu20_budget.py`, CPU, FU19's stored scores). Per held-out video, on the other 13 videos:
+candidate thresholds from strict (drop every alert) to lax, tested in that fixed sequence; a threshold passes if the
+one-sided 90 % Poisson upper bound (exact, chi-square) of its false alerts per 10 min over the other videos' minutes is
+≤ the budget α = 0.25 per 10 min (1.5 per hour); the laxest threshold reached before the first failure is used on the
+held-out video. Scores: the three-wording mean (FU19) primary; each wording and FU19's balanced-accuracy threshold
+reported. Measures as FU16, plus false alerts per hour and the number of videos above the budget.
+**Rule (fixed before).** Met if, on the held-out videos pooled, false alerts per 10 min ≤ 0.25 and at least 75 % of true
+alerts are kept (three-wording mean). Exchangeability across videos is assumed (stated, not tested).
+
 ## FU17: Does K2's newest look make ingredient omission alerts better? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU12 to FU16 ran on CaptainCook4D with the step tracker's fine log. K2 has since moved to HD-EPIC and its newest
