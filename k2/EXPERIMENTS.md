@@ -2855,6 +2855,18 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU24: The omission-alert look calibrated by a content-free pass (pre-registered 2026-12-05, before running; GPU ≈ 15 min, then CPU)
+
+**Why.** FU21 / AG05: the confirming look's remaining losses are confident yeses (P 0.76 to 0.83) on steps not yet
+done. Small VLMs lean to yes, and the lean depends on the question (literature pass: Calibrate Before Use, Batch
+Calibration, energy-guided decoding). Part of a confident yes may be the question's own prior, not the frames.
+**Design** (`scripts/fusion/fu24_blind.py`). For each of the 25 parent steps FU16's alerts name, FU16's question asked
+once per wording over 3 black frames (448 × 252, FU16's frame size): P_blind(yes). Each window's score becomes
+sigmoid(logit P(yes) − logit P_blind(yes)); FU16's keep score and held-out-by-video threshold unchanged. 75 looks.
+A neutral stub (P_blind = 0.5) reproduces FU16 exactly (checked). One variable: the per-question calibration.
+**Rule (fixed before).** Met if, in at least 2 of 3 wordings, the calibrated look keeps more true alerts than FU16 at no
+more false alerts per 10 min. Reported: AUROC, P_blind's range, and FU21's moments caught by true alerts.
+
 ## FU23: Does the recipe's step order help date steps on K2's frozen HD-EPIC logs? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** The evaluation protocol (Notes/24 §5) scores Fusion as the gain of recipe knowledge on the same frozen K2
