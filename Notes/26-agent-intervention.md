@@ -60,7 +60,27 @@ the longest wait for a pause, and a false-alert budget.
 
 ## 2. What the literature says
 
-(Research pass running on 2026-12-05; filled below.)
+Full review with 58 sources, marks [V] (checked in the source) / [U] (not checked) and Zotero status:
+`26a-agent-literature.md`. The points that shape the policy:
+
+| Question | Finding | Source |
+|---|---|---|
+| When to interrupt | Between subtasks: 56 % less annoyance than mid-task, 43 % less than random [V]; deferring notifications to breakpoints lowers frustration [V]; the right breakpoint type (coarse / fine) depends on the content [V] | Adamczyk & Bailey 2004; Iqbal & Bailey 2008 (T125) |
+| How to threshold | Act iff p > p* = C_FA / (C_FA + C_miss); adding a middle option gives two thresholds and three regions (nothing, suggest, act), i.e. our τ1 / τ2 [V] | Horvitz 1999 (T126) |
+| Deliver, defer or drop | ProMemAssist: deliver if utility > 0.75, queue if in (0, 0.75], discard otherwise; 130 vs 332 messages, 24.6 vs 9.3 % positively engaged, lower frustration (p = .043) [V] | Pu et al., UIST 2025 (T134) |
+| False alarms | People respond at the alarm's hit rate (≈ 90 % probability-match) [V]; below ≈ 0.70 reliability, automation is worse than none [V, abstract]; false alarms hurt more than misses [U] | Bliss 1995 (T130); Wickens & Dixon 2007 (T129); Dixon et al. 2007 (T128) |
+| Repeats | Each extra reminder lowers acceptance by ≈ 30 % [V, abstract]; duplicates are 81 to 99 % of the extra replies of learned streaming speakers [V]; removing Dispider's "already answered" token makes it answer too often (F1 36.1 → 20.1) [V] | Ancker 2017; ProactiveVideoQA (T118); Dispider |
+| Delay as a filter | A 14 to 19 s alarm delay would remove 50 to 67 % of ignored ICU alarms [U] | Görges 2009; Paine 2016 (T132) |
+| Learned speakers | All decide speak / silent per frame with a validation-picked threshold (VideoLLM-online, ProAssist θ 0.2 to 0.5, StreamBridge α = 0.35, Dispider, MMDuet); timing error ≈ 2 s; low precision on mistakes (CaptainCook4D: LiveMamba mistake F1 0.13; Qwen3.5 2B base P 0.02 / R 0.44) [V] | T12, [26], T160, T116, T163, T55 |
+| AR task assistants | YETI: SSIM + object-count change, 5 s window, P 41.9 / R 88.3 [V]; PrISM-Observer: remind at E[D] − 15 s, "forgotten" at E[D] + 15 s, 22 of 25 forgotten-step notices correct [V]; Sensible Agent: lower workload but slower (28.5 vs 16.4 s) [V] | [8], T100, [9] |
+| Learning from reactions | HeartSteps V2: Thompson sampling with a decaying "dose" (× 0.95 per decision point) that raises the bar for the next message; send probability clipped to [0.1, 0.8] [V] | Liao et al. 2020 |
+| Thresholds with guarantees | Conformal risk control / Learn-then-Test; with 14 calibration videos and a cap of 5 false alerts per video the slack is ≈ 0.33 alerts per video, too loose: needs a tight cap or more videos [V] | T137, T138 |
+
+**What changes for audio only.** The literature's "peripheral, dismissible" suggestion does not exist on the glasses:
+every message is heard. So (1) the suggestion threshold should sit at the strict end (cost ratio C_FA : C_miss = 2 : 1
+gives p* ≈ 0.67); (2) the budget proposed by the review, at most 6 spoken suggestions per hour in total and at most 1
+false alert per hour, is a reasonable first target; (3) say-once memory matters more (repeats are the worst noise);
+(4) waiting for a breakpoint is the main tool the literature offers, so the agent needs a breakpoint signal (AG02).
 
 ## 3. How the policy is evaluated without new recordings
 
@@ -118,6 +138,27 @@ above 0), with a median wait ≤ 10 s. If both pass, the one with the shorter me
 
 **Evidence.** Objective (timed narrations). Labels score the fixed rules; nothing is fitted. Disclosed: I have looked at
 the frequency of K2's action words in one P03 video (`holding` 32 %, `none` < 1 %) and at no labels.
+
+**Result (2026-12-05; `k2/results/agent/ag02_pauses.md`).** 39 videos, 1,394 ready times. The cook is free (no
+narrated action in progress) 22 % of the time on average; speaking at once lands in a free moment 19.8 % of the time.
+
+| Policy | wording 1 | wording 2 | wording 3 | live | median wait |
+|---|---|---|---|---|---|
+| P0 immediately | 19.8 % | 19.8 % | 19.8 % | 19.8 % | 0 s |
+| P1 wait for none / holding | 21.3 % | 21.1 % | 21.7 % | 20.4 % | 7 to 9 s |
+| P2 wait for a verb change | 21.5 % | 20.2 % | 21.4 % | 19.8 % | 4 to 5 s |
+
+Differences from P0 are +0.4 to +1.9 points, every interval
+crosses 0, and the shuffled-wait controls score the same (19 to 21 %).
+- **P1: not met (0 of 3). P2: not met (0 of 3).** Neither K2 signal finds moments when the hands are free; waiting
+  by itself does not either. Coarse breakpoints (≤ 5 s after a high-level activity ends) are hit 6 to 9 % of the time
+  by every policy.
+- With AG01 (step-log segment ends on CaptainCook4D) and FU7 (K2's memory), this is the third null for "a pause from
+  K2's words". A breakpoint signal must come from elsewhere: the light model's boundary score (E15), head motion, or
+  K1 (deliver at the start of the next expected step, as PrISM-Observer does). Until one passes, suggestions are spoken
+  when ready, and the waiting rule is dropped.
+
+Evidence: objective (HD-EPIC narrations). Labels scored fixed rules only.
 
 ### AG01: replaying Fusion's omission alerts through simple policies (pre-registered 2026-12-05, before running; CPU)
 
