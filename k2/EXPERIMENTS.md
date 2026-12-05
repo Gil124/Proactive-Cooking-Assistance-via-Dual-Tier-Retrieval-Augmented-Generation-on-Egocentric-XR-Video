@@ -1972,6 +1972,35 @@ objective. The rule keeps 70 % of the looks (GPU share 63 % against 90 % for eve
 (−0.008 … +0.009); skip − every other look +0.018 (+0.008 … +0.029). On the proposed look the skip rule keeps the full
 score with 30 % fewer looks; E215 tests it live.
 
+## E218: A learned gate in place of the hand-made skip rule (pre-registered 2026-12-05, before running; CPU, minutes)
+
+**Why (author, 2026-12-05).** Research systems put a small learned model in front of the big one (StreamBridge's
+activation model, Dispider, StreamMind); K2's skip rule uses one hand-picked signal. Does learning the gate matter?
+**Design** (`scripts/e218_learned_gate.py`, `data/runs/queue_week133.sh`, once E215 has ended; its few minutes of CPU
+overlap E216's reuse check, disclosed). A logistic regression on cheap signals K2 already computes (thumbnail change
+since the last kept look, mean and peak optical flow, lowest SSIM, residual, hand score, embedding distance, seconds
+since the last kept look) predicts whether the 4B's verb (first word of the Action line) differs from the previous
+look's. Labels are the observer's own answers in E204's run, never HD-EPIC's annotations. Trained on one participant's
+videos, used on the other's (P03 → P04, P04 → P03). E200's budget mechanism is unchanged (running median over the last
+300 ticks, first 20 kept, a look at least every 4 s). Re-scores E204's looks (item lists from E204's own run:
+disclosed, as E214). Against the hand rule, evenly dropping as many looks, and all looks.
+**Rule (fixed before).** The learned gate replaces the hand rule if learned − hand rule in F1 above chance at 3 s has a
+per-video interval above 0 and it keeps no more than 5 points more of the looks than the hand rule.
+
+## E217: After skipped looks, compare now with the last look, not with 1 s ago (pre-registered 2026-12-05, before running; GPU, ≈ 15 h)
+
+**Why (author, 2026-12-05).** Research systems keep a buffer and look back at it (ReKV, StreamBridge). With the skip
+rule, a look after skipped ticks still sees only "1 s ago" and "now", so a take or put in the skipped seconds can fall
+between looks; take and put are 78 % of the actions and the observer's largest loss (E201). K2's live loop already
+keeps the recent frames.
+**Design** (`scripts/e217_look_back.py`, `queue_week133.sh`, after E216). The 4B on only the skip rule's kept looks on
+E204's grid (frozen rule, G 4 s; about 70 % of the looks), E204's form, two arms differing only in the earlier image:
+`ago1` the frame 1 s before (as now), `back` the frame of the previous kept look (2 to 4 s before). Both prompts say
+"the view a moment ago" instead of "1 second ago", so the text is the same in both. Each arm builds its own item list.
+Also reported: take and put named during takes and puts.
+**Rule (fixed before).** Looking back is proposed if the per-video difference in F1 above chance at 3 s (back − ago1)
+has an interval above 0. A met result then needs 2 of 3 wordings and the live form before adoption.
+
 ## E216: Swapping the observer (pre-registered 2026-12-05, before running; GPU, ≈ 20 to 30 h)
 
 **Why (author, 2026-12-05).** The thesis is not about the best model: "everything else around the model in K2 is more
