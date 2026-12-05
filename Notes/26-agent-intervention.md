@@ -116,6 +116,25 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG09: can K2's FOOD state ("eggs in the pan") start a cooking timer? (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** AG08: the brief event (food going into the pan) is mostly missed. But K2's FOOD line describes food in a pan
+or pot on 12.7 % of HD-EPIC dev looks ("scrambled eggs, yellow and fluffy in the pan"; label-free count). A state seen
+over several looks may start a timer where the event does not.
+
+**Design.** HD-EPIC dev (P03, P04). Gold cooking intervals: the `step_times` of recipe steps whose text contains fry,
+cook, simmer, boil, saut, scramble or toast (`complete_recipes.json`), per video, segments merged when ≤ 60 s apart.
+K2 state: a look whose FOOD text names a pan, pot, wok or saucepan; the state **starts** at the first look of 2 such
+looks within 3 consecutive looks. Per gold interval: caught if a state start falls in [start − 10 s, end]; onset error
+= state start − interval start. Per look: state precision = share of state looks inside a gold interval (± 10 s).
+Three wordings (`e204_defs`, `e205_A`, `e205_B`); live reported.
+
+**Rule (fixed before running).** The state can start a cooking timer if, under ≥ 2 of 3 wordings, it catches ≥ 50 %
+of the gold intervals with a median onset error ≤ 30 s, and state precision ≥ 50 %.
+
+**Evidence.** Objective (HD-EPIC step times). Word lists fixed now; nothing fitted. Disclosed: the 12.7 % count and its
+most common texts (above), no labels.
+
 ### AG08: can K2 start a cooking timer? "Food into a pan or pot" events on HD-EPIC (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** AG06 / AG07: timers driven by the step log fail. The proposed D_t = 2 path starts a timer from an event K2
