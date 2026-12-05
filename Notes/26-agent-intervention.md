@@ -373,3 +373,16 @@ are spoken as soon as they are ready. Safety alerts (D_t = 2) have no vision sen
 
 **Next:** AG03's scoring when the embeddings land; a policy module for the prototype (say once, calibrated cost
 threshold, one audio queue where alerts pre-empt hints, K1 timers for D_t = 2), checked by replay against AG04.
+
+### 2026-12-05, later the same day
+
+- **AG05** (rule met at parity): on Fusion's three-wording stream (FU19) the agent names 31 missed steps at 0.52 false
+  per hour, the same as one wording (30 to 32) at three times the looks. **Decision for you:** keep one wording for the
+  agent's stream (my proposal, for compute), or FU19.
+- **Policy module** `k2/scripts/agent/policy.py` for the prototype: say once, calibrated cost threshold, one audio
+  channel (alerts pre-empt hints), K1 timers for D_t = 2 (design values, not validated). Its replay matches AG04
+  exactly (18 hints on 14 videos).
+- **Hints were too long to speak** (up to 12 s). Now one step in ≤ 6 words plus "and N other steps": median 2.9 s.
+- Fusion's FU21 corrected my moment count (wrong alerts can land in a window by timing). With true messages only, every
+  arm catches 6 or 7 of the 23 critical moments: the limit is the step log and the look, not the agent.
+- **Next:** AG03 (the light model's boundaries as pauses) scores as soon as its GPU embeddings finish in K2's queue.
