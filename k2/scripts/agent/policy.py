@@ -30,6 +30,9 @@ WORDS_PER_S = 2.5
 MARGIN, REPEAT = 15.0, 30.0
 CHECK_AFTER, STATE_GAP = 180.0, 60.0  # design values: the author sets CHECK_AFTER for the egg test (K1 "Cook eggs": 60 s)
 VESSEL = ("pan", "pot", "wok", "saucepan")
+# K1 steps not speakable in the egg test until K1 is atomic (Fusion FU28: compound recipe steps hide these roles)
+HOLD_K1 = ("crack_the_eggs_into_a_bowl", "melt_butter", "spread_butter_in_pan", "heat_pan_with_oil_or_butter",
+           "move_pan_to_heat_source", "pour_oil_into_pan")
 MAX_WORDS = 5  # words of a step's name: a hint ≤ 9 words (Notes/26b: one unit, 5 to 9 words; up to 34 words took 12 s)
 HINT_EARCON = None  # Notes/26b: no earcon before a hint by default; "chime" is the pilot's A/B arm
 
