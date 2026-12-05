@@ -2869,6 +2869,38 @@ parent's first gold start is after the moment (an order deviation: done later) o
 **Rule (fixed before).** The confirming look keeps the deviations if the three-wording mean catches ≥ 80 % of the
 moments raw catches (≥ 12 of 15). If not met, FU16 / FU19's adoption is restated: the look trades moments for false alerts.
 
+**Result (2026-12-05, `results/fusion/fu21_moments.md`): not met.** Truth objective (annotated starts).
+
+| Arm | alerts | moments caught (of 23) | caught by true alerts only (after the rule) | distinct missing steps named | false / 10 min |
+|---|---|---|---|---|---|
+| raw (FU12) | 65 | 15 | 10 | 39 | 1.43 |
+| wording 1 / 2 / 3 (FU16, b, c) | 31 / 28 / 29 | 8 / 9 / 9 | 6 / 6 / 7 | 34 / 29 / 33 | 0.22 / 0.26 / 0.13 |
+| three-wording mean (FU19) | 34 | 10 | 7 | 34 | 0.30 |
+
+Of the 5 moments raw catches and the ensemble loses, 2 (16_44) were "caught" by a raw alert naming a step already done
+(salt, 246 s): a wrong alert in the window by timing, rightly dropped. The other 3 are real losses: the look gave
+P(yes) 0.76 to 0.83 for a parent done only later (16_40 pouring the eggs at 1378 s, turmeric at 1578 s; 22_13). Counted
+by true alerts only (disclosed, after the rule), the look keeps 7 of 10 moments; by distinct missing step 34 of 39.
+**Restated claim for FU16 / FU19:** the confirming look removes about 80 % of false alerts and keeps about 85 % of the
+distinct missed steps, but only about 70 % of the critical moments (the first chance to warn before an order deviation).
+Its failure is a confident yes on look-alike work before the step is really done.
+
+## FU22: K2's newest look on CaptainCook4D: closer to what recipe alerts need? (pre-registered 2026-12-05, before running; GPU ≈ 4.5 h, then CPU)
+
+**Why.** FU6b located what word-based recipe alerts need from K2: during a K1 step, a K1 label on at least 3 of 4 calls
+(silence s ≤ 0.25), and a K1 label on at most 4 % of calls outside K1 steps (q ≤ 0.04). K2 v3 sat at s = 0.64,
+q = 0.072. The newest look (E207) catches about twice as many timed actions above chance on HD-EPIC, but has never run
+on CaptainCook4D, the dev set with real omissions and errors.
+**Design.** GPU (`scripts/fusion/fu22_cc4d_look.py`, queued by the K2 session): E207's `look()` unchanged on the 14
+CaptainCook4D dev videos (3.96 h of video, live on the wall clock), only its paths pointed at CaptainCook4D;
+smoke test first (`--smoke`, 120 s of one video). CPU (`scripts/fusion/fu22_sensor.py`): FU2's per-channel matcher
+(arm B, fixed in FU2) labels every look; s, w (wrong K1 class among labelled K1-step calls) and q measured exactly as
+for K2 v3's `dev38_clean`, on the K1-clean dev videos; FU4's detectors (raw, 3-of-4, parent seen twice) on synthetic
+deletions reported. One variable: the K2 look (K2 v3 gated every 4 s, one frame → E207 live).
+**Rule (fixed before).** The newest look moves K2 toward FU6b's requirement if s falls (newest − K2 v3, per-video
+bootstrap interval below 0) and q does not rise (upper end of its interval ≤ +0.01). Reported: whether any FU4 detector
+now meets FU4's rule (recall ≥ 0.5 within 60 s at ≤ 1 false alert / 10 min, precision ≥ 0.7), and the GPU share.
+
 ## FU19: The omission-alert look as a prompt ensemble: P(yes) averaged over the three wordings (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU16 met its rule on 2 of 3 wordings (true kept 81 / 69 / 81 %); a small VLM's yes / no varies with the wording
