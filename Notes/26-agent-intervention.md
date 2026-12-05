@@ -88,7 +88,36 @@ detectable; that is stated with each result.
 Rules: policy parameters are **fixed before running** from the design and the literature, never fitted to these
 labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the agent takes them as given.
 
-## 4. Experiments
+## 4. Experiments (newest first)
+
+### AG02: can K2's live entries find a pause to speak in? (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** Audio-only messages interrupt; the interruption literature (§2) finds interruptions cheaper at breakpoints
+between actions. AG01 showed that a step-log segment end is not a pause on CaptainCook4D. HD-EPIC times every action
+(narrations, ≥ 3 annotators) and every high-level activity, so "the hands are free" is objective there.
+
+**Design.** HD-EPIC dev, P03 and P04 (39 videos); P08 never touched. A suggestion becomes ready every 30 s (from 15 s;
+label-free grid). K2 inputs: the observer's saved looks under the three motion-verb wordings (`data/e185/e204_defs`,
+`e205_A`, `e205_B`, a look every 2 s), and the live run `e207_live_defs` reported. A message is delivered at the time
+K2 writes the deciding look (look time + its latency). Policies, all with a longest wait of 15 s:
+
+| Id | Policy |
+|---|---|
+| P0 | speak immediately at the ready time |
+| P1 | wait for a look whose action is `none` or `holding` (the hands are not working on something) |
+| P2 | wait for a look whose verb differs from the previous look's (an action just changed) |
+| C1 / C2 | control: P1 / P2's own waits, shuffled across the ready times of the same video (does waiting by itself help?) |
+
+**Metric.** Primary: share of deliveries at a **free moment**: no narrated action in progress (start ≤ t ≤ end).
+Secondary: within 5 s after a high-level activity ends (a coarse breakpoint); the base rate (share of video time that
+is free); median wait.
+
+**Rule (fixed before running).** P1 or P2 is adopted as the agent's pause detector if, under ≥ 2 of 3 wordings, its free
+share beats P0 by ≥ 10 points and its own shuffled control by ≥ 5 points (both with the bootstrap interval over videos
+above 0), with a median wait ≤ 10 s. If both pass, the one with the shorter median wait.
+
+**Evidence.** Objective (timed narrations). Labels score the fixed rules; nothing is fitted. Disclosed: I have looked at
+the frequency of K2's action words in one P03 video (`holding` 32 %, `none` < 1 %) and at no labels.
 
 ### AG01: replaying Fusion's omission alerts through simple policies (pre-registered 2026-12-05, before running; CPU)
 
@@ -122,3 +151,38 @@ inside Fusion's output, not in the scoring. No GPU.
 
 **Disclosed before running:** I read FU12 / FU16's published totals (65 raw alerts, 32 true; 31 confirmed, 26 true)
 while writing this; no per-alert outcome of any agent policy has been computed.
+
+**Result (2026-12-05; `k2/results/agent/ag01_replay.md`, `k2/scripts/agent/ag01_replay.py`).** The replay reproduces
+Fusion's totals (B1 65 alerts, 1.43 false / 10 min; B2 31, precision 84 %). 23 critical moments in 230 min.
+
+| Policy (wording 1) | spoken / 10 min | false / 10 min | precision | moments caught (of 23) | median latency | mid-step |
+|---|---|---|---|---|---|---|
+| B1 every raw alert | 2.82 | 1.43 | 49 % | 15 | +14 s | 75 % |
+| B2 every confirmed alert | 1.35 | 0.22 | 84 % | 8 | +5 s | 68 % |
+| B3 reminder every 120 s | 4.69 | 4.34 | 7 % | 8 | +41 s | 77 % |
+| B3 reminder every 60 s | 9.77 | 8.77 | 10 % | 23 | +33 s | 80 % |
+| A1 say once + 120 s refractory | 0.96 | 0.13 | 86 % | 7 | +5 s | 68 % |
+| A2 A1 + wait for a pause | 0.96 | 0.13 | 86 % | 7 | +15 s | 50 % |
+
+Under wordings 2 and 3, A1: 0.91 and 0.87 messages / 10 min, false 0.22 and 0.04, precision 76 and 95 %
+(B2: 79 and 90 %).
+
+- **A1 over B2: not met (0 of 3 wordings).** False messages per 10 min fall (−0.09, [−0.24, +0.00]), but A1 speaks 6 to
+  7 fewer true messages ([−14, −2]), under the 90 % bar. Exploratory, after the result: every distinct missed step
+  that B2 names, A1 names too (34 of 34, 29 of 29, 33 of 33), with 9 fewer messages. The true messages A1 drops are
+  **repeats about the same omission**, which the pre-registered unit counted as separate true messages. A1 does lose
+  one critical moment per wording to the refractory (8 → 7, 9 → 8, 9 → 8). From AG02 onwards the unit is the **distinct
+  omission** (video, missing step), fixed before running. A1 is not adopted on this data; whether to re-test it on new
+  videos is a decision for the author (below).
+- **A2 over A1: not met (0 of 3).** Waiting up to 15 s for the live fine log's segment to end costs a median 10 to 11 s
+  and moves the mid-step share by −18, 0 and −5 points (intervals cross 0). Every policy, including the clock, speaks
+  mid-step 55 to 80 % of the time: on CaptainCook4D the cook is inside an annotated step most of the time, and the end
+  of a step-log segment is not a pause (as FU7 found for K2's memory).
+- **The fixed-rate reminder is far worse**: at a rate that catches as many moments as B2 (every 120 s), precision 7 %
+  and 4.3 false messages / 10 min. Every 60 s catches all 23 moments only because the window is 70 s wide, at 8.8 false
+  / 10 min. Moment recall alone can be gamed by speaking often; precision and false-per-10-min must be read with it.
+- **For Fusion (exploratory):** confirming alerts with the P(yes) look halves the critical moments caught (B1 15 → B2 8
+  of 23). The 8 moments lost are order deviations where the look found the parent "done" (keep scores 0.01 to 0.25)
+  in 16_40, 16_44 and 22_13. FU16's alert-level count (26 of 32 true kept) does not show this.
+
+Evidence: objective timing labels; P(yes) is the 4B's (inside Fusion's output). 14 videos: only large effects detectable.
