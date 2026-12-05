@@ -131,6 +131,24 @@ those episodes ending > 60 s after the interval (would-be false "running long" t
 
 **Evidence.** Objective. Disclosed: AG09's results are known; the 60 s gap is a design value set now, not tried.
 
+**Result (2026-12-05; `k2/results/agent/ag10_pan_state_end.md`).**
+
+| Run | intervals with an episode starting in them | median end error | median abs. end error | ending > 60 s late |
+|---|---|---|---|---|
+| wording 1 | 28 | +3 s | 25 s | 32 % |
+| wording 2 | 31 | +14 s | 22 s | 39 % |
+| wording 3 | 29 | +5 s | 22 s | 31 % |
+| live | 28 | +5 s | 11 s | 29 % |
+
+- **Not met (0 of 3):** the typical end is close (22 to 25 s), but about a third of episodes outlive cooking by more
+  than a minute. "Food in the pan" is not "food on the heat": food stays in the pan after the hob is off or while it
+  waits to be served. (28 to 31 intervals here, not AG09's 48 to 51, because one long episode can span several
+  intervals and only the one it starts in is scored.)
+- **Design consequence (proposal):** a "running long" message from this timer is **D_t = 1, worded as a check**
+  ("The eggs have been in the pan for three minutes: check them."), not a D_t = 2 alarm, until an off-heat signal
+  exists. A third of such checks would come when cooking is already over; at one check per session that is a small,
+  explainable cost. D_t = 2 stays reserved for a stronger signal (none today).
+
 ### AG09: can K2's FOOD state ("eggs in the pan") start a cooking timer? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** AG08: the brief event (food going into the pan) is mostly missed. But K2's FOOD line describes food in a pan
