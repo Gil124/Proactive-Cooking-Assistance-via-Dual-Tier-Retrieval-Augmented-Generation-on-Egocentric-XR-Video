@@ -637,6 +637,12 @@ def build(out="results/report/K2_architecture.pdf"):
                     "so the plain average stays. Clustering may still help choose which frames are worth a look.",
                     "<b>Fusion.</b> Measure what recipe knowledge adds on top of the same frozen K2 records: with the right recipe, "
                     "with no recipe, and with a shuffled one (the last checks that it is the knowledge, not just more text, that helps).",
+                    "<b>Missing steps.</b> Checking at the end of a recipe whether each ingredient was ever mentioned does not "
+                    "work: the observer names ingredients while I handle them as often as when I add them. A missing-step warning "
+                    "has to be checked at the moment it is due, by looking back at the video. Averaging three phrasings of that "
+                    "check makes it stable. On glasses that only speak I have to pick a budget: about two false warnings an hour "
+                    "while catching most missed steps, or under one an hour while missing a third of them. The check's weak point "
+                    "is a confident 'yes' on work that only looks like the step.",
                     "<b>When the assistant speaks.</b> On the glasses every hint is spoken, so a false hint costs more than on a "
                     "screen. The assistant says each missing step once and keeps a gap between messages. It cannot yet tell when my "
                     "hands are free: the observer's words do not mark pauses, so hints are spoken as soon as they are ready. "
