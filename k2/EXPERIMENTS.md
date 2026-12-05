@@ -2855,6 +2855,27 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU23: Does the recipe's step order help date steps on K2's frozen HD-EPIC logs? (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** The evaluation protocol (Notes/24 §5) scores Fusion as the gain of recipe knowledge on the same frozen K2
+logs (F1 − F0), with a shuffled-knowledge control. Every omission alert also needs to know when a step happened. HD-EPIC
+times every recipe step, and K2's newest look has run on all dev videos.
+**Design** (`scripts/fusion/fu23_step_order.py`). The 19 dev recipe captures (107 timed steps; a multi-video capture is
+one timeline, its videos end to end in the listed order). A step's onset = its earliest annotated start. Each look's
+food + action + thing text and each step's text are embedded with K2's text encoder (MiniLM, `config/k2_memory.yaml`);
+a look's score for a step is the cosine, averaged over the looks within ±5 s (fixed, not tuned). Predictions:
+- **F0, no knowledge of order:** each step at the look where its score peaks.
+- **F1, the recipe's order:** the steps placed at strictly increasing looks in the recipe's listed order, maximising the
+  summed score (dynamic programming, monotone alignment as in Drop-DTW / HiERO-StepG without drops).
+- **F1-shuffled (control):** the same alignment with the steps in a random order (5 seeds, averaged).
+- **Order only (no perception):** the steps spread evenly over the capture in the listed order.
+Arms (the K2 log): K2 v3 (`e189_current`), E199 live, E207 live. Measures: share of steps dated within ±30 s of the onset
+(primary), ±10 s and ±60 s, median absolute error. Reported: how often the annotated onsets follow the listed order
+(Kendall τ). Unit: the capture; bootstrap of per-capture differences, sign-flip p.
+**Rule (fixed before).** On E207's log: (a) F1 − F0 at ±30 s, interval above 0 (the order helps); (b) F1 −
+F1-shuffled at ±30 s, interval above 0 (the right order, not any order); (c) F1 − order only at ±30 s, interval above 0
+(perception adds to the prior). FU23 is met if (a), (b) and (c) hold. Reported, not tested: E207 − K2 v3 under F1.
+
 ## FU21: The omission-alert look scored by critical moment and by distinct missed step (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** The Agent session (AG01, `results/agent/ag01_replay.md`, exploratory) found that on the 23 critical moments of
