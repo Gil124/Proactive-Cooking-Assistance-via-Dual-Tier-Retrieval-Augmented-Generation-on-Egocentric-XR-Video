@@ -651,6 +651,8 @@ def build(out="results/report/K2_architecture.pdf"):
                     "I also tried asking the model to choose between the missing step and what the step tracker thought was "
                     "happening. It did worse than simply asking whether the step had been done, probably because the tracker's "
                     "own guess is often wrong at those moments. "
+                    "Requiring the model to see a step twice before believing it was done did not help either: its mistaken "
+                    "'yes' answers repeat across moments, so they are not one-off flukes. "
                     "The assistant must not punish my choices: if I use oil instead of butter, or season at the end, that is a "
                     "branch of the recipe, not a mistake. The recipe graph already says which steps can stand in for each other, "
                     "and reading it that way removes most false warnings without losing any real missed step. The remaining ones "

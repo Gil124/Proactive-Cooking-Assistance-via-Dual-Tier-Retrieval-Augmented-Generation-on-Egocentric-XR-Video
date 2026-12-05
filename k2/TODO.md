@@ -100,6 +100,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] Fusion: FU22 not met (s 0.644 → 0.665; more precise: wrong step 0.357 → 0.235, q 0.069 → 0.043); the fine step log stays Fusion's step sensor; no new K2 work requested
 - [x] Fusion: FU24 met by the letter, not adopted (shuffled offsets pass as often, p ≈ 0.06); FU19 stays the confirming look
 - [x] Fusion: FU25 not met (0 of 3; worse than yes / no); FU19 stays the confirming look; both fixes for its confident wrong yeses (FU24, FU25) failed
+- [x] Fusion: FU29 not met (seen twice: same trade-off); three fixes for the confident wrong yeses failed (FU24, FU25, FU29); FU19 stays
 - [ ] Fusion: FU27 scoring after its looks
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
 - [ ] Author: FU16 blind page `results/fusion/fu16_review.html` (12 clips) still waiting
