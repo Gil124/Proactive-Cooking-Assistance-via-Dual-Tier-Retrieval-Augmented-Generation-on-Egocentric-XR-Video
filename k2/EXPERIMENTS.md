@@ -2855,6 +2855,20 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU21: The omission-alert look scored by critical moment and by distinct missed step (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** The Agent session (AG01, `results/agent/ag01_replay.md`, exploratory) found that on the 23 critical moments of
+CaptainCook4D dev (a gold step starts while a task-graph parent has no gold start yet), the raw detector (FU12) catches
+15 and FU16's confirmed alerts only 8 to 9: the alert-level count (26 of 32 true kept) is inflated by repeated alerts
+for the same omission. Disclosed: that peek (single wordings) is known before this rule; the ensemble's moment count is not.
+**Design** (`scripts/fusion/fu21_moments.py`, CPU). AG01's definitions, copied: a moment is caught by an alert in
+[m − 10, m + 60] s (one alert per moment). Arms: raw (FU12), each wording (FU16, b, c), the three-wording mean (FU19),
+with FU16's held-out thresholds. Measures: moments caught; distinct (video, missing step) pairs among true alerts;
+false alerts per 10 min. For every moment raw catches and the arm loses: the parents' keep scores, and whether the
+parent's first gold start is after the moment (an order deviation: done later) or never (an omission).
+**Rule (fixed before).** The confirming look keeps the deviations if the three-wording mean catches ≥ 80 % of the
+moments raw catches (≥ 12 of 15). If not met, FU16 / FU19's adoption is restated: the look trades moments for false alerts.
+
 ## FU19: The omission-alert look as a prompt ensemble: P(yes) averaged over the three wordings (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU16 met its rule on 2 of 3 wordings (true kept 81 / 69 / 81 %); a small VLM's yes / no varies with the wording
