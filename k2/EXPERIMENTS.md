@@ -2898,6 +2898,20 @@ reported. Measures as FU16, plus false alerts per hour and the number of videos 
 **Rule (fixed before).** Met if, on the held-out videos pooled, false alerts per 10 min ≤ 0.25 and at least 75 % of true
 alerts are kept (three-wording mean). Exchangeability across videos is assumed (stated, not tested).
 
+**Result (2026-12-05, `results/fusion/fu20_budget.md`): not met.** Truth objective (annotated starts).
+
+| Score, threshold rule | true kept (of 32) | false / 10 min | false / hour | videos over 0.25 / 10 min |
+|---|---|---|---|---|
+| three-wording mean, budget (LTT) | 21 (66 %) | 0.13 | 0.8 | 3 of 14 |
+| three-wording mean, balanced accuracy (FU19) | 27 (84 %) | 0.30 | 1.8 | 7 of 14 |
+| wording 1 / 2 / 3, budget (LTT) | 22 / 20 / 20 | 0.13 / 0.13 / 0.09 | 0.8 / 0.8 / 0.5 | 3 / 3 / 2 |
+| wording 1 / 2 / 3, balanced accuracy (FU16) | 26 / 22 / 26 | 0.22 / 0.26 / 0.13 | 1.3 / 1.6 / 0.8 | 5 / 6 / 3 |
+
+The budget is kept on held-out videos (0.13 against 0.25) but costs a fifth of the true alerts (66 % kept, 75 %
+needed): with 14 videos and 33 false alerts the bound is loose, so the guaranteed threshold sits near 0.5. The trade is
+now explicit: about 1.8 false spoken alerts per hour at 84 % of true ones, or 0.8 per hour at 66 %. The choice is the
+author's (open question 2, now for audio).
+
 ## FU17: Does K2's newest look make ingredient omission alerts better? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU12 to FU16 ran on CaptainCook4D with the step tracker's fine log. K2 has since moved to HD-EPIC and its newest
