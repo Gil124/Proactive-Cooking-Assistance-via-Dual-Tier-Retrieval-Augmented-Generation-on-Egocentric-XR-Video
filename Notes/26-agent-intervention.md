@@ -135,6 +135,25 @@ of the gold intervals with a median onset error ≤ 30 s, and state precision �
 **Evidence.** Objective (HD-EPIC step times). Word lists fixed now; nothing fitted. Disclosed: the 12.7 % count and its
 most common texts (above), no labels.
 
+**Result (2026-12-05; `k2/results/agent/ag09_pan_state.md`).** 66 gold cooking intervals in 18 videos.
+
+| Run | intervals caught | median onset error | state precision |
+|---|---|---|---|
+| wording 1 | 48 / 66 (73 %) | 0 s | 69 % |
+| wording 2 | 51 / 66 (77 %) | 0 s | 69 % |
+| wording 3 | 50 / 66 (76 %) | −1 s | 69 % |
+| live | 50 / 66 (76 %) | −1 s | 69 % |
+
+- **Met under 3 of 3 wordings.** Where the event fails (AG08), the state works: K2's FOOD line says the food is in the
+  pan at the moment a cooking step starts, and it is inside a cooking step 69 % of the time it says so.
+- **Chance check (post hoc, disclosed; the rule had none):** looks inside a cooking interval are 19 % of all looks
+  (precision 69 % is 3.6 times that); with K2's state starts shifted at random, 36 to 38 % of intervals are "caught"
+  (73 to 77 % real). The result is well above chance.
+- **Consequence:** the D_t = 2 timer for the home test starts from K2's FOOD state ("eggs in the pan" in 2 of 3
+  looks), not from the step log (AG06 / AG07) or a pour event (AG08). How long the state lasts against a K1 duration
+  is the alert; whether the state's *end* tracks the end of cooking is tested next (AG10). Gold cooking intervals come
+  from step-text keywords, a coarse definition.
+
 ### AG08: can K2 start a cooking timer? "Food into a pan or pot" events on HD-EPIC (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** AG06 / AG07: timers driven by the step log fail. The proposed D_t = 2 path starts a timer from an event K2
