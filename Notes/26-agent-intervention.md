@@ -428,6 +428,23 @@ claimed (CaptainCook4D gold step gaps).
 
 **Evidence.** Objective (HD-EPIC narrations). Nothing is fitted.
 
+**Result (2026-12-05; `k2/results/agent/ag03_light_pauses.md`; GPU in K2's queue_week135, 26 ms per frame).** 39 videos,
+1,394 ready times; the rule fires 1.3 times per minute (median per video).
+
+| Policy | free at delivery | coarse breakpoint | median wait |
+|---|---|---|---|
+| P0 immediately | 19.8 % | 8.8 % | 0 s |
+| P3 wait for a light-model boundary | 23.5 % | 9.4 % | 15 s |
+| C3 P3's waits shuffled | 19.4 % | 7.9 % | 15 s |
+
+- **Not met.** P3 − P0 +3.7 points [+0.8, +6.2]; P3 − C3 +4.1 [+2.2, +6.4]: the first pause signal with a real effect
+  (both intervals above 0, unlike K2's words in AG02), but under the +10 / +5 bars, and the median wait is the 15 s
+  cap: the boundary rule is too sparse to find a pause quickly.
+- With AG01, AG02 and FU7, the agent still has no usable pause detector. Hints are spoken when ready. The literature's
+  other timing advice fits this: Fusion's omission alerts already fire at a step transition (the next step starting),
+  which is the coarse breakpoint the literature favours (`26a`, `26b`). A denser boundary rule (lower z) could be fitted
+  on P03 and confirmed on P04 as a declared split; I have not done it, since +4 points is a small prize.
+
 ### AG02: can K2's live entries find a pause to speak in? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Audio-only messages interrupt; the interruption literature (§2) finds interruptions cheaper at breakpoints
@@ -639,4 +656,5 @@ threshold, one audio queue where alerts pre-empt hints, K1 timers for D_t = 2), 
   week later** (does the assistant leave the skill with the cook?), about 34 cooks for a medium paired effect;
   (3) in the pilot: sessions without, with, then without the agent, autonomy items (TENS-Task), a 0 to 3 "who was in
   control" rating, and the share of hints followed when right and ignored when wrong.
-- Still waiting: AG03 (the light model's pauses) in the GPU queue.
+- AG03 (the light model's pauses): not met; +4 points over random waits (interval above 0) but under the bar, and
+  slow (15 s waits). Hints stay spoken when ready.
