@@ -37,6 +37,12 @@ The PIC's visual channels (peripheral vs central, dismissible) collapse into one
   missing step is seen afterwards), not from the user.
 - Two messages cannot overlap: the agent needs one output queue with priorities (an alert pre-empts a queued suggestion).
 - Messages take time to say; the wording (Fusion's K1 template, FU8) must be short.
+- **Measured (2026-12-05, macOS's local `say` voice, AG04's 18 hints):** naming every missing step, hints were a median
+  15 words and 4.0 s, up to 34 words and 12.2 s ("Did you skip Chop 1 green chilli and Chop 1 tsp cilantro and …").
+  Design rule now in `k2/scripts/agent/policy.py`: name the first missing step in at most 6 words, then "and N other
+  steps"; every named step counts as said. Median 10 words, 2.9 s, at most 4.2 s; the decisions are unchanged (the
+  replay check still matches AG04 exactly). The K1 phrases ("add salt") would be shorter still once Fusion names K1
+  nodes rather than the dataset's step text.
 
 ### The policy, as a function
 

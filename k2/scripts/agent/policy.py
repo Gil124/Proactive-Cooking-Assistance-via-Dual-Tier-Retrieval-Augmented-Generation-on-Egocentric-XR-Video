@@ -22,6 +22,14 @@ COSTS = (2.0, 1.0)  # C_FA : C_miss for a spoken hint (AG04; author decision pen
 CAL = (1.291, 0.982)  # (intercept, slope) on logit(keep): `--check` refits it on all 14 dev videos (FU16 wording 1)
 WORDS_PER_S = 2.5
 MARGIN, REPEAT = 15.0, 30.0
+MAX_WORDS = 6  # words of a step's name in a spoken hint (Notes/26: hints of up to 34 words took 12 s to say)
+
+
+def hint_text(names):
+    """One step, at most MAX_WORDS of its name, then a count of the others: every named step counts as said."""
+    first = " ".join(names[0].split()[:MAX_WORDS])
+    more = len(names) - 1
+    return f"Did you skip {first}" + (f", and {more} other step{'s' if more > 1 else ''}?" if more else "?")
 
 
 def logit(x):
@@ -75,7 +83,7 @@ class Policy:
             names = [p for p in h["missing"] if p not in self.said and p not in self.done]
             if names:
                 self.said.update(names)
-                now.append(self._say(t, 1, f"Did you skip {' and '.join(names)}?"))
+                now.append(self._say(t, 1, hint_text(names)))
         return now
 
 
@@ -111,7 +119,7 @@ def check():
         for a in sorted(A[v], key=lambda a: a["t"]):
             pol.omission(a["t"], a["step"], a["missing"], ks[a["qid"]])
             mine += [(a["t"], u["text"]) for u in pol.tick(a["t"])]
-        ref = [(m["t"], f"Did you skip {' and '.join(m['names'])}?")
+        ref = [(m["t"], hint_text(m["names"]))
                for m in say_once(A[v], lambda a, c=cal: 1 / (1 + math.exp(-(c[0] + c[1] * logit(ks[a["qid"]])))) >= PSTAR)]
         assert mine == ref, (v, mine, ref)
         n += len(mine)
