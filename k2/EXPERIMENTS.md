@@ -2871,6 +2871,17 @@ moments caught by true alerts (window [m − 10, m + 60] s, at the delayed time)
 **Rule (fixed before).** Met if, against FU19, false alerts per 10 min fall while at least as many true alerts are
 kept, or more true alerts are kept at no more false alerts.
 
+**Result (2026-12-05, `results/fusion/fu26_persist.md`): not met.** Truth objective (annotated starts).
+
+| Arm | true kept | false / 10 min | precision | moments by true alerts (of 23) |
+|---|---|---|---|---|
+| FU19 (k = 0) | 27 | 0.30 | 79 % | 7 |
+| FU26 (k held out) | 27 | 0.30 | 79 % | 7 |
+| fixed k = 6 / 12 s (reported) | 22 / 6 | 0.26 / 0.22 | 79 / 55 % | 5 / 3 |
+
+Every held-out video chooses k = 0. Waiting removes true alerts as fast as false ones: the trigger segments of real
+deviations are as short as the spurious ones, so persistence carries no signal once the look has run. Closed.
+
 ## FU25: The omission-alert look as a contrast with what the fine log shows (pre-registered 2026-12-05, before running; GPU ≈ 25 min, then CPU)
 
 **Why.** FU21: the confirming look's losses are confident yeses on look-alike work before the step is done (P 0.76 to
