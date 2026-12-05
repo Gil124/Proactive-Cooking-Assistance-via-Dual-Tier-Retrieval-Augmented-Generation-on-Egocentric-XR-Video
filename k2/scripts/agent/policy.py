@@ -12,7 +12,11 @@ Decisions (adopted or design values, each named):
 - One channel: nothing overlaps; an alert (D_t = 2) pre-empts queued hints and is never deferred (design).
 - No waiting for a pause (AG02: no K2 signal marks one; AG03 pending).
 - D_t = 2 from K1 timers only (no vision sensor for doneness, E40 / E48): spoken when a timed step runs past its
-  duration by `MARGIN` s; repeated once after `REPEAT` s if still running (design values, not validated).
+  duration by `MARGIN` s; repeated once after `REPEAT` s if still running (design values, not validated). The step
+  log cannot start or stop such timers (AG06, AG07), so `start_timer` / `stop_timer` are for a future reliable signal.
+- Pan check (D_t = 1): `food(t, text)` with each K2 FOOD line. Food named in a pan / pot in 2 of 3 looks starts the
+  state (AG09: catches 73 to 77 % of cooking steps at their start); a 60 s gap ends it. Past `CHECK_AFTER` s one
+  spoken check, worded as a check because the state outlives cooking a third of the time (AG10).
 `--check`: replays AG04's wording-1 alerts and asserts the same hints as AG04's H1 arm.
 """
 import math
@@ -22,6 +26,8 @@ COSTS = (2.0, 1.0)  # C_FA : C_miss for a spoken hint (AG04; author decision pen
 CAL = (1.291, 0.982)  # (intercept, slope) on logit(keep): `--check` refits it on all 14 dev videos (FU16 wording 1)
 WORDS_PER_S = 2.5
 MARGIN, REPEAT = 15.0, 30.0
+CHECK_AFTER, STATE_GAP = 180.0, 60.0  # design values: the author sets CHECK_AFTER for the egg test (K1 "Cook eggs": 60 s)
+VESSEL = ("pan", "pot", "wok", "saucepan")
 MAX_WORDS = 6  # words of a step's name in a spoken hint (Notes/26: hints of up to 34 words took 12 s to say)
 
 
@@ -44,6 +50,7 @@ class Policy:
         self.said, self.done = set(), set()
         self.hints, self.timers, self.out = [], {}, []
         self.busy_until = -1e9
+        self.recent, self.pan = [], None  # last 3 FOOD looks; {"start", "last", "said"} while the state is on
 
     def p_true(self, keep):
         a, b = self.cal
@@ -55,6 +62,17 @@ class Policy:
 
     def seen(self, t, step):
         self.done.add(step)
+
+    def food(self, t, text):
+        words = (text or "").lower().replace(",", " ").split()
+        on = any(w in VESSEL for w in words)
+        self.recent = (self.recent + [on])[-3:]
+        if self.pan and t - self.pan["last"] >= STATE_GAP:
+            self.pan = None
+        if on and self.pan:
+            self.pan["last"] = t
+        elif on and sum(self.recent) >= 2:
+            self.pan = {"start": t, "last": t, "said": False}
 
     def start_timer(self, t, step, seconds):
         self.timers[step] = {"due": t + seconds + MARGIN, "n": 0}
@@ -78,6 +96,10 @@ class Policy:
                     del self.timers[step]
                 else:
                     tm["due"] = t + REPEAT
+        p = self.pan
+        if p and not p["said"] and t - p["start"] >= CHECK_AFTER and t >= self.busy_until:
+            p["said"] = True
+            now.append(self._say(t, 1, f"The pan has been cooking for {int(CHECK_AFTER // 60)} minutes: check it."))
         while self.hints and t >= self.busy_until:
             h = self.hints.pop(0)
             names = [p for p in h["missing"] if p not in self.said and p not in self.done]

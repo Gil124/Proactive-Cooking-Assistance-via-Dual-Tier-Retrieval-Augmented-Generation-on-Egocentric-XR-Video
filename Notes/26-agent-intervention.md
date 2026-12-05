@@ -148,6 +148,8 @@ those episodes ending > 60 s after the interval (would-be false "running long" t
   ("The eggs have been in the pan for three minutes: check them."), not a D_t = 2 alarm, until an off-heat signal
   exists. A third of such checks would come when cooking is already over; at one check per session that is a small,
   explainable cost. D_t = 2 stays reserved for a stronger signal (none today).
+- Implemented in `k2/scripts/agent/policy.py` (`food()`): one check, "The pan has been cooking for 3 minutes: check it."
+  (neutral words: K2's food names can be wrong); `CHECK_AFTER` = 180 s is a design value for the author to set.
 
 ### AG09: can K2's FOOD state ("eggs in the pan") start a cooking timer? (pre-registered 2026-12-05, before running; CPU)
 
