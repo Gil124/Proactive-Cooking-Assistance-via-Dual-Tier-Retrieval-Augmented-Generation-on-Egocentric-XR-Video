@@ -2977,6 +2977,20 @@ One variable: the question (choice instead of yes / no) at the window FU16 found
 **Rule (fixed before).** Met if, in at least 2 of 3 wordings, the contrast keeps more true alerts than FU16's look at no
 more false alerts per 10 min. Reported: AUROC; FU21's moments caught by true alerts; the three-wording mean.
 
+**Result (2026-12-05; objective, timed CaptainCook4D labels; `results/fusion/fu25_contrast.md`). Not met (0 of 3).**
+
+| Wording | FU16: true kept, false / 10 min, AUROC | FU25 contrast | moments caught (by true alerts) |
+|---|---|---|---|
+| 1 | 26, 0.22, 0.933 | 24, 0.30, 0.842 | 10 of 23 (7) |
+| 2 | 22, 0.26, 0.900 | 23, 0.65, 0.756 | 10 (8) |
+| 3 | 26, 0.13, 0.934 | 20, 0.43, 0.803 | 8 (6) |
+| mean of three | 27, 0.30, 0.937 (FU19) | 22, 0.26, 0.830 | 10 (7) against FU19's 10 (7) |
+
+The choice "A) the missing step or B) the work the fine log shows" separates true from false alerts worse than the
+plain yes / no question in every wording (AUROC 0.76 to 0.84 against 0.90 to 0.93). Reading: the fine log's step
+names are themselves often wrong or vague at these moments, so offering them as the alternative adds noise, and the
+4B does not use a contrast better than a direct question. FU19 stays the confirming look. Closed.
+
 ## FU24: The omission-alert look calibrated by a content-free pass (pre-registered 2026-12-05, before running; GPU ≈ 15 min, then CPU)
 
 **Why.** FU21 / AG05: the confirming look's remaining losses are confident yeses (P 0.76 to 0.83) on steps not yet
