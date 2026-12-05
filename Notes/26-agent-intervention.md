@@ -134,6 +134,15 @@ precision ≥ 50 % at [−2, +5] s, with recall at least 20 points above chance.
 **Evidence.** Objective. Nothing is fitted; the word lists are fixed now. Disclosed: I counted 229 egg narrations in
 P03 / P04 (pick up 53, crack 9) and nothing about pans.
 
+**Result (2026-12-05; `k2/results/agent/ag08_pan_events.md`).** 315 gold events in 28 videos. **Not met (0 of 3):**
+recall 10 to 11 % (live 15 %), precision 23 to 29 % (live 31 %), chance recall 2 %. K2 sees these events five times
+more often than chance but far too rarely to start a timer: a pour or put into a vessel is a brief hand action, the
+kind the observer misses most (E201: takes and puts are 78 % of HD-EPIC's actions and mostly lost). The gold list is
+broad (it includes putting a pan on the hob), which the K2 side also names. **Consequence:** K2 cannot yet drive a
+cooking timer from an event; D_t = 2 for the home test needs either the observer improvements K2 is working on
+(`fix-observer-bottleneck`) or a state rather than an event (food seen in the pan across several looks), which I test
+next if it can be scored objectively.
+
 ### AG07: a timer anchored on the step's first sighting, stopped by the next step (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** AG06 failed because the live log's run of a cooking step breaks up. A timer need not follow the run: start it
