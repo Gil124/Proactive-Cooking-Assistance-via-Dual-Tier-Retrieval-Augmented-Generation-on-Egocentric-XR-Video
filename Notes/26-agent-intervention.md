@@ -116,6 +116,18 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG07: a timer anchored on the step's first sighting, stopped by the next step (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** AG06 failed because the live log's run of a cooking step breaks up. A timer need not follow the run: start it
+at the step's first live segment and stop it only when a task-graph child of the step (a step that must follow it)
+appears in the live log.
+
+**Design.** AG06's data, truth and margin; one change: the hint fires at first live start + stated + 15 s unless a
+child of the step has a live segment starting before then. Steps absent from the live log give no hint.
+
+**Rule (fixed before running).** AG06's: precision ≥ 70 % and recall ≥ 50 % of overruns. Disclosed: I saw AG06's
+per-instance table (starts, runs, overruns) before writing this; the alternative is the obvious one, not tuned to it.
+
 ### AG06: timer hints from a step's stated duration, driven by the live step log (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Without a vision sensor for doneness, the only D_t = 2 path is a K1 timer ("Cook eggs", 60 s; "push spatula
@@ -134,6 +146,14 @@ automation is worse than none) and it catches ≥ half the overruns. At most 15 
 not an adoption on its own; "or until" makes two of the durations soft, so an overrun is not always an error.
 
 **Evidence.** Objective (gold segments). Disclosed: I listed which steps state durations; no durations or outcomes seen.
+
+**Result (2026-12-05; `k2/results/agent/ag06_timers.md`).** 14 timed step instances in 5 videos; 4 gold overruns.
+**Not met:** 1 timer hint, and it was false (precision 0 %); 0 of 4 overruns caught. The live step log cannot hold a
+timer on these steps: its runs are fragmented (6 to 43 s where the gold step lasts 47 to 173 s, so the timer stops
+early), 2 instances are absent, and 4 are dated 2 to 13 min away from the gold step (another moment called by that
+name); the median start error is 52 s. Cooking steps such as "keep mixing" and "cook covered" are long and visually
+static, which is exactly where a per-second step head drops out. The D_t = 2 timer path is **not usable** with
+continuity of the live step log; AG07 tests a start-anchored timer stopped by the next step.
 
 ### AG05: the cost threshold on Fusion's three-wording stream (pre-registered 2026-12-05, before running; CPU)
 
