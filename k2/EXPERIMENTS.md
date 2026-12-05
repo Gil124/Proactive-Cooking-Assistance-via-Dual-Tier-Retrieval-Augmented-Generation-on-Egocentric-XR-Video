@@ -2855,6 +2855,20 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU19: The omission-alert look as a prompt ensemble: P(yes) averaged over the three wordings (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** FU16 met its rule on 2 of 3 wordings (true kept 81 / 69 / 81 %); a small VLM's yes / no varies with the wording
+and leans to yes (literature pass `results/fusion/fu_research_2026-12-05.md`: Prompt Ensembles, Batch Calibration,
+Calibrate Before Use). Averaging the wordings is the standard remedy, and FU16 already scored every window under all three.
+**Design** (`scripts/fusion/fu19_ensemble.py`, CPU, FU16's stored P(yes)). FU16's 65 alerts (32 true), windows, truth,
+keep score (1 − min over named parents of max over windows) and held-out-by-video threshold; one change: each window's
+P(yes) is the mean of the three wordings' P(yes). Arm B (reported, not tested): each wording's logit first shifted by
+its mean logit over the other videos' windows (Batch Calibration, held out), then the mean logit. Robustness: the three
+pairs of wordings, each averaged the same way.
+**Rule (fixed before; FU13's).** Met if the three-wording mean has false alerts / 10 min at most half the raw detector's
+(1.43) and keeps ≥ 80 % of true alerts, and at least 2 of the 3 pairs meet the same rule. Reported: AUROC of the keep
+score, against each single wording. Caveat: the three wordings' looks triple the look cost per alert window.
+
 ## FU17: Does K2's newest look make ingredient omission alerts better? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU12 to FU16 ran on CaptainCook4D with the step tracker's fine log. K2 has since moved to HD-EPIC and its newest
