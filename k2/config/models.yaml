@@ -242,6 +242,16 @@ models:
     device: mlx
     max_rate_fps: 1.0
 
+  qwen35_9b_mlx4:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: mlx-community/Qwen3.5-9B-MLX-4bit}
+    precision: 4bit
+    description: Qwen3.5 9B, 4-bit MLX on the Mac (E222's model ceiling)
+    device: mlx
+    max_rate_fps: 1.0
+
   qwen35_2b_mlx4:
     slot: B
     pattern: 5
