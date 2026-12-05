@@ -616,8 +616,12 @@ def build(out="results/report/K2_architecture.pdf"):
                "gain, so the two separate images stay. Timing each part of a look shows that half of it is reading the "
                "prompt, a third is writing the answer and an eighth is the image encoder. Letting the model draft a few "
                "words ahead with its own built-in head and check them in one step saved only 5 % and, with the compressed "
-               "weights, changed one answer in five, so I left it out. I am now testing a cascade: the 2B looks first and "
-               "the 4B is asked only when the 2B is unsure.")]
+               "weights, changed one answer in five, so I left it out. A cascade, where the 2B looks first and the 4B "
+               "answers only the 30 % of looks the 2B is least sure about, saved 16 % of the computing but still scored a "
+               "little lower than the 4B alone. The 2B's confidence does point at the right looks, so this is the most "
+               "promising of the four, but for now the cheapest way to keep the gain is the 4B looking less often. Skipping looks when the view "
+               "has not changed, while never going more than 4 s without one, kept the full score with 30 % fewer looks "
+               "on recorded looks; I am now running it live to measure the real GPU share.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

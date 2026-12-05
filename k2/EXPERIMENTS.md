@@ -1955,6 +1955,36 @@ videos 0 / 3 / 10, p = 0.25. All 42: 11 vs 16 within 10 s. The log has several e
 E174's L1 hit (an entry near the onset) does not mean the log alone dates the step; the choice among similar entries is
 the open part, for the recipe-free log as for the fine log.
 
+## E214: E200's skip rule on the proposed look (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** The author: less computing. E209 to E213: no lighter model or lighter look keeps the result; looking less often
+does save GPU. E200 (one frame): skipping looks whose view barely changed, with a look at least every 4 s, beat dropping
+looks evenly (frozen on P03, confirmed on P04).
+**Design** (`scripts/e214_skip_new_look.py`). E200's frozen rule unchanged (thumbnail change, 50 % target, G 4 s) on
+E204's looks (two frames + definitions, every 2 s), all 39 dev videos; against evenly dropping the same number of looks
+per video. Reported: all looks, every other look, GPU share (kept looks × median look ÷ video length), 1 s.
+**Rule (fixed before).** The skip rule carries over to the proposed look if skip − evenly in F1 above chance at 3 s has
+an interval above 0.
+**Result (2026-12-05): not met at 3 s; met at 1 s (descriptive).** `results/understanding/e214_skip_new_look.md`,
+objective. The rule keeps 70 % of the looks (GPU share 63 % against 90 % for every look on the 2 s grid). Above chance at
+3 s: all looks 0.132, skip rule 0.132, evenly the same number 0.124, every other look 0.114. Skip − evenly +0.008
+(−0.002 … +0.018) at 3 s, +0.013 (+0.007 … +0.018) at 1 s. Not registered, descriptive: skip − all looks +0.000
+(−0.008 … +0.009); skip − every other look +0.018 (+0.008 … +0.029). On the proposed look the skip rule keeps the full
+score with 30 % fewer looks; E215 tests it live.
+
+## E215: The proposed look live with E200's skip rule (pre-registered 2026-12-05, before running; GPU, ≈ 11 h)
+
+**Why.** The author: less computing. E214: the skip rule keeps the proposed look's score with 30 % fewer looks, re-scored
+on a fixed 2 s grid. Live, the GPU stays idle on skipped ticks, which is the saving the author asked for.
+**Design** (`scripts/e215_live_skip.py`, `data/runs/queue_week131.sh`). E207's live form (the video on the wall clock at
+4 fps, two 320 frames, the definitions, the instructions reused, no minimum) on a 2 s clock: at each tick the newest
+frame's 32 × 32 grey thumbnail is compared with the last looked-at one, and E200's frozen rule (50 % target, a look at
+least every 4 s) decides whether to look; if not, the GPU stays idle until the next tick. All 39 dev videos. GPU share
+= total look time ÷ video time. Against E207 (whenever free), E207 thinned to every 4 s, and K2 v3. Smoke test (90 s):
+37 looks, 1.65 s each, GPU share 64 %.
+**Rule (fixed before).** The skip rule live is proposed as K2's schedule if its GPU share is ≤ 70 % and the lower end of
+the per-video difference in F1 above chance at 3 s (skip live − E207 whenever free) is ≥ −0.02.
+
 ## E213: A cascade: the 2B looks first, the 4B only when the 2B is unsure (pre-registered 2026-12-04, before running; GPU, ≈ 6 h)
 
 **Why.** The author: keep the results with less computing. E209: the 2B alone scores lower (−0.029 above chance). E211:
@@ -1971,6 +2001,13 @@ q is fixed in advance, not tuned.
 **Rule (fixed before).** The cascade with q = 30 % is proposed if its compute is ≤ 85 % of the 4B's and the lower end of
 the per-video difference in F1 above chance at 3 s (cascade − 4B alone) is ≥ −0.02. Reported: the other q, the random
 control (does the confidence pick the right looks?), 1 s.
+**Result (2026-12-05): not met, narrowly; the 4B alone stays.** `results/understanding/e213_cascade.md`, objective. 2B
+look 0.97 s, 4B 1.81 s. Above chance at 3 s: 4B alone 0.132; 2B alone 0.095 (54 % of the compute; −0.037, −0.055 …
+−0.019); cascade with the 4B on the least sure 30 % 0.117 at 84 % of the compute (−0.015, −0.030 … −0.001: the lower end
+misses −0.02); least sure 20 % 0.107 (74 %), 50 % 0.118 (104 %, more than the 4B alone). The confidence does pick the
+looks that need the 4B: least sure 30 % against a random 30 % +0.012 (+0.004 … +0.020). Raw F1 at 3 s 0.249 against
+0.268. Saving 16 % of the GPU for about −0.015 is a poor trade next to looking less often with the 4B (every 4 s:
+about 36 % of the GPU, E209).
 
 ## E212: The 4B writes its answer with its own multi-token-prediction head (pre-registered 2026-12-04, before running; GPU, ≈ 1.5 h)
 

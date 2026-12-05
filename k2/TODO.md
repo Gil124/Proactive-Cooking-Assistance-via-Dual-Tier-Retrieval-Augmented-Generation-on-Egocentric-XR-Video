@@ -84,7 +84,9 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E210** two frames as one 2-frame clip: not met (17 % faster, −0.049 above chance; below one frame)
 - [x] **E211** where the look's time goes: vision 12 %, reading 51 %, writing 37 %
 - [x] **E212** the 4B writing with its own MTP head: not met (80.9 % identical answers, 5.2 % faster)
-- [ ] **E213** cascade, the 2B first, the 4B on its least sure 30 % (`queue_week130.sh`): running
+- [x] **E213** cascade, the 2B first, the 4B on its least sure 30 %: not met narrowly (84 % compute, −0.015, lower end −0.030)
+- [x] **E214** skip rule on the proposed look: not met at 3 s vs evenly; equal to all looks with 70 % of them
+- [ ] **E215** proposed look live with the skip rule (`queue_week131.sh`): running
 - [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?
