@@ -621,7 +621,9 @@ def build(out="results/report/K2_architecture.pdf"):
                "little lower than the 4B alone. The 2B's confidence does point at the right looks, so this is the most "
                "promising of the four, but for now the cheapest way to keep the gain is the 4B looking less often. Skipping looks when the view "
                "has not changed, while never going more than 4 s without one, kept the full score with 30 % fewer looks "
-               "on recorded looks; I am now running it live to measure the real GPU share.")]
+               "on recorded looks. Live it used about 60 % of the GPU and lost a little of the score (0.115 against 0.135 above "
+               "chance), so it is the lighter setting rather than a free saving: still far better than my old setup, at about "
+               "the same computing.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

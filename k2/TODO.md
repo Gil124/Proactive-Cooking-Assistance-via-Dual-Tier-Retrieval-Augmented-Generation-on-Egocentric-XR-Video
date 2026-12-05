@@ -86,7 +86,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E212** the 4B writing with its own MTP head: not met (80.9 % identical answers, 5.2 % faster)
 - [x] **E213** cascade, the 2B first, the 4B on its least sure 30 %: not met narrowly (84 % compute, −0.015, lower end −0.030)
 - [x] **E214** skip rule on the proposed look: not met at 3 s vs evenly; equal to all looks with 70 % of them
-- [ ] **E215** proposed look live with the skip rule (`queue_week131.sh`): running
+- [x] **E215** proposed look live with the skip rule: not met narrowly (62 % GPU, −0.020, lower end −0.035); the lighter setting
 - [ ] **E216** swapping the observer (Qwen3-VL 2B, Gemma 4 E2B): after E220
 - [ ] **E218** learned gate vs the hand skip rule (CPU; end of `queue_week134.sh`)
 - [ ] **E219** E208's 14 videos scored (CPU, exploratory)

@@ -2089,6 +2089,17 @@ least every 4 s) decides whether to look; if not, the GPU stays idle until the n
 **Rule (fixed before).** The skip rule live is proposed as K2's schedule if its GPU share is ≤ 70 % and the lower end of
 the per-video difference in F1 above chance at 3 s (skip live − E207 whenever free) is ≥ −0.02.
 **Disclosure (2026-12-05, before scoring).** Other sessions ran CPU work on the Mac during this live run: the Fusion session's FU17 to FU21 (light, about 15:25 to 16:10 WET) and FU23 (MiniLM embeddings of about 50k lines, the heaviest, about 16:19 to 16:45 WET); the Agent session's AG01 / AG02 CPU scoring (times not logged). The P04 videos finished between 15:34 and 16:53 (165333, 170520, 172534, 173337, 175337, 181030, 20240415-175615) overlap these windows; their look times and GPU share may be inflated, and the result reports them separately.
+**Result (2026-12-05): not met (narrowly).** `results/understanding/e215_live_skip.md`, objective. Live, the skip rule
+uses 62 % of the GPU (374 looks per video against 589 whenever free; the newest frame 0.26 s old when a look starts).
+Above chance at 3 s: whenever free 0.135, skip rule 0.115, every 4 s (E207 thinned) 0.105, K2 v3 0.066. Skip − whenever
+free −0.020 (−0.035 … −0.005) at 3 s, −0.015 (−0.029 … +0.001) at 1 s: the lower end misses the −0.02 bar. Not
+registered, descriptive: skip − every 4 s +0.010 (−0.007 … +0.027) at 3 s and +0.031 (+0.018 … +0.046) at 1 s; skip −
+K2 v3 +0.048 (+0.032 … +0.068). Live, the skip rule loses a little of what it kept on the fixed grid (E214: +0.000 against
+all looks): whenever free looks every 1.8 s, denser than the grid's 2 s, so skipping costs more there. CPU overlap
+(disclosed above): the seven overlapped videos used 64 % of the GPU (median look 1.93 s) against 62 % (1.75 s) for the
+other 32; the conclusion does not depend on them. Reading: the skip rule is the lighter option (about 60 % of the GPU,
++0.048 over K2 v3, between whenever free and every 4 s), not a free saving; whenever free stays the proposal, with the
+skip rule reported as its lighter setting.
 
 ## E213: A cascade: the 2B looks first, the 4B only when the 2B is unsure (pre-registered 2026-12-04, before running; GPU, ≈ 6 h)
 
