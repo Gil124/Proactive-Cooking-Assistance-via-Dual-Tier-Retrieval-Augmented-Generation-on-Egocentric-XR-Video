@@ -647,7 +647,10 @@ def build(out="results/report/K2_architecture.pdf"):
                     "branch of the recipe, not a mistake. The recipe graph already says which steps can stand in for each other, "
                     "and reading it that way removes most false warnings without losing any real missed step. The remaining ones "
                     "come from recipe steps that still bundle two actions, which I will split.",
-                    "<b>When the assistant speaks.</b> On the glasses every hint is spoken, so a false hint costs more than on a "
+                    "<b>When the assistant speaks.</b> I want the assistant to be proactive without turning me into a robot that "
+                    "follows its orders. It tells me what it saw and asks ('Did you skip whisking the eggs?'), says it once, and "
+                    "otherwise stays quiet; it never reads out the next step. A step I leave out on purpose, because I chose "
+                    "another way of doing it, should not be called a mistake. On the glasses every hint is spoken, so a false hint costs more than on a "
                     "screen. The assistant says each missing step once and keeps a gap between messages. It cannot yet tell when my "
                     "hands are free: the observer's words do not mark pauses, so hints are spoken as soon as they are ready. "
                     "The assistant speaks a hint only when it is fairly sure: I set the bar by what a false hint costs compared "
