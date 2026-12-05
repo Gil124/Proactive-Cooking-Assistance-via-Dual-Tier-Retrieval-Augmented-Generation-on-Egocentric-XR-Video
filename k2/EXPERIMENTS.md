@@ -2897,6 +2897,21 @@ One variable: the view at the deciding window (3 frames / 3 s → 6 frames / 12 
 alerts per 10 min. Reported: AUROC; the three-wording mean against FU19. If met, a chance check (the wide view taken
 at a random other window of the same alert) is run before any claim, and a blind review page follows.
 
+**Result (2026-12-05; objective, timed CaptainCook4D labels; `results/fusion/fu30_wide.md`). Not met (1 of 3).**
+
+| Wording | FU16: true kept, false / 10 min, AUROC | FU30 (6 frames, 12 s) |
+|---|---|---|
+| 1 | 26, 0.22, 0.933 | 27, 0.39, 0.922 |
+| 2 | 22, 0.26, 0.900 | 26, 0.26, 0.949 |
+| 3 | 26, 0.13, 0.934 | 26, 0.17, 0.915 |
+| mean of three | 27, 0.30, 0.937 (FU19) | 27, 0.22, 0.935 |
+
+Only wording 2 (FU16's weakest) improves; the other two keep about the same true alerts with more false ones. The
+three-wording mean drops two false alerts in 230 min at the same true count, too small to read and outside the rule.
+GPU: 291 looks in about 15 min. Reading: a wider view at the doubtful moment does not fix the confident wrong yeses
+either. Four fixes (FU24, FU25, FU29, FU30) leave FU19 where it was (84 % of true alerts, 0.30 false / 10 min): this
+is the 4B's limit on look-alike work, not a scoring or framing problem. FU19 stays. Closed.
+
 ## FU29: The confirming look must see the parent step in two windows, not one (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU21: the confirming look's remaining losses are single confident yeses (P 0.76 to 0.83) on look-alike work
