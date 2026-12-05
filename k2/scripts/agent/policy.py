@@ -28,14 +28,15 @@ WORDS_PER_S = 2.5
 MARGIN, REPEAT = 15.0, 30.0
 CHECK_AFTER, STATE_GAP = 180.0, 60.0  # design values: the author sets CHECK_AFTER for the egg test (K1 "Cook eggs": 60 s)
 VESSEL = ("pan", "pot", "wok", "saucepan")
-MAX_WORDS = 6  # words of a step's name in a spoken hint (Notes/26: hints of up to 34 words took 12 s to say)
+MAX_WORDS = 5  # words of a step's name: a hint ≤ 9 words (Notes/26b: one unit, 5 to 9 words; up to 34 words took 12 s)
+HINT_EARCON = None  # Notes/26b: no earcon before a hint by default; "chime" is the pilot's A/B arm
 
 
 def hint_text(names):
     """One step, at most MAX_WORDS of its name, then a count of the others: every named step counts as said."""
     first = " ".join(names[0].split()[:MAX_WORDS])
     more = len(names) - 1
-    return f"Did you skip {first}" + (f", and {more} other step{'s' if more > 1 else ''}?" if more else "?")
+    return f"Did you skip {first}" + (f", and {more} more?" if more else "?")
 
 
 def logit(x):
@@ -81,7 +82,7 @@ class Policy:
         self.timers.pop(step, None)
 
     def _say(self, t, sev, text):
-        u = {"t": t, "severity": sev, "earcon": "alarm" if sev == 2 else "chime", "text": text}
+        u = {"t": t, "severity": sev, "earcon": "alarm" if sev == 2 else HINT_EARCON, "text": text}
         self.out.append(u)
         self.busy_until = t + len(text.split()) / WORDS_PER_S + 0.5
         return u

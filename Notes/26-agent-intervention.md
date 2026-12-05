@@ -41,7 +41,8 @@ The PIC's visual channels (peripheral vs central, dismissible) collapse into one
   15 words and 4.0 s, up to 34 words and 12.2 s ("Did you skip Chop 1 green chilli and Chop 1 tsp cilantro and …").
   Design rule now in `k2/scripts/agent/policy.py`: name the first missing step in at most 6 words, then "and N other
   steps"; every named step counts as said. Median 10 words, 2.9 s, at most 4.2 s; the decisions are unchanged (the
-  replay check still matches AG04 exactly). The K1 phrases ("add salt") would be shorter still once Fusion names K1
+  replay check still matches AG04 exactly). After `26b` (2026-12-05): 5 words of the name, then "and N more", no earcon:
+  median 9 words and 2.5 s, at most 11 words and 3.8 s. The K1 phrases ("add salt") would be shorter still once Fusion names K1
   nodes rather than the dataset's step text.
 
 ### The policy, as a function
@@ -87,6 +88,25 @@ every message is heard. So (1) the suggestion threshold should sit at the strict
 gives p* ≈ 0.67); (2) the budget proposed by the review, at most 6 spoken suggestions per hour in total and at most 1
 false alert per hour, is a reasonable first target; (3) say-once memory matters more (repeats are the worst noise);
 (4) waiting for a breakpoint is the main tool the literature offers, so the agent needs a breakpoint signal (AG02).
+
+**Audio only (second review, `26b-audio-literature.md`, 33 sources).**
+
+| Question | Finding | Strength |
+|---|---|---|
+| Will hints be accepted? | No published acceptance rate for proactive spoken hints while cooking, nor for audio prompts on camera glasses. Smart-speaker "good time to talk?" probes at home were refused 47 % of the time (3,572 answers) | [V] abstract (Cha et al., IMWUT 2020) |
+| What drives acceptance? | Appropriateness, not usefulness: overall impression r = .925 with appropriateness, .517 with usefulness; suggestions rated better than imposed help | [V] (Reicherts et al., CUI 2021, N = 47) |
+| A cue before speaking? | In a kitchen, a sound "access ritual" followed by waiting for the user was missed, so the help never came; a yes / no follow-up got one-word "yes" replies. People want a cue or permission first, except for urgent or health matters | [V] (Jaber et al., CHI 2024; Zargham et al., CUI 2022, N = 15) |
+| Alarm sound | One urgency-coded earcon that is itself the alarm (≈ 6 pulses / s, ≈ 800 Hz, 15 to 25 dB above the masked level), then speech at once; a generic tone before a voice warning did not speed responses | [V] FHWA 2004; Edworthy 1991 |
+| Message length | One unit of information, about 5 to 9 words (2 to 3.5 s) for a hint, 1 to 4 words for an alarm | moderate (FHWA; Vilimek 2005) |
+| Noise | A range hood at full speed exceeded 57 dB(A) in all 14 homes measured | [V] abstract (Singer et al.) |
+| Replies | Cooks say "okay" anyway (24 % of turns); spoken yes / no answers caused frequent errors in homes: allow an optional one-word reply, never require one | [V] (Vtyurina CHI 2018; Wei CHI 2022) |
+| Timing | Guidance valued at step transitions and silence during steady work; 20 % found guidance too long | moderate (Pro²Assist, T122) |
+
+**Changes to the design (2026-12-05):** a D_t = 1 hint has **no earcon by default** and starts with its topic (a soft
+chime is the pilot's first A/B, never chime-then-wait); a D_t = 2 alert is one urgency-coded earcon, then ≤ 4 words at
+once; hints ≤ 9 words; loudness set from a sound-level measurement at the ear with the hood on; each hint said once.
+**The pilot needs scripted mistakes:** a 5 to 10 min egg session at 1 to 6 hints per hour would usually hear none
+(`26b` §(c) lists the pilot measures).
 
 ## 3. How the policy is evaluated without new recordings
 
