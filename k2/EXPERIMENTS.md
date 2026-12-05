@@ -3142,6 +3142,13 @@ alert from every arm (possibly real omissions; not tested). **Reading:** a whole
 words cannot carry omission alerts at any K2 look tested; an alert needs a time anchor (where in the recipe the
 ingredient is due) and a check at that moment (FU16's look).
 
+**Check after the rule (2026-12-05, disclosed; `scripts/fusion/fu18_check.py`, `results/fusion/fu18_check.md`).** Part (a)
+compared against 0.5, but cutting *any* ±5 s windows removes some unique evidence. With windows of the same lengths cut
+at random times (20 offsets), E207's log is "detected" for 42 % of ingredients against 47 % with the real add windows:
++0.039 per capture (+0.012 … +0.072; sign-flip p 0.032); K2 v3 +0.028 (p 0.063), E199 +0.038 (p 0.126). So only about 4
+points of FU18's signal are specific to the add moments; (a) holds narrowly against the right control, and the reading
+stands (words alone cannot carry ingredient omission alerts). Prompted by FU27's stub test (FU27).
+
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of
