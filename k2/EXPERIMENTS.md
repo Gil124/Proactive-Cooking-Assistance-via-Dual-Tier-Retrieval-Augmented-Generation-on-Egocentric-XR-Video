@@ -3074,6 +3074,23 @@ deletions reported. One variable: the K2 look (K2 v3 gated every 4 s, one frame 
 bootstrap interval below 0) and q does not rise (upper end of its interval ≤ +0.01). Reported: whether any FU4 detector
 now meets FU4's rule (recall ≥ 0.5 within 60 s at ≤ 1 false alert / 10 min, precision ≥ 0.7), and the GPU share.
 
+**Result (2026-12-05; objective, timed CaptainCook4D labels; `results/fusion/fu22_sensor.md`). Not met.** The newest
+look ran on all 14 dev videos (3.96 h, 7406 looks against K2 v3's 2759; GPU share 1.00, it looks back to back).
+
+| Log (13 K1-clean videos) | silent s | wrong w | spurious q |
+|---|---|---|---|
+| K2 v3 (dev38_clean) | 0.644 | 0.357 | 0.069 |
+| newest look (E207 live) | 0.665 | 0.235 | 0.043 |
+| FU6b's requirement | ≤ 0.25 | | ≤ 0.04 |
+
+Per video, newest − K2 v3 (all 14, bootstrap 95 %): s +0.084 (−0.010 … +0.212), w −0.113 (−0.175 … −0.045),
+q −0.061 (−0.098 … −0.028). The rule needed s to fall; it did not (if anything it rose). What did change: when the
+newest look names a K1 step it names the right one more often (wrong class 36 % → 23 %), and it names K1 steps outside
+them far less (q 0.069 → 0.043, almost FU6b's 0.04). FU4's detectors on the 4 s grid: best is "raw 3-of-4, parent seen
+twice", recall 63 % at 1.05 false / 10 min, precision 32 % (K2 v3: 52 %, 1.30, 28 %); none meets FU4's rule
+(precision ≥ 70 %). Reading: the newest look is quieter and more precise, not more talkative; silence during steps
+(two in three looks) remains the block for word-based alerts, so the fine step log stays the sensor.
+
 ## FU19: The omission-alert look as a prompt ensemble: P(yes) averaged over the three wordings (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU16 met its rule on 2 of 3 wordings (true kept 81 / 69 / 81 %); a small VLM's yes / no varies with the wording
