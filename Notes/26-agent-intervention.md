@@ -10,6 +10,27 @@ E4B on a GPU server, SSIM gate, visual peripheral vs central notifications) and 
 **Author, 2026-12-05: the first test is audio only.** Ray-Ban Meta glasses: a camera and speakers, no display, no hand
 gestures, so the author can test at home (`25-xr-devices-user-test.md`, fallback option 2). Every output is sound.
 
+### The goal: proactive, but not a "meat robot" (author, 2026-12-05)
+
+The agent must be **proactive** (it speaks with no user query) and must **not reduce the cook to a "human centaur" /
+"meat robot"**. My reading, open to the author's correction: not a *reverse* centaur (the machine as head, the person
+as body executing its commands, as in voice-directed warehouse picking). The cook keeps the decisions and the skill;
+the assistant tells the cook what they would want to know and cannot see themselves, and otherwise stays quiet.
+
+Design rules that follow, and where the current design stands:
+
+| Rule | Current design | Status |
+|---|---|---|
+| Inform or ask, never command (except safety) | hints are questions ("Did you skip …?"); the pan check is an invitation ("check it") | met |
+| No step-by-step dictation | no next-step guidance at all; only deviations are spoken | met |
+| Sparse | ≈ 5 hints per hour (AG04), 1.5 pan checks per hour (AG09 replay); the fixed-rate reminder (AG01 B3: 4.7 per 10 min, 7 % precision) is the meat-robot extreme and is rejected | met on dev |
+| Say it once, leave the decision to the cook | say once (AG01, AG04); no repeats of hints; no nagging | met |
+| A valid alternative is not an error | Fusion's omission path uses CaptainCook4D's single task graph; K1's preference points (8, 21 alternatives) must suppress alerts for a branch the cook chose | **open** (Fusion, for the home test) |
+| Does not create dependence | not measured | pilot interview: did the cook start waiting for the assistant? |
+
+**Measure it:** beside timeliness and precision, every policy reports *directiveness*: spoken messages per hour and
+the share worded as commands.
+
 ### Inputs
 
 | From | What arrives | Rate and quality (dev numbers) |
