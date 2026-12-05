@@ -128,6 +128,15 @@ child of the step has a live segment starting before then. Steps absent from the
 **Rule (fixed before running).** AG06's: precision ≥ 70 % and recall ≥ 50 % of overruns. Disclosed: I saw AG06's
 per-instance table (starts, runs, overruns) before writing this; the alternative is the obvious one, not tuned to it.
 
+**Result (2026-12-05; `k2/results/agent/ag07_anchor_timers.md`).** **Not met:** 8 hints, 2 on overruns (precision
+25 %, recall 50 %), and one of the two fires 581 s before the gold overrun (anchored on a wrong early sighting): in
+effect one useful hint in 14 instances. Anchoring removes the fragmentation but exposes the other problem: the live
+log calls the step at the wrong time. **Conclusion for D_t = 2:** neither timer drives an alert on CaptainCook4D's
+cooking steps. A timer for the egg test should start from an event K2 itself sees reliably and that does not depend on
+step recognition (for example, K2's ACTION "pouring" with FOOD egg into the pan), and stop on a K2 event ("putting" the
+pan off the heat, or eggs on a plate). That is a proposal for the home recordings; CaptainCook4D has too few timed egg
+steps to test it.
+
 ### AG06: timer hints from a step's stated duration, driven by the live step log (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Without a vision sensor for doneness, the only D_t = 2 path is a K1 timer ("Cook eggs", 60 s; "push spatula
