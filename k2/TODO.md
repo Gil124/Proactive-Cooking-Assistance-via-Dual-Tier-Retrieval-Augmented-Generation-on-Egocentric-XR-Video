@@ -97,7 +97,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Author: set the pan-check delay for the egg test (design value 180 s; K1 "Cook eggs" says 60 s)
 - [ ] Author: study proposals in `Notes/26` "For the author" (evening): a directive step-by-step baseline, and errors when cooking unassisted a week later as the primary outcome
 - [ ] Agent: an off-heat signal would let a timer become a real alarm (none today)
-- [ ] Fusion: FU22 analysis when the run ends (does the newest look move K2 toward the step-naming requirement s ≤ 0.25, q ≤ 0.04)
+- [x] Fusion: FU22 not met (s 0.644 → 0.665; more precise: wrong step 0.357 → 0.235, q 0.069 → 0.043); the fine step log stays Fusion's step sensor; no new K2 work requested
 - [ ] Fusion: FU24 scoring after its looks
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
 - [ ] Author: FU16 blind page `results/fusion/fu16_review.html` (12 clips) still waiting
