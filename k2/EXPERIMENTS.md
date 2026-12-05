@@ -2876,6 +2876,24 @@ Arms (the K2 log): K2 v3 (`e189_current`), E199 live, E207 live. Measures: share
 F1-shuffled at ±30 s, interval above 0 (the right order, not any order); (c) F1 − order only at ±30 s, interval above 0
 (perception adds to the prior). FU23 is met if (a), (b) and (c) hold. Reported, not tested: E207 − K2 v3 under F1.
 
+**Result (2026-12-05, `results/fusion/fu23_step_order.md`): not met.** Onsets objective; smoke test on 2 captures first
+(disclosed). 19 captures, 107 steps; annotated onsets follow the listed order almost always (Kendall τ 0.98).
+
+| Log | F0 (no order) | F1 (recipe order) | F1-shuffled | order only | F1 median abs. error |
+|---|---|---|---|---|---|
+| K2 v3 (every 4 s) | 11 % | 10 % | 8 % | 4 % | 160 s |
+| live, one frame (E199) | 14 % | 17 % | 9 % | 4 % | 155 s |
+| live, two frames + definitions (E207) | 9 % | 9 % | 6 % | 4 % | 213 s |
+
+(Share of steps dated within ±30 s, mean over captures; ±10 s: 1 to 9 %.) On E207's log: (a) F1 − F0 −0.004
+(−0.059 … +0.048), (b) F1 − shuffled +0.028 (−0.020 … +0.080), (c) F1 − order only +0.049 (−0.034 … +0.135). E207 − K2 v3
+under F1 −0.016 (−0.107 … +0.069). The order prior halves the median error for the live one-frame log (308 → 155 s)
+by pulling wild peaks back into sequence, but it cannot date a step the words do not name: HD-EPIC's steps are long
+and named by dish and ingredients ("Add the squash and fry for 3 mins"), K2's notes by verb and object. On HD-EPIC as
+on CaptainCook4D (FU2, FU10a, E91), K2's words are not a recipe-step sensor, whichever look writes them; the newest
+look's gain is in takes and puts, which recipe step texts rarely name. Recipe-level Fusion on HD-EPIC needs a step
+sensor from pixels (as E56 on CaptainCook4D) or retrieve-then-look (E154), not text matching.
+
 ## FU21: The omission-alert look scored by critical moment and by distinct missed step (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** The Agent session (AG01, `results/agent/ag01_replay.md`, exploratory) found that on the 23 critical moments of
