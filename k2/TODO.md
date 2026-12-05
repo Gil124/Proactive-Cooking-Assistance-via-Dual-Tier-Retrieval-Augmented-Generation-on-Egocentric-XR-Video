@@ -95,6 +95,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Agent: author decisions in `Notes/26` "for the author" (voice yes / no reply in the first test; false-alert budget for audio)
 - [ ] Author: tick the AG04 review page (`k2/results/agent/ag04_review.html`); decide whether the cook can answer by voice in the first test, and the cost ratio / budget for spoken hints (`Notes/26` "For the author")
 - [ ] Fusion: FU22 analysis when the run ends (does the newest look move K2 toward the step-naming requirement s ≤ 0.25, q ≤ 0.04)
+- [ ] Fusion: FU24 scoring after its looks
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
 - [ ] Author: FU16 blind page `results/fusion/fu16_review.html` (12 clips) still waiting
 - [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
