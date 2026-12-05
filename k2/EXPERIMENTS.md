@@ -2912,6 +2912,24 @@ definitions move adds into putting / pouring ("adding" 570 lines in K2 v3, 263 i
 captures) above 0.5; (b) the newest look helps: E207 − K2 v3 balanced accuracy, interval above 0. Both reported; FU18 is
 met if (a) and (b) hold.
 
+**Result (2026-12-05, `results/fusion/fu17_ingredients_add.md`): not met ((a) yes, (b) no).** Objective; smoke test on one
+capture first.
+
+| Arm | GPU share | detected (edited) | false alerts (unedited) | false / 10 min | balanced acc. | add evidence ±5 s of an add | at random times |
+|---|---|---|---|---|---|---|---|
+| K2 v3 (every 4 s) | 57 % | 78 % | 73 % | 0.92 | 0.519 | 11 % | 1 % |
+| live, one frame (E199) | 100 % | 43 % | 38 % | 0.47 | 0.522 | 30 % | 5 % |
+| live, two frames + definitions (E207) | 100 % | 47 % | 41 % | 0.52 | 0.522 | 32 % | 5 % |
+
+E207 balanced accuracy 0.522 (0.507 … 0.541): a weak signal; E207 − K2 v3 +0.003 (−0.014 … +0.021). The live looks see
+three times as many adds as K2 v3 (32 vs 11 % within 5 s, chance 5 / 1 %) and halve the false alerts (41 vs 73 %
+of ingredients), but detections fall with them: 59 % of ingredients have add evidence, and for almost all of them it is
+also outside the annotated add (salt added twice, oil poured into the pan, water into a kettle), so cutting the add out
+rarely leaves nothing. Of the 7 listed ingredients with no annotated add, the whole spices of the Peas Pulao (4) get an
+alert from every arm (possibly real omissions; not tested). **Reading:** a whole-session completeness check over K2's
+words cannot carry omission alerts at any K2 look tested; an alert needs a time anchor (where in the recipe the
+ingredient is due) and a check at that moment (FU16's look).
+
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of

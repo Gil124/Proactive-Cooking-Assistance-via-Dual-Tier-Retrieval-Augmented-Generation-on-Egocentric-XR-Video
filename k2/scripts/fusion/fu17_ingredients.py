@@ -4,7 +4,7 @@ HD-EPIC dev recipe captures (P03 / P04); recipe knowledge = the capture's ingred
 with an annotated add: the unedited log (any end-of-capture alert "X was never named" is false) and a log with every look
 within 5 s of X's add spans dropped (an alert is a detection). Arms: K2 v3 (e189_current), live one frame (e199_live),
 live two frames + definitions (e207_live_defs). Unit: the capture; bootstrap of per-capture differences.
-Writes results/fusion/fu17_ingredients.md. Usage: uv run python scripts/fusion/fu17_ingredients.py [--smoke] [--entries]  (--entries: secondary, action track only)
+Writes results/fusion/fu17_ingredients.md. Usage: uv run python scripts/fusion/fu17_ingredients.py [--smoke] [--entries | --add]\n(--entries: FU17 secondary, action track only; --add: FU18, evidence = an action line with a transfer verb naming X)
 """
 import json
 import re
@@ -37,8 +37,17 @@ def keys(name):
     return {stem(w) for w in words if w.strip() and w.strip() not in MODS} - {""}
 
 
+ADD = {"adding", "pouring", "putting", "cracking"}
+MODE = {"add": False}
+
+
 def look_words(r):
     t = r["text"]
+    if MODE["add"]:  # FU18: only an action line that starts with a transfer verb
+        a = (t.get("action") or "").strip().lower()
+        if re.split(r"[^a-z]+", a)[0] not in ADD:
+            return set()
+        return {stem(w) for w in re.split(r"[^A-Za-z-]+", a) if w}
     return {stem(w) for f in ("food", "action", "thing") for w in re.split(r"[^A-Za-z-]+", t.get(f) or "") if w}
 
 
@@ -112,7 +121,8 @@ def main(smoke, track):
         R[arm] = per
     ids = [c["id"] for c in C if R[next(iter(ARMS))][c["id"]]["n"]]
     L = ["# FU17: ingredient omission alerts on HD-EPIC dev recipes, by K2 look (objective)"
-         + (" (secondary: action-track memory entries only)" if track else ""), "",
+         + (" (secondary: action-track memory entries only)" if track else "")
+         + (" (FU18: evidence = an action line with a transfer verb naming X)" if MODE["add"] else ""), "",
          f"{len(ids)} recipe captures (P03 / P04), {sum(R[next(iter(ARMS))][i]['n'] for i in ids)} (capture, ingredient) pairs "
          f"with an annotated add. Alert at the capture's end: \"X was never named\" (food, action or thing line). Edited log: "
          f"looks within {W:.0f} s of X's add spans dropped.", "",
@@ -135,7 +145,15 @@ def main(smoke, track):
             lo[(ref, k)] = lw
             L.append(f"- E207 − {ref}, {lab}: {np.mean(d):+.3f} ({lw:+.3f} … {hi:+.3f}; p {signflip(d):.3f})")
     met = lo[(v3, "bal")] > 0
-    L += ["", f"Rule (EXPERIMENTS.md FU17, fixed before): balanced accuracy E207 − K2 v3, interval above 0: {'met' if met else 'not met'}."]
+    if MODE["add"]:
+        b = [R[new][i]["bal"] for i in ids]
+        bl, bh = boot(b)
+        met = met and bl > 0.5
+        L += ["", f"E207 balanced accuracy {np.mean(b):.3f} ({bl:.3f} … {bh:.3f})."]
+        L += ["", f"Rule (EXPERIMENTS.md FU18, fixed before): (a) E207 interval above 0.5 ({'yes' if bl > 0.5 else 'no'}); (b) E207 − K2 v3 "
+              f"interval above 0 ({'yes' if lo[(v3, 'bal')] > 0 else 'no'}): {'met' if met else 'not met'}."]
+    else:
+        L += ["", f"Rule (EXPERIMENTS.md FU17, fixed before): balanced accuracy E207 − K2 v3, interval above 0: {'met' if met else 'not met'}."]
     L += ["", "Listed ingredients without an annotated add (reported, not tested): \"never named\" alert per arm:"]
     for c in C:
         for x in c["ing"]:
@@ -143,11 +161,12 @@ def main(smoke, track):
                 got = ["alert" if not named(ROWS[arm][c["id"]], x["keys"]) else "named" for arm in ARMS]
                 L.append(f"- {c['recipe']} ({c['id']}): {x['name']} → " + ", ".join(got))
     if not smoke:
-        suf = "_entries" if track else ""
+        suf = "_entries" if track else "_add" if MODE["add"] else ""
         Path(f"results/fusion/fu17_ingredients{suf}.md").write_text("\n".join(L) + "\n")
         Path(f"data/runs/fu17_ingredients{suf}.json").write_text(json.dumps(R, indent=1))
     print("\n".join(L))
 
 
 if __name__ == "__main__":
+    MODE["add"] = "--add" in sys.argv
     main("--smoke" in sys.argv, "--entries" in sys.argv)
