@@ -99,7 +99,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Agent: an off-heat signal would let a timer become a real alarm (none today)
 - [x] Fusion: FU22 not met (s 0.644 → 0.665; more precise: wrong step 0.357 → 0.235, q 0.069 → 0.043); the fine step log stays Fusion's step sensor; no new K2 work requested
 - [x] Fusion: FU24 met by the letter, not adopted (shuffled offsets pass as often, p ≈ 0.06); FU19 stays the confirming look
-- [ ] Fusion: FU25 and FU27 scoring after their looks
+- [x] Fusion: FU25 not met (0 of 3; worse than yes / no); FU19 stays the confirming look; both fixes for its confident wrong yeses (FU24, FU25) failed
+- [ ] Fusion: FU27 scoring after its looks
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
 - [ ] Author: FU16 blind page `results/fusion/fu16_review.html` (12 clips) still waiting
 - [ ] Author: K1 version bump to make the egg recipes' steps atomic (crack as its own node in continente, recipe_tin_eats, the_kitchn, tudo_gostoso; continente's REQUIRES edges and a separate "pour eggs into pan"), so Fusion's branch-aware alerts are exact
