@@ -90,6 +90,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **E216** swapping the observer (Qwen3-VL 2B, Gemma 4 E2B): after E220
 - [x] **E218** learned gate: not met (equal to the hand rule, −0.002); the hand rule stays
 - [x] **E219** E208's 14 videos: the hands' take / put lowers F1 above chance (−0.028); E208 not finished
+- [ ] Fusion: FU30 (wider doubtful window) in `queue_week141.sh` after FU27, then scoring
 - [ ] `queue_week140.sh`: **E217** look back (GPU ≈ 15 h), then **E221** yes / no take / put (≈ 12 h), **E220** hand zoom (≈ 14 h), E216, **E222** closing audit
 - [ ] Agent (low priority, +4 points in AG03): a denser boundary rule, fitted on P03 and confirmed on P04 (participant split declared in its plan)
 - [ ] Agent: author decisions in `Notes/26` "for the author" (voice yes / no reply in the first test; false-alert budget for audio)

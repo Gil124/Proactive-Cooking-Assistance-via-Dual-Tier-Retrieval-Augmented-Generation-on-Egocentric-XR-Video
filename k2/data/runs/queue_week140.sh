@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Observer-bottleneck programme (EXPERIMENTS.md): E217 (look back), E221 (yes / no take / put), E220 (hand zoom), E216 (swap
-# the observer). Smoke tests passed in queue_week134. After the other sessions' jobs (queue_week139).
+# the observer). Smoke tests passed in queue_week134. After the other sessions' jobs (queue_week139, then FU30 in queue_week141; restarted before any work).
 cd "$(dirname $0)/../.."
-until grep -qE "^== done" data/runs/queue_week139.log; do sleep 120; done
+until grep -qE "^== done" data/runs/queue_week141.log 2>/dev/null; do sleep 120; done
 V=$(uv run python -c "import sys;sys.path.insert(0,'scripts');from e185_hd_epic import videos;print(' '.join(videos()))" 2>/dev/null)
 run() {  # run SCRIPT ARGS... over every video
   for v in ${=V}; do
