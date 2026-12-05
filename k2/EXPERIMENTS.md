@@ -2881,6 +2881,22 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU30: The confirming look's doubtful window seen wider: 6 frames over 12 s (pre-registered 2026-12-05, before running; GPU ≈ 30 min, then CPU)
+
+**Why.** FU21: the confirming look's losses are confident yeses on look-alike work before the step is done. FU24
+(calibration), FU25 (contrast) and FU29 (seen twice) change only how answers are scored, and all fail; FU29 shows the
+wrong yeses repeat across windows. The lever left is what the model sees: 3 frames over 3 s may show a knife and an
+onion without showing whether the onion is being chopped or just moved.
+**Design** (`scripts/fusion/fu30_wide.py`). For each of FU16's alerts and each named parent p, at FU16's most-yes window
+[t, t + 3] under the same wording, FU16's question (frame count changed from 3 to 6 in the text) over 6 frames spanning
+the 12 s that end at min(t + 7.5, the alert time), so nothing after the alert is seen (live-valid; 5 to 12 s near the
+start of a video). Parent score = this P(yes) in place of FU16's maximum; keep score, held-out-by-video threshold and
+the 65 alerts (32 true) unchanged. 97 looks per wording, three wordings. Smoke: `look --smoke` (4 looks, own file).
+One variable: the view at the deciding window (3 frames / 3 s → 6 frames / 12 s).
+**Rule (fixed before).** Met if, in at least 2 of 3 wordings, more true alerts are kept than FU16 at no more false
+alerts per 10 min. Reported: AUROC; the three-wording mean against FU19. If met, a chance check (the wide view taken
+at a random other window of the same alert) is run before any claim, and a blind review page follows.
+
 ## FU29: The confirming look must see the parent step in two windows, not one (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** FU21: the confirming look's remaining losses are single confident yeses (P 0.76 to 0.83) on look-alike work
