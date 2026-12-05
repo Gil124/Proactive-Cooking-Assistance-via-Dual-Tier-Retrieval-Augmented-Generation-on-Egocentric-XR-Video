@@ -154,7 +154,11 @@ show whether calibration matters.
 - **Status: adopted as the agent's speak rule, provisional.** The margins are small and there are 14 videos, so this
   says H1 is *as good as* Fusion's threshold while meeting a stated budget, not better. Its advantage is that the
   threshold is a stated cost ratio, which the author can change (for example 1 : 1 gives p* = 0.5) without new labels.
-  A blind review page of spoken messages for the author is still owed before it is claimed (method step 4).
+  A blind review page of spoken messages for the author is built (method step 4): `k2/results/agent/ag04_review.html`
+  (served by `serve_review.py`), the 4 alerts where the two arms disagree under wording 1, sources hidden. All 4 are
+  alerts S-B2 speaks and H1 does not: by the dataset 2 are truly skipped steps (16_40) and 2 were done before (22_26,
+  22_37). The author's ticks decide whether the trade is acceptable.
+
 
 Evidence: objective labels; P(yes) from the 4B inside Fusion; calibration fitted on other videos, threshold not fitted.
 

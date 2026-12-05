@@ -1,0 +1,70 @@
+[
+ {
+  "id": "16_40@974",
+  "video": "16_40",
+  "t0": 914,
+  "t1": 979,
+  "question": "At the end of this clip the cook is starting \"Slowly pour the whisked eggs into the pan\". The assistant may say, by voice, that an earlier step was skipped. Watching the clip (and what you know of the recipe), which is right here?",
+  "options": [
+   {
+    "text": "Speak now: \"Did you skip Cook covered for 1 minute or until the tomatoes soften?\"",
+    "src": "S-B2 (Fusion's threshold)"
+   },
+   {
+    "text": "Stay silent.",
+    "src": "H1 (cost threshold)"
+   }
+  ]
+ },
+ {
+  "id": "16_40@1374",
+  "video": "16_40",
+  "t0": 1314,
+  "t1": 1379,
+  "question": "At the end of this clip the cook is starting \"Cook covered for 1 minute or until the tomatoes soften\". The assistant may say, by voice, that an earlier step was skipped. Watching the clip (and what you know of the recipe), which is right here?",
+  "options": [
+   {
+    "text": "Speak now: \"Did you skip Add 1/8 tsp of turmeric to the pan and Add tomatoes to the pan?\"",
+    "src": "S-B2 (Fusion's threshold)"
+   },
+   {
+    "text": "Stay silent.",
+    "src": "H1 (cost threshold)"
+   }
+  ]
+ },
+ {
+  "id": "22_26@478",
+  "video": "22_26",
+  "t0": 418,
+  "t1": 483,
+  "question": "At the end of this clip the cook is starting \"Stir gently with a wooden spoon so the egg that sets on the base of the pan moves to enable the uncooked egg to flow into the space\". The assistant may say, by voice, that an earlier step was skipped. Watching the clip (and what you know of the recipe), which is right here?",
+  "options": [
+   {
+    "text": "Speak now: \"Did you skip Pour the egg mixture into the pan?\"",
+    "src": "S-B2 (Fusion's threshold)"
+   },
+   {
+    "text": "Stay silent.",
+    "src": "H1 (cost threshold)"
+   }
+  ]
+ },
+ {
+  "id": "22_37@406",
+  "video": "22_37",
+  "t0": 346,
+  "t1": 411,
+  "question": "At the end of this clip the cook is starting \"Pour the egg mixture into the pan\". The assistant may say, by voice, that an earlier step was skipped. Watching the clip (and what you know of the recipe), which is right here?",
+  "options": [
+   {
+    "text": "Speak now: \"Did you skip Put tomatoes on a serving plate?\"",
+    "src": "S-B2 (Fusion's threshold)"
+   },
+   {
+    "text": "Stay silent.",
+    "src": "H1 (cost threshold)"
+   }
+  ]
+ }
+]
