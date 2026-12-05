@@ -23,7 +23,7 @@ Design rules that follow, and where the current design stands:
 |---|---|---|
 | Inform or ask, never command (except safety) | hints are questions ("Did you skip …?"); the pan check is an invitation ("check it") | met |
 | No step-by-step dictation | no next-step guidance at all; only deviations are spoken | met |
-| Sparse | ≈ 5 hints per hour (AG04), 1.5 pan checks per hour (AG09 replay); the fixed-rate reminder (AG01 B3: 4.7 per 10 min, 7 % precision) is the meat-robot extreme and is rejected | met on dev |
+| Sparse | ≈ 5 hints per hour (AG04), 1.5 pan checks per hour (AG09 replay), against ≈ 60 messages per hour for a step-by-step guide on the same videos (232 steps in 3.84 h); the fixed-rate reminder (AG01 B3: 4.7 per 10 min, 7 % precision) is the meat-robot extreme and is rejected | met on dev |
 | Say it once, leave the decision to the cook | say once (AG01, AG04); no repeats of hints; no nagging | met |
 | A valid alternative is not an error | Fusion's FU28 "role groups": a K1 rule is met when any recipe's parent for it has been seen (butter, oil or spread butter all satisfy fat-before-eggs); with oracle labels, false alerts 416 → 121 and all 463 real omissions still alerted. Seasoning never alerts (no REQUIRES edge). The rest is K1 data: compound steps hide cracking and the fat / heat roles, so those steps are held (`policy.HOLD_K1`) until K1 is atomic | **mostly met**; the K1 atomic-step bump follows the author's own preference of 2026-10-23 but is a K1 version change (proposal) |
 | Does not create dependence | not measured | pilot interview: did the cook start waiting for the assistant? |
