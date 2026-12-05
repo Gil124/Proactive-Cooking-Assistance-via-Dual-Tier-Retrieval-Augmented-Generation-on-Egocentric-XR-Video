@@ -2857,6 +2857,26 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU28: Branch-aware omission / order alerts from K1's own rules (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** The author (via the Agent session, 2026-12-05): the cook keeps the decisions; a step skipped or reordered
+because the cook chose another branch at one of K1's 8 preference points (butter or oil, when to season) must not
+become an alert. FU12's rule fires when *any* REQUIRES parent of a step is unseen. K1's REQUIRES edges come from
+different source recipes and carry a `rule_id` (for example `fat_before_eggs` from spread butter, melt butter, or heat
+the pan with oil or butter), so the naive rule would tell a cook who used oil to melt butter.
+**Design** (`scripts/fusion/fu28_branches.py`, CPU, K1 k1-final only, oracle labels: no perception). Valid paths: each of
+K1's 7 source recipes in its NEXT order; plus every path made by swapping one node for another parent of the same rule
+(a cross-recipe branch, for example butter → oil). Rules compared at each step s, alert if:
+- **naive (FU12's):** some REQUIRES parent of s is unseen;
+- **edge groups:** for some rule of s, none of s's own parents under that rule is seen;
+- **role groups (primary):** for some rule of s, none of the nodes that are a parent under that rule anywhere in K1 is
+  seen (the rule's role, from K1's edges only).
+Measures: alerts on valid paths (all false by definition); on each path, every deletion of a step that is the only
+member of its role seen before a later step needing it (a real omission): alerted or not.
+**Rule (fixed before).** The primary rule is branch-aware if it raises 0 alerts on every valid path and alerts on 100 %
+of real-omission deletions. Paths that still alert are listed with the K1 edge responsible (a K1 data gap, for the
+author: K1 changes need a version entry; Fusion does not edit K1).
+
 ## FU27: Unprompted error alerts by first-token P(yes) with a held-out threshold (pre-registered 2026-12-05, before running; GPU ≈ 1.5 h, then CPU)
 
 **Why.** Omissions are half of Fusion's alerts; execution errors (wrong amount, technique, preparation, heat or timing)
