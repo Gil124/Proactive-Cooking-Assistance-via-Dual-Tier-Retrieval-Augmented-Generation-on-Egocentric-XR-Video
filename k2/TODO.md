@@ -91,6 +91,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] **E218** learned gate vs the hand skip rule (CPU; end of `queue_week134.sh`)
 - [ ] **E219** E208's 14 videos scored (CPU, exploratory)
 - [ ] **E217** look back (GPU ≈ 15 h), then **E221** yes / no take / put (≈ 12 h), **E220** hand zoom (≈ 14 h), E216, **E222** closing audit
+- [ ] Agent: a breakpoint signal for spoken suggestions (light-model boundary score, head motion, or K1's next-step start)
+- [ ] Agent: author decisions in `Notes/26` "for the author" (voice yes / no reply in the first test; false-alert budget for audio)
 - [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?
