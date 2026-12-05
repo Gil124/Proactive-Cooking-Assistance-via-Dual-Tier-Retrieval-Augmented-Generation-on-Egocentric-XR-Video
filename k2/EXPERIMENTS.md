@@ -2981,6 +2981,21 @@ draft of this rule used E118's video-resampled interval; a stub of random scores
 +4.0 … +12.2), because resampling videos cannot see that a fixed score is a fluke. With the permutation test, three
 random stubs pass 1, 0 and 0 wordings (rule: 2). The interval is still reported.
 
+**Result (2026-12-05; objective, annotated CaptainCook4D errors; `results/fusion/fu27_error_pyes.md`). Not met (0 of 3).**
+
+| Wording | AUROC | permutation p | held-out balanced | − 50 (videos resampled) | said yes | precision |
+|---|---|---|---|---|---|---|
+| 1 | 0.528 | 0.56 | 55.2 % | +5.2 (−3.2 … +16.0) | 88 | 21.6 % |
+| 2 | 0.523 | 0.15 | 52.4 % | +2.4 (−2.8 … +12.3) | 101 | 17.8 % |
+| 3 | 0.559 | 0.07 | 52.6 % | +2.6 (−6.2 … +12.6) | 152 | 17.1 % |
+
+413 finished steps, 63 with an annotated visual error (base rate 15 %). The P(yes) route that rescued the omission look
+(FU16, AUROC 0.90 to 0.93) does not work for errors: AUROC 0.52 to 0.56, no wording above chance by the permutation
+test. Wording 1 reaches +5.2 on balanced accuracy but its AUROC is at chance (p 0.56), exactly the fluke the rule was
+written against. Reading: the 4B cannot see from 6 frames whether a step was done wrongly (wrong amount, technique,
+heat or timing); omissions work because "was X done at all" is a coarser question. Unprompted error alerts stay out
+of Fusion; errors remain for the person to ask about.
+
 ## FU26: Omission alerts wait until their trigger has lasted k seconds, with the confirming look (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** A raw alert fires at the start of a fine-log segment whose step has an unseen parent. If that segment is a
