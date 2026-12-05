@@ -642,7 +642,11 @@ def build(out="results/report/K2_architecture.pdf"):
                     "has to be checked at the moment it is due, by looking back at the video. Averaging three phrasings of that "
                     "check makes it stable. On glasses that only speak I have to pick a budget: about two false warnings an hour "
                     "while catching most missed steps, or under one an hour while missing a third of them. The check's weak point "
-                    "is a confident 'yes' on work that only looks like the step.",
+                    "is a confident 'yes' on work that only looks like the step. "
+                    "The assistant must not punish my choices: if I use oil instead of butter, or season at the end, that is a "
+                    "branch of the recipe, not a mistake. The recipe graph already says which steps can stand in for each other, "
+                    "and reading it that way removes most false warnings without losing any real missed step. The remaining ones "
+                    "come from recipe steps that still bundle two actions, which I will split.",
                     "<b>When the assistant speaks.</b> On the glasses every hint is spoken, so a false hint costs more than on a "
                     "screen. The assistant says each missing step once and keeps a gap between messages. It cannot yet tell when my "
                     "hands are free: the observer's words do not mark pauses, so hints are spoken as soon as they are ready. "

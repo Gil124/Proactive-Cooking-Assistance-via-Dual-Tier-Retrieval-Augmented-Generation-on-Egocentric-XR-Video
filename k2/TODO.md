@@ -100,6 +100,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Fusion: FU24 scoring after its looks
 - [ ] Author: choose the spoken false-alert budget (about 1.8 per hour at 84 % of true omissions, or 0.8 per hour at 66 %)
 - [ ] Author: FU16 blind page `results/fusion/fu16_review.html` (12 clips) still waiting
+- [ ] Author: K1 version bump to make the egg recipes' steps atomic (crack as its own node in continente, recipe_tin_eats, the_kitchn, tudo_gostoso; continente's REQUIRES edges and a separate "pour eggs into pan"), so Fusion's branch-aware alerts are exact
 - [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?
