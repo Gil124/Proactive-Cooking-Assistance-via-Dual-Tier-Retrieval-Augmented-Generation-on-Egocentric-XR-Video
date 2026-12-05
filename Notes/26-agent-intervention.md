@@ -13,9 +13,14 @@ gestures, so the author can test at home (`25-xr-devices-user-test.md`, fallback
 ### The goal: proactive, but not a "meat robot" (author, 2026-12-05)
 
 The agent must be **proactive** (it speaks with no user query) and must **not reduce the cook to a "human centaur" /
-"meat robot"**. My reading, open to the author's correction: not a *reverse* centaur (the machine as head, the person
-as body executing its commands, as in voice-directed warehouse picking). The cook keeps the decisions and the skill;
-the assistant tells the cook what they would want to know and cannot see themselves, and otherwise stays quiet.
+"meat robot"**. The author's own notes (Obsidian `Thesis/Ideas.md`, read 2026-12-05) define the "human centaur
+problem" as **agency decay**: the cook comes to depend on the assistant and loses skill. The defences listed there are
+fading (support withdrawn as competence grows, Vygotsky's zone of proximal development), reflective prompts that the
+cook "can answer visually" (by doing, not by talking), a knowledge graph of what this cook has learned, adjustable
+autonomy, and transparency; and "intervene only when it detects a mistake or the user appears stuck" (YETI). The same
+note says the premise is to be *defended*, not proved long-term. The reverse centaur (the machine as head, the person
+as body, as in voice-directed warehouse picking) is the extreme case of the same problem. The cook keeps the decisions
+and the skill; the assistant says what the cook would want to know and otherwise stays quiet.
 
 Design rules that follow, and where the current design stands:
 
@@ -27,6 +32,18 @@ Design rules that follow, and where the current design stands:
 | Say it once, leave the decision to the cook | say once (AG01, AG04); no repeats of hints; no nagging | met |
 | A valid alternative is not an error | Fusion's FU28 "role groups": a K1 rule is met when any recipe's parent for it has been seen (butter, oil or spread butter all satisfy fat-before-eggs); with oracle labels, false alerts 416 → 121 and all 463 real omissions still alerted. Seasoning never alerts (no REQUIRES edge). The rest is K1 data: compound steps hide cracking and the fat / heat roles, so those steps are held (`policy.HOLD_K1`) until K1 is atomic | **mostly met**; the K1 atomic-step bump follows the author's own preference of 2026-10-23 but is a K1 version change (proposal) |
 | Does not create dependence | not measured | pilot interview: did the cook start waiting for the assistant? |
+
+**Two mechanisms from the author's notes, now in `k2/scripts/agent/policy.py` (design, not validated: there is no
+multi-session data with hints):**
+- *Answered by doing.* A hint is a question the cook answers with their hands: if the named step is seen within 60 s,
+  the hint counts as acted on. No voice reply is needed, which also fits "audio is out".
+- *Fading by competence.* Per cook and step, each session in which the cook did the step with no hint raises that
+  step's bar: p*_step = 1 − (1 − p*) · 0.5^k (2/3 → 5/6 → 11/12 → 23/24; k capped at 3). A hint that was needed and acted
+  on does not fade; safety never fades. The learner state is a small JSON per cook, the seed of the "knowledge graph of
+  what the user knows" in the notes. Tested on a toy session: after one unprompted whisk, a weak whisk alert
+  (P(true) 0.78) stays silent and a strong one (0.93) is spoken.
+- Still open from the notes: **"when the user appears stuck"** (YETI's second trigger). Neither dataset labels being
+  stuck; a candidate K2 signal is a long run of searching actions (opening, taking, putting back) with no step progress.
 
 **Measure it:** beside timeliness and precision, every policy reports *directiveness*: spoken messages per hour and
 the share worded as commands.
@@ -652,8 +669,9 @@ threshold, one audio queue where alerts pre-empt hints, K1 timers for D_t = 2), 
 - Audio design from `26b`: no sound before a hint (chime as the pilot A/B), an urgency earcon for alarms, hints ≤ 9
   words (median 2.5 s).
 - **Proposals for the study (`26c`), your decision:** (1) add a *directive* condition, a step-by-step voice guide, as
-  the reverse-centaur baseline beside the reactive one; (2) a primary outcome of **errors when cooking unassisted a
-  week later** (does the assistant leave the skill with the cook?), about 34 cooks for a medium paired effect;
+  the reverse-centaur baseline beside the reactive one; (2) **optional**, since your notes say the premise is to be
+  defended, not proved long-term: errors when cooking unassisted a week later (about 34 cooks for a medium paired
+  effect);
   (3) in the pilot: sessions without, with, then without the agent, autonomy items (TENS-Task), a 0 to 3 "who was in
   control" rating, and the share of hints followed when right and ignored when wrong.
 - AG03 (the light model's pauses): not met; +4 points over random waits (interval above 0) but under the bar, and

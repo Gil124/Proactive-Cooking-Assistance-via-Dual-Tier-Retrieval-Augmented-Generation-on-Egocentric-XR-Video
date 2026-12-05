@@ -19,6 +19,12 @@ Decisions (adopted or design values, each named):
   spoken check, worded as a check because the state outlives cooking a third of the time (AG10).
 - A valid alternative is not an error (author, 2026-12-05: proactive, not a "meat robot"): steps in `hold` (K1
   preference-point steps, until Fusion's tracking is branch-aware) are never named in a hint.
+- Answered by doing (author's notes: questions the cook "can answer visually"): a step named in a hint and seen
+  within `REPLY_S` s counts as acted on; this is the reaction signal, no voice needed.
+- Fading by competence (author's notes: zone of proximal development; "fading"): `learner` holds, per step, the
+  sessions in which this cook did it with no hint; each one halves the gap to 1 of that step's bar,
+  p*_step = 1 − (1 − p*) · 0.5^k (k capped at 3). A hint that was needed (acted on) does not fade. Safety (D_t = 2)
+  never fades. Design values, not validated (no multi-session data with hints).
 `--check`: replays AG04's wording-1 alerts and asserts the same hints as AG04's H1 arm.
 """
 import math
@@ -28,6 +34,7 @@ COSTS = (2.0, 1.0)  # C_FA : C_miss for a spoken hint (AG04; author decision pen
 CAL = (1.291, 0.982)  # (intercept, slope) on logit(keep): `--check` refits it on all 14 dev videos (FU16 wording 1)
 WORDS_PER_S = 2.5
 MARGIN, REPEAT = 15.0, 30.0
+REPLY_S, FADE_CAP = 60.0, 3
 CHECK_AFTER, STATE_GAP = 180.0, 60.0  # design values: the author sets CHECK_AFTER for the egg test (K1 "Cook eggs": 60 s)
 VESSEL = ("pan", "pot", "wok", "saucepan")
 # K1 steps not speakable in the egg test until K1 is atomic (Fusion FU28: compound recipe steps hide these roles)
@@ -50,10 +57,12 @@ def logit(x):
 
 
 class Policy:
-    def __init__(self, costs=COSTS, cal=CAL, hold=()):
+    def __init__(self, costs=COSTS, cal=CAL, hold=(), learner=None):
         self.pstar = costs[0] / (costs[0] + costs[1])
         self.cal = cal
         self.said, self.done = set(), set(hold)
+        self.learner = learner if learner is not None else {}  # step -> {"unprompted": k, "hinted": n, "acted": m}
+        self.pending, self.seen_steps = {}, set()
         self.hints, self.timers, self.out = [], {}, []
         self.busy_until = -1e9
         self.recent, self.pan = [], None  # last 3 FOOD looks; {"start", "last", "said"} while the state is on
@@ -62,12 +71,31 @@ class Policy:
         a, b = self.cal
         return 1 / (1 + math.exp(-(a + b * logit(keep))))
 
+    def bar(self, step):
+        k = min(self.learner.get(step, {}).get("unprompted", 0), FADE_CAP)
+        return 1 - (1 - self.pstar) * 0.5 ** k
+
     def omission(self, t, step, missing, keep):
-        if self.p_true(keep) >= self.pstar:
+        missing = [p for p in missing if self.p_true(keep) >= self.bar(p)]
+        if missing:
             self.hints.append({"t": t, "step": step, "missing": list(missing)})
 
     def seen(self, t, step):
         self.done.add(step)
+        self.seen_steps.add(step)
+        if step in self.pending and t - self.pending.pop(step) <= REPLY_S:
+            self.learner.setdefault(step, {}).setdefault("acted", 0)
+            self.learner[step]["acted"] += 1
+
+    def end_session(self):
+        """Update the learner model: steps done with no hint this session count towards fading. Returns it (to save)."""
+        for step in self.seen_steps - self.said:
+            e = self.learner.setdefault(step, {})
+            e["unprompted"] = e.get("unprompted", 0) + 1
+        for step in self.said:
+            e = self.learner.setdefault(step, {})
+            e["hinted"] = e.get("hinted", 0) + 1
+        return self.learner
 
     def food(self, t, text):
         words = (text or "").lower().replace(",", " ").split()
@@ -111,6 +139,7 @@ class Policy:
             names = [p for p in h["missing"] if p not in self.said and p not in self.done]
             if names:
                 self.said.update(names)
+                self.pending.update({p: t for p in names})
                 now.append(self._say(t, 1, hint_text(names)))
         return now
 
