@@ -1992,6 +1992,7 @@ next experiment's baseline becomes the best form so far) and needs 2 of 3 wordin
 Qwen3.5 9B (MLX 4-bit, cached) in the same best form on the first 10 dev videos, against the 4B on the same 10.
 (c) A ceiling for the rest: the memory and scoring fed perfect verbs at the looks (the narrated class at each look)
 on the same schedule, which bounds what any observer could reach with K2's schedule and memory.
+**Details fixed 2026-12-05 (`scripts/e222_closing_audit.py`, before any of the programme's results).** (b) `qwen35_9b_mlx4` (mlx-community/Qwen3.5-9B-MLX-4bit, cached) on the first 10 dev videos in E204's form unless a later fix is met, in which case the form is extended before (b) runs and the change is recorded here. (c) Perfect verbs: at each look, the narrated action under it (start ≤ look ≤ max(end, start + 0.5 s)) gives its class's observer verb ("other" when no action is under the look); the object words are the observer's own; same memory rule (no minimum) and scoring.
 **Reading (fixed before).** The observer is "the biggest bottleneck for sure" if (c) − best form is larger than
 every loss left in the schedule and memory stages of (a); it is model-bound (not prompt-bound) if the 9B's gain on
 take / put (b) is larger than the last met pipeline fix's gain. Both are reported with intervals.
