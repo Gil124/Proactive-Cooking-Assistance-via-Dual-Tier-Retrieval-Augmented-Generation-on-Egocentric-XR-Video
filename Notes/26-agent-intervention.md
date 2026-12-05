@@ -110,6 +110,25 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG03: does the light model's boundary score find a pause to speak in? (pre-registered 2026-12-05, before running; GPU ≈ 1.5 h, queued by the K2 session)
+
+**Why.** AG02: K2's words do not mark pauses. FU7 named the light model's boundary score (E15: prediction error of a
+1 fps image encoder against the past 2 s, a z-score over the past 60 s) as the remaining candidate. It is cheap
+(28 ms a frame on the GPU, 51 ms on a phone-class CPU, E15e), so it could run on the phone in the home test.
+
+**Design.** AG02's design exactly (HD-EPIC P03 and P04, 39 videos, 11.8 h; a suggestion ready every 30 s; longest wait
+15 s; free = no narrated action in progress). One change: P3 waits for a boundary of K2's light model (EUPE ViT-B/16 at
+1 fps, E15's fixed rule w = 2 s, z = 3, 4 s minimum gap), delivered when the boundary is known (its time + the rule's
+1 s look-ahead). Control C3: P3's own waits shuffled within the video. Embeddings: `k2/scripts/agent/ag03_light_pauses.py
+embed` (smoke test on the first 120 s of one video first), then `score` on the CPU.
+
+**Rule (fixed before running; AG02's).** P3 is adopted as the agent's pause detector if its free share beats P0 by
+≥ 10 points and C3 by ≥ 5 points, both with the bootstrap interval over videos above 0, with a median wait ≤ 10 s.
+One encoder and one rule, so no wording repeats; a pass would need a confirmation on P08-free data before adoption is
+claimed (CaptainCook4D gold step gaps).
+
+**Evidence.** Objective (HD-EPIC narrations). Nothing is fitted.
+
 ### AG02: can K2's live entries find a pause to speak in? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Audio-only messages interrupt; the interruption literature (§2) finds interruptions cheaper at breakpoints
