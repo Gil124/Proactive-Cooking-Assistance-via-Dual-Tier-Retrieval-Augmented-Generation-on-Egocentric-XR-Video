@@ -137,6 +137,27 @@ show whether calibration matters.
 **Evidence.** Objective labels. P(yes) is the 4B's. Disclosed: I know AG01's results and FU16's thresholds
 (0.24 to 0.31 on the keep score), so I expect H0 to speak rarely; H1 was chosen as the test before any H1 number.
 
+**Result (2026-12-05; `k2/results/agent/ag04_cost_threshold.md`).** 3.84 h of video, 23 critical moments.
+
+| Arm | wording 1 | wording 2 | wording 3 |
+|---|---|---|---|
+| S-B2 Fusion's threshold, say once: distinct omissions / false per h / spoken per h | 34 / 0.78 / 5.7 | 29 / 1.30 / 5.5 | 33 / 0.26 / 5.2 |
+| H0 raw keep ≥ 2/3 | 28 / 0.00 / 3.6 | 22 / 0.00 / 2.6 | 21 / 0.00 / 2.1 |
+| **H1 calibrated P(true) ≥ 2/3** | **32 / 0.26 / 4.7** | **31 / 0.78 / 5.2** | **30 / 0.26 / 4.4** |
+| best on the operating curve at ≤ 1 false / h (reported) | 36 | 32 | 33 |
+
+- **H1 over S-B2: met under 3 of 3 wordings** (94, 107 and 91 % of S-B2's distinct omissions, all within ≤ 1 false
+  message per hour; S-B2 itself breaks that budget under wording 2). Critical moments caught are the same (7, 9, 7 of 23
+  against 7, 9, 8). H1 sits close to the best point a threshold could reach at that budget (32 to 36).
+- **Calibration matters:** the raw keep score at 2/3 is silent too often (21 to 28 omissions, 2 to 4 messages per hour).
+  The 4B's P(yes) is not a probability; the calibration (fitted on the other videos) makes the cost threshold meaningful.
+- **Status: adopted as the agent's speak rule, provisional.** The margins are small and there are 14 videos, so this
+  says H1 is *as good as* Fusion's threshold while meeting a stated budget, not better. Its advantage is that the
+  threshold is a stated cost ratio, which the author can change (for example 1 : 1 gives p* = 0.5) without new labels.
+  A blind review page of spoken messages for the author is still owed before it is claimed (method step 4).
+
+Evidence: objective labels; P(yes) from the 4B inside Fusion; calibration fitted on other videos, threshold not fitted.
+
 ### AG03: does the light model's boundary score find a pause to speak in? (pre-registered 2026-12-05, before running; GPU ≈ 1.5 h, queued by the K2 session)
 
 **Why.** AG02: K2's words do not mark pauses. FU7 named the light model's boundary score (E15: prediction error of a
