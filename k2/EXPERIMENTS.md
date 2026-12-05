@@ -2989,6 +2989,21 @@ A neutral stub (P_blind = 0.5) reproduces FU16 exactly (checked). One variable: 
 **Rule (fixed before).** Met if, in at least 2 of 3 wordings, the calibrated look keeps more true alerts than FU16 at no
 more false alerts per 10 min. Reported: AUROC, P_blind's range, and FU21's moments caught by true alerts.
 
+**Result (2026-12-05; objective, timed CaptainCook4D labels; `results/fusion/fu24_blind.md`, `fu24_check.md`). Met by
+the letter (2 of 3 wordings), not adopted: the gain is within what random offsets give.**
+
+| Wording | P_blind(yes) | FU16: true kept, false / 10 min, AUROC | FU24 | moments caught (FU16 → FU24; by true alerts) |
+|---|---|---|---|---|
+| 1 | 0.01 … 0.22 | 26, 0.22, 0.933 | 29, 0.22, 0.950 | 8 → 11 of 23 (6 → 8) |
+| 2 | 0.15 … 0.40 | 22, 0.26, 0.900 | 24, 0.22, 0.903 | 9 → 9 (6 → 6) |
+| 3 | 0.08 … 0.23 | 26, 0.13, 0.934 | 24, 0.17, 0.946 | 9 → 7 (7 → 7) |
+
+Check (after the rule, disclosed; `scripts/fusion/fu24_check.py`): the same P_blind values shuffled across the 25
+questions pass FU24's rule in 30 of 500 shuffles (p ≈ 0.06; per wording 15 %, 36 %, 2 %). The black frames' offsets are
+not clearly better than any offsets of their size: the lean to yes the black frames measure is small (P_blind ≤ 0.40)
+and barely question-specific. Calibrating each wording before FU19's mean does worse than FU19 (23 true kept at 0.22
+false / 10 min, against 27 at 0.30; moments 9 against 10). FU19 stays the confirming look; no review page (no claim).
+
 ## FU23: Does the recipe's step order help date steps on K2's frozen HD-EPIC logs? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** The evaluation protocol (Notes/24 §5) scores Fusion as the gain of recipe knowledge on the same frozen K2
