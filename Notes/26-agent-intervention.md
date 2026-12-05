@@ -514,6 +514,38 @@ Evidence: objective timing labels; P(yes) is the 4B's (inside Fusion's output). 
 wrong message can catch a moment by timing (two of the moments raw alerts catch in 16_44 are such). Counting true
 messages only, raw alerts catch 10 of 23 and the confirmed ones 6 or 7. AG05 onwards uses the corrected count.
 
+## 5. Home pilot, agent side (proposal for the author, 2026-12-05)
+
+The first test: the author (N = 1, later 2 to 3 people) cooks scrambled eggs at home with the Ray-Ban Meta glasses;
+the assistant only speaks. Each session lasts about 5 to 10 min, and at the measured rate (AG04: about 5 hints per
+hour; HD-EPIC pan checks 1.5 per hour) **an error-free session would usually hear nothing**. So the pilot scripts
+mistakes, each one the agent has a path for:
+
+| Session | Scripted event | Agent path | Expected message |
+|---|---|---|---|
+| A | none (control) | all | silence (any message is false) |
+| B | skip "whisk salt and pepper in eggs", go on to cooking | Fusion omission + `policy.omission` (AG04 rule) | "Did you skip whisk salt and pepper…?" |
+| C | pour the eggs before the butter has melted (order) | Fusion order alert (same path) | "Did you skip melt butter?" |
+| D | leave the eggs on the heat well past the K1 time | `policy.food` pan check (AG09 / AG10) | "The pan has been cooking for N minutes: check it." |
+
+Order of sessions counterbalanced across days; the cook knows mistakes may be scripted but not which session.
+
+**Measures** (from `26b` §(c); objective first):
+- per message: heard (a head turn or pause within 5 s, from the glasses' video), acted on (the named step done within
+  60 s), time from the scripted mistake to the message;
+- false messages (any in A; any not about the scripted event in B to D) and missed scripted events;
+- interruption: whether the hands stopped mid-action (from the video), and the cook's rating of "was that a good
+  moment?" and annoyance, given while reviewing the video afterwards (not during cooking);
+- the sound level at the ear with the extractor hood on (set the voice loudness from it);
+- the A/B: a hint with no earcon vs a soft short chime first, within the same person, on sessions B and C;
+- raw NASA-TLX after each session.
+
+**What it cannot show:** acceptance rates or effect sizes (N = 1 to 3). It is a check that the pieces work together
+and that the messages are heard and not resented, before the formal study.
+
+**Needed from other areas before it can run:** K1's REQUIRES graph as Fusion's task graph for eggs (Fusion), the live
+observer at home (K2), and a speech output on the phone (the policy only produces text and an earcon name).
+
 ## For the author
 
 ### 2026-12-05, first block (Agent session)
