@@ -1972,12 +1972,63 @@ objective. The rule keeps 70 % of the looks (GPU share 63 % against 90 % for eve
 (−0.008 … +0.009); skip − every other look +0.018 (+0.008 … +0.029). On the proposed look the skip rule keeps the full
 score with 30 % fewer looks; E215 tests it live.
 
+## Observer-bottleneck programme (author 2026-12-05)
+
+**Why (author).** "Research and experiment until we have fixed that bottleneck; the focus here is fixing everything
+around K2. If the bottleneck becomes computing or having a better model, that's okay; it must be clear that that's the
+biggest bottleneck for sure and that the rest we have worked on to the maximum possible." The bottleneck (E201, E208's
+audit of E207): the schedule loses 0 % of the actions, memory 8 to 13 %, the observer 60 to 75 %; take and put are
+78 % of the actions and are named during them on 26 % and 9 % of the looks (E204). Compute is reported for every arm
+but no longer limits a rule (author: accuracy first; the lighter option is reported beside it).
+**Plan, in this order on the GPU** (each pre-registered below; smoke tests first in `queue_week134.sh`, which replaces
+`queue_week132.sh` / `queue_week133.sh` before either started any work):
+E218 (CPU, learned gate), E219 (CPU, E208's 14 finished videos), E217 (look back), E221 (yes / no questions), E220
+(hand zoom), E216 (swap the observer), then E222 (the closing audit). A met fix is combined with the next ones (the
+next experiment's baseline becomes the best form so far) and needs 2 of 3 wordings before adoption.
+
+## E222: Closing audit: what still limits K2 after the programme (pre-registered 2026-12-05; GPU ≈ 6 h + CPU)
+
+**Design.** (a) E201's stage-by-stage audit of the best form after E217 to E221 (and E216). (b) A ceiling for the model:
+Qwen3.5 9B (MLX 4-bit, cached) in the same best form on the first 10 dev videos, against the 4B on the same 10.
+(c) A ceiling for the rest: the memory and scoring fed perfect verbs at the looks (the narrated class at each look)
+on the same schedule, which bounds what any observer could reach with K2's schedule and memory.
+**Reading (fixed before).** The observer is "the biggest bottleneck for sure" if (c) − best form is larger than
+every loss left in the schedule and memory stages of (a); it is model-bound (not prompt-bound) if the 9B's gain on
+take / put (b) is larger than the last met pipeline fix's gain. Both are reported with intervals.
+
+## E221: Two yes / no questions about taking and putting in each look (pre-registered 2026-12-05, before running; GPU ≈ 12 h)
+
+**Why.** VLMs answer a direct question better than they pick one verb from a list (E107: a direct question about errors,
++17 points). **Design** (`scripts/e221_probes.py`). E204's look with two answer lines after Thing: "Took: yes or no: did a
+hand pick something up or take something out between the two views?" and "Put: yes or no: did a hand set something
+down or put something in between the two views?"; P(yes) from the answer token's probabilities. K2's rule, fixed, no
+threshold tuned: if the Action verb is neither taking nor putting and exactly one answer is yes (P > 0.5), the verb
+becomes taking / putting with the same object. All 39 dev videos, a look every 2 s. Diagnostic: AUROC of P(yes) for
+looks during takes / puts. **Rule (fixed before).** Proposed if the overridden verb − E204 in F1 above chance at 3 s has
+a per-video interval above 0.
+
+## E220: The two views plus the same views zoomed on the hand zone (pre-registered 2026-12-05, before running; GPU ≈ 14 h)
+
+**Why.** At 320 px the object in the hand is small. Dexterous Focus (arXiv 2506.00827): a hand-focused crop beats the
+full egocentric view on fine-grained keysteps, and both together beat either. **Design** (`scripts/e220_hand_zoom.py`).
+No hand detector: E194's fixed hand zone (lower 50 %, middle 60 %), cut from the 448 frame before resizing (a real
+zoom), 320 px wide. Four images per look (1 s ago, zoomed, now, zoomed), about twice E204's image tokens; everything
+else as E204. **Rule (fixed before).** Proposed if zoomed − E204 in F1 above chance at 3 s has a per-video interval
+above 0.
+
+## E219: E208's finished 14 videos scored (exploratory; CPU)
+
+E208 (a Hands line: what the hands hold in each view) was aborted on speed alone (2.20 s per look, rule ≤ 2.0 s) after 14
+of 39 videos; its accuracy was never scored. Speed no longer limits a rule (author 2026-12-05), so its 14 videos are
+scored against E204 on the same 14, as an exploratory peek (disclosed; 14 videos cannot meet a rule). If the hands'
+take / put is above E204 there, E208 is finished on the other 25 videos and scored under its rule without the speed part.
+
 ## E218: A learned gate in place of the hand-made skip rule (pre-registered 2026-12-05, before running; CPU, minutes)
 
 **Why (author, 2026-12-05).** Research systems put a small learned model in front of the big one (StreamBridge's
 activation model, Dispider, StreamMind); K2's skip rule uses one hand-picked signal. Does learning the gate matter?
-**Design** (`scripts/e218_learned_gate.py`, `data/runs/queue_week133.sh`, once E215 has ended; its few minutes of CPU
-overlap E216's reuse check, disclosed). A logistic regression on cheap signals K2 already computes (thumbnail change
+**Design** (`scripts/e218_learned_gate.py`, at the end of `queue_week134.sh`'s smoke tests, once E215 has ended; its few minutes of CPU
+run after the smoke tests, with no GPU job measured). A logistic regression on cheap signals K2 already computes (thumbnail change
 since the last kept look, mean and peak optical flow, lowest SSIM, residual, hand score, embedding distance, seconds
 since the last kept look) predicts whether the 4B's verb (first word of the Action line) differs from the previous
 look's. Labels are the observer's own answers in E204's run, never HD-EPIC's annotations. Trained on one participant's
@@ -1993,7 +2044,7 @@ per-video interval above 0 and it keeps no more than 5 points more of the looks 
 rule, a look after skipped ticks still sees only "1 s ago" and "now", so a take or put in the skipped seconds can fall
 between looks; take and put are 78 % of the actions and the observer's largest loss (E201). K2's live loop already
 keeps the recent frames.
-**Design** (`scripts/e217_look_back.py`, `queue_week133.sh`, after E216). The 4B on only the skip rule's kept looks on
+**Design** (`scripts/e217_look_back.py`; first in the observer-bottleneck programme). The 4B on only the skip rule's kept looks on
 E204's grid (frozen rule, G 4 s; about 70 % of the looks), E204's form, two arms differing only in the earlier image:
 `ago1` the frame 1 s before (as now), `back` the frame of the previous kept look (2 to 4 s before). Both prompts say
 "the view a moment ago" instead of "1 second ago", so the text is the same in both. Each arm builds its own item list.
@@ -2009,7 +2060,7 @@ newest look still helps, when the observer is changed by name only. Candidates a
 level with the 4B in E23 and are already downloaded: Qwen3-VL 2B (older family, the fastest, 0.65 s / call in E23)
 and Gemma 4 E2B (another maker; out of memory in E04, never tried at 320 px). No new small model has come out
 (Qwen4 is 35B-A3B only; this week's Gemma models are medical).
-**Design** (`scripts/e216_swap.py`, `data/runs/queue_week132.sh`, after E215). For each observer, the same code with only
+**Design** (`scripts/e216_swap.py`; order changed 2026-12-05: after E220 in the observer-bottleneck programme, with its reuse check in `queue_week134.sh`'s smoke tests). For each observer, the same code with only
 the model name changed: K2's simplest look (E197 form: one 448 frame, a look every 2 s) and the proposed look (E204
 form: two 320 frames 1 s apart + the motion-verb definitions, a look every 2 s), all 39 dev videos, merge rule with no
 minimum. Known limit, found while writing this: the instruction reuse (E189) calls Qwen-specific position code, so it
