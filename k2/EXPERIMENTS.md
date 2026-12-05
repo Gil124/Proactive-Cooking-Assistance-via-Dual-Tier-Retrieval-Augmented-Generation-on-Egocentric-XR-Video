@@ -2857,6 +2857,20 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU26: Omission alerts wait until their trigger has lasted k seconds, with the confirming look (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** A raw alert fires at the start of a fine-log segment whose step has an unseen parent. If that segment is a
+short spurious blip (a look-alike second or two), the alert is false whatever the confirming look says, and E52 / E54
+found the tracker's errors are sustained look-alike stretches or short flickers. A causal persistence check is free.
+**Design** (`scripts/fusion/fu26_persist.py`, CPU, cached fine log, FU19's stored scores). An alert waits until its
+trigger segment has lasted k s (fired at t_start + k) and is dropped if the segment is shorter (`n` < k, `n` = the
+segment's seconds). Kept if also FU19's keep score (three-wording mean) ≥ its threshold. k ∈ {0, 3, 6, 9, 12, 20} and
+the look threshold chosen jointly per held-out video to maximise balanced accuracy on the other videos (ties: smaller k,
+then threshold nearest 0.5); k = 0 is FU19. Alert truth as FU16, at the delayed time. Measures as FU19, plus FU21's
+moments caught by true alerts (window [m − 10, m + 60] s, at the delayed time) and the median delay.
+**Rule (fixed before).** Met if, against FU19, false alerts per 10 min fall while at least as many true alerts are
+kept, or more true alerts are kept at no more false alerts.
+
 ## FU25: The omission-alert look as a contrast with what the fine log shows (pre-registered 2026-12-05, before running; GPU ≈ 25 min, then CPU)
 
 **Why.** FU21: the confirming look's losses are confident yeses on look-alike work before the step is done (P 0.76 to
