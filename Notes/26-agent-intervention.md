@@ -44,6 +44,9 @@ multi-session data with hints):**
   (P(true) 0.78) stays silent and a strong one (0.93) is spoken.
 - Still open from the notes: **"when the user appears stuck"** (YETI's second trigger). Neither dataset labels being
   stuck; a candidate K2 signal is a long run of searching actions (opening, taking, putting back) with no step progress.
+  HD-EPIC dev narrates about 53 searches ("look for" 47, "search (for)" 6; e.g. "I'm looking for a specific spoon …
+  but I don't find it"): enough to test a *searching* detector objectively. The useful message there ("the spoon is by
+  the sink") needs K2's item memory, so it is a joint K2 / agent experiment; proposed, not run.
 
 **Measure it:** beside timeliness and precision, every policy reports *directiveness*: spoken messages per hour and
 the share worded as commands.
@@ -676,3 +679,8 @@ threshold, one audio queue where alerts pre-empt hints, K1 timers for D_t = 2), 
   control" rating, and the share of hints followed when right and ignored when wrong.
 - AG03 (the light model's pauses): not met; +4 points over random waits (interval above 0) but under the bar, and
   slow (15 s waits). Hints stay spoken when ready.
+- Read your Obsidian `Thesis/Ideas.md` (read only). It defines the human-centaur problem as **agency decay**, so
+  Notes/26 §1 now uses your definition, and the one-week retention outcome is optional (you wrote the premise is to be
+  defended, not proved long-term). From the same note, the policy now treats the cook's action as the reply to a hint
+  and fades hints per step as the cook shows competence (design only; no data to validate it yet).
+
