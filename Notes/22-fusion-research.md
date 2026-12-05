@@ -508,3 +508,23 @@ stays; a gated model is an option after the author's labels.
 4. Open questions 1, 3 and 4 in §5 still stand.
 
 **What runs next.** FU22 (GPU, ≈ 4.5 h, starts after AG03 on the K2 queue), then FU24 (≈ 15 min). On CPU, meanwhile: kept light while FU22 runs live (its timing depends on the Mac being free); its analysis script is ready and tested (`scripts/fusion/fu22_sensor.py`). Research note: `k2/results/fusion/fu_research_2026-12-05.md` (13 new items, none in Zotero yet; no new omission-specific work since the last pass).
+
+### Later on 2026-12-05
+
+- FU26 not met: making an omission alert wait until its trigger segment has lasted k s removes true alerts as fast as false ones (held out, every video picks k = 0). Closed.
+- FU18 check (after the rule, disclosed): against cuts at random times, only about 4 points of the ingredient signal are specific to the add moments (+0.039, p 0.032). Found because FU27's stub test showed that a video-resampled interval against chance can pass pure noise; the permutation test is now the chance test for Fusion (and K2 adopted the lesson).
+- Queued on the K2 session's GPU, in order: FU22 (newest look on CaptainCook4D, ≈ 4.5 h), FU24 (black-frame calibration, ≈ 15 min), FU25 (contrast look: the missing step against the step the fine log shows, ≈ 25 min), FU27 (unprompted error alerts by P(yes), ≈ 50 min). Every analysis script is written and stub-checked.
+
+### Fusion as it stands (2026-12-05)
+
+```text
+fine step log (3 encoder heads, CaptainCook4D egg recipes)
+   └─► omission / order detector (dataset task graph; FU12: 93 % of deletions, 1.43 false / 10 min)
+         └─► confirming look: 4B, first-token P(yes) of "was the parent step done?", three wordings averaged,
+             threshold held out by video (FU16 / FU19: 84 % of true alerts, 0.30 false / 10 min)
+               └─► agent (Notes/26): say once, budget-calibrated, spoken
+```
+
+- **What carries the alerts:** recipe structure (which step needs which) plus a look at the video at the moment of doubt. K2's words are context for the person, not evidence for alerts: as evidence they are at or near chance for steps (FU2, FU4, FU23) and ingredients (FU17, FU18), on both datasets and with every K2 look tested.
+- **What limits it:** (1) the step sensor (the encoder heads need examples of each recipe; no HD-EPIC counterpart); (2) the look's confident yes on look-alike work (FU21; FU24 and FU25 test two fixes); (3) error alerts other than omissions are at chance so far (E118; FU27 tests the P(yes) route).
+- **What is not limited by Fusion's reasoning:** with perfect perception the same detector finds 99 % of deviations (FU4 oracle). The perception tier sets the ceiling, as the literature finds (T89, T90).
