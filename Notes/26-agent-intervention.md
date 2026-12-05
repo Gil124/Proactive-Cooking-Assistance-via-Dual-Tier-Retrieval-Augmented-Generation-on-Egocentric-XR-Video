@@ -116,6 +116,21 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG10: does the food-in-pan state end when cooking ends? (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** AG09: K2's FOOD state starts a cooking timer well. A "running long" alert also needs the timer to stop: if the
+state outlives cooking, the alert is false; if it stops early, a real overrun is missed.
+
+**Design.** AG09's data, gold intervals and state. A state episode starts as in AG09 and ends at the last state look
+before a gap of ≥ 60 s with no state look (a cook may look away from the pan for up to a minute; design value). For each
+gold interval caught in AG09, the episode that caught it: end error = episode end − interval end. Reported: the share of
+those episodes ending > 60 s after the interval (would-be false "running long" time).
+
+**Rule (fixed before running).** The state can stop the timer if, under ≥ 2 of 3 wordings, the median |end error| is
+≤ 30 s and ≤ 20 % of episodes end > 60 s after their interval.
+
+**Evidence.** Objective. Disclosed: AG09's results are known; the 60 s gap is a design value set now, not tried.
+
 ### AG09: can K2's FOOD state ("eggs in the pan") start a cooking timer? (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** AG08: the brief event (food going into the pan) is mostly missed. But K2's FOOD line describes food in a pan
