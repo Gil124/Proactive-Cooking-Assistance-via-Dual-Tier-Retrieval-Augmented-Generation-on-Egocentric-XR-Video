@@ -1,0 +1,124 @@
+"""The agent's intervention policy for the audio-only prototype (Notes/26 §1, AG04). No model calls; pure logic.
+
+Inputs, pushed as they arrive: Fusion's omission alerts (`omission(t, step, missing, keep)`; keep = 1 − the largest
+P(yes) that a named parent was done, FU16), K2 sightings of steps (`seen(t, step)`), and K1 timers (`start_timer(t,
+step, seconds)` when a K1 step with a duration starts, `stop_timer(t, step)` when K2 sees it end). `tick(t)` returns
+the utterances to play now, each {t, severity, earcon, text}.
+
+Decisions (adopted or design values, each named):
+- D_t = 1 hint: spoken iff calibrated P(true) ≥ p* = C_FA / (C_FA + C_miss) (AG04: 2 : 1 → 2/3); calibration =
+  logistic on logit(keep), coefficients in `CAL` (fitted on all 14 CaptainCook4D dev videos, wording 1).
+- Say once: a step named in a spoken hint is never named again (AG01, exploratory; literature: repeats).
+- One channel: nothing overlaps; an alert (D_t = 2) pre-empts queued hints and is never deferred (design).
+- No waiting for a pause (AG02: no K2 signal marks one; AG03 pending).
+- D_t = 2 from K1 timers only (no vision sensor for doneness, E40 / E48): spoken when a timed step runs past its
+  duration by `MARGIN` s; repeated once after `REPEAT` s if still running (design values, not validated).
+`--check`: replays AG04's wording-1 alerts and asserts the same hints as AG04's H1 arm.
+"""
+import math
+import sys
+
+COSTS = (2.0, 1.0)  # C_FA : C_miss for a spoken hint (AG04; author decision pending)
+CAL = (1.291, 0.982)  # (intercept, slope) on logit(keep): `--check` refits it on all 14 dev videos (FU16 wording 1)
+WORDS_PER_S = 2.5
+MARGIN, REPEAT = 15.0, 30.0
+
+
+def logit(x):
+    x = min(max(x, 1e-4), 1 - 1e-4)
+    return math.log(x / (1 - x))
+
+
+class Policy:
+    def __init__(self, costs=COSTS, cal=CAL):
+        self.pstar = costs[0] / (costs[0] + costs[1])
+        self.cal = cal
+        self.said, self.done = set(), set()
+        self.hints, self.timers, self.out = [], {}, []
+        self.busy_until = -1e9
+
+    def p_true(self, keep):
+        a, b = self.cal
+        return 1 / (1 + math.exp(-(a + b * logit(keep))))
+
+    def omission(self, t, step, missing, keep):
+        if self.p_true(keep) >= self.pstar:
+            self.hints.append({"t": t, "step": step, "missing": list(missing)})
+
+    def seen(self, t, step):
+        self.done.add(step)
+
+    def start_timer(self, t, step, seconds):
+        self.timers[step] = {"due": t + seconds + MARGIN, "n": 0}
+
+    def stop_timer(self, t, step):
+        self.timers.pop(step, None)
+
+    def _say(self, t, sev, text):
+        u = {"t": t, "severity": sev, "earcon": "alarm" if sev == 2 else "chime", "text": text}
+        self.out.append(u)
+        self.busy_until = t + len(text.split()) / WORDS_PER_S + 0.5
+        return u
+
+    def tick(self, t):
+        now = []
+        for step, tm in list(self.timers.items()):
+            if t >= tm["due"] and t >= self.busy_until:
+                now.append(self._say(t, 2, f"Check the pan: {step} is running long."))
+                tm["n"] += 1
+                if tm["n"] >= 2:
+                    del self.timers[step]
+                else:
+                    tm["due"] = t + REPEAT
+        while self.hints and t >= self.busy_until:
+            h = self.hints.pop(0)
+            names = [p for p in h["missing"] if p not in self.said and p not in self.done]
+            if names:
+                self.said.update(names)
+                now.append(self._say(t, 1, f"Did you skip {' and '.join(names)}?"))
+        return now
+
+
+def fit_calibration(alerts, ks):
+    """(intercept, slope) of P(true | logit keep) on labelled alerts."""
+    from sklearn.linear_model import LogisticRegression
+    m = LogisticRegression(C=1e6).fit([[logit(ks[a["qid"]])] for a in alerts], [a["true"] for a in alerts])
+    return float(m.intercept_[0]), float(m.coef_[0, 0])
+
+
+def check():
+    """Replay AG04 wording 1 per video with that video's held-out calibration; same hints as H1's say_once."""
+    import json
+    sys.path[:0] = ["src", "scripts", "scripts/fusion", "scripts/agent"]
+    from ag01_replay import DEV, RUNS, fine_logs, gold_starts, is_true, named_alerts, parents
+    from ag04_cost_threshold import PSTAR, say_once
+    P = parents()
+    logs, _ = fine_logs()
+    got = json.loads((RUNS / "fu16_alert_pyes.json").read_text())
+    A = {}
+    for v in DEV:
+        st = [(s["t_start"], s["text"]) for s in sorted(logs[v], key=lambda s: s["t_start"])]
+        A[v] = named_alerts(st, P[v.split("_")[0]])
+        for a in A[v]:
+            a["qid"], a["true"] = f"{v}@{a['t']}", is_true(a["missing"], a["t"], gold_starts(v))
+    al = [a for v in DEV for a in A[v]]
+    ks = {a["qid"]: 1 - min(max(got[a["qid"]][p] or [0.0]) for p in a["missing"]) for a in al}
+    n = 0
+    for v in DEV:
+        cal = fit_calibration([a for a in al if not a["qid"].startswith(v + "@")], ks)
+        pol = Policy(cal=cal)
+        mine = []
+        for a in sorted(A[v], key=lambda a: a["t"]):
+            pol.omission(a["t"], a["step"], a["missing"], ks[a["qid"]])
+            mine += [(a["t"], u["text"]) for u in pol.tick(a["t"])]
+        ref = [(m["t"], f"Did you skip {' and '.join(m['names'])}?")
+               for m in say_once(A[v], lambda a, c=cal: 1 / (1 + math.exp(-(c[0] + c[1] * logit(ks[a["qid"]])))) >= PSTAR)]
+        assert mine == ref, (v, mine, ref)
+        n += len(mine)
+    print(f"check passed: {n} hints, identical to AG04 H1 (wording 1) on {len(DEV)} videos")
+    print("deployment calibration (all dev videos):", fit_calibration(al, ks))
+
+
+if __name__ == "__main__":
+    if "--check" in sys.argv:
+        check()
