@@ -98,6 +98,7 @@ stopped, not solved).
 | Cascade: 2B first, 4B when unsure | P5 | 0.25 | – | ~6 h | not met narrowly (E213: 84 % compute, −0.015, −0.030 … −0.001) |
 | Skip rule on the proposed look (re-scored) | P5 | – | – | CPU | not met at 3 s (E214: +0.008 vs evenly; = all looks at 70 %) |
 | Skip rule live on the proposed look (GPU share measured) | P5 | – | – | ~11 h | not met narrowly (E215: 62 % GPU, −0.020 vs whenever free, lower end −0.035); the lighter setting |
+| Take / put from a Hands line (what each hand holds, before / after) | P5 | – | – | CPU (14 videos) | not met (E219: −0.028 above chance at 3 s; more events, no better placed than random) |
 | Proposed look live with the skip rule (GPU share ≤ 70 %) | P5 | 0.5 | – | ~11 h | running (E215) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |

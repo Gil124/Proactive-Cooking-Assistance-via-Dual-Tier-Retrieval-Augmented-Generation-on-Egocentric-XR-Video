@@ -2023,6 +2023,11 @@ E208 (a Hands line: what the hands hold in each view) was aborted on speed alone
 of 39 videos; its accuracy was never scored. Speed no longer limits a rule (author 2026-12-05), so its 14 videos are
 scored against E204 on the same 14, as an exploratory peek (disclosed; 14 videos cannot meet a rule). If the hands'
 take / put is above E204 there, E208 is finished on the other 25 videos and scored under its rule without the speed part.
+**Result (2026-12-05): E208 is not finished.** `results/understanding/e219_e208_partial.md`, objective, 14 videos.
+Above chance at 3 s: E204 0.147, the Hands line with the verb alone 0.134 (−0.012, −0.038 … +0.012), with the hands'
+take / put added 0.119 (−0.028, −0.046 … −0.010). Raw F1 rises (0.283 → 0.392) because the hands' take / put adds about
+170 events per video, but chance rises more: the events are not placed better than random ones. At 1 s +0.018
+(−0.008 … +0.044). The Hands line (what each hand holds, read as a before / after change) does not fix take / put.
 
 ## E218: A learned gate in place of the hand-made skip rule (pre-registered 2026-12-05, before running; CPU, minutes)
 
