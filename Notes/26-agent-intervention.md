@@ -110,6 +110,33 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG04: a speak threshold from costs on a calibrated P(yes) (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** Fusion's FU16 threshold maximises balanced accuracy on the other videos: it treats a false alert and a missed
+one as equally bad. The literature (Horvitz 1999, `26a`) sets the threshold from costs instead: speak iff
+P(true) > p* = C_FA / (C_FA + C_miss). For a spoken suggestion on the glasses I take C_FA : C_miss = 2 : 1, so
+p* = 2/3 (a false spoken hint costs twice a missed minor one; `26a` §(c) 1). This needs a calibrated P(true).
+
+**Design.** CaptainCook4D dev, the 65 raw omission alerts, FU16's keep score (1 − the largest P(yes) that a named parent
+was done), wordings 1 / 2 / 3. All arms say each missing step once (AG01's exploratory result: repeats add nothing).
+| Id | Speak if | Labels used |
+|---|---|---|
+| S-B2 | keep score ≥ Fusion's held-out threshold (FU16) | choose the threshold (other videos) |
+| H0 | raw keep score ≥ 2/3 | none |
+| H1 | **calibrated** P(true) ≥ 2/3; calibration = logistic regression on the logit of the keep score, fitted on the other 13 videos' alerts | calibrate only (other videos); the threshold comes from costs |
+
+**Unit and metrics (fixed now).** A spoken message is true if a step it names has no gold start before it. **Distinct
+true omissions** = (video, step) pairs named while still not started; false spoken messages per hour; spoken messages
+per hour; critical moments caught. Reported, not tested: the curve of distinct omissions against false per hour over
+all keep-score thresholds (the operating curve), and recall at 1, 3 and 6 false per hour.
+
+**Rule (fixed before running).** H1 replaces S-B2 as the agent's speak rule if, under ≥ 2 of 3 wordings, it speaks
+≤ 1 false message per hour (the `26a` budget) and names ≥ 90 % of S-B2's distinct true omissions. H0 is reported to
+show whether calibration matters.
+
+**Evidence.** Objective labels. P(yes) is the 4B's. Disclosed: I know AG01's results and FU16's thresholds
+(0.24 to 0.31 on the keep score), so I expect H0 to speak rarely; H1 was chosen as the test before any H1 number.
+
 ### AG03: does the light model's boundary score find a pause to speak in? (pre-registered 2026-12-05, before running; GPU ≈ 1.5 h, queued by the K2 session)
 
 **Why.** AG02: K2's words do not mark pauses. FU7 named the light model's boundary score (E15: prediction error of a
