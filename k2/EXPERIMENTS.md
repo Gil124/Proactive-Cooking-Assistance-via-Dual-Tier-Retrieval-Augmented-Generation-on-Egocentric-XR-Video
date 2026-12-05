@@ -2855,6 +2855,36 @@ the recipe-free log has entries of the step's action near most onsets; the gate'
   starts the step is the open part (as for the fine log, `onset_author_check.md`).
 - Reading: the step-start metric chose components that move answers toward the preparation; against onsets they tie.
 
+## FU17: Does K2's newest look make ingredient omission alerts better? (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** FU12 to FU16 ran on CaptainCook4D with the step tracker's fine log. K2 has since moved to HD-EPIC and its newest
+look (two frames 1 s apart + motion-verb definitions, live whenever free, E207) catches far more takes and puts. HD-EPIC
+annotates each recipe's ingredients with the times they are added (`high-level/complete_recipes.json`), so the most
+common proactive alert, "you have not added X yet", can be tested on the same dev videos and the same frozen K2 logs.
+**Design** (`scripts/fusion/fu17_ingredients.py`). Dev only: the 19 recipe captures of P03 / P04 (39 videos, 6 captures
+span several videos), 112 (capture, ingredient) pairs with at least one annotated add. Recipe knowledge = the capture's
+ingredient list (F1 of the protocol, Notes/24 §5). Arms (frozen logs, one variable: the look): K2 v3 (`e189_current`, one
+frame every 4 s), live one frame (`e199_live`, E199), live two frames + definitions (`e207_live_defs`, E207).
+- **Matcher (fixed before scoring, from the ingredient names only).** An ingredient's key words: its name before any
+  parenthesis, split on spaces, commas, "&" and "and", minus modifiers {red, green, white, brown, black, dried, ground,
+  fat, free, plant-based, whole, wholemeal, instant, baking, split, vine, spring, unsweetened, fresh, chestnut, romaine,
+  mix, seasoning, stock, spice, spicy, minimum}; words stemmed by lower-casing, keeping letters, then dropping a final
+  "es" (words over 4 letters) or "s". A look names the ingredient if any key stem equals a word stem of its food, action
+  or thing line.
+- **Synthetic omission (FU4 / T90 style).** For each pair, an edited log drops every look within 5 s of any of the
+  ingredient's add spans. The alert, checked once at the capture's end (the completeness check of open question 4):
+  "X was never named". On the unedited log an alert is false (X was added); on the edited log it is a detection.
+- **Measures.** Detection rate (edited), false-alert rate (unedited), balanced accuracy = their mean; false alerts per
+  10 min of capture. Local evidence: share of add spans with a naming look within ±5 s, and the same at 20 random circular
+  shifts (above chance, as E202). Secondary: the action track's memory entries only (`e196_min_event.entries`, minimum
+  3 s for K2 v3, 0 for live, as E207). GPU share (look time ÷ video time) per arm. Reported, not tested: the 20 listed
+  ingredients without an annotated add (possible real omissions or substitutions).
+- **Unit and interval.** The capture (a recipe session; 19), bootstrap of per-capture differences (`e185_hd_epic.boot`),
+  sign-flip p.
+**Rule (fixed before).** The newest look improves omission alerts if balanced accuracy (E207 − K2 v3) has a 95 % interval
+above 0. Reported beside it: E207 − E199 (the look itself, same live rate), and whether the gain comes from fewer false
+alerts or more detections. No threshold is fitted, so no participant split is needed.
+
 ## FU16 — FU13's omission-alert look scored by first-token P(yes), threshold held out by video (pre-registered 2026-11-24, before running; GPU)
 
 **Why.** FU13–FU15c: the text look removes 86–97 % of the omission detector's false alerts but keeps only 66–78 % of
