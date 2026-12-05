@@ -40,7 +40,7 @@ def say_once(alerts, keep):
 
 
 def tally(msgs, P):
-    dist, false, n, caught, mom = set(), 0, 0, 0, 0
+    dist, false, n, caught, mom, ctrue = set(), 0, 0, 0, 0, 0
     for v, ms in msgs.items():
         st = gold_starts(v)
         good = {(v, p) for m in ms for p in m["names"] if not any(x < m["t"] for x in st.get(p, []))}
@@ -49,17 +49,21 @@ def tally(msgs, P):
         n += len(ms)
         mm = moments(v, P[v.split("_")[0]])
         mom += len(mm)
-        used = set()
-        for m in ms:
-            j = next((j for j, x in enumerate(mm) if j not in used and x + WIN[0] <= m["t"] <= x + WIN[1]), None)
-            if j is not None:
-                used.add(j)
-                caught += 1
-    return {"distinct": len(dist), "false": false, "n": n, "caught": caught, "moments": mom}
+        for only_true in (False, True):
+            used = set()
+            for m in ms:
+                if only_true and not is_true(m["names"], m["t"], st):
+                    continue
+                j = next((j for j, x in enumerate(mm) if j not in used and x + WIN[0] <= m["t"] <= x + WIN[1]), None)
+                if j is not None:
+                    used.add(j)
+                    ctrue += only_true
+                    caught += not only_true
+    return {"distinct": len(dist), "false": false, "n": n, "caught": caught, "caught_true": ctrue, "moments": mom}
 
 
-def run(suf, P, logs, hours):
-    got = json.loads((RUNS / f"fu16_alert_pyes{suf}.json").read_text())
+def run(suf, P, logs, hours, got=None):
+    got = got or json.loads((RUNS / f"fu16_alert_pyes{suf}.json").read_text())
     A = {}
     for v in DEV:
         st = [(s["t_start"], s["text"]) for s in sorted(logs[v], key=lambda s: s["t_start"])]

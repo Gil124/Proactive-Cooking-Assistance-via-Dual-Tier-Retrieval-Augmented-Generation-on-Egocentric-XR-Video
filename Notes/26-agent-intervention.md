@@ -127,6 +127,24 @@ look count against one wording (×3), moments caught by true messages, and H1 on
 
 **Evidence.** Objective labels; P(yes) from the 4B. Disclosed: I read FU19 / FU21's totals before writing this.
 
+**Result (2026-12-05; `k2/results/agent/ag05_ensemble_stream.md`).** AG04's numbers reproduce unchanged.
+
+| Stream (H1, say once) | looks per window | spoken / h | false / h | distinct true omissions | moments (any / true messages) |
+|---|---|---|---|---|---|
+| wording 1 | 1 | 4.7 | 0.26 | 32 | 7 / 6 |
+| wording 2 | 1 | 5.2 | 0.78 | 31 | 9 / 6 |
+| wording 3 | 1 | 4.4 | 0.26 | 30 | 7 / 6 |
+| mean of the three (FU19) | 3 | 5.0 | 0.52 | 31 | 8 / 6 |
+
+- **Rule: met, at the bar** (31 omissions at 0.52 false / h). But the rule only asked for parity, and parity is what
+  it shows: for the agent, the three-wording stream names as many missed steps as one wording (30 to 32), with as many
+  moments caught by true messages (6 of 23), at three times the looks. FU19's wording robustness is real at Fusion's
+  threshold (S-B2 on FU19: 34 omissions but 1.30 false / h); after the agent's calibration each single wording is
+  already within budget. **Proposal to the author:** keep one wording for the agent's stream, given the compute rule
+  (memory: report the GPU share with every gain); FU19 only if Fusion needs it for its own reasons.
+- Every arm, on every stream, catches at most 7 of the 23 critical moments with a true message. The ceiling here is
+  the step log and the look (FU21: confident yeses on look-alike work), not the agent's rule.
+
 ### AG04: a speak threshold from costs on a calibrated P(yes) (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Fusion's FU16 threshold maximises balanced accuracy on the other videos: it treats a false alert and a missed
