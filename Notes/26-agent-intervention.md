@@ -116,6 +116,25 @@ labels. Fusion's FU16 thresholds were chosen leave-one-video-out by Fusion; the 
 
 ## 4. Experiments (newest first)
 
+### AG06: timer hints from a step's stated duration, driven by the live step log (pre-registered 2026-12-05, before running; CPU)
+
+**Why.** Without a vision sensor for doneness, the only D_t = 2 path is a K1 timer ("Cook eggs", 60 s; "push spatula
+through eggs", 30 s) started and stopped by the live step log. Before relying on it, test the mechanism on the steps of
+CaptainCook4D that state a duration, where the gold segments give the true duration (objective).
+
+**Design.** Recipe 16 (scrambled eggs), 5 dev videos; the three steps with a stated duration: "Cook covered for 1
+minute or until the tomatoes soften", "Cook for 1 minute, mixing everything", "Keep mixing with a spatula for 3 minutes
+or until the eggs are almost cooked". Timer: starts at the first segment of the step in the live fine log (K2 v4,
+E100c, as Fusion uses), stops when the live log moves to another step for ≥ 5 s; a hint fires when it runs past the
+stated duration + 15 s (`policy.MARGIN`). Truth: the gold step lasted longer than stated + 15 s (an **overrun**).
+Reported: |live start − gold start|, hints, overruns, precision, recall, hint time − gold overrun time.
+
+**Rule (fixed before running).** The timer path is usable for the prototype if precision ≥ 0.7 (`26a`: below that,
+automation is worse than none) and it catches ≥ half the overruns. At most 15 step instances: a feasibility check,
+not an adoption on its own; "or until" makes two of the durations soft, so an overrun is not always an error.
+
+**Evidence.** Objective (gold segments). Disclosed: I listed which steps state durations; no durations or outcomes seen.
+
 ### AG05: the cost threshold on Fusion's three-wording stream (pre-registered 2026-12-05, before running; CPU)
 
 **Why.** Fusion's FU19 averages the look's P(yes) over its three wordings: 84 % of true alerts at 0.30 false / 10 min,
