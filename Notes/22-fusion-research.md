@@ -438,3 +438,42 @@ stays; a gated model is an option after the author's labels.
 - 2026-11-27: E186: an e-means running average of each thing's appearance does no better than the plain mean (AUROC 0.86 vs 0.87). Not met; things are seen too few times for a running average to help.
 - 2026-11-27: E184: storing an image embedding with each thing would catch wrong links: against the author's 89 labelled sightings, appearance similarity separates right from wrong links (AUROC 0.87 with the hand-object crop, 0.91 with SigLIP 2); with the storage rule it blocks 9 instead of 7 of 11 wrong links, at the cost of 4 more right links blocked (70 of 78 kept). Met; next: in the registry, and on object-movement labels. E182 (2B / 8B on the final setup) running; E183 (2B live) queued.
 - 2026-11-23 (research): E125's design, a step log first and then a look that moves the step's start, matches the two stages of online action-start detection: ODAS [T182] treats the start as its own target because per-frame online labels find it late, and StartNet [T183] localises the start from the per-frame scores in a second stage. Both train the start detector; mine is a zero-shot yes / no look by the 4B, so their numbers (THUMOS'14, ActivityNet) are not comparable. Neither tests a vision-language model as the start localiser.
+
+## 6. Weekend block, 2026-12-05 (Fusion session)
+
+### State of Fusion at the start
+
+**What works (CaptainCook4D egg recipes, dev):**
+- *Where am I in the recipe:* a step tracker over three frozen encoders (late fusion, fixed lag) names the step on 54 % of step calls live and 70 % lagged at about 8 to 10 % false steps (E56b, E59, E63). It runs live beside the observer on the Mac (E68, E69).
+- *The fine step log in K2's memory:* the recipe's own sub-steps, dated by the tracker, are the largest Fusion gain so far: *when* within 10 s 21.6 → 34.2 %, *order* 67 → 80 % (E100 stage B, objective), and *now* by rule 62 vs 31 % (E102, model-judged).
+- *Retrieve, then look:* where the log lacks a step, retrieving 5 windows by embedding and letting the 4B look dates the step (E154, 2 of 3 wordings) and fixes *order* (E158, E161). This is the dual tier working: memory narrows the search, the model checks.
+- *Omission alerts:* FU12's detector on the live fine log finds 93 % of deleted steps but raises 2.9 false alerts per 10 min; FU16's confirming look (4B, first-token P(yes), threshold held out by video) keeps 81 / 69 / 81 % of true alerts at 0.22 / 0.26 / 0.13 false alerts per 10 min (raw 1.43). Adopted on 2 of 3 wordings, pending the author's blind page `k2/results/fusion/fu16_review.html` (12 clips).
+
+**What failed:**
+- K2's words as a step sensor: per-call matching to K1 41 % precise (FU2), no word-based detector meets the alert rule (FU4); K2 would need to name the step on 3 of 4 calls and invent one on at most 4 % (FU6b).
+- K1's REQUIRES edges cannot judge CaptainCook4D's real errors (FU5a: 1 of 26 order errors, 0 of 11 omissions break an edge).
+- Pauses from K2's notes (FU7), LLM wording (FU8, template stays), a reader given the recipe (FU10b).
+- Error looks: modest and wording-sensitive (E108 to E172); done-vs-missing by looking is not reliable (E168, E173).
+
+**What changed since FU16:**
+- The author made K2 recipe-free (2026-11-25): the tracker and the fine log are Fusion's, and Fusion is scored as the gain of recipe knowledge on the *same frozen K2 logs*, with a shuffled-knowledge control (Notes/24 §5).
+- K2 moved to HD-EPIC (P03 / P04 dev, P08 test). Its newest look (two frames 1 s apart + motion-verb definitions, live whenever free, E207) catches about twice as many timed actions above chance as K2 v3 (0.135 vs 0.067 at 3 s).
+- The first user test is audio only (Ray-Ban Meta, no screen; author 2026-12-05). Every alert now interrupts, so FU7's "visual and immediate" route for suggestions is gone and false alerts cost more.
+- Fusion's step heads were trained on CaptainCook4D's two egg recipes (P5, bound) and have no HD-EPIC counterpart.
+
+**What is open:**
+1. Does the newest K2 look improve Fusion? It has only run on HD-EPIC, which has recipes with timed steps and ingredient adds but no annotated mistakes. CaptainCook4D (real omissions and errors) has no run of the newest look yet.
+2. Lowering false alerts further, now that every alert is spoken.
+3. The author's open questions 1 to 4 (§5) and the FU16 blind page.
+
+### Plan for the block
+
+- FU17 / FU18 (CPU): ingredient omission alerts on HD-EPIC's dev recipes, by K2 look.
+- FU19 (CPU): the protocol's Fusion test on HD-EPIC: does the recipe's step order help date steps on K2's frozen logs (F1 vs F0 vs shuffled), and does the newest look help?
+- A GPU request to the K2 session for a confirming look on HD-EPIC, and for the newest look on CaptainCook4D dev if the queue allows.
+- Literature pass (web + Zotero copy) on procedural mistake and omission detection.
+
+### Results
+
+- 2026-12-05: FU17 not met: a whole-session check "ingredient X was never named" is at chance for every K2 look (balanced 0.50 to 0.52), because the log names an ingredient while it is handled as often as when it goes in. Naming near the add is above chance (newest look 46 % within 5 s vs 17 % at random times; K2 v3 34 vs 14 %).
+- 2026-12-05: FU18 not met: counting only "adding / pouring / putting / cracking X" lines gives a weak signal (newest look balanced 0.522, 0.507 to 0.541) and the newest look does not beat K2 v3 (+0.003). The live looks see three times as many adds and halve false alerts (41 vs 73 % of ingredients) but detections fall with them. A completeness check over K2's words cannot carry spoken omission alerts; it needs a time anchor and a confirming look.
