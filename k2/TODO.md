@@ -87,6 +87,7 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E213** cascade, the 2B first, the 4B on its least sure 30 %: not met narrowly (84 % compute, −0.015, lower end −0.030)
 - [x] **E214** skip rule on the proposed look: not met at 3 s vs evenly; equal to all looks with 70 % of them
 - [ ] **E215** proposed look live with the skip rule (`queue_week131.sh`): running
+- [ ] **E216** swapping the observer (Qwen3-VL 2B, Gemma 4 E2B; `queue_week132.sh`): queued after E215
 - [ ] Next for less computing: verb scored from next-token probabilities (and a confidence); then a 2B→4B cascade; energy per look needs `sudo powermetrics` (author)
 - [ ] Blind review page for the motion-verb gain; then the memory stage
 - [ ] Author: adopt two frames + motion-verb definitions as the observer prompt (E204 / E205)?

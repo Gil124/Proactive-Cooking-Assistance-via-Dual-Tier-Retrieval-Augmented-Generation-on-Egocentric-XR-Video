@@ -1972,6 +1972,29 @@ objective. The rule keeps 70 % of the looks (GPU share 63 % against 90 % for eve
 (−0.008 … +0.009); skip − every other look +0.018 (+0.008 … +0.029). On the proposed look the skip rule keeps the full
 score with 30 % fewer looks; E215 tests it live.
 
+## E216: Swapping the observer (pre-registered 2026-12-05, before running; GPU, ≈ 20 to 30 h)
+
+**Why (author, 2026-12-05).** The thesis is not about the best model: "everything else around the model in K2 is more
+important", and people must be able to change the observer easily. So the test is whether K2 works, and whether its
+newest look still helps, when the observer is changed by name only. Candidates at or below the 4B's compute that held
+level with the 4B in E23 and are already downloaded: Qwen3-VL 2B (older family, the fastest, 0.65 s / call in E23)
+and Gemma 4 E2B (another maker; out of memory in E04, never tried at 320 px). No new small model has come out
+(Qwen4 is 35B-A3B only; this week's Gemma models are medical).
+**Design** (`scripts/e216_swap.py`, `data/runs/queue_week132.sh`, after E215). For each observer, the same code with only
+the model name changed: K2's simplest look (E197 form: one 448 frame, a look every 2 s) and the proposed look (E204
+form: two 320 frames 1 s apart + the motion-verb definitions, a look every 2 s), all 39 dev videos, merge rule with no
+minimum. Known limit, found while writing this: the instruction reuse (E189) calls Qwen-specific position code, so it
+is not model-free. `check` runs the first 20 looks of the first dev video in the proposed look with and without the
+reuse; the reuse is kept for a model only if ≥ 95 % of answers are the same, else the model reads the whole prompt
+(generic, slower); the same choice holds for both looks. Stop tokens are generic (the tokenizer's end tokens).
+E216 also reports, on CPU, E200's frozen skip rule (G 4 s) on each observer's proposed-look rows, with its GPU share.
+The 4B's rows are E197 and E204's runs. Metrics: F1 above chance at 1 and 3 s, median look time, GPU share, share of
+looks with an Action line.
+**Rule (fixed before).** (a) Plug-in: an observer works in K2 if it ran by name only and ≥ 90 % of its looks have an
+Action line. (b) Carries over: K2's proposed look carries over to an observer if the per-video difference in F1
+above chance at 3 s (proposed − simplest, same observer) has an interval above 0. No model is adopted from this
+test: the 4B stays (E209, E213); this is evidence that K2 does not depend on one model.
+
 ## E215: The proposed look live with E200's skip rule (pre-registered 2026-12-05, before running; GPU, ≈ 11 h)
 
 **Why.** The author: less computing. E214: the skip rule keeps the proposed look's score with 30 % fewer looks, re-scored
