@@ -31,6 +31,21 @@ Design rules that follow, and where the current design stands:
 **Measure it:** beside timeliness and precision, every policy reports *directiveness*: spoken messages per hour and
 the share worded as commands.
 
+**Evidence (`26c-agency-literature.md`, 44 sources).** "A reverse centaur is a machine augmented by a human"
+(Doctorow, 2024) [V]. Unaided spatial memory fell with more GPS use (r = −0.68 over about 3 years, Dahmani & Bohbot
+2020) [V]; sense of agency falls as automation rises (Berberian et al. 2012) [V]; directives and "should" statements
+lower perceived autonomy, giving time and praising progress raise it (Reeve & Jang 2006, 72 pairs) [V]; a
+high-frequency proactive assistant was preferred by 47 % against 90 % for the normal one (Chen et al., CHI 2025,
+N = 65) [V]; home cooks improvise all the time (Barquero et al., DIS 2024) [V]; fading cues gave better unaided
+retention (VR piano, N = 30) [V]. Voice picking in warehouses is the framing case, but measured evidence is thin (one
+study: less autonomy, Cragg & Loske 2019) [V]. No cooking assistant has been tested for retained skill once removed.
+
+**Rules added (2026-12-05):** say what was seen and leave the decision ("Did you skip …?"); automate the seeing, not
+the deciding; a deliberate deviation is asked about once, then treated as the cook's choice; hints should come at the
+last moment the step can still be recovered (Fusion's omission alerts already fire when the next step starts);
+low-severity hints should fade for a cook across sessions, safety alerts never; the cook sets how talkative it is
+(the cost ratio in `policy.COSTS` is that dial).
+
 ### Inputs
 
 | From | What arrives | Rate and quality (dev numbers) |
@@ -609,3 +624,19 @@ threshold, one audio queue where alerts pre-empt hints, K1 timers for D_t = 2), 
 - Fusion's FU21 corrected my moment count (wrong alerts can land in a window by timing). With true messages only, every
   arm catches 6 or 7 of the 23 critical moments: the limit is the step log and the look, not the agent.
 - **Next:** AG03 (the light model's boundaries as pauses) scores as soon as its GPU embeddings finish in K2's queue.
+
+### 2026-12-05, evening
+
+- **Your goal is now a design principle** (Notes/26 §1): proactive, but not a "meat robot". Hints ask, are said once,
+  ≈ 5 per hour, never dictate steps. Fusion made its alerts branch-aware (FU28); steps hidden by compound K1 steps are
+  held until K1 is split into single actions (your own preference from 2026-10-23; a K1 version change, so a proposal).
+- AG06 to AG10: the step log cannot drive timers; K2's "food in the pan" state can start one (AG09, met) but outlives
+  cooking (AG10), so the long-cooking message is a gentle check, not an alarm.
+- Audio design from `26b`: no sound before a hint (chime as the pilot A/B), an urgency earcon for alarms, hints ≤ 9
+  words (median 2.5 s).
+- **Proposals for the study (`26c`), your decision:** (1) add a *directive* condition, a step-by-step voice guide, as
+  the reverse-centaur baseline beside the reactive one; (2) a primary outcome of **errors when cooking unassisted a
+  week later** (does the assistant leave the skill with the cook?), about 34 cooks for a medium paired effect;
+  (3) in the pilot: sessions without, with, then without the agent, autonomy items (TENS-Task), a 0 to 3 "who was in
+  control" rating, and the share of hints followed when right and ignored when wrong.
+- Still waiting: AG03 (the light model's pauses) in the GPU queue.
