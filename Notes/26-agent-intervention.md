@@ -150,6 +150,8 @@ those episodes ending > 60 s after the interval (would-be false "running long" t
   explainable cost. D_t = 2 stays reserved for a stronger signal (none today).
 - Implemented in `k2/scripts/agent/policy.py` (`food()`): one check, "The pan has been cooking for 3 minutes: check it."
   (neutral words: K2's food names can be wrong); `CHECK_AFTER` = 180 s is a design value for the author to set.
+- Replayed on all 39 HD-EPIC dev videos (live run; descriptive, the delay was not tuned): 18 checks in 11.8 h
+  (1.5 per hour), in 12 videos; 11 of the 18 (61 %) fall during a gold cooking step or within 60 s after it.
 
 ### AG09: can K2's FOOD state ("eggs in the pan") start a cooking timer? (pre-registered 2026-12-05, before running; CPU)
 
