@@ -1985,6 +1985,7 @@ but no longer limits a rule (author: accuracy first; the lighter option is repor
 E218 (CPU, learned gate), E219 (CPU, E208's 14 finished videos), E217 (look back), E221 (yes / no questions), E220
 (hand zoom), E216 (swap the observer), then E222 (the closing audit). A met fix is combined with the next ones (the
 next experiment's baseline becomes the best form so far) and needs 2 of 3 wordings before adoption.
+Smoke tests (2026-12-05, `queue_week134.sh`, 120 s of P03-20240216-084005): E217 48 kept looks per arm, 1.64 / 1.69 s; E221 61 looks, 1.98 s, both answers read on 100 %; E220 61 looks, 2.31 s. E221 and E220 stay against E204 as written (they run on the full 2 s grid, E217 on the skip rule's looks); met fixes are then combined in one run before E222 (pre-registered when known). Queue: `queue_week140.sh` (E217, E221, E220, E216), after the other sessions' jobs.
 
 ## E222: Closing audit: what still limits K2 after the programme (pre-registered 2026-12-05; GPU ≈ 6 h + CPU)
 
@@ -2043,6 +2044,12 @@ videos, used on the other's (P03 → P04, P04 → P03). E200's budget mechanism 
 disclosed, as E214). Against the hand rule, evenly dropping as many looks, and all looks.
 **Rule (fixed before).** The learned gate replaces the hand rule if learned − hand rule in F1 above chance at 3 s has a
 per-video interval above 0 and it keeps no more than 5 points more of the looks than the hand rule.
+**Result (2026-12-05): not met.** `results/understanding/e218_learned_gate.md`, objective. The learned gate keeps
+70 % of the looks (GPU share 63 %), as the hand rule does, and scores the same: above chance at 3 s 0.130 against 0.132
+(learned − hand −0.002, −0.009 … +0.004; at 1 s −0.001). Both match all looks (0.133) and beat evenly dropping at 1 s
+(learned − evenly +0.018, +0.009 … +0.028). The weights differ between the two participants' models (P03's leans on
+flow, P04's on the hand zone and the thumbnail), so there is no single learned signal to carry. Reading: learning the
+gate does not matter for K2; the hand rule stays (one signal, no training).
 
 ## E217: After skipped looks, compare now with the last look, not with 1 s ago (pre-registered 2026-12-05, before running; GPU, ≈ 15 h)
 
@@ -2073,6 +2080,7 @@ minimum. Known limit, found while writing this: the instruction reuse (E189) cal
 is not model-free. `check` runs the first 20 looks of the first dev video in the proposed look with and without the
 reuse; the reuse is kept for a model only if ≥ 95 % of answers are the same, else the model reads the whole prompt
 (generic, slower); the same choice holds for both looks. Stop tokens are generic (the tokenizer's end tokens).
+**Reuse check (2026-12-05, `queue_week134.sh`).** Qwen3-VL 2B: the reuse gives the same answer on 10 % of 20 looks; Gemma 4 E2B on 0 %. Both observers read the whole prompt (no reuse); their plain answers are well formed. K2's instruction reuse is tied to Qwen3.5, so swapped observers pay its time back (a finding about swappability, reported with E216).
 E216 also reports, on CPU, E200's frozen skip rule (G 4 s) on each observer's proposed-look rows, with its GPU share.
 The 4B's rows are E197 and E204's runs. Metrics: F1 above chance at 1 and 3 s, median look time, GPU share, share of
 looks with an Action line.
