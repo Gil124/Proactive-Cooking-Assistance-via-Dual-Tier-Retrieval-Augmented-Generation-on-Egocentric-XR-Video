@@ -133,6 +133,7 @@ stopped, not solved).
 
 ## Lessons (engineering)
 
+- Tests against chance need a permutation test, not a video bootstrap (Fusion session, FU27's stub test, 2026-12-05): random scores with a held-out threshold gave balanced accuracy − 50 = +8.3 (+4.0 … +12.2) on one wording of three, because resampling 14 videos keeps a fixed score's fluke and the percentile bootstrap is narrow at small n. Shuffle labels within video instead (three random stubs then passed 1, 0, 0 wordings). E118-style "interval excluding 0" chance tests may be optimistic; run a stub check first. K2's paired arm − arm bootstraps over 39 videos are a different test, but the next K2 scoring adds `signflip` (already in `e185_hd_epic`) beside `boot` as a check.
 - A chain needs a job behind every short one: E125 (5 min) ended at 12:04 with nothing after it; the GPU sat idle 40 min.
 - A small VLM's yes / no gain can be one prompt's: test a second wording before adopting a look (E119). Chain the queue's next job in the same turn as the current one — twice now a short last job left the GPU idle.
 - Chain the next job before the running one can end; a short job left last idles the GPU (E117 → 45 min).
