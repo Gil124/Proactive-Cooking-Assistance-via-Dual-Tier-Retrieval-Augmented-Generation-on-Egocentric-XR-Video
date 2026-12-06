@@ -88,10 +88,11 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E214** skip rule on the proposed look: not met at 3 s vs evenly; equal to all looks with 70 % of them
 - [x] **E215** proposed look live with the skip rule: not met narrowly (62 % GPU, −0.020, lower end −0.035); the lighter setting
 - [ ] **E216** swapping the observer (Qwen3-VL 2B, Gemma 4 E2B): after E220
+- [x] **E217** look back: not met (−0.006 at 3 s, worse at 1 s); two views 1 s apart stay
 - [x] **E218** learned gate: not met (equal to the hand rule, −0.002); the hand rule stays
 - [x] **E219** E208's 14 videos: the hands' take / put lowers F1 above chance (−0.028); E208 not finished
 - [x] Fusion: FU30 not met (wider window, 1 of 3); four fixes for the wrong yeses failed; FU19 is the 4B's limit and stays
-- [ ] `queue_week140.sh`: **E217** look back (GPU ≈ 15 h), then **E221** yes / no take / put (≈ 12 h), **E220** hand zoom (≈ 14 h), E216, **E222** closing audit
+- [ ] `queue_week140.sh`: E217 done, now **E221** yes / no take / put (≈ 12 h), **E220** hand zoom (≈ 14 h), E216, **E222** closing audit
 - [ ] Agent (low priority, +4 points in AG03): a denser boundary rule, fitted on P03 and confirmed on P04 (participant split declared in its plan)
 - [ ] Agent: author decisions in `Notes/26` "for the author" (voice yes / no reply in the first test; false-alert budget for audio)
 - [ ] Author: tick the AG04 review page (`k2/results/agent/ag04_review.html`); decide whether the cook can answer by voice in the first test, and the cost ratio / budget for spoken hints (`Notes/26` "For the author")

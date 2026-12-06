@@ -2064,6 +2064,12 @@ E204's grid (frozen rule, G 4 s; about 70 % of the looks), E204's form, two arms
 Also reported: take and put named during takes and puts.
 **Rule (fixed before).** Looking back is proposed if the per-video difference in F1 above chance at 3 s (back − ago1)
 has an interval above 0. A met result then needs 2 of 3 wordings and the live form before adoption.
+**Result (2026-12-06): not met.** `results/understanding/e217_look_back.md`, objective; 14 882 looks per arm, 1.80 s each.
+Above chance at 3 s: look back 0.116, 1 s before 0.122 (back − ago1 −0.006, −0.019 … +0.006, sign-flip p 0.351); at 1 s
+look back is worse (−0.013, −0.025 … −0.002, p 0.036). Take named during takes 22.7 % vs 24.1 %, put during puts 8.5 % vs
+8.8 %. Reading: the takes and puts the skip rule's gaps hide are not recovered by comparing with the last look; a wider
+gap between the two views blurs the motion the definitions describe. Two views 1 s apart stay. (Sign-flip p computed
+after the score from the same per-video values, beside the interval; the rule is the interval.)
 
 ## E216: Swapping the observer (pre-registered 2026-12-05, before running; GPU, ≈ 20 to 30 h)
 

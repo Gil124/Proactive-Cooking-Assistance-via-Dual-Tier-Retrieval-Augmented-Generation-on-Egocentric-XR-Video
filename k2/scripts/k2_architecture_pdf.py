@@ -623,7 +623,9 @@ def build(out="results/report/K2_architecture.pdf"):
                "has not changed, while never going more than 4 s without one, kept the full score with 30 % fewer looks "
                "on recorded looks. Live it used about 60 % of the GPU and lost a little of the score (0.115 against 0.135 above "
                "chance), so it is the lighter setting rather than a free saving: still far better than my old setup, at about "
-               "the same computing.")]
+               "the same computing. When looks are skipped, showing the model the last look's image instead of the one "
+               "from a second ago did not help it catch the grabs and set-downs it missed in between, so the two images "
+               "stay a second apart.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),
