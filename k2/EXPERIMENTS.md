@@ -2008,6 +2008,22 @@ threshold tuned: if the Action verb is neither taking nor putting and exactly on
 becomes taking / putting with the same object. All 39 dev videos, a look every 2 s. Diagnostic: AUROC of P(yes) for
 looks during takes / puts. **Rule (fixed before).** Proposed if the overridden verb − E204 in F1 above chance at 3 s has
 a per-video interval above 0.
+**Result (2026-12-07): not met.** `results/understanding/e221_probes.md`, objective; 2.13 s a look against 1.81.
+
+| Arm | F1 3 s | chance 3 s | above chance 3 s | take named during take | put named during put |
+|---|---|---|---|---|---|
+| E204 | 0.281 | 0.149 | 0.132 | 25.6 % | 9.0 % |
+| + Took / Put lines, verb as answered | 0.197 | 0.093 | 0.104 | 11.2 % | 4.8 % |
+| + Took / Put lines, verb overridden by one yes | 0.324 | 0.220 | 0.105 | 23.6 % | 29.5 % |
+
+(F1 and chance here are per-video means; the score file's F1 column pools videos.) Overridden − E204 at 3 s −0.027
+(−0.047 … −0.008, sign-flip p 0.009); as answered −0.027 (−0.039 … −0.016, p < 0.001); at 1 s both about −0.017.
+P(yes) separates looks during the action only weakly (AUROC took 0.650, put 0.630; yes on 27 / 33 % of looks during
+the action and 16 / 21 % of all looks). Reading: the direct questions triple puts named during puts (9 → 30 %) and raise
+raw F1, but the yeses are spread over the video, so chance rises more (0.149 → 0.220) and F1 above chance falls. The
+extra lines also make the verb itself worse (takes named 26 → 11 % as answered). The 4B cannot tell when a take or put
+happens between two views well enough for a direct question to help: evidence the loss is in the model, not the
+prompt's form. (Sign-flip p computed after the score from the same per-video values; the rule is the interval.)
 
 ## E220: The two views plus the same views zoomed on the hand zone (pre-registered 2026-12-05, before running; GPU ≈ 14 h)
 

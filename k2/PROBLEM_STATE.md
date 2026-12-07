@@ -101,6 +101,7 @@ stopped, not solved).
 | Take / put from a Hands line (what each hand holds, before / after) | P5 | – | – | CPU (14 videos) | not met (E219: −0.028 above chance at 3 s; more events, no better placed than random) |
 | A learned gate in place of the hand skip rule (StreamBridge-style activation model) | P5 | – | – | CPU | not met (E218: −0.002 vs the hand rule at equal looks) |
 | Proposed look live with the skip rule (GPU share ≤ 70 %) | P5 | 0.5 | – | ~11 h | done: see E215 above |
+| Direct yes / no questions about take and put in each look (P(yes), fixed override) | P5 | – | – | ~12 h | not met (E221: −0.027 at 3 s; puts named 9 → 30 % but poorly placed, AUROC 0.63) |
 | After skipped looks, compare with the last kept look (buffer look-back, ReKV / StreamBridge) | P5 | – | – | ~15 h | not met (E217: −0.006 at 3 s, −0.013 at 1 s; take / put not named more) |
 | Each thing's appearance as an e-means running average | P3 | – | – | CPU | not met (E186: 0.86 vs mean 0.87) |
 | Appearance per thing for anchoring (image embedding averaged over sightings) | P3 | – | – | CPU | met (E184: AUROC 0.87; wrong links blocked 7 → 9 of 11, right kept 74 → 70 of 78) |

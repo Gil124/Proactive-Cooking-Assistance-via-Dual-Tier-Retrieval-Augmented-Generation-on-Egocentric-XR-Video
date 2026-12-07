@@ -625,7 +625,10 @@ def build(out="results/report/K2_architecture.pdf"):
                "chance), so it is the lighter setting rather than a free saving: still far better than my old setup, at about "
                "the same computing. When looks are skipped, showing the model the last look's image instead of the one "
                "from a second ago did not help it catch the grabs and set-downs it missed in between, so the two images "
-               "stay a second apart.")]
+               "stay a second apart. Asking the model directly, at every look, whether a hand had just picked something up "
+               "or put something down made it name three times as many set-downs, but its yes answers came almost as often "
+               "at the wrong moments, so the record got worse overall. The model cannot see these brief motions well, "
+               "however I ask.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),
