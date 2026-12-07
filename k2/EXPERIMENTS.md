@@ -1997,6 +1997,11 @@ on the same schedule, which bounds what any observer could reach with K2's sched
 **Reading (fixed before).** The observer is "the biggest bottleneck for sure" if (c) − best form is larger than
 every loss left in the schedule and memory stages of (a); it is model-bound (not prompt-bound) if the 9B's gain on
 take / put (b) is larger than the last met pipeline fix's gain. Both are reported with intervals.
+**Before running (2026-12-07, after E217, E220 and E221; E216 still running).** No fix of the programme was met, so no
+combination run is needed and (b) runs in E204's form, unchanged. "The last met pipeline fix" is therefore E204 (the
+verb definitions, +0.032 F1 above chance at 3 s over two frames); the model-bound reading compares the 9B − 4B difference
+in F1 above chance at 3 s on the 10 videos (with its interval) against +0.032, and reports take / put named for both.
+Queued as `queue_week142.sh` after `queue_week140` (a 120 s smoke of the 9B first; a smoke failure stops the 9B arm).
 
 ## E221: Two yes / no questions about taking and putting in each look (pre-registered 2026-12-05, before running; GPU ≈ 12 h)
 
