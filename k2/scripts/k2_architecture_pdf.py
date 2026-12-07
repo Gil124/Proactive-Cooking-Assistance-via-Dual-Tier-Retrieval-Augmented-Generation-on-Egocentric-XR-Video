@@ -628,7 +628,8 @@ def build(out="results/report/K2_architecture.pdf"):
                "stay a second apart. Asking the model directly, at every look, whether a hand had just picked something up "
                "or put something down made it name three times as many set-downs, but its yes answers came almost as often "
                "at the wrong moments, so the record got worse overall. The model cannot see these brief motions well, "
-               "however I ask.")]
+               "however I ask. Adding close-ups of the hands to each look did not help either, and made each look a third "
+               "slower.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

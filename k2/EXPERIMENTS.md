@@ -2033,6 +2033,12 @@ No hand detector: E194's fixed hand zone (lower 50 %, middle 60 %), cut from the
 zoom), 320 px wide. Four images per look (1 s ago, zoomed, now, zoomed), about twice E204's image tokens; everything
 else as E204. **Rule (fixed before).** Proposed if zoomed − E204 in F1 above chance at 3 s has a per-video interval
 above 0.
+**Result (2026-12-07): not met.** `results/understanding/e220_hand_zoom.md`, objective. 2.47 s a look against 1.81
+(GPU share 125 % against 93 % at a look every 2 s: too slow to keep that pace live). Above chance at 3 s 0.125 against
+0.132 (zoomed − E204 −0.007, −0.019 … +0.005, sign-flip p 0.27); at 1 s +0.001 (−0.010 … +0.012). Take named during
+takes 24.6 % vs 25.6 %, put during puts 6.9 % vs 9.0 %. Reading: a sharper view of the hands does not help the 4B name
+takes and puts; with E217 and E221, three changes around the observer (what it compares, how it is asked, how close it
+looks) leave the take / put loss where it was. (Sign-flip p computed after the score from the same per-video values.)
 
 ## E219: E208's finished 14 videos scored (exploratory; CPU)
 
