@@ -1987,6 +1987,21 @@ E218 (CPU, learned gate), E219 (CPU, E208's 14 finished videos), E217 (look back
 next experiment's baseline becomes the best form so far) and needs 2 of 3 wordings before adoption.
 Smoke tests (2026-12-05, `queue_week134.sh`, 120 s of P03-20240216-084005): E217 48 kept looks per arm, 1.64 / 1.69 s; E221 61 looks, 1.98 s, both answers read on 100 %; E220 61 looks, 2.31 s. E221 and E220 stay against E204 as written (they run on the full 2 s grid, E217 on the skip rule's looks); met fixes are then combined in one run before E222 (pre-registered when known). Queue: `queue_week140.sh` (E217, E221, E220, E216), after the other sessions' jobs.
 
+## E224: A 27B Qwen squeezed to 2 bits as the observer (pre-registered 2026-12-27, before running; GPU ≤ 18 h)
+
+**Why.** E222 showed the observer is the biggest bottleneck, but the only bigger model tried (the 9B) was no better. The
+author asked about newer Qwen models. Qwen3.8 27B exists as Ternary Bonsai 2.5 (2-bit, 8.6 GB, Apache 2.0), which the
+installed mlx-vlm supports without outside code. It is a stronger check of "a bigger model fixes it" on this Mac.
+**Design.** `scripts/e224_27b_observer.py`: E222's 9B arm with only the model name changed (E204's form: two 320 px frames
+1 s apart, verb definitions, a look every 2 s), first 10 dev videos, against the 4B's saved looks on the same videos.
+**Gate.** A 120 s smoke of the first video. The full run starts only if the model loads, the median look is ≤ 10 s and at
+most half the looks have no action. If the gate fails, that is the result: not usable on 16 GB.
+**Rule.** A stronger model helps if 27B − 4B in F1 above chance at 3 s has a per-video interval above 0. Take / put named
+and seconds a look are reported beside it. Whatever the result, it is a ceiling check and not an adoption: a look slower
+than 2 s cannot run live at this schedule.
+**Limits fixed now.** Size, model generation (3.8 against 3.5) and compression (2 against 4 bits) change together, so a
+failure does not show that the uncompressed 27B would fail. Queued as `queue_week144.sh` after `queue_week143`.
+
 ## E223: Meta's V-JEPA 2 as K2's take / put specialist (pre-registered 2026-12-27, before running; GPU ≈ 4 h)
 
 **Why.** E222: the observer loses most actions, but a larger VLM of the same family does not name takes and puts better

@@ -29,6 +29,20 @@ this is not exhaustive).
   3 GiB for raw video, for a few points less. Supports K2's written memory.
 - **VisionClaw** (2604.03486, not Meta): Meta glasses → phone → assistant at about 1 frame per second; cloud model.
 
+## 2b. Newer Qwen models and OpenRouter's video benchmark (2026-12-27)
+
+| Model | Fits the 16 GB Mac? | Use here |
+|---|---|---|
+| Qwen4 35B-A3B (2026-12) | no: 114 GB as published | none now. Smaller Qwen4 models are reported as promised, no date [U] |
+| Qwen3.8 27B (2026-08) | only squeezed: Ternary Bonsai 2.5, 2-bit, 8.6 GB | **E224**, ceiling check |
+| Qwen3.5 2B, 4B, 9B (2026-02) | yes | still Qwen's newest general vision models under 10B on its Hugging Face page; all tested |
+
+OpenRouter's VGI-Bench (439 multiple-choice questions on long videos, run of 2026-12-27): Qwen4 35B-A3B 53.0 %, Gemma 4 31B
+52.0 %, Qwen3.8 27B 47.1 %, Muse Glimmer 1.5 40.5 % (± 26 points, unstable), Qwen3.5 9B 39.6 %. No score for the 4B or for
+Bonsai. It tests questions about long videos, not naming a hand action in two frames, so it picks candidates only.
+Sources: https://huggingface.co/Qwen ; https://openrouter.ai/benchmarks/vgi-bench ;
+https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit
+
 ## 3. Running heavier models: Magnitude
 
 `magnitudedev/magnitude`, Apache 2.0, version 0.3.55 (2026-12-26), 25.6k stars: spreads a model over GPU, RAM and SSD.

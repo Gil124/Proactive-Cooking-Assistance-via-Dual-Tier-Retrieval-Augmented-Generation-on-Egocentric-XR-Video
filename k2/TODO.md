@@ -91,7 +91,8 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [ ] Author: request access to Meta's EgoProactive dataset (`Notes/27`): Ray-Ban Meta cooking sessions with skipped steps
 - [ ] Author: Meta developer verification for the glasses' camera (`Notes/27` §4); which phone (iPhone or Android)?
 - [ ] Phone app that relays the glasses' frames to `scripts/live_glasses.py` and speaks its lines
-- [ ] After E223: does a 2-bit Muse Glimmer 1.5 30B load on the 16 GB Mac, and how long is a look (`Notes/27` §1)? A full test belongs on the 5090
+- [ ] **E224** Qwen3.8 27B at 2 bits as observer: queued after E223 (`queue_week144.sh`)
+- [ ] After E224: does a 2-bit Muse Glimmer 1.5 30B load on the 16 GB Mac, and how long is a look (`Notes/27` §1)? A full test belongs on the 5090
 - [ ] Compare the alert results with a timer that never looks at the video (`Notes/27` §2)
 - [x] **E222** closing audit: the observer is the biggest bottleneck (+0.283 with perfect verbs); a 9B is no better (−0.026)
 - [x] **E216** swapping the observer: met, the newest look helps both swapped observers

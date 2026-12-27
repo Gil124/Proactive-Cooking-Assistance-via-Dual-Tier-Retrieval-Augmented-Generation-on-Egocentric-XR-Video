@@ -242,6 +242,16 @@ models:
     device: mlx
     max_rate_fps: 1.0
 
+  bonsai25_27b_mlx2:
+    slot: B
+    pattern: 5
+    impl: k2_bench.models.vlm:MlxVisionLanguage
+    checkpoint: {hf_id: prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit}
+    precision: 2bit
+    description: Qwen3.8 27B at 2 bits (Ternary Bonsai 2.5, 8.6 GB) on the Mac (E224's stronger-model check)
+    device: mlx
+    max_rate_fps: 0.5
+
   qwen35_9b_mlx4:
     slot: B
     pattern: 5
