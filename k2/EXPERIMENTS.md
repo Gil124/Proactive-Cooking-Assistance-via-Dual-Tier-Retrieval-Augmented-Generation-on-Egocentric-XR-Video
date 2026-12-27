@@ -2033,6 +2033,8 @@ and seconds a look are reported beside it. Whatever the result, it is a ceiling 
 than 2 s cannot run live at this schedule.
 **Limits fixed now.** Size, model generation (3.8 against 3.5) and compression (2 against 4 bits) change together, so a
 failure does not show that the uncompressed 27B would fail. Queued as `queue_week144.sh` after `queue_week143`.
+**Smoke (2026-12-27): gate passed narrowly.** 61 looks, median 9.90 s (limit 10), every look with an action, peak 10.9 GB of
+memory. E225's CPU scoring overlapped 2.8 min of it. Full run started 16:39, about 17 h. Report PDFs built during its first minutes.
 
 ## E223: Meta's V-JEPA 2 as K2's take / put specialist (pre-registered 2026-12-27, before running; GPU ≈ 4 h)
 
