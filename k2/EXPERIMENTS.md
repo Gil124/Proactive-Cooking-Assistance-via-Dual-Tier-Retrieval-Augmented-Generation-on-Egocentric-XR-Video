@@ -1987,6 +1987,17 @@ E218 (CPU, learned gate), E219 (CPU, E208's 14 finished videos), E217 (look back
 next experiment's baseline becomes the best form so far) and needs 2 of 3 wordings before adoption.
 Smoke tests (2026-12-05, `queue_week134.sh`, 120 s of P03-20240216-084005): E217 48 kept looks per arm, 1.64 / 1.69 s; E221 61 looks, 1.98 s, both answers read on 100 %; E220 61 looks, 2.31 s. E221 and E220 stay against E204 as written (they run on the full 2 s grid, E217 on the skip rule's looks); met fixes are then combined in one run before E222 (pre-registered when known). Queue: `queue_week140.sh` (E217, E221, E220, E216), after the other sessions' jobs.
 
+## E226: The 4B and V-JEPA 2 live on one GPU (pre-registered 2026-12-27, before running; GPU ≈ 13 h)
+
+**Why.** E223 and E225 are met on saved looks every 2 s, where the classifier's time was free. Live, both share one GPU,
+so there are fewer looks. This asks whether the gain survives that.
+**Design** (`scripts/e226_live_vjepa.py`, `queue_week145.sh`). E207's live loop. After each 4B look at t, V-JEPA 2 reads
+E223's clip (t − 2 s to t + 1.75 s, ready when the 4B's look ends), E223's rule corrects the verb, then the next look
+starts. All 39 dev videos, on the wall clock, both models in one process. Smoke: 120 s, speed and form only.
+**Rule (fixed before).** Met if (4B + V-JEPA 2 live − E207's 4B alone live) in F1 above chance at 3 s has a per-video
+interval above 0. Reported: the same run without the correction, 1 s, GPU share, delay from frame to answer. If met, it is
+proposed with E225, and still needs the author's blind page before it is claimed.
+
 ## E225: Does V-JEPA 2's gain hold with other wordings and observers? (pre-registered 2026-12-27, before scoring; CPU)
 
 **Why.** E223 is met with one wording and one observer. Adoption needs 2 of 3 wordings, and the observer must stay
@@ -1996,6 +2007,17 @@ E216's two other observers (newest look), each against its own looks alone, all 
 **Rule (fixed before).** The wording check is met if at least one of the two other wordings has a per-video interval above
 0 at 3 s (with E223, 2 of 3). The swap check is met if both other observers do. Neither replaces the live form or the
 author's blind page: E223's clip looks 1.75 s past the look, and the classifier and the 4B together need about 2.5 s a look.
+**Result (2026-12-27): both checks met.** `results/understanding/e225_vjepa_carryover.md`, objective, above chance at 3 s:
+
+| Looks | alone | + V-JEPA 2 | difference |
+|---|---|---|---|
+| wording 2 | 0.141 | 0.167 | +0.025 (+0.017 … +0.034) |
+| wording 3 | 0.131 | 0.170 | +0.039 (+0.030 … +0.047) |
+| Qwen3-VL 2B | 0.080 | 0.144 | +0.063 (+0.050 … +0.079) |
+| Gemma 4 E2B | 0.050 | 0.078 | +0.027 (+0.019 … +0.035) |
+
+With E223, 3 of 3 wordings. The 2B with V-JEPA 2 scores 0.144, about the 4B alone (0.132; not a planned comparison).
+Scoring took 2.8 min of CPU during E224's smoke, so that smoke's speed is overlapped.
 
 ## E224: A 27B Qwen squeezed to 2 bits as the observer (pre-registered 2026-12-27, before running; GPU ≤ 18 h)
 

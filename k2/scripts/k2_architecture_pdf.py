@@ -633,7 +633,11 @@ def build(out="results/report/K2_architecture.pdf"):
                "above chance rose from 0.133 to 0.417, so naming the action is the biggest bottleneck of the system. A model "
                "twice the size, in the same setup, was no better, so size alone is not the answer. The same way of looking "
                "also helped two other small models when I only changed the model's name, so the design does not depend on "
-               "one model.")]
+               "one model. What did help was a second, small video model from Meta that was trained on clips of hands moving "
+               "things (V-JEPA 2). It watches about four seconds around each look and corrects the action word when it sees "
+               "something being picked up or put down. Set-downs named correctly rose from 9 % to 27 %, and the score above chance "
+               "from 0.132 to 0.172. It also helped with my two other wordings and with both other models. Most grabs and "
+               "set-downs are still missed, and I still have to test it live, where both models share one GPU.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

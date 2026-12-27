@@ -87,7 +87,10 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E213** cascade, the 2B first, the 4B on its least sure 30 %: not met narrowly (84 % compute, −0.015, lower end −0.030)
 - [x] **E214** skip rule on the proposed look: not met at 3 s vs evenly; equal to all looks with 70 % of them
 - [x] **E215** proposed look live with the skip rule: not met narrowly (62 % GPU, −0.020, lower end −0.035); the lighter setting
-- [ ] **E223** V-JEPA 2 as take / put specialist: running (`queue_week143.sh`)
+- [x] **E223** V-JEPA 2 as take / put specialist: met (+0.040 at 3 s, +0.029 … +0.052)
+- [x] **E225** the same with other wordings and observers: met (3 of 3 wordings, 2 of 2 observers)
+- [ ] **E226** the 4B and V-JEPA 2 live on one GPU: queued after E224 (`queue_week145.sh`)
+- [ ] Blind page for the author: takes / puts with and without V-JEPA 2 (after E226)
 - [ ] Author: request access to Meta's EgoProactive dataset (`Notes/27`): Ray-Ban Meta cooking sessions with skipped steps
 - [ ] Author: Meta developer verification for the glasses' camera (`Notes/27` §4); which phone (iPhone or Android)?
 - [ ] Phone app that relays the glasses' frames to `scripts/live_glasses.py` and speaks its lines
