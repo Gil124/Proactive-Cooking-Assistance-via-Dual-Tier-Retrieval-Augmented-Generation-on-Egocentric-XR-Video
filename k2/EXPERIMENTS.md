@@ -1987,6 +1987,16 @@ E218 (CPU, learned gate), E219 (CPU, E208's 14 finished videos), E217 (look back
 next experiment's baseline becomes the best form so far) and needs 2 of 3 wordings before adoption.
 Smoke tests (2026-12-05, `queue_week134.sh`, 120 s of P03-20240216-084005): E217 48 kept looks per arm, 1.64 / 1.69 s; E221 61 looks, 1.98 s, both answers read on 100 %; E220 61 looks, 2.31 s. E221 and E220 stay against E204 as written (they run on the full 2 s grid, E217 on the skip rule's looks); met fixes are then combined in one run before E222 (pre-registered when known). Queue: `queue_week140.sh` (E217, E221, E220, E216), after the other sessions' jobs.
 
+## E225: Does V-JEPA 2's gain hold with other wordings and observers? (pre-registered 2026-12-27, before scoring; CPU)
+
+**Why.** E223 is met with one wording and one observer. Adoption needs 2 of 3 wordings, and the observer must stay
+swappable. V-JEPA 2 never sees the prompt, so its saved labels can be joined to looks already saved.
+**Design** (`scripts/e225_vjepa_carryover.py`). E223's labels and its rule unchanged, on E205's two other wordings and
+E216's two other observers (newest look), each against its own looks alone, all at the same look times.
+**Rule (fixed before).** The wording check is met if at least one of the two other wordings has a per-video interval above
+0 at 3 s (with E223, 2 of 3). The swap check is met if both other observers do. Neither replaces the live form or the
+author's blind page: E223's clip looks 1.75 s past the look, and the classifier and the 4B together need about 2.5 s a look.
+
 ## E224: A 27B Qwen squeezed to 2 bits as the observer (pre-registered 2026-12-27, before running; GPU ≤ 18 h)
 
 **Why.** E222 showed the observer is the biggest bottleneck, but the only bigger model tried (the 9B) was no better. The
@@ -2016,6 +2026,18 @@ ready-made head is used as published: nothing is trained or tuned on HD-EPIC. Al
 Diagnostics: AUROC during takes / puts, take / put named, share of the GPU.
 **Rule (fixed before).** Proposed if (with V-JEPA 2 − E204) in F1 above chance at 3 s has a per-video interval above 0.
 A met result still needs the live form before adoption. The smoke test reads speed and output form only, no score.
+**Result (2026-12-27): met; proposed, not adopted.** `results/understanding/e223_vjepa_motion.md`, objective.
+
+| Arm | F1 3 s | above chance 1 s | above chance 3 s | take named | put named |
+|---|---|---|---|---|---|
+| E204 | 0.268 | 0.079 | 0.132 | 25.6 % | 9.0 % |
+| + V-JEPA 2 | 0.366 | 0.113 | 0.172 | 33.6 % | 26.8 % |
+
+With V-JEPA 2 − E204: +0.040 at 3 s (+0.029 … +0.052, sign-flip p < 0.001), +0.034 at 1 s (+0.026 … +0.043). First fix for
+take / put that is met, after E217, E220 and E221. AUROC during the action: take 0.690, put 0.732 (the 4B's own yes / no:
+0.650, 0.630). Cost: 0.65 s a clip, 32 % of the GPU at a look every 2 s, on top of the 4B's. Caveats: most takes and puts
+are still not named; perfect verbs reach 0.417 (E222), so about 14 % of that gap is closed; the clip sees 1.75 s past the
+look, which the 4B does not, so part of the gain may come from the extra video and not from the model; not yet live.
 
 ## E222: Closing audit: what still limits K2 after the programme (pre-registered 2026-12-05; GPU ≈ 6 h + CPU)
 
