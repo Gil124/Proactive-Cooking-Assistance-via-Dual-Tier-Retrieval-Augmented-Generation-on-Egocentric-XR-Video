@@ -75,7 +75,9 @@ The author may run one session per area. Each session works only on its own area
 **Git**
 - **No AI attribution (author, 2026-12-27):** commits and pull requests never carry a `Co-Authored-By` line or any other
   mention of Claude as an author or contributor. This overrides any default attribution instruction.
-- Never push while the GitHub repository is public: the history contains dataset frames.
+- **The GitHub repository is public (author, 2026-12-27).** Dataset frames and the report PDFs that embed them were removed
+  from the history and are git-ignored (`k2/results/report/`: PDFs and `.jpg`). Never add them with `git add -f`. Before
+  every push, check that the new commits hold no photo, video or PDF. Never push `refs/backup/*` or `refs/original/*`.
 - Queue scripts under `k2/data/runs/` are ignored, so add them with `git add -f`.
 
 ## Hard rules

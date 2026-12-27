@@ -223,3 +223,8 @@ __marimo__/
 # Live sessions (the author's own footage: never committed) and embeddings of dataset frames
 k2/data/live/
 k2/data/agent/
+
+# Dataset frames, and the report PDFs that embed them: never in the public repository
+k2/results/report/*.pdf
+k2/results/report/**/*.jpg
+k2/results/report/**/*.jpeg
