@@ -629,7 +629,11 @@ def build(out="results/report/K2_architecture.pdf"):
                "or put something down made it name three times as many set-downs, but its yes answers came almost as often "
                "at the wrong moments, so the record got worse overall. The model cannot see these brief motions well, "
                "however I ask. Adding close-ups of the hands to each look did not help either, and made each look a third "
-               "slower.")]
+               "slower. To see how much this matters, I gave my memory perfect action words at the same looks: the score "
+               "above chance rose from 0.133 to 0.417, so naming the action is the biggest bottleneck of the system. A model "
+               "twice the size, in the same setup, was no better, so size alone is not the answer. The same way of looking "
+               "also helped two other small models when I only changed the model's name, so the design does not depend on "
+               "one model.")]
 
     # 6. Next
     S += [para("6. What comes next", H1),

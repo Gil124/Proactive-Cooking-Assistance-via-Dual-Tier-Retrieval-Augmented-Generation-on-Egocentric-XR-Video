@@ -73,7 +73,9 @@ The author may run one session per area. Each session works only on its own area
 - Zotero: read a copy of `zotero.sqlite`, never the live file. Never edit or delete items.
 
 **Git**
-- Commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- **No AI attribution (author, 2026-12-27):** commits and pull requests never carry a `Co-Authored-By` line or any other
+  mention of Claude as an author or contributor. This overrides any default attribution instruction.
+- Never push while the GitHub repository is public: the history contains dataset frames.
 - Queue scripts under `k2/data/runs/` are ignored, so add them with `git add -f`.
 
 ## Hard rules
