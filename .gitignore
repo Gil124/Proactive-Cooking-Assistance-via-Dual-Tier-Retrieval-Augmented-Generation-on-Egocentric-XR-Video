@@ -219,3 +219,7 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# Live sessions (the author's own footage: never committed) and embeddings of dataset frames
+k2/data/live/
+k2/data/agent/

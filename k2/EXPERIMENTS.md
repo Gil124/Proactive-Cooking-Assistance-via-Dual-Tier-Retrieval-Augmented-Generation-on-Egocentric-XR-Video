@@ -1987,6 +1987,21 @@ E218 (CPU, learned gate), E219 (CPU, E208's 14 finished videos), E217 (look back
 next experiment's baseline becomes the best form so far) and needs 2 of 3 wordings before adoption.
 Smoke tests (2026-12-05, `queue_week134.sh`, 120 s of P03-20240216-084005): E217 48 kept looks per arm, 1.64 / 1.69 s; E221 61 looks, 1.98 s, both answers read on 100 %; E220 61 looks, 2.31 s. E221 and E220 stay against E204 as written (they run on the full 2 s grid, E217 on the skip rule's looks); met fixes are then combined in one run before E222 (pre-registered when known). Queue: `queue_week140.sh` (E217, E221, E220, E216), after the other sessions' jobs.
 
+## E223: Meta's V-JEPA 2 as K2's take / put specialist (pre-registered 2026-12-27, before running; GPU ≈ 4 h)
+
+**Why.** E222: the observer loses most actions, but a larger VLM of the same family does not name takes and puts better
+overall; E221: the 4B's own yes / no places them poorly (AUROC 0.650 / 0.630). Something-Something v2 is made of short
+clips of hands labelled by motion, and Meta publishes a video classifier trained on it (V-JEPA 2 ViT-L, 376 M
+parameters, MIT license; found in the 2026-12-27 review of Meta's releases, `Notes/27`).
+**Design** (`scripts/e223_vjepa_motion.py`). At each of E204's looks, 16 frames at 4 fps centred on the look (2 s before
+to 1.75 s after: a live version answers 1.75 s later), the whole view at 256 × 256. Take = the head's labels starting
+"Picking" or "Taking"; put = those starting "Putting". K2's rule, no threshold: if the 4B's verb is neither taking nor
+putting and the classifier's top label is a take (put), the verb becomes taking (putting) with the same object. The
+ready-made head is used as published: nothing is trained or tuned on HD-EPIC. All 39 dev videos, same memory rule.
+Diagnostics: AUROC during takes / puts, take / put named, share of the GPU.
+**Rule (fixed before).** Proposed if (with V-JEPA 2 − E204) in F1 above chance at 3 s has a per-video interval above 0.
+A met result still needs the live form before adoption. The smoke test reads speed and output form only, no score.
+
 ## E222: Closing audit: what still limits K2 after the programme (pre-registered 2026-12-05; GPU ≈ 6 h + CPU)
 
 **Design.** (a) E201's stage-by-stage audit of the best form after E217 to E221 (and E216). (b) A ceiling for the model:
@@ -2002,6 +2017,24 @@ combination run is needed and (b) runs in E204's form, unchanged. "The last met 
 verb definitions, +0.032 F1 above chance at 3 s over two frames); the model-bound reading compares the 9B − 4B difference
 in F1 above chance at 3 s on the 10 videos (with its interval) against +0.032, and reports take / put named for both.
 Queued as `queue_week142.sh` after `queue_week140` (a 120 s smoke of the 9B first; a smoke failure stops the 9B arm).
+**Result (run 2026-12-09, recorded 2026-12-27): the observer is the biggest bottleneck (met); model-bound: not met.**
+`results/understanding/e222_closing_audit.md`, objective.
+
+| Stage that loses an action | E204's form | perfect verbs at the same looks |
+|---|---|---|
+| schedule | 0.0 % | 0.0 % |
+| observer | 61.6 % | 26.9 % |
+| memory | 12.7 % | 24.0 % |
+| hit | 25.8 % | 49.0 % |
+
+(1) Perfect verbs raise F1 above chance at 3 s from 0.133 to 0.417 (+0.283, +0.257 … +0.309; raw F1 0.268 to 0.644), more
+than the 12.7 % left in memory and the 0 % in the schedule: the observer is the biggest bottleneck. (2) The 9B (4-bit,
+3.16 s a look) on the first 10 videos is not better: 0.144 against 0.170 (−0.026, −0.058 … +0.002), against the +0.032
+needed. It names more puts (33.4 % vs 11.0 %) and fewer takes (14.5 % vs 31.1 %). So the loss is in the observer's step,
+but "a bigger model fixes it" is not shown: only one larger model, of the same family, at 4 bits, on 10 videos, was
+tried. This corrects E221's reading ("the loss is in the model"). (3) With perfect verbs, memory becomes the next limit
+(24.0 % of actions), and 26.9 % have no matching look because one look names one action. F1 differences and shares of
+actions are different units; the comparison follows the rule as written.
 
 ## E221: Two yes / no questions about taking and putting in each look (pre-registered 2026-12-05, before running; GPU ≈ 12 h)
 
@@ -2121,6 +2154,17 @@ looks with an Action line.
 Action line. (b) Carries over: K2's proposed look carries over to an observer if the per-video difference in F1
 above chance at 3 s (proposed − simplest, same observer) has an interval above 0. No model is adopted from this
 test: the 4B stays (E209, E213); this is evidence that K2 does not depend on one model.
+**Result (run 2026-12-07 to 09, recorded 2026-12-27): met for both observers, (a) and (b).** `results/understanding/e216_swap.md`,
+objective, 39 videos.
+
+| Observer | F1 above chance at 3 s, simplest look | proposed look | difference | Action line | s / look |
+|---|---|---|---|---|---|
+| Qwen3.5 4B (reference) | 0.095 | 0.134 | +0.039 (+0.026 … +0.051) | 100 % | 1.81 |
+| Qwen3-VL 2B | 0.059 | 0.081 | +0.022 (+0.009 … +0.035) | 95 % | 1.25 |
+| Gemma 4 E2B | 0.024 | 0.050 | +0.026 (+0.011 … +0.041) | 97 % | 1.75 |
+
+K2's newest look helps every observer tried, changed by name only. Raw F1 alone would mislead: Gemma has the highest
+(0.323) and the lowest above chance. The 4B stays. Limit: the instruction reuse works only for Qwen3.5.
 
 ## E215: The proposed look live with E200's skip rule (pre-registered 2026-12-05, before running; GPU, ≈ 11 h)
 
