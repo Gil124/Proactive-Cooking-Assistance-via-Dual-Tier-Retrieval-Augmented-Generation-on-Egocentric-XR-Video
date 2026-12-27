@@ -89,12 +89,12 @@ One GPU job at a time; dev only; every rule fixed in `EXPERIMENTS.md` before the
 - [x] **E215** proposed look live with the skip rule: not met narrowly (62 % GPU, −0.020, lower end −0.035); the lighter setting
 - [x] **E223** V-JEPA 2 as take / put specialist: met (+0.040 at 3 s, +0.029 … +0.052)
 - [x] **E225** the same with other wordings and observers: met (3 of 3 wordings, 2 of 2 observers)
-- [ ] **E226** the 4B and V-JEPA 2 live on one GPU: queued after E224 (`queue_week145.sh`)
+- [ ] **E226** the 4B and V-JEPA 2 live on one GPU: running (`queue_week145.sh`)
 - [ ] Blind page for the author: takes / puts with and without V-JEPA 2 (after E226)
 - [ ] Author: request access to Meta's EgoProactive dataset (`Notes/27`): Ray-Ban Meta cooking sessions with skipped steps
 - [ ] Author: Meta developer verification for the glasses' camera (`Notes/27` §4); which phone (iPhone or Android)?
 - [ ] Phone app that relays the glasses' frames to `scripts/live_glasses.py` and speaks its lines
-- [ ] **E224** Qwen3.8 27B at 2 bits as observer: queued after E223 (`queue_week144.sh`)
+- [ ] **E224** Qwen3.8 27B at 2 bits as observer: stopped by a GPU timeout after 2 of 10 videos; resumes after E226 (`queue_week146.sh`)
 - [ ] After E224: does a 2-bit Muse Glimmer 1.5 30B load on the 16 GB Mac, and how long is a look (`Notes/27` §1)? A full test belongs on the 5090
 - [ ] Compare the alert results with a timer that never looks at the video (`Notes/27` §2)
 - [x] **E222** closing audit: the observer is the biggest bottleneck (+0.283 with perfect verbs); a 9B is no better (−0.026)

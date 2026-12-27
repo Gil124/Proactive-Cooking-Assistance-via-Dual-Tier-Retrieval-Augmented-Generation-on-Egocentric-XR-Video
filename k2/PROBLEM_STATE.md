@@ -102,8 +102,8 @@ stopped, not solved).
 | A learned gate in place of the hand skip rule (StreamBridge-style activation model) | P5 | – | – | CPU | not met (E218: −0.002 vs the hand rule at equal looks) |
 | Proposed look live with the skip rule (GPU share ≤ 70 %) | P5 | 0.5 | – | ~11 h | done: see E215 above |
 | A ready video classifier of hand motions beside the 4B (V-JEPA 2, Something-Something) | P5 | – | – | ~4 h | met (E223: +0.040 at 3 s, +0.029 … +0.052; E225: 3 of 3 wordings, 2 of 2 other observers) |
-| The same live, both models on one GPU | P5 | 0.6 | – | ~13 h | queued (E226) |
-| A much larger observer: Qwen3.8 27B at 2 bits (ceiling check) | P5 | 0.3 | – | ≤ 18 h | running (E224) |
+| The same live, both models on one GPU | P5 | 0.6 | – | ~13 h | running (E226) |
+| A much larger observer: Qwen3.8 27B at 2 bits (ceiling check) | P5 | 0.3 | – | ≤ 18 h | stopped by a GPU timeout, resumes after E226 (E224) |
 | Closing audit: is the observer the bottleneck, and is it the model's size? | P5 | – | – | ~6 h | observer: yes (E222: perfect verbs +0.283); size: not shown (9B −0.026) |
 | Swapping the observer by name only | P5 | – | – | ~32 h | met (E216: the newest look helps Qwen3-VL 2B and Gemma 4 E2B) |
 | The two views plus the same views zoomed on the hands (hand-focused crop, Dexterous Focus) | P5 | – | – | ~14 h | not met (E220: −0.007 at 3 s; 2.47 s a look) |

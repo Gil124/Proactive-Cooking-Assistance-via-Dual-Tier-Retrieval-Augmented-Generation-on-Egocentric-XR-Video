@@ -32,15 +32,21 @@ def look(v, seconds=None):
     obs.prompt = DEFS
     obs._ask = ask = TwoFrames(obs)
     obs.reset()
-    R, prev = [], None
+    part = OUT / f"{RUN}_part" / f"{v}.jsonl"  # every look saved at once, so a GPU timeout loses one look, not the video
+    part.parent.mkdir(parents=True, exist_ok=True)
+    R, prev = ([json.loads(x) for x in part.open()] if seconds is None and part.exists() else []), None
+    seen = {r["t"] for r in R}
     for t, f in sample_frames(SMALL / f"{v}.mp4", 1.0, max_seconds=seconds):
         f = cv2.resize(f, (SIDE, SIDE), interpolation=cv2.INTER_AREA)
-        if round(t) % 2 == 0:
+        if round(t) % 2 == 0 and t not in seen:
             ask.before = prev if prev is not None else f
             obs.t_now = t
             t0 = time.perf_counter()
             o = obs.observe(f)
             R.append({"t": t, "ms": (time.perf_counter() - t0) * 1000, "text": getattr(o, "text", {})})
+            if seconds is None:
+                with part.open("a") as h:
+                    h.write(json.dumps(R[-1]) + "\n")
         prev = f
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(json.dumps(r) for r in R) + "\n")

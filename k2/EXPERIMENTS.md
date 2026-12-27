@@ -2035,6 +2035,11 @@ than 2 s cannot run live at this schedule.
 failure does not show that the uncompressed 27B would fail. Queued as `queue_week144.sh` after `queue_week143`.
 **Smoke (2026-12-27): gate passed narrowly.** 61 looks, median 9.90 s (limit 10), every look with an action, peak 10.9 GB of
 memory. E225's CPU scoring overlapped 2.8 min of it. Full run started 16:39, about 17 h. Report PDFs built during its first minutes.
+**Stopped 2026-12-27 19:48, no result yet.** After 2 of 10 videos (10.00 and 10.28 s a look) the Mac's GPU driver stopped a
+computation for taking too long ("GPU Timeout Error") in the third video. That is itself a sign the model is at this Mac's
+limit. No score was read. Change before resuming: each look is saved at once and the run resumes after a crash (up to 20
+restarts, counted in the log); model, prompt, looks, videos and rule unchanged. The rest (≈ 15 h) runs after E226
+(`queue_week146.sh`). If the restarts run out, E224 is recorded as not completed on 16 GB.
 
 ## E223: Meta's V-JEPA 2 as K2's take / put specialist (pre-registered 2026-12-27, before running; GPU ≈ 4 h)
 

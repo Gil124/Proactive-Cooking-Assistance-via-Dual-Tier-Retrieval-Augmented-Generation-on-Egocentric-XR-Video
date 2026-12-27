@@ -77,6 +77,7 @@ decisions.
 - **E219** (exploratory, `scripts/e219_e208_partial.py`): E208's 14 finished videos scored: the Hands line's take / put raises raw F1 (0.283 → 0.392) but lowers F1 above chance at 3 s (−0.028, −0.046 … −0.010); its events are no better placed than random ones. E208 is not finished.
 - **E226** pre-registered and queued (`scripts/e226_live_vjepa.py`, `queue_week145.sh`): the 4B and V-JEPA 2 live on one GPU.
 - **E225** met (`scripts/e225_vjepa_carryover.py`, CPU): V-JEPA 2's take / put also helps with both other wordings (+0.025, +0.039) and both other observers (Qwen3-VL 2B +0.063, Gemma 4 E2B +0.027).
+- **E224** stopped by a GPU timeout after 2 of 10 videos, no score read; now saves every look and resumes after E226 (`queue_week146.sh`).
 - **E224** pre-registered and running (`scripts/e224_27b_observer.py`, `queue_week144.sh`): Qwen3.8 27B at 2 bits as the observer, 10 videos, behind a speed gate.
 - **E223** met: V-JEPA 2 as take / put specialist, +0.040 above chance at 3 s (+0.029 … +0.052); puts named 9.0 → 26.8 %, takes 25.6 → 33.6 %; 0.65 s a clip. Not live yet.
 - **E223** pre-registered and running (`scripts/e223_vjepa_motion.py`, `queue_week143.sh`): Meta's V-JEPA 2 with its ready Something-Something head as a take / put specialist beside the 4B.
